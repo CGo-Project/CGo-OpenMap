@@ -115,7 +115,7 @@ MRT、LRT、机场双轨的彩色实体保留官方中文图原始曲线，底�
 
 `data_stations.js` 保存车站与搜索别名，`data_lines.js` 保存站序、中心线与站距；`data_legend.js` 保存分组图例；`singapore.js` 配置城市导航与初始取景；`style.css` 调整中文标签。MRT/LRT 普通站由城市钩子自绘两端弧形、上下平直的站码色块，换乘站采用较大的连续外形、多线路无缝拼接，去除独立切角、白缝与黑色外框；所有 194 个站点节点（含 3 个施工站、4 个圣淘沙单轨站）均不使用引擎默认圆点或默认换乘图元。其余数据文件满足标准加载链，未承诺尚未提供的功能。`stacard/script.js` 为合法空模块，未启用地图卡片服务。
 
-本城市在注册表中设为 `updating`，等待来源许可确认、人工视觉质量评审和官方主理人接纳，不自行宣称达到 B/A 级。
+本城市在注册表中设为 `updating`，等待上游评审和官方主理人接纳，不自行宣称达到 B/A 级。
 
 修改后必须同步全站缓存版本并运行：
 
@@ -138,7 +138,7 @@ node scripts/check-cache-assets.mjs
 
 按 LTA 中文全网图 `SM_CH_(Ver210726)_CCL6.pdf` 绘制线路色圆底、白色数字，字体采用站码相同的 Lato Bold：1巴西立、2大士连路、3樟宜机场、4裕廊东、5滨海南码头、6港湾、7榜鹅海岸、11武吉班让、12双溪勿洛（滨海市区线）、13兀兰北、14双溪勿洛（汤东线）。双溪勿洛仍属施工中，不进入运营线路；已成环的环线及轻轨、圣淘沙捷运不添加虚构方向编号。圆标作为城市独立覆盖层，避免改变车站点击范围和线路锚点。
 
-圣淘沙捷运标志位于 `assets/line/sentosa-express.svg`，直接提取自上述 LTA 中文全网图底部图例，保留来源说明；图形版权归原权利人，不纳入开源字体许可，公开再分发许可待确认（见 ASSET-RIGHTS.md）。地图四站与线路图例共用中央列车素材，去掉圆角矩形两侧的点划装饰，深色模式作整体反色以确保可读。车站卡片顶部单独使用圣淘沙发展局[官方品牌页](https://www.sentosa.gov.sg/who-we-are/our-brands-and-subsidiaries/)的橙色横向 Sentosa 字标，位于 `assets/brand/sentosa.svg`；保留原始透明 PNG 像素，只用 SVG 视窗去掉透明留白，不拉伸、不加方形底板、不反色。字标及商标归 Sentosa Development Corporation 所有。
+圣淘沙捷运标志位于 `assets/line/sentosa-express.svg`，直接提取自上述 LTA 中文全网图底部图例，保留来源说明；图形版权归原权利人，不纳入开源字体许可。地图四站与线路图例共用中央列车素材，去掉圆角矩形两侧的点划装饰，深色模式作整体反色以确保可读。车站卡片顶部单独使用圣淘沙发展局[官方品牌页](https://www.sentosa.gov.sg/who-we-are/our-brands-and-subsidiaries/)的橙色横向 Sentosa 字标，位于 `assets/brand/sentosa.svg`；保留原始透明 PNG 像素，只用 SVG 视窗去掉透明留白，不拉伸、不加方形底板、不反色。字标及商标归 Sentosa Development Corporation 所有。
 
 运营线路与施工区段统一使用连续底色轮廓，包括圣淘沙；浅色为白、深色为地图底色。在同色陆地上自然不显眼，跨水或其他线路时露出间隔。MRT填充轮廓的描边总宽8.272px（彩色形状外侧每侧约4.136px），LRT为2.4px；圣淘沙为8.5px底色轨道加5.5px实体。CG仍保留原始中空双轨。
 
@@ -158,4 +158,4 @@ python scripts/check-singapore-route-casings.py 'http://127.0.0.1:8080/main.html
 
 ## 审查材料
 
-城市入口和地图标题使用 LTA 公共交通双向箭头标志（首页跟随通用单色，地图随城市绿色主题适配），不使用 SMRT 公司标志或默认车辆图标。见 [素材许可清单](ASSET-RIGHTS.md)、[质量自评](QUALITY_REVIEW.md)、[PR 范围说明](PR-READINESS.md)。官方来源图形许可尚待确认，不能将待许可素材统一声明为开放授权。
+城市入口和地图标题使用 LTA 公共交通双向箭头标志（首页跟随通用单色，地图随城市绿色主题适配），不使用 SMRT 公司标志或默认车辆图标。见 [质量自评](QUALITY_REVIEW.md)、[PR 范围说明](PR-READINESS.md)。
