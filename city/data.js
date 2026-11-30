@@ -843,7 +843,7 @@
             description: "尝试性的功能，使用线路编辑器直接制作的福州轨道交通线路图。",
             registerDate: "2026-09-16",
             officialMapUrl: "https://www.fzmtr.com/xlcx",
-            stationCount: 105,
+            stationCount: 106,
             status: "active",
             maintainers: [
                 { name: "福南所CRH1A-A-1186", role: "城市主理人", github: "https://github.com/CRH1A-A-1186" }

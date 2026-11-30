@@ -897,9 +897,10 @@ const FUZHOU_SITE_SPACE_DATA = {
     },
     "BE03": {
         cn: "滨海中央商务区",
+        /* 2026-12-01 起为滨海快线 ⇄ 6 号线换乘站；官网尚未更新，示意图仍是旧版（仅滨海快线） */
         map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977560854597.jpg",
         sourceLine: "BE",
-        lines: ["BE"],
+        lines: ["BE", "M6"],
         exits: [],
         updatedAt: "2026-02-02 17:57:29"
     },
