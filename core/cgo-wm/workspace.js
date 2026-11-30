@@ -117,18 +117,27 @@ export function removeWindowFromGroups(groups = [], key) {
 }
 
 /**
- * 将 bottomKey 紧接在 topKey 之后加入浮动串联栈。
+ * 将 bottomKey（或其作为首节带领的整条吸附组）紧接在 topKey 之后加入浮动串联栈。
  */
 export function attachWindowToStack(stacks = [], topKey, bottomKey, makeId = () => `stack-${Date.now()}`) {
   if (!topKey || !bottomKey || topKey === bottomKey) return stacks;
-  const cleaned = detachWindowFromStacks(stacks, bottomKey);
+  // 若 bottomKey 本身是另一条吸附组的首节，将其整组作为整体接在 topKey 之后，避免拆散原有下游成员
+  const movingStack = stacks.find((stack) => stack?.keys?.[0] === bottomKey && !stack.keys.includes(topKey));
+  const movingKeys = movingStack ? [...movingStack.keys] : [bottomKey];
+  const movingSet = new Set(movingKeys);
+
+  let cleaned = stacks;
+  for (const key of movingKeys) {
+    cleaned = detachWindowFromStacks(cleaned, key);
+  }
+
   const index = cleaned.findIndex((stack) => stack.keys.includes(topKey));
   if (index !== -1) {
     return cleaned.map((stack, i) => {
       if (i !== index) return stack;
-      const keys = [...stack.keys];
+      const keys = stack.keys.filter((item) => !movingSet.has(item));
       const targetIdx = keys.indexOf(topKey);
-      keys.splice(targetIdx + 1, 0, bottomKey);
+      keys.splice(targetIdx + 1, 0, ...movingKeys);
       return { ...stack, keys };
     });
   }
@@ -136,7 +145,7 @@ export function attachWindowToStack(stacks = [], topKey, bottomKey, makeId = () 
     ...cleaned,
     {
       id: makeId(),
-      keys: [topKey, bottomKey],
+      keys: [topKey, ...movingKeys],
     },
   ];
 }

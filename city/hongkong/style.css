@@ -784,11 +784,13 @@ body.hk-route-open #modern-zoom-control button#hk-route-btn {
         --hk-wm-r: 0px;
     }
 
-    body.cgowm-active[data-cgowm-left-sidebar="expanded"] {
+    body.cgowm-active[data-cgowm-left-sidebar="expanded"],
+    body.cgowm-active[data-cgowm-left-sidebar="rail"] {
         --hk-wm-l: var(--cwm-sidebar-left-width, 0px);
     }
 
-    body.cgowm-active[data-cgowm-right-sidebar="expanded"] {
+    body.cgowm-active[data-cgowm-right-sidebar="expanded"],
+    body.cgowm-active[data-cgowm-right-sidebar="rail"] {
         --hk-wm-r: var(--cwm-sidebar-right-width, 0px);
     }
 

@@ -67,7 +67,8 @@
 }
 
 .cgowm-window[data-snapped="true"] {
-  border-color: color-mix(in srgb, var(--cwm-primary) 70%, var(--cwm-border));
+  border-color: color-mix(in srgb, var(--cwm-primary) 78%, var(--cwm-border));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cwm-primary) 26%, transparent), var(--cwm-shadow);
 }
 
 .cgowm-window[data-group-drop="tab"] > .cgowm-titlebar {
@@ -75,9 +76,66 @@
   box-shadow: inset 0 0 0 2px var(--cwm-primary);
 }
 
-.cgowm-window[data-group-drop="stack"] {
+/* 纵向串联吸附组预览：同时高亮整个目标吸附组与待吸附组，避免仅底边 3px 被更高层级拖窗挡住 */
+.cgowm-window[data-group-drop="stack"],
+.cgowm-window[data-group-drop="stack-incoming"] {
+  border-color: var(--cwm-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cwm-primary) 34%, transparent), var(--cwm-shadow);
+}
+
+.cgowm-window[data-group-drop="stack"][data-group-drop-seam="bottom"] {
   border-bottom: 3px solid var(--cwm-primary);
-  box-shadow: 0 4px 0 -1px color-mix(in srgb, var(--cwm-primary) 45%, transparent), var(--cwm-shadow);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cwm-primary) 34%, transparent), 0 5px 12px -2px color-mix(in srgb, var(--cwm-primary) 42%, transparent), var(--cwm-shadow);
+}
+
+.cgowm-window[data-group-drop="stack-incoming"][data-group-drop-seam="top"] {
+  border-top: 3px solid var(--cwm-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cwm-primary) 34%, transparent), 0 -4px 12px -2px color-mix(in srgb, var(--cwm-primary) 42%, transparent), var(--cwm-shadow);
+}
+
+/* 吸附落位确认反馈：静态基态保留清晰边框高亮，仅在无减动效偏好时启用平滑脉冲动效 */
+.cgowm-window[data-snap-pulse="true"] {
+  border-color: var(--cwm-primary);
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--cwm-primary) 38%, transparent), var(--cwm-shadow);
+}
+
+@keyframes cgowmSnapGroupPulse {
+  0% {
+    transform: scale(1);
+    border-color: var(--cwm-primary);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--cwm-primary) 52%, transparent), var(--cwm-shadow);
+  }
+  38% {
+    transform: scale(1.008);
+    border-color: var(--cwm-primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cwm-primary) 36%, transparent), var(--cwm-shadow-focus);
+  }
+  100% {
+    transform: scale(1);
+    border-color: var(--cwm-border);
+    box-shadow: var(--cwm-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cgowm-window[data-snap-pulse="true"] {
+    animation: cgowmSnapGroupPulse 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* 串联吸附组成员相邻边轻微贴合，视觉上形成整体吸附组 */
+.cgowm-window[data-mode="float"][data-stack-pos="top"] {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.cgowm-window[data-mode="float"][data-stack-pos="middle"] {
+  border-radius: 4px;
+}
+
+.cgowm-window[data-mode="float"][data-stack-pos="bottom"] {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
 }
 
 .cgowm-titlebar {
@@ -88,8 +146,8 @@
   flex: 0 0 auto;
   border-bottom: 1px solid var(--cwm-border);
   background: var(--cwm-title-bg);
-  user-select: none;
   -webkit-user-select: none;
+  user-select: none;
 }
 
 .cgowm-window.cgowm-minimized > .cgowm-titlebar {
@@ -119,8 +177,8 @@
 .cgowm-window:is([data-mode="float"], [data-mode="window"], [data-mode="sidebar"]) [data-cgowm-drag-handle] {
   cursor: grab;
   touch-action: none;
-  user-select: none;
   -webkit-user-select: none;
+  user-select: none;
 }
 
 .cgowm-window[data-dragging="true"] [data-cgowm-drag-handle] {
@@ -566,6 +624,16 @@
   background: color-mix(in srgb, var(--cwm-primary) 12%, transparent);
 }
 
+.cgowm-rail-close-all {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 28px;
+  border-radius: 6px;
+  margin-top: 2px;
+  border-top: 1px solid color-mix(in srgb, var(--cwm-border) 70%, transparent);
+  color: var(--cwm-text-muted);
+}
+
 .cgowm-rail-items {
   flex: 1 1 auto;
   min-height: 0;
@@ -730,9 +798,9 @@ body[data-cgowm-resizing-sidebar] {
 }
 
 .cgowm-dock-drop-indicator {
+  position: fixed;
+  z-index: 99999;
   height: 3px;
-  flex: 0 0 3px;
-  margin: 1px 4px;
   border-radius: 999px;
   background: var(--cwm-primary);
   box-shadow: 0 0 8px color-mix(in srgb, var(--cwm-primary) 55%, transparent);

@@ -1429,7 +1429,7 @@
         if (listenersBound || !api) return;
         listenersBound = true;
 
-        var events = ['open', 'close', 'modeChange', 'minimizedChange', 'dragStart', 'dragEnd', 'resize', 'resizeEnd', 'destroy'];
+        var events = ['open', 'close', 'modeChange', 'minimizedChange', 'dragStart', 'dragEnd', 'resize', 'resizeEnd', 'destroy', 'groupChange', 'tabChange', 'sidebarModeChange', 'sidebarClose'];
         events.forEach(function (evtName) {
             api.on(evtName, function (payload) {
                 var key = payload && payload.key;
@@ -1501,6 +1501,28 @@
 
         global.addEventListener('resize', function () {
             scheduleSync(true);
+        });
+
+        // 桌面端侧边栏快捷键：Alt+[ / Alt+] 收起或展开左右侧边栏（Icon Rail）；Alt+Shift+[ / Alt+Shift+] 一键关闭该侧全部面板
+        document.addEventListener('keydown', function (e) {
+            if (!initialized || !api || isMobile() || e.defaultPrevented) return;
+            if (!e.altKey || e.ctrlKey || e.metaKey) return;
+            var target = e.target;
+            if (target && (
+                ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(target.tagName) !== -1
+                || target.isContentEditable
+                || (typeof target.closest === 'function' && target.closest('[contenteditable="true"]'))
+            )) return;
+            var code = e.code;
+            var side = code === 'BracketLeft' ? 'left' : (code === 'BracketRight' ? 'right' : null);
+            if (!side) return;
+            if (e.shiftKey) {
+                if (typeof api.closeSidebar === 'function' && api.closeSidebar(side) > 0) {
+                    e.preventDefault();
+                }
+            } else if (typeof api.toggleSidebarRail === 'function' && api.toggleSidebarRail(side)) {
+                e.preventDefault();
+            }
         });
 
         var sidebarResizeObserver = typeof ResizeObserver === 'function'
@@ -1749,7 +1771,11 @@
     }
 
     function toggle(id) {
-        if (isOpen(id)) return close(id);
+        if (isOpen(id)) {
+            // 若面板处于多标签后台页签、已折叠最小化或所在侧边栏已收起为图标栏，点击入口先切出显示而非直接关闭
+            if (!isVisible(id)) return open(id);
+            return close(id);
+        }
         return open(id);
     }
 

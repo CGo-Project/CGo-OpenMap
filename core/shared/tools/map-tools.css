@@ -1044,11 +1044,13 @@ body.cgowm-active {
     --cgo-mt-wm-r: 0px;
 }
 
-body.cgowm-active[data-cgowm-left-sidebar="expanded"] {
+body.cgowm-active[data-cgowm-left-sidebar="expanded"],
+body.cgowm-active[data-cgowm-left-sidebar="rail"] {
     --cgo-mt-wm-l: var(--cwm-sidebar-left-width, 0px);
 }
 
-body.cgowm-active[data-cgowm-right-sidebar="expanded"] {
+body.cgowm-active[data-cgowm-right-sidebar="expanded"],
+body.cgowm-active[data-cgowm-right-sidebar="rail"] {
     --cgo-mt-wm-r: var(--cwm-sidebar-right-width, 0px);
 }
 

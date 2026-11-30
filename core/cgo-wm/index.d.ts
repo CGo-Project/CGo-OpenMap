@@ -114,6 +114,8 @@ export interface CgoWmApi {
   getSidebarDisplayState(side: 'left' | 'right'): 'hidden' | 'expanded' | 'rail';
   activateSidebar(side: 'left' | 'right', options?: { persist?: boolean }): boolean;
   collapseSidebarToRail(side: 'left' | 'right'): boolean;
+  toggleSidebarRail(side: 'left' | 'right'): boolean;
+  closeSidebar(side: 'left' | 'right'): number;
   focusSidebarPanel(key: string, options?: { expandIfMinimized?: boolean; scrollIntoView?: boolean }): boolean;
   groupWindows(targetKey: string, incomingKey: string): boolean;
   ungroupWindow(key: string): boolean;

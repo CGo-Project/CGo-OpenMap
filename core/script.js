@@ -1679,7 +1679,7 @@ function bindEvents() {
             e.preventDefault();
             const wantLines = link.dataset.skipTarget === 'lines';
             if (isCgoWmActive()) {
-                if (!window.CGoWMAdapter.isOpen('legend')) {
+                if (!window.CGoWMAdapter.isVisible('legend')) {
                     window.CGoWMAdapter.open('legend');
                 }
             } else {

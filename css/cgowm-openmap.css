@@ -170,10 +170,11 @@ cgo-toast-container {
     }
 
     .cgowm-sidebar:not([data-mount="flow"]) > .cgowm-sidebar-topbar {
-        border-radius: 10px 10px 0 0;
+        border-radius: 10px;
         border: 1px solid var(--cwm-border);
-        margin-bottom: -1px;
+        margin-bottom: 6px;
         background: var(--cwm-panel-bg);
+        box-shadow: 0 1px 4px rgba(0, 38, 59, 0.06);
         pointer-events: auto;
     }
 
@@ -357,7 +358,7 @@ cgo-toast-container {
         max-height: none;
     }
 
-    .cgowm-window.openmap-legend-window[data-mode="sidebar"]:not(.cgowm-minimized):not(.cgowm-has-dock-height):has(#section-legend-tree.collapsed) {
+    .cgowm-window.openmap-legend-window[data-mode="sidebar"]:not(.cgowm-minimized):not(.cgowm-has-dock-height):has(> .cgowm-content:not([hidden]) #section-legend-tree.collapsed) {
         flex: 0 0 auto;
         min-height: 0;
         height: auto;

@@ -45,6 +45,12 @@ import {
 
 const RESIZE_DIRECTIONS = ['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'];
 
+function parseSafeClassNames(className) {
+  return String(className || '')
+    .split(/\s+/)
+    .filter((name) => /^[a-zA-Z_][a-zA-Z0-9_-]*$/.test(name));
+}
+
 function renderCgoIcon(manager, target, iconValue, size = 14) {
   if (!target) return;
   target.replaceChildren();
@@ -197,6 +203,7 @@ export class CgoWindowInstance {
     this.minimizedItem = null;
     this.modalOverlay = null;
     this.maximizeSnapshot = null;
+    this.appliedGroupClasses = null;
     this.abortController = new AbortController();
 
     const viewport = viewportOf(manager);
@@ -246,10 +253,8 @@ export class CgoWindowInstance {
     const doc = this.manager.documentRef;
     const element = doc.createElement('section');
     element.className = 'cgowm-window';
-    if (this.config.className) {
-      const extraClasses = String(this.config.className)
-        .split(/\s+/)
-        .filter((name) => /^[a-zA-Z_][a-zA-Z0-9_-]*$/.test(name));
+    const extraClasses = parseSafeClassNames(this.config.className);
+    if (extraClasses.length) {
       element.classList.add(...extraClasses);
     }
     if (this.config.elementId) element.id = this.config.elementId;
@@ -457,6 +462,9 @@ export class CgoWindowInstance {
     if (host && host !== this) {
       return host.isEffectivelyVisible() && this.manager.getGroupActiveKey(host.key) === this.key;
     }
+    if (this.state.effectiveMode === 'sidebar' && this.manager.getSidebarDisplayState(this.state.sidebarSide) === 'rail') {
+      return false;
+    }
     return !this.element.hidden && this.state.effectiveMode !== 'none';
   }
 
@@ -468,12 +476,9 @@ export class CgoWindowInstance {
     if (next.key !== this.key) throw new Error('窗口注册后不能修改 programId 或 panelId');
     const previousClassName = this.config.className;
     this.config = next;
-    if (Object.hasOwn(patch, 'className') && patch.className !== previousClassName) {
-      String(previousClassName || '').split(/\s+/).filter(Boolean).forEach((name) => this.element.classList.remove(name));
-      String(this.config.className || '')
-        .split(/\s+/)
-        .filter((name) => /^[a-zA-Z_][a-zA-Z0-9_-]*$/.test(name))
-        .forEach((name) => this.element.classList.add(name));
+    if (Object.hasOwn(patch, 'className') && patch.className !== previousClassName && this.appliedGroupClasses === null) {
+      parseSafeClassNames(previousClassName).forEach((name) => this.element.classList.remove(name));
+      parseSafeClassNames(this.config.className).forEach((name) => this.element.classList.add(name));
     }
     if (Object.hasOwn(patch, 'icon')) {
       this.renderIconVisual(this.iconElement, patch.icon);
@@ -637,7 +642,9 @@ export class CgoWindowInstance {
     if (this.minimizeButton.dataset.iconName !== iconName) {
       renderCgoIcon(this.manager, this.minimizeButton, iconName, 13);
     }
-    this.minimizeButton.hidden = !this.config.showMinimize || this.state.effectiveMode === 'sheet';
+    const groupAllowsMinimize = this.manager.doesGroupAllowMinimize(this.key);
+    const canShowMinimize = Boolean(this.config.showMinimize || groupAllowsMinimize);
+    this.minimizeButton.hidden = !canShowMinimize || this.state.effectiveMode === 'sheet';
     const label = isCollapseMode
       ? (isCollapsed ? '展开' : '折叠')
       : (isCollapsed ? '还原' : '最小化');
@@ -702,8 +709,10 @@ export class CgoWindowInstance {
 
     const host = this.manager.getGroupHost(this.key);
     let groupRevealTarget = null;
-    if (host && host !== this && !options.restoreLifecycle) {
-      this.manager.setGroupActiveTab(host.key, this.key, { scrollIntoView: false });
+    if (host && !options.restoreLifecycle) {
+      if (this.manager.getGroupActiveKey(host.key) !== this.key) {
+        this.manager.setGroupActiveTab(host.key, this.key, { scrollIntoView: false });
+      }
       if (host.state.lifecycle === 'minimized') {
         host.restore({ scrollIntoView: false });
       }
@@ -716,6 +725,15 @@ export class CgoWindowInstance {
     this.element.classList.toggle('cgowm-minimized', restoreMinimized);
     this.contentElement.hidden = !handledByUnifiedMobile && restoreMinimized && this.resolveMinimizeMode() === 'collapse';
     this.applyResponsiveMode();
+    if (!handledByUnifiedMobile && !options.restoreLifecycle && !restoreMinimized) {
+      const revealHost = groupRevealTarget || this;
+      if (
+        revealHost.state.effectiveMode === 'sidebar'
+        && this.manager.getSidebarDisplayState(revealHost.state.sidebarSide) === 'rail'
+      ) {
+        this.manager.activateSidebar(revealHost.state.sidebarSide, { persist: true });
+      }
+    }
     if (!handledByUnifiedMobile && !restoreMinimized && ['float', 'window'].includes(this.state.effectiveMode)) {
       this.keepInBounds({ persist: false });
     }
@@ -961,6 +979,16 @@ export class CgoWindowInstance {
       const prevHost = this.manager.getGroupHost(prevKey);
       if (prevHost?.element?.dataset) delete prevHost.element.dataset.active;
     }
+    const stack = this.state.effectiveMode === 'float' ? this.manager.getStackForWindow(this.key) : null;
+    if (stack && stack.keys.length >= 2) {
+      // 整个吸附组同步抬升层级，避免被其他浮窗穿插，同时保证当前聚焦窗口处于组内最上层
+      for (const memberKey of stack.keys) {
+        if (memberKey === this.key) continue;
+        const member = this.manager.get(memberKey);
+        if (!member || member.state.lifecycle === 'destroyed' || member.state.effectiveMode !== 'float') continue;
+        member.element.style.zIndex = String(this.manager.nextZ(member.config.zGroup));
+      }
+    }
     const zIndex = this.manager.nextZ(this.config.zGroup);
     this.element.style.zIndex = String(zIndex);
     if (this.modalOverlay) this.modalOverlay.style.zIndex = String(Math.max(0, zIndex - 1));
@@ -1085,6 +1113,7 @@ export class CgoWindowInstance {
       groupDropTarget: null,
       stackDropTarget: null,
       sidebarInsertIndex: -1,
+      sidebarNoOp: false,
     };
     this.manager.setAllIframeBlockers(true);
     this.element.dataset.dragging = 'true';
@@ -1133,6 +1162,7 @@ export class CgoWindowInstance {
       groupDropTarget: null,
       stackDropTarget: null,
       sidebarInsertIndex: -1,
+      sidebarNoOp: false,
     };
 
     this.bringToFront();
@@ -1148,13 +1178,17 @@ export class CgoWindowInstance {
   onDrag(event) {
     const session = this.dragSession;
     if (!session) return;
+    if (session.pointerId != null && event.pointerId != null && event.pointerId !== session.pointerId) return;
     event.preventDefault();
     const moveDist = Math.hypot(event.clientX - session.startClientX, event.clientY - session.startClientY);
     if (!session.hasMoved) {
       if (moveDist < 5) return;
       session.hasMoved = true;
       this.manager.setAllIframeBlockers(true);
-      this.element.dataset.dragging = 'true';
+      for (const memberKey of session.stackKeys) {
+        const member = this.manager.get(memberKey);
+        if (member?.element) member.element.dataset.dragging = 'true';
+      }
       this.manager.emitter.emit('dragStart', { key: this.key, instance: this });
 
       // 拖动堆栈非首节窗口时自动从串联栈分离
@@ -1174,7 +1208,8 @@ export class CgoWindowInstance {
         this.manager.clearDropTargets();
         const dropTarget = this.manager.findSidebarDropTarget(this, session.sidebarSide, event.clientX, event.clientY);
         session.groupDropTarget = dropTarget.groupTargetKey || null;
-        session.sidebarInsertIndex = dropTarget.insertIndex;
+        session.sidebarInsertIndex = dropTarget.orderIndex;
+        session.sidebarNoOp = Boolean(dropTarget.isNoOp);
         return;
       }
 
@@ -1198,6 +1233,19 @@ export class CgoWindowInstance {
     const rect = this.element.getBoundingClientRect();
     const excludeKeys = new Set(session.stackKeys);
 
+    // 计算整条吸附组的包围高度，使组底边也能参与磁吸对齐
+    let groupHeight = rect.height || 120;
+    if (session.stackStartOffsets.length > 0) {
+      let maxBottom = rect.height || 0;
+      for (const follower of session.stackStartOffsets) {
+        const member = this.manager.get(follower.key);
+        if (!member || member.element.hidden) continue;
+        const mRect = member.element.getBoundingClientRect();
+        maxBottom = Math.max(maxBottom, follower.dy + (mRect.height || 0));
+      }
+      if (maxBottom > groupHeight) groupHeight = maxBottom;
+    }
+
     const disableSnap = event.ctrlKey || event.altKey;
     let nextX = rawX;
     let nextY = rawY;
@@ -1206,7 +1254,7 @@ export class CgoWindowInstance {
     if (!disableSnap && this.state.effectiveMode === 'float') {
       const otherRects = this.manager.getVisibleFloatingRects(excludeKeys);
       const snapResult = snapFloatingRect(
-        { x: rawX, y: rawY, width: rect.width || this.state.width, height: rect.height || 120 },
+        { x: rawX, y: rawY, width: rect.width || this.state.width, height: groupHeight },
         otherRects,
         workArea,
         this.manager.host.snapThreshold ?? DEFAULT_SNAP_THRESHOLD,
@@ -1221,10 +1269,15 @@ export class CgoWindowInstance {
 
     this.state.x = nextX;
     this.state.y = nextY;
-    this.element.dataset.snapped = snapped ? 'true' : 'false';
     this.applyGeometry();
 
-    // 同步移动串联栈内的下游窗口
+    // 同步移动串联栈内的下游窗口，并将磁吸高亮状态覆盖整个吸附组
+    for (const memberKey of session.stackKeys) {
+      const member = this.manager.get(memberKey);
+      if (member?.element) {
+        member.element.dataset.snapped = snapped ? 'true' : 'false';
+      }
+    }
     for (const follower of session.stackStartOffsets) {
       const member = this.manager.get(follower.key);
       if (!member) continue;
@@ -1253,13 +1306,18 @@ export class CgoWindowInstance {
   endDrag(event) {
     const session = this.dragSession;
     if (!session) return;
+    if (session.pointerId != null && event.pointerId != null && event.pointerId !== session.pointerId) return;
     const doc = this.manager.documentRef;
     doc.removeEventListener('pointermove', this.boundDragMove);
     doc.removeEventListener('pointerup', this.boundDragEnd);
     doc.removeEventListener('pointercancel', this.boundDragEnd);
     this.dragSession = null;
-    delete this.element.dataset.dragging;
-    delete this.element.dataset.snapped;
+    for (const memberKey of session.stackKeys) {
+      const member = this.manager.get(memberKey);
+      if (!member?.element) continue;
+      delete member.element.dataset.dragging;
+      delete member.element.dataset.snapped;
+    }
     this.manager.setAllIframeBlockers(false);
     this.manager.hideHotZonePreview();
     this.manager.hideSidebarDropIndicator();
@@ -1267,7 +1325,8 @@ export class CgoWindowInstance {
 
     // 若只是轻点标题栏而未拖拽：在 sidebar 模式下原地切换百叶窗折叠/展开
     if (!session.hasMoved) {
-      if (session.startedInSidebar && this.config.showMinimize && this.resolveMinimizeMode() === 'collapse') {
+      const canCollapse = Boolean(this.config.showMinimize || this.manager.doesGroupAllowMinimize(this.key));
+      if (session.startedInSidebar && canCollapse && this.resolveMinimizeMode() === 'collapse') {
         if (this.state.lifecycle === 'minimized') this.restore();
         else this.minimize();
       }
@@ -1285,9 +1344,11 @@ export class CgoWindowInstance {
       }
 
       if (session.startedInSidebar && !session.detached) {
-        this.manager.insertInSidebarOrder(session.sidebarSide, this.key, session.sidebarInsertIndex);
-        this.manager.syncSidebars();
-        this.persist();
+        if (!session.sidebarNoOp && Number.isFinite(session.sidebarInsertIndex) && session.sidebarInsertIndex >= 0) {
+          this.manager.insertInSidebarOrder(session.sidebarSide, this.key, session.sidebarInsertIndex);
+          this.manager.syncSidebars();
+          this.persist();
+        }
         this.manager.emitter.emit('dragEnd', { key: this.key, clientX: event.clientX, clientY: event.clientY, instance: this });
         return;
       }
@@ -1298,7 +1359,7 @@ export class CgoWindowInstance {
 
       if (sideDrop) {
         this.setMode('sidebar', { side: sideDrop.side, insertIndex: sideDrop.insertIndex });
-        if (this.manager.isSingleSidebarActive()) {
+        if (this.manager.getSidebarDisplayState(sideDrop.side) === 'rail') {
           this.manager.activateSidebar(sideDrop.side, { persist: true });
         }
         this.manager.emitter.emit('dragEnd', { key: this.key, clientX: event.clientX, clientY: event.clientY, instance: this });
@@ -1313,8 +1374,11 @@ export class CgoWindowInstance {
     }
 
     this.keepInBounds();
-    for (const follower of session.stackStartOffsets) {
-      this.manager.get(follower.key)?.keepInBounds();
+    if (session.stackStartOffsets.length > 0) {
+      this.manager.reflowStacks();
+      for (const follower of session.stackStartOffsets) {
+        this.manager.get(follower.key)?.persist();
+      }
     }
     this.persist();
     this.manager.emitter.emit('dragEnd', { key: this.key, clientX: event.clientX, clientY: event.clientY, instance: this });
@@ -1423,6 +1487,17 @@ export class CgoWindowInstance {
           Math.round(workArea.bottom - 8 - actualRect.height),
         );
         this.element.style.top = `${this.state.y}px`;
+      }
+    }
+    if (hasHorizontal && this.state.effectiveMode === 'float') {
+      const stack = this.manager.getStackForWindow(this.key);
+      if (stack && stack.keys[0] && stack.keys[0] !== this.key) {
+        const head = this.manager.get(stack.keys[0]);
+        if (head && head.state.effectiveMode === 'float') {
+          head.state.width = this.state.width;
+          head.state.x = this.state.x;
+          head.applyGeometry();
+        }
       }
     }
     this.manager.reflowStacks();
@@ -1560,6 +1635,8 @@ export class CgoWindowManager {
     this.railTooltip = null;
     this.railFlashTimer = null;
     this.railFlashEl = null;
+    this.snapPulseTimer = null;
+    this.snapPulseEls = [];
     this.sidebarScrollSeq = 0;
     this.lastViewportSize = { width: 0, height: 0 };
     this.lastViewportTier = null;
@@ -1772,6 +1849,8 @@ export class CgoWindowManager {
       getSidebarDisplayState: (side) => this.getSidebarDisplayState(side),
       activateSidebar: (side, options) => this.activateSidebar(side, options),
       collapseSidebarToRail: (side) => this.collapseSidebarToRail(side),
+      toggleSidebarRail: (side) => this.toggleSidebarRail(side),
+      closeSidebar: (side) => this.closeSidebar(side),
       focusSidebarPanel: (key, options) => this.focusSidebarPanel(key, options),
       groupWindows: (targetKey, incomingKey) => this.groupWindows(targetKey, incomingKey),
       ungroupWindow: (key) => this.ungroupWindow(key),
@@ -2115,9 +2194,10 @@ export class CgoWindowManager {
     const safeSide = side === 'right' ? 'right' : 'left';
     const otherSide = safeSide === 'left' ? 'right' : 'left';
     const prevSide = this.workspaceState.activeSidebarSide;
-    const prevCollapsed = this.workspaceState.railCollapsed;
+    const prevCollapsed = this.workspaceState.railCollapsed || this.workspaceState.collapsedSides[safeSide];
     this.workspaceState.activeSidebarSide = safeSide;
     this.workspaceState.railCollapsed = false;
+    this.workspaceState.collapsedSides[safeSide] = false;
     if (persist) this.persistWorkspace();
     this.hideRailTooltip();
     this.syncSidebars();
@@ -2132,11 +2212,21 @@ export class CgoWindowManager {
   }
 
   collapseSidebarToRail(side) {
-    if (!this.workspaceState || !this.isSingleSidebarActive()) return false;
+    if (!this.workspaceState) return false;
+    const viewport = viewportOf(this);
+    if (viewport.width <= this.host.mobileBreakpoint) return false;
     const safeSide = side === 'right' ? 'right' : 'left';
-    const prevCollapsed = this.workspaceState.railCollapsed;
-    this.workspaceState.activeSidebarSide = safeSide;
-    this.workspaceState.railCollapsed = true;
+    if (this.getSidebarActiveWindows(safeSide).length === 0) return false;
+    const singleMode = this.isSingleSidebarActive();
+    const prevCollapsed = singleMode
+      ? Boolean(this.workspaceState.railCollapsed)
+      : this.workspaceState.collapsedSides[safeSide];
+    if (singleMode) {
+      this.workspaceState.activeSidebarSide = safeSide;
+      this.workspaceState.railCollapsed = true;
+    } else {
+      this.workspaceState.collapsedSides[safeSide] = true;
+    }
     this.persistWorkspace();
     this.hideRailTooltip();
     this.syncSidebars();
@@ -2146,6 +2236,54 @@ export class CgoWindowManager {
       previousCollapsed: prevCollapsed,
     });
     return true;
+  }
+
+  toggleSidebarRail(side) {
+    const safeSide = side === 'right' ? 'right' : 'left';
+    const state = this.getSidebarDisplayState(safeSide);
+    if (state === 'hidden') return false;
+    if (state === 'rail') return this.activateSidebar(safeSide, { persist: true });
+    return this.collapseSidebarToRail(safeSide);
+  }
+
+  closeSidebar(side) {
+    if (!this.initialized) return 0;
+    const safeSide = side === 'right' ? 'right' : 'left';
+    const activeHosts = this.getSidebarActiveWindows(safeSide);
+    if (activeHosts.length === 0) return 0;
+
+    // 收集该侧边栏中所有停靠窗口及多标签组内的全部成员键，避免只关宿主导致子页签残留
+    const keysToClose = [];
+    const seen = new Set();
+    for (const host of activeHosts) {
+      const group = this.getGroupForWindow(host.key);
+      const memberKeys = group ? [...group.keys] : [host.key];
+      for (const key of memberKeys) {
+        if (!seen.has(key)) {
+          seen.add(key);
+          keysToClose.push(key);
+        }
+      }
+    }
+
+    let closedCount = 0;
+    for (const key of keysToClose) {
+      const inst = this.get(key);
+      if (!inst || inst.state.lifecycle === 'destroyed' || inst.state.lifecycle === 'hidden') continue;
+      if (inst.close()) closedCount += 1;
+    }
+
+    if (this.workspaceState) {
+      this.workspaceState.collapsedSides[safeSide] = false;
+      if (this.workspaceState.activeSidebarSide === safeSide) {
+        this.workspaceState.railCollapsed = false;
+      }
+      this.persistWorkspace();
+    }
+    this.hideRailTooltip();
+    this.syncSidebars();
+    this.emitter.emit('sidebarClose', { side: safeSide, closedCount });
+    return closedCount;
   }
 
   focusSidebarPanel(key, { expandIfMinimized = true, scrollIntoView = true } = {}) {
@@ -2418,7 +2556,7 @@ export class CgoWindowManager {
 
     const topbarTitle = doc.createElement('span');
     topbarTitle.className = 'cgowm-sidebar-topbar-title';
-    topbarTitle.textContent = safeSide === 'left' ? '工具面板' : '加载项栏';
+    topbarTitle.textContent = safeSide === 'left' ? '左侧边栏' : '右侧边栏';
 
     const topbarActions = doc.createElement('div');
     topbarActions.className = 'cgowm-sidebar-topbar-actions';
@@ -2447,7 +2585,19 @@ export class CgoWindowManager {
       this.collapseSidebarToRail(safeSide);
     });
 
-    topbarActions.append(switchBtn, collapseBtn);
+    const closeAllBtn = createButton(
+      this,
+      'cgowm-sidebar-close-btn cgowm-btn-close',
+      `关闭${safeSide === 'left' ? '左' : '右'}侧边栏全部面板`,
+      'close',
+      13,
+    );
+    closeAllBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      this.closeSidebar(safeSide);
+    });
+
+    topbarActions.append(switchBtn, collapseBtn, closeAllBtn);
     topbar.append(topbarTitle, topbarActions);
 
     const body = doc.createElement('div');
@@ -2462,7 +2612,7 @@ export class CgoWindowManager {
     const railExpandBtn = createButton(
       this,
       'cgowm-rail-toggle',
-      safeSide === 'left' ? '展开左侧工具栏' : '展开右侧工具栏',
+      safeSide === 'left' ? '展开左侧边栏' : '展开右侧边栏',
       safeSide === 'left' ? 'chevron-right' : 'chevron-left',
       14,
     );
@@ -2476,7 +2626,24 @@ export class CgoWindowManager {
     railItems.setAttribute('role', 'toolbar');
     railItems.setAttribute('aria-label', `${safeSide === 'left' ? '左侧' : '右侧'}已收起面板快捷图标`);
 
-    rail.append(railExpandBtn, railItems);
+    const railCloseBtn = createButton(
+      this,
+      'cgowm-rail-close-all cgowm-btn-close',
+      `关闭${safeSide === 'left' ? '左' : '右'}侧边栏全部面板`,
+      'close',
+      14,
+    );
+    railCloseBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      this.hideRailTooltip();
+      this.closeSidebar(safeSide);
+    });
+    railCloseBtn.addEventListener('mouseenter', () => this.showRailTooltip(railCloseBtn, `关闭${safeSide === 'left' ? '左' : '右'}侧边栏全部面板`, safeSide));
+    railCloseBtn.addEventListener('focus', () => this.showRailTooltip(railCloseBtn, `关闭${safeSide === 'left' ? '左' : '右'}侧边栏全部面板`, safeSide));
+    railCloseBtn.addEventListener('mouseleave', () => this.hideRailTooltip());
+    railCloseBtn.addEventListener('blur', () => this.hideRailTooltip());
+
+    rail.append(railExpandBtn, railItems, railCloseBtn);
     element.append(topbar, body, rail);
 
     let resizer = null;
@@ -2486,8 +2653,13 @@ export class CgoWindowManager {
       resizer.dataset.side = safeSide;
       resizer.setAttribute('role', 'separator');
       resizer.setAttribute('aria-orientation', 'vertical');
-      resizer.setAttribute('aria-label', `调节${safeSide === 'left' ? '左' : '右'}侧边栏宽度`);
+      resizer.setAttribute('aria-label', `调节${safeSide === 'left' ? '左' : '右'}侧边栏宽度（双击收起为图标栏）`);
+      resizer.title = '拖动调节宽度，双击收起为图标栏';
       resizer.addEventListener('pointerdown', (event) => this.startSidebarResize(event, safeSide));
+      resizer.addEventListener('dblclick', (event) => {
+        event.stopPropagation();
+        this.collapseSidebarToRail(safeSide);
+      });
       element.appendChild(resizer);
     }
 
@@ -2504,10 +2676,12 @@ export class CgoWindowManager {
       topbar,
       switchBtn,
       collapseBtn,
+      closeAllBtn,
       body,
       rail,
       railExpandBtn,
       railItems,
+      railCloseBtn,
       slot,
       resizer,
     };
@@ -2641,12 +2815,13 @@ export class CgoWindowManager {
     const rightCount = sideData.right?.activeWindows.length || 0;
     const activeSide = this.workspaceState?.activeSidebarSide === 'right' ? 'right' : 'left';
     const userRailCollapsed = Boolean(this.workspaceState?.railCollapsed);
+    const collapsedSides = this.workspaceState?.collapsedSides || { left: false, right: false };
 
     const resolvedState = { left: 'hidden', right: 'hidden' };
     if (!isMobile) {
       if (!singleMode) {
-        resolvedState.left = leftCount > 0 ? 'expanded' : 'hidden';
-        resolvedState.right = rightCount > 0 ? 'expanded' : 'hidden';
+        resolvedState.left = leftCount > 0 ? (collapsedSides.left ? 'rail' : 'expanded') : 'hidden';
+        resolvedState.right = rightCount > 0 ? (collapsedSides.right ? 'rail' : 'expanded') : 'hidden';
       } else {
         if (leftCount > 0 && rightCount > 0) {
           if (userRailCollapsed) {
@@ -2719,8 +2894,8 @@ export class CgoWindowManager {
       if (sb.slot) sb.slot.dataset.collapsed = 'false';
       sb.body.hidden = false;
       sb.rail.hidden = true;
-      sb.topbar.hidden = !singleMode;
-      sb.switchBtn.hidden = otherCount === 0;
+      sb.topbar.hidden = false;
+      sb.switchBtn.hidden = !singleMode || otherCount === 0;
       if (sb.resizer) sb.resizer.hidden = !this.host.sidebarResizable;
 
       const baseWidth = this.getSidebarWidth(side);
@@ -2815,6 +2990,32 @@ export class CgoWindowManager {
     return group.activeKey;
   }
 
+  doesGroupAllowMinimize(key) {
+    const group = this.getGroupForWindow(key);
+    if (!group) return false;
+    const members = group.keys
+      .map((itemKey) => this.get(itemKey))
+      .filter((inst) => inst && !['hidden', 'destroyed', 'registered'].includes(inst.state.lifecycle));
+    if (members.length < 2) return false;
+    return members.some((member) => Boolean(member.config.showMinimize));
+  }
+
+  applyHostPanelClasses(inst, activeMember = null) {
+    if (!inst?.element) return;
+    if (!activeMember && inst.appliedGroupClasses === null) return;
+    const prevClasses = inst.appliedGroupClasses ?? parseSafeClassNames(inst.config.className);
+    const nextOwner = activeMember || inst;
+    const nextClasses = parseSafeClassNames(nextOwner.config.className);
+    for (const cls of prevClasses) {
+      if (!nextClasses.includes(cls)) inst.element.classList.remove(cls);
+    }
+    for (const cls of nextClasses) {
+      inst.element.classList.add(cls);
+    }
+    inst.appliedGroupClasses = activeMember ? nextClasses : null;
+    inst.element.setAttribute('aria-label', nextOwner.config.title || nextOwner.config.panelId);
+  }
+
   groupWindows(targetKey, incomingKey) {
     const target = this.get(targetKey);
     const incoming = this.get(incomingKey);
@@ -2837,10 +3038,20 @@ export class CgoWindowManager {
     );
 
     if (incoming.state.mode !== desiredMode || incoming.state.sidebarSide !== desiredSide) {
+      const prevSide = incoming.state.sidebarSide;
       incoming.state.mode = desiredMode;
       incoming.state.sidebarSide = desiredSide;
-      if (desiredMode === 'sidebar') this.ensureInSidebarOrder(desiredSide, incoming.key);
-      else this.removeFromSidebarOrder(incoming.state.sidebarSide, incoming.key);
+      if (desiredMode === 'sidebar') {
+        this.ensureInSidebarOrder(desiredSide, incoming.key);
+        if (prevSide && prevSide !== desiredSide) {
+          this.removeFromSidebarOrder(prevSide, incoming.key);
+        }
+      } else {
+        this.removeFromSidebarOrder(prevSide, incoming.key);
+        if (desiredSide && desiredSide !== prevSide) {
+          this.removeFromSidebarOrder(desiredSide, incoming.key);
+        }
+      }
       incoming.applyResponsiveMode();
     }
     if (targetHost.state.lifecycle === 'minimized') {
@@ -2954,12 +3165,14 @@ export class CgoWindowManager {
     if (inst.contentElement.parentNode !== inst.element) {
       moveElementBefore(inst.element, inst.contentElement, firstResizer);
     }
+    this.applyHostPanelClasses(inst, null);
     delete inst.element.dataset.grouped;
     delete inst.element.dataset.groupedHost;
     inst.dragHandle.hidden = false;
     inst.tabstrip.hidden = true;
     if (inst.tabstrip.childNodes.length > 0) inst.tabstrip.replaceChildren();
     inst.contentElement.hidden = inst.state.lifecycle === 'minimized' && inst.resolveMinimizeMode() === 'collapse';
+    inst.updateMinimizeButtonMeta();
     if (!['hidden', 'destroyed', 'registered'].includes(inst.state.lifecycle) && inst.state.effectiveMode !== 'none') {
       inst.element.hidden = false;
     }
@@ -2979,9 +3192,12 @@ export class CgoWindowManager {
       if (!members.some((m) => m.key === group.activeKey)) {
         group.activeKey = host.key;
       }
+      const activeMember = members.find((m) => m.key === group.activeKey) || host;
       const collapsed = host.state.lifecycle === 'minimized';
       host.element.dataset.grouped = 'true';
       delete host.element.dataset.groupedHost;
+      this.applyHostPanelClasses(host, activeMember);
+      host.updateMinimizeButtonMeta();
       if (host.state.effectiveMode !== 'none') host.element.hidden = false;
       host.dragHandle.hidden = true;
       host.tabstrip.hidden = false;
@@ -2994,6 +3210,7 @@ export class CgoWindowManager {
         activeHostedContentOwners.add(member.key);
         const isActive = member.key === group.activeKey;
         if (member !== host) {
+          this.applyHostPanelClasses(member, null);
           member.element.hidden = true;
           member.element.dataset.groupedHost = host.key;
           delete member.element.dataset.grouped;
@@ -3066,9 +3283,41 @@ export class CgoWindowManager {
     bottomInst.state.width = topInst.state.width;
     bottomInst.applyGeometry();
     this.reflowStacks();
+    const resultingStack = this.getStackForWindow(topKey);
+    const stackKeys = resultingStack ? [...resultingStack.keys] : [topKey, bottomKey];
+    bottomInst.bringToFront();
+    this.triggerStackSnapPulse(stackKeys);
     this.persistWorkspace();
+    for (const key of stackKeys) {
+      this.get(key)?.persist();
+    }
     this.emitter.emit('stackChange', { stacks: this.workspaceState.stacks });
     return true;
+  }
+
+  triggerStackSnapPulse(keys = []) {
+    if (!Array.isArray(keys) || keys.length === 0) return;
+    const targets = keys
+      .map((key) => this.get(key))
+      .filter((inst) => inst?.element && !inst.element.hidden && inst.state.effectiveMode === 'float')
+      .map((inst) => inst.element);
+    if (targets.length === 0) return;
+
+    if (this.snapPulseTimer) {
+      this.windowRef.clearTimeout?.(this.snapPulseTimer);
+      this.snapPulseTimer = null;
+    }
+    for (const el of this.snapPulseEls) delete el.dataset.snapPulse;
+    for (const el of targets) delete el.dataset.snapPulse;
+    // 批量触发一次重排，让整个吸附组同帧起播动画
+    void targets[0].offsetWidth;
+    for (const el of targets) el.dataset.snapPulse = 'true';
+    this.snapPulseEls = targets;
+    this.snapPulseTimer = this.windowRef.setTimeout?.(() => {
+      for (const el of this.snapPulseEls) delete el.dataset.snapPulse;
+      this.snapPulseEls = [];
+      this.snapPulseTimer = null;
+    }, 480) ?? null;
   }
 
   detachWindowFromStack(key, { sync = true } = {}) {
@@ -3086,6 +3335,7 @@ export class CgoWindowManager {
 
   reflowStacks() {
     if (!this.workspaceState) return;
+    const stackedKeys = new Set();
     for (const stack of this.workspaceState.stacks) {
       const members = stack.keys
         .map((key) => this.get(key))
@@ -3094,18 +3344,85 @@ export class CgoWindowManager {
       let cursorY = members[0].state.y + members[0].element.getBoundingClientRect().height;
       const baseX = members[0].state.x;
       const baseW = members[0].state.width;
-      for (let i = 1; i < members.length; i += 1) {
+      for (let i = 0; i < members.length; i += 1) {
         const inst = members[i];
-        inst.state.x = baseX;
-        inst.state.y = Math.round(cursorY);
-        inst.state.width = baseW;
-        inst.applyGeometry();
-        cursorY = inst.state.y + inst.element.getBoundingClientRect().height;
+        stackedKeys.add(inst.key);
+        inst.element.dataset.stackPos = i === 0 ? 'top' : (i === members.length - 1 ? 'bottom' : 'middle');
+        if (i > 0) {
+          inst.state.x = baseX;
+          inst.state.y = Math.round(cursorY);
+          inst.state.width = baseW;
+          inst.applyGeometry();
+          cursorY = inst.state.y + inst.element.getBoundingClientRect().height;
+        }
+      }
+    }
+    for (const inst of this.instances.values()) {
+      if (!stackedKeys.has(inst.key) && inst.element?.dataset) {
+        delete inst.element.dataset.stackPos;
       }
     }
   }
 
   // ==================== 拖拽热区、插入线与组合提示 ====================
+
+  resolveSidebarInsertTarget(side, clientY, excludeKey, prefetchedVisible = null) {
+    const safeSide = side === 'right' ? 'right' : 'left';
+    const sb = this.sidebars.get(safeSide);
+    if (!sb) {
+      return { visibleIndex: -1, orderIndex: -1, children: [], isNoOp: false };
+    }
+
+    const isRail = sb.element.dataset.collapsed === 'rail';
+    let items = [];
+    let currentPos = -1;
+    if (isRail) {
+      const seenHosts = new Set();
+      for (const el of sb.railItems.querySelectorAll('.cgowm-rail-btn')) {
+        const rawKey = el.dataset.cgowmKey;
+        const hostKey = (this.getGroupHost(rawKey) || this.get(rawKey))?.key || rawKey;
+        if (!hostKey || hostKey === excludeKey || seenHosts.has(hostKey)) continue;
+        seenHosts.add(hostKey);
+        items.push({ key: hostKey, element: el });
+      }
+    } else {
+      const allVisible = prefetchedVisible || [...sb.body.querySelectorAll(':scope > .cgowm-window')].filter((el) => !el.hidden);
+      for (let i = 0; i < allVisible.length; i += 1) {
+        const key = allVisible[i].dataset.cgowmKey;
+        if (key === excludeKey) currentPos = i;
+        else items.push({ key, element: allVisible[i] });
+      }
+    }
+
+    let visibleIndex = items.length;
+    for (let i = 0; i < items.length; i += 1) {
+      const rect = items[i].element.getBoundingClientRect();
+      if (clientY < rect.top + rect.height / 2) {
+        visibleIndex = i;
+        break;
+      }
+    }
+
+    const isNoOp = !isRail && currentPos !== -1 && visibleIndex === currentPos;
+
+    // 将可见位置通过锚点键精确映射到完整的 workspaceState.order[side]（可能包含已关闭/隐藏/占位键）
+    const filteredOrder = (this.workspaceState?.order?.[safeSide] || []).filter((k) => k !== excludeKey);
+    let orderIndex = filteredOrder.length;
+    if (visibleIndex < items.length) {
+      const anchorPos = filteredOrder.indexOf(items[visibleIndex].key);
+      if (anchorPos !== -1) orderIndex = anchorPos;
+    } else if (items.length > 0) {
+      const lastPos = filteredOrder.indexOf(items[items.length - 1].key);
+      if (lastPos !== -1) orderIndex = lastPos + 1;
+    }
+
+    return {
+      visibleIndex,
+      orderIndex,
+      children: items.map((item) => item.element),
+      isNoOp,
+    };
+  }
 
   detectSidebarDropZone(clientX, clientY, draggingInstance) {
     if (!draggingInstance?.config.allowModes.includes('sidebar')) return null;
@@ -3118,11 +3435,11 @@ export class CgoWindowManager {
     const leftRect = leftVisible ? leftSb.element.getBoundingClientRect() : null;
 
     if (leftVisible && leftRect && clientX <= leftRect.right) {
-      const insertIndex = this.computeSidebarInsertIndex('left', clientY, draggingInstance.key);
-      return { side: 'left', insertIndex, rect: leftRect };
+      const target = this.resolveSidebarInsertTarget('left', clientY, draggingInstance.key);
+      return { side: 'left', insertIndex: target.orderIndex, visibleIndex: target.visibleIndex, children: target.children, rect: leftRect };
     }
     if (!leftVisible && clientX <= hotZone) {
-      return { side: 'left', insertIndex: -1, rect: null };
+      return { side: 'left', insertIndex: -1, visibleIndex: -1, children: [], rect: null };
     }
 
     const rightSb = this.sidebars.get('right');
@@ -3130,49 +3447,24 @@ export class CgoWindowManager {
     const rightRect = rightVisible ? rightSb.element.getBoundingClientRect() : null;
 
     if (rightVisible && rightRect && clientX >= rightRect.left) {
-      const insertIndex = this.computeSidebarInsertIndex('right', clientY, draggingInstance.key);
-      return { side: 'right', insertIndex, rect: rightRect };
+      const target = this.resolveSidebarInsertTarget('right', clientY, draggingInstance.key);
+      return { side: 'right', insertIndex: target.orderIndex, visibleIndex: target.visibleIndex, children: target.children, rect: rightRect };
     }
     if (!rightVisible && clientX >= viewport.width - hotZone) {
-      return { side: 'right', insertIndex: -1, rect: null };
+      return { side: 'right', insertIndex: -1, visibleIndex: -1, children: [], rect: null };
     }
     return null;
   }
 
-  computeSidebarInsertIndex(side, clientY, excludeKey) {
-    const sb = this.sidebars.get(side);
-    if (!sb) return -1;
-    if (sb.element.dataset.collapsed === 'rail') {
-      const items = [...sb.railItems.querySelectorAll('.cgowm-rail-btn')]
-        .filter((el) => el.dataset.cgowmKey !== excludeKey);
-      for (let i = 0; i < items.length; i += 1) {
-        const rect = items[i].getBoundingClientRect();
-        if (clientY < rect.top + rect.height / 2) {
-          return i;
-        }
-      }
-      return items.length;
-    }
-    const children = [...sb.body.querySelectorAll(':scope > .cgowm-window')]
-      .filter((el) => el.dataset.cgowmKey !== excludeKey && !el.hidden);
-    for (let i = 0; i < children.length; i += 1) {
-      const rect = children[i].getBoundingClientRect();
-      if (clientY < rect.top + rect.height / 2) {
-        return i;
-      }
-    }
-    return children.length;
-  }
-
   findSidebarDropTarget(draggingInstance, side, clientX, clientY) {
     const sb = this.sidebars.get(side);
-    if (!sb) return { groupTargetKey: null, insertIndex: -1 };
-    const children = [...sb.body.querySelectorAll(':scope > .cgowm-window')]
-      .filter((el) => el.dataset.cgowmKey !== draggingInstance.key && !el.hidden);
+    if (!sb) return { groupTargetKey: null, orderIndex: -1, isNoOp: false };
+    const allVisible = [...sb.body.querySelectorAll(':scope > .cgowm-window')].filter((el) => !el.hidden);
 
     // 若悬停在另一个可组合百叶窗的标题栏中心区域，提示标签合并
     if (draggingInstance.config.groupable) {
-      for (const el of children) {
+      for (const el of allVisible) {
+        if (el.dataset.cgowmKey === draggingInstance.key) continue;
         const target = this.get(el.dataset.cgowmKey);
         if (!target || !target.config.groupable) continue;
         const titleRect = target.titlebar.getBoundingClientRect();
@@ -3182,34 +3474,58 @@ export class CgoWindowManager {
         ) {
           target.element.dataset.groupDrop = 'tab';
           this.hideSidebarDropIndicator();
-          return { groupTargetKey: target.key, insertIndex: -1 };
+          return { groupTargetKey: target.key, orderIndex: -1, isNoOp: false };
         }
       }
     }
 
-    const insertIndex = this.computeSidebarInsertIndex(side, clientY, draggingInstance.key);
-    this.showSidebarDropIndicator(sb, children, insertIndex);
-    return { groupTargetKey: null, insertIndex };
+    const target = this.resolveSidebarInsertTarget(side, clientY, draggingInstance.key, allVisible);
+    this.showSidebarDropIndicator(sb, target.children, target.visibleIndex, target.isNoOp);
+    return {
+      groupTargetKey: null,
+      orderIndex: target.orderIndex,
+      isNoOp: target.isNoOp,
+    };
   }
 
-  showSidebarDropIndicator(sb, children, insertIndex) {
+  showSidebarDropIndicator(sb, children, insertIndex, isNoOp = false) {
+    if (!sb || isNoOp || insertIndex < 0) {
+      this.hideSidebarDropIndicator();
+      return;
+    }
     if (!this.sidebarDropIndicator) {
       this.sidebarDropIndicator = this.documentRef.createElement('div');
       this.sidebarDropIndicator.className = 'cgowm-dock-drop-indicator';
     }
     const indicator = this.sidebarDropIndicator;
-    indicator.hidden = false;
-    if (insertIndex >= 0 && insertIndex < children.length) {
-      sb.body.insertBefore(indicator, children[insertIndex]);
-    } else {
-      sb.body.appendChild(indicator);
+    if (indicator.parentNode !== this.root) {
+      this.root.appendChild(indicator);
     }
+
+    // 用 fixed 悬浮指示线叠加定位，不在 sb.body 文档流中插拔节点，避免推挤兄弟窗口导致中线抖动
+    const bodyRect = sb.body.getBoundingClientRect();
+    let y = bodyRect.top + 4;
+    if (children.length > 0) {
+      if (insertIndex === 0) {
+        y = children[0].getBoundingClientRect().top - 4;
+      } else if (insertIndex >= children.length) {
+        y = children[children.length - 1].getBoundingClientRect().bottom + 4;
+      } else {
+        const prevRect = children[insertIndex - 1].getBoundingClientRect();
+        const nextRect = children[insertIndex].getBoundingClientRect();
+        y = (prevRect.bottom + nextRect.top) / 2;
+      }
+    }
+    const clampedY = clamp(Math.round(y), Math.round(bodyRect.top + 2), Math.max(Math.round(bodyRect.top + 2), Math.round(bodyRect.bottom - 4)));
+    indicator.style.left = `${Math.round(bodyRect.left + 6)}px`;
+    indicator.style.width = `${Math.max(24, Math.round(bodyRect.width - 12))}px`;
+    indicator.style.top = `${clampedY - 1}px`;
+    indicator.hidden = false;
   }
 
   hideSidebarDropIndicator() {
     if (this.sidebarDropIndicator) {
       this.sidebarDropIndicator.hidden = true;
-      this.sidebarDropIndicator.remove();
     }
   }
 
@@ -3237,7 +3553,7 @@ export class CgoWindowManager {
       }
     }
 
-    // 2) 检查是否贴近某个浮动面板底边准备纵向串联吸附
+    // 2) 检查是否贴近某个浮动面板底边准备纵向串联吸附：高亮整个目标吸附组与待吸附组
     if (draggingInstance.state.effectiveMode === 'float') {
       const dragRect = draggingInstance.element.getBoundingClientRect();
       const threshold = this.host.snapThreshold ?? DEFAULT_SNAP_THRESHOLD;
@@ -3247,7 +3563,23 @@ export class CgoWindowManager {
         const overlapX = Math.min(dragRect.right, targetRect.right) - Math.max(dragRect.left, targetRect.left);
         const minW = Math.min(dragRect.width, targetRect.width);
         if (overlapX >= minW * 0.45 && Math.abs(dragRect.top - targetRect.bottom) <= threshold) {
-          target.element.dataset.groupDrop = 'stack';
+          const targetStack = this.getStackForWindow(target.key);
+          const targetKeys = targetStack ? targetStack.keys : [target.key];
+          for (const key of targetKeys) {
+            const member = this.get(key);
+            if (member?.element && !member.element.hidden) {
+              member.element.dataset.groupDrop = 'stack';
+            }
+          }
+          target.element.dataset.groupDropSeam = 'bottom';
+          const incomingKeys = excludeKeys.size > 0 ? [...excludeKeys] : [draggingInstance.key];
+          for (const key of incomingKeys) {
+            const member = this.get(key);
+            if (member?.element && !member.element.hidden) {
+              member.element.dataset.groupDrop = 'stack-incoming';
+            }
+          }
+          draggingInstance.element.dataset.groupDropSeam = 'top';
           return { groupTargetKey: null, stackTargetKey: target.key };
         }
       }
@@ -3259,6 +3591,7 @@ export class CgoWindowManager {
   clearDropTargets() {
     for (const inst of this.instances.values()) {
       delete inst.element.dataset.groupDrop;
+      delete inst.element.dataset.groupDropSeam;
     }
   }
 
@@ -3286,8 +3619,7 @@ export class CgoWindowManager {
       } else {
         this.hotZonePreview.style.width = `${Math.round(drop.rect.width)}px`;
         if (sb) {
-          const children = [...sb.body.querySelectorAll(':scope > .cgowm-window')].filter((el) => !el.hidden);
-          this.showSidebarDropIndicator(sb, children, drop.insertIndex);
+          this.showSidebarDropIndicator(sb, drop.children || [], drop.visibleIndex, false);
         }
       }
     } else {
@@ -3781,6 +4113,11 @@ export class CgoWindowManager {
       this.windowRef.clearTimeout?.(this.railFlashTimer);
       this.railFlashTimer = null;
     }
+    if (this.snapPulseTimer) {
+      this.windowRef.clearTimeout?.(this.snapPulseTimer);
+      this.snapPulseTimer = null;
+    }
+    this.snapPulseEls = [];
     this.emitter.clear();
     this.initialized = false;
   }

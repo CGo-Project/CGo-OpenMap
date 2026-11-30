@@ -198,6 +198,10 @@ export function sanitizeWorkspaceState(value, defaults = {}) {
     initialized: Boolean(value?.initialized),
     activeSidebarSide: value?.activeSidebarSide === 'right' ? 'right' : 'left',
     railCollapsed: Boolean(value?.railCollapsed),
+    collapsedSides: {
+      left: Boolean(value?.collapsedSides?.left),
+      right: Boolean(value?.collapsedSides?.right),
+    },
     widths: {
       left: clamp(value?.widths?.left ?? baseLeftW, minW, maxW),
       right: clamp(value?.widths?.right ?? baseRightW, minW, maxW),
@@ -233,6 +237,10 @@ export function writeWorkspaceState(storage, storageKey, state) {
       initialized: Boolean(state.initialized),
       activeSidebarSide: state.activeSidebarSide === 'right' ? 'right' : 'left',
       railCollapsed: Boolean(state.railCollapsed),
+      collapsedSides: {
+        left: Boolean(state.collapsedSides?.left),
+        right: Boolean(state.collapsedSides?.right),
+      },
       widths: {
         left: Math.round(Number(state.widths?.left) || DEFAULT_SIDEBAR_WIDTH),
         right: Math.round(Number(state.widths?.right) || DEFAULT_SIDEBAR_WIDTH),

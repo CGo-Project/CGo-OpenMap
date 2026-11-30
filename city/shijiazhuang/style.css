@@ -44,11 +44,13 @@
         --sjz-wm-r: 0px;
     }
 
-    .map-shijiazhuang body.cgowm-active[data-cgowm-left-sidebar="expanded"] {
+    .map-shijiazhuang body.cgowm-active[data-cgowm-left-sidebar="expanded"],
+    .map-shijiazhuang body.cgowm-active[data-cgowm-left-sidebar="rail"] {
         --sjz-wm-l: var(--cwm-sidebar-left-width, 0px);
     }
 
-    .map-shijiazhuang body.cgowm-active[data-cgowm-right-sidebar="expanded"] {
+    .map-shijiazhuang body.cgowm-active[data-cgowm-right-sidebar="expanded"],
+    .map-shijiazhuang body.cgowm-active[data-cgowm-right-sidebar="rail"] {
         --sjz-wm-r: var(--cwm-sidebar-right-width, 0px);
     }
 

@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <li>自由缩放与平移漫游</li>
                         <li>深色 / 浅色自适应主题</li>
                         <li>触控板手势与双指缩放</li>
+                        <li>侧栏顶栏可收起图标栏或一键关闭（Alt+[ / Alt+]）</li>
                     </ul>
                 </div>
                 <div class="help-card">
