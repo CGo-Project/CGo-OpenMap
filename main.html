@@ -81,10 +81,10 @@
             display: inline;
         }
 
-        /* 浮动标题栏模式下，地图缩放控件避让顶部悬浮双岛栏（桌面端加大间距） */
+        /* 浮动标题栏模式下，地图缩放控件避让顶部悬浮双岛栏（与折叠侧边栏顶边齐平） */
         :root[header-mode="floating"] #modern-zoom-control,
         body[header-mode="floating"] #modern-zoom-control {
-            top: calc(env(safe-area-inset-top, 0px) + 96px);
+            top: calc(env(safe-area-inset-top, 0px) + 84px);
         }
 
         /* 移动端 (<=640px)：缩放控件左侧与标题栏左岛左边缘对齐 */

@@ -23,8 +23,8 @@
     --cwm-titlebar-compact-h: 32px;
     --cwm-shadow: 0 18px 46px -10px rgba(0, 38, 59, 0.2), 0 6px 18px -4px rgba(0, 38, 59, 0.12);
     --cwm-shadow-focus: 0 22px 54px -10px rgba(0, 38, 59, 0.26), 0 8px 24px -4px rgba(0, 38, 59, 0.16);
-    --cgowm-sidebar-top: calc(env(safe-area-inset-top, 0px) + 76px);
-    --cgowm-sidebar-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    --cgowm-sidebar-top: calc(env(safe-area-inset-top, 0px) + 84px);
+    --cgowm-sidebar-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
 }
 
 [data-theme="dark"],
@@ -179,15 +179,24 @@ cgo-toast-container {
     }
 
     .cgowm-sidebar:not([data-mount="flow"])[data-collapsed="rail"] {
-        top: var(--cgowm-sidebar-top, 76px);
-        bottom: var(--cgowm-sidebar-bottom, 12px);
+        top: var(--cgowm-sidebar-top, 84px);
+        bottom: var(--cgowm-sidebar-bottom, 20px);
         width: 56px !important;
         padding: 0;
-        margin: 0 10px;
+        margin: 0;
+        box-sizing: border-box;
         border: 1px solid var(--cwm-border) !important;
-        border-radius: 14px;
+        border-radius: var(--header-floating-radius, 12px);
         box-shadow: var(--cwm-shadow);
         background: var(--cwm-panel-bg);
+    }
+
+    .cgowm-sidebar:not([data-mount="flow"])[data-collapsed="rail"][data-side="left"] {
+        left: calc(20px + env(safe-area-inset-left, 0px));
+    }
+
+    .cgowm-sidebar:not([data-mount="flow"])[data-collapsed="rail"][data-side="right"] {
+        right: calc(20px + env(safe-area-inset-right, 0px));
     }
 
     :root[glass-mode="liquid"] .cgowm-sidebar:not([data-mount="flow"])[data-collapsed="rail"] {
@@ -248,7 +257,16 @@ cgo-toast-container {
 
     body.cgowm-active[data-cgowm-left-sidebar="rail"] #modern-zoom-control {
         left: calc(var(--cwm-sidebar-left-width, 0px) + 14px);
-        transition: left 0.2s ease;
+        transition: left 0.2s ease, top 0.2s ease;
+    }
+
+    :root:not([header-mode="classic"]):not([data-header-mode="classic"]) body.cgowm-active[data-cgowm-left-sidebar="rail"] #modern-zoom-control {
+        top: var(--cgowm-sidebar-top, 84px);
+    }
+
+    :root[header-mode="classic"] body.cgowm-active[data-cgowm-left-sidebar="rail"] #modern-zoom-control,
+    :root[data-header-mode="classic"] body.cgowm-active[data-cgowm-left-sidebar="rail"] #modern-zoom-control {
+        top: 12px;
     }
 
     body.cgowm-active[data-cgowm-resizing-sidebar] #modern-zoom-control,

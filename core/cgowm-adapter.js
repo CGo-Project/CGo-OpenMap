@@ -145,21 +145,25 @@
 
     function measureTopWorkInset() {
         if (isMobile()) return 0;
-        var island = document.querySelector('.tool-header .header-island');
-        if (island) {
-            var ir = island.getBoundingClientRect();
-            if (ir.height > 1) {
-                return Math.max(68, Math.min(116, Math.round(ir.bottom + 10)));
+        var islands = document.querySelectorAll('.tool-header .header-island');
+        var maxBottom = 0;
+        for (var i = 0; i < islands.length; i++) {
+            var ir = islands[i].getBoundingClientRect();
+            if (ir.height > 1 && ir.bottom > maxBottom) {
+                maxBottom = ir.bottom;
             }
         }
-        var header = document.getElementById('header-container');
+        if (maxBottom > 0) {
+            return Math.max(68, Math.min(116, Math.round(maxBottom + 12)));
+        }
+        var header = document.getElementById('header-container') || document.querySelector('.tool-header');
         if (header) {
             var hr = header.getBoundingClientRect();
             if (hr.height > 1) {
-                return Math.max(68, Math.min(116, Math.round(hr.bottom + 10)));
+                return Math.max(68, Math.min(116, Math.round(hr.bottom + 12)));
             }
         }
-        return 76;
+        return 84;
     }
 
     function updateCssTopVar(topInset) {
