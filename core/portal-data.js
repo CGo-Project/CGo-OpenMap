@@ -47,6 +47,7 @@
         'shenzhen': { letter: 'S', pinyin: 'Shenzhen', zh: '深圳', pyInitials: 'sz' },
         'shenyang': { letter: 'S', pinyin: 'Shenyang', zh: '沈阳', pyInitials: 'sy' },
         'shijiazhuang': { letter: 'S', pinyin: 'Shijiazhuang', zh: '石家庄', pyInitials: 'sjz' },
+        'singapore': { letter: 'S', pinyin: 'Singapore (Xinjiapo)', zh: '新加坡', pyInitials: 'xjp,sg' },
         'suzhou': { letter: 'S', pinyin: 'Suzhou', zh: '苏州', pyInitials: 'sz' },
         'sydney': { letter: 'S', pinyin: 'Sydney (Xini)', zh: '悉尼', pyInitials: 'xn,syd' },
         'taichung': { letter: 'T', pinyin: 'Taichung', zh: '台中', pyInitials: 'tc' },
@@ -167,7 +168,8 @@
         'lijiang': { lat: 26.8550, lng: 100.2277 },
         'saigon': { lat: 10.8231, lng: 106.6297 },
         'chuanxi': { lat: 30.9882, lng: 103.6194 },
-        'xiamen': { lat: 24.4798, lng: 118.0894 }
+        'xiamen': { lat: 24.4798, lng: 118.0894 },
+        'singapore': { lat: 1.3521, lng: 103.8198 }
     };
 
     /**
@@ -281,6 +283,7 @@
         'hefei': 211,
         'changchun': 203,
         'sydney': 198,
+        'singapore': 188,
         'xiamen': 169,
         'dalian': 156,
         'lanzhou': 140,
