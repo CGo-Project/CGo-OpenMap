@@ -500,9 +500,16 @@ if (!officialFare || !Object.keys(officialFare).length) {
     check("官方票价表已加载", keys.length > 10000, `仅 ${keys.length} 组`);
 
     // 站名映射必须覆盖项目里除未开通站以外的全部车站
+    //
+    // 临时豁免（2026-11-30）：6 号线东调段（万沙·滨海三中 / 沙尾 / 文武砂·国际学校 /
+    // 十八孔闸）2026-12-01 开通，但官网 routeQuery 票价接口尚未收录新站（开通前夕查无数据），
+    // 故这四站暂无官方票价，票价规则对其返回 null（与未开通站同一「不猜不估」兜底）。
+    // 待官网收录后按文件头流程补抓票价与时刻表，并将四站移出本清单。
+    const PENDING_OFFICIAL_FARE = ["M617", "M618", "M619", "M620"];
     const openIds = Object.entries(stationsData)
         .filter(([, s]) => String(s.type) !== "no")
         .map(([id]) => id)
+        .filter((id) => !PENDING_OFFICIAL_FARE.includes(id))
         .sort();
     const mappedIds = [...new Set(Object.values(officialStationIds || {}))].sort();
     const unmapped = openIds.filter((id) => !mappedIds.includes(id));

@@ -284,7 +284,7 @@
         'xiamen': 169,
         'dalian': 156,
         'lanzhou': 140,
-        'fuzhou': 105,
+        'fuzhou': 106,
         'hongkong': 99,
         'shijiazhuang': 79,
         'harbin': 77,
