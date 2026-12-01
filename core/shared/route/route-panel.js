@@ -67,6 +67,14 @@
     const state = { from: null, to: null, fromExit: null, toExit: null, fromExitLandmark: null, toExitLandmark: null, need: null, qg: "hub", result: null, routes: [], routeIndex: 0, planner: null, picking: null };
     const emit = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
 
+    // 调试开关（通用）：URL 带 ?rtdebug=1 时打开共享层日志，城市侧同样读 window.CGO_ROUTE_DEBUG
+    try {
+        if (new URLSearchParams(location.search).has("rtdebug")) {
+            window.CGO_ROUTE_DEBUG = true;
+            console.log("[route-panel] 调试日志已开启");
+        }
+    } catch (e) { /* 非浏览器环境忽略 */ }
+
     /* ── 出行需求（携带行李 / 无障碍）─────────────────────────────────
        need 是**全局偏好**（带着行李是整趟行程的事）：不随换站复位、不对调，
        只有显式切回「全部」才清。需求定义读各城 CGO_EXIT_FILTERS（城市零配置）；
@@ -732,6 +740,41 @@
                 // 无窗口焦点的环境下 Blink 不派发 focus，但打字照样会触发 input
                 mobileStage(panel, "full");
             });
+            /**
+             * 键盘操作候选列表：↓/↑ 移动高亮，Enter 选中，Esc 收起。
+             * 与鼠标点击走同一个「点击候选」路径（直接 dispatch click），避免两套选择逻辑。
+             */
+            input.addEventListener("keydown", (event) => {
+                if (!suggest.classList.contains("show")) return;
+                const items = Array.from(suggest.querySelectorAll(".search-item"));
+                if (!items.length) return;
+                const activeIdx = items.findIndex((el) => el.classList.contains("is-active"));
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                    event.preventDefault();
+                    const step = event.key === "ArrowDown" ? 1 : -1;
+                    let next = activeIdx < 0 ? (step > 0 ? 0 : items.length - 1) : activeIdx + step;
+                    next = Math.max(0, Math.min(items.length - 1, next));
+                    items.forEach((el) => {
+                        el.classList.remove("is-active");
+                        el.style.background = "";
+                    });
+                    items[next].classList.add("is-active");
+                    items[next].style.background = "var(--hover-bg, rgba(0,0,0,.06))";
+                    items[next].scrollIntoView({ block: "nearest" });
+                    return;
+                }
+                if (event.key === "Enter") {
+                    const target = activeIdx >= 0 ? items[activeIdx] : items[0];
+                    if (target) {
+                        event.preventDefault();
+                        // 候选的选择逻辑绑在 mousedown 上（为了抢在 blur 之前），点 click 不会触发
+                        target.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+                    }
+                    return;
+                }
+                if (event.key === "Escape") { suggest.classList.remove("show"); }
+            });
+
             input.addEventListener("focus", () => {
                 closeExitMenu(wrap);   // 回到输入就收起口菜单，别压着候选列表
                 // 回显值带「口 · 地标」后直接当关键词会搜不到东西，聚焦时按纯站名重搜
@@ -1337,7 +1380,9 @@
             walkMinutes: config.walkMinutes,
             xferMinutes: config.xferMinutes,
             transferAt: config.transferAt,              // 站内换乘方式与用时（同台/节点/站厅/通道）
-            fare: config.fare
+            fare: config.fare,
+            fareBest: config.fareBest,                   // 穷举比价：「票价最低」的真候选（城市可选）
+            routeSummaryExtrasHtml: config.routeSummaryExtrasHtml
         });
         state.planner = window.CGoRoutePlanner.create(network);
         return state.planner;
@@ -1347,8 +1392,23 @@
         if (!state.from || !state.to) return;
         const planner = await ensurePlanner();
         if (!planner) { setStatus("当前城市暂不支持规划"); return; }
-        // 一次按多种优先级寻路，完全相同的路线会被合并为一条
-        const routes = planner.planAll(state.from, state.to);
+        // 一次按多种优先级寻路，完全相同的路线会被合并为一条。
+        // state.queryOptions 是**城市经 setQueryOptions() 交来的额外规划选项**
+        //（例如要求「强制在某换乘站换乘」），共享层不解释其含义，只透传。
+        const globalOpts = window.CGO_ROUTE_QUERY_OPTIONS;
+        const mergedOpts = {
+            ...(globalOpts && typeof globalOpts === "object" ? globalOpts : {}),
+            ...(state.queryOptions && typeof state.queryOptions === "object" ? state.queryOptions : {})
+        };
+        const opt = Object.keys(mergedOpts).length ? mergedOpts : undefined;
+        let routes = planner.planAll(state.from, state.to, opt);
+        /**
+         * 城市可选降级：若因约束过严导致完全无解（例如「不坐快线」但目的地只有快线可达），
+         * 用 options.fallback 再查一次。共享层不解释约束含义，只管重试。
+         */
+        if (!routes.length && opt && opt.fallback) {
+            routes = planner.planAll(state.from, state.to, opt.fallback) || [];
+        }
         if (!routes.length) {
             setStatus("两地之间暂无可达路线");
             clearHighlight();
@@ -2255,6 +2315,7 @@
             </div>
             ${(route.labels || []).length > 1
                 ? `<div class="cgo-rt-labels">${route.labels.join(" · ")}</div>` : ""}
+            ${routeSummaryExtrasHtml(route)}
             <ol class="cgo-rt-steps">${renderLegs(route, tail)}</ol>
         `;
         injectSvgs(body);   // 面板其余部分仍可能有需注入的 SVG 占位（结果区本身已改用文字线路名）
@@ -2274,6 +2335,27 @@
         if (visible) applyHighlight(route);
     }
 
+    /** 结果摘要区（「约 X 分钟」下方）的城市扩展位，未实现即空串 */
+    function routeSummaryExtrasHtml(route) {
+        const fn = window.CGO_ROUTE_CONFIG && window.CGO_ROUTE_CONFIG.routeSummaryExtrasHtml;
+        if (typeof fn !== "function") return "";
+        try {
+            const html = fn(route);
+            return typeof html === "string" ? html : "";
+        } catch (e) {
+            return "";
+        }
+    }
+
+    /**
+     * 结果下方的**城市扩展位**：城市可在 CGO_ROUTE_CONFIG 里实现
+     * 用来展示本城特有的「另一种走法」（同一对起终点存在多条计费口径或走法时，
+     * 各方案的用时与票价可能差异很大）。
+     *
+     * 共享层只负责调用与兜底，不含任何城市判断；未实现的城市返回空串。
+     * 注意：实现方若需要另算一条路径，应自行用 CGoRouteData.build + CGoRoutePlanner
+     * 构建**本城过滤后的网络**，不要把城市规则写进共享层。
+     */
     /** 浮层标题栏的需求徽记：启用需求即点亮 luggage / vi-stn 图标（侧栏标题在 syncResultSectionHeader 里同款处理） */
     function syncNeedMarks(panel) {
         const mark = panel?.querySelector(".cgo-rt-need-mark");
@@ -4060,5 +4142,44 @@
         init();
     }
 
-    window.CGoRoutePanel = { open: openPlan, close: closePanel, toggle, clearHighlight, shareText: routeShareText };
+    /**
+     * 中立接口：城市把自己的「额外规划选项」交给面板。
+     * 共享层不解释 options 的内容（例如城市传 { vias:[…], viaTransfer:true }），
+     * 只在下一次查询时原样传给 planner.planAll。
+     * @param {object|null} options 传 null 清除
+     */
+    function setQueryOptions(options) {
+        state.queryOptions = options && typeof options === "object" ? options : null;
+    }
+
+    /** 中立接口：重新执行一次查询（城市改完 setQueryOptions 后调用） */
+    function requery() {
+        if (state.from && state.to) return runPlan();
+        return null;
+    }
+
+    /** 中立接口：当前起终点（只读），城市可据此决定自己的策略 */
+    function getEndpoints() {
+        return { from: state.from || null, to: state.to || null };
+    }
+
+    /**
+     * 调试设施（保留在核心里，通用）：直接按给定选项跑一次规划，不渲染。
+     * 例：await CGoRoutePanel.debugPlan("A","B",{ vias:[…], viaTransfer:true })
+     */
+    async function debugPlan(from, to, options) {
+        const planner = await ensurePlanner();
+        if (!planner) { console.warn("[debugPlan] 无 planner"); return null; }
+        const r = planner.plan(from, to, "time", options || {});
+        console.log("[debugPlan]", from, "→", to, JSON.stringify(options || {}), "→",
+            r ? `${r.fare} 元 / ${Math.round(r.minutes)} 分 / ${r.stops} 站` : "null",
+            r ? r.steps.filter((x) => x.t === "ride").map((x) => x.line).join(">") : "");
+        return r;
+    }
+
+    window.CGoRoutePanel = {
+        open: openPlan, close: closePanel, toggle, clearHighlight,
+        shareText: routeShareText,
+        setQueryOptions, requery, getEndpoints, debugPlan, setEndpoint
+    };
 })();

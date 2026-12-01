@@ -237,7 +237,7 @@
              * 乘客更关心少换乘与时间短；而且在轨道交通里最短距离与观感关系不大，
              * 刻意追求最短距离常反而更耗时（直线走廊未必有直达车，多一次换乘就多几分钟）。
              * 各城市的候选项统一为「时间最快 / 最少换乘 / 票价最低」三种，
-             * 不设按城市开关 —— 曾经用 disabledObjectives 让福州单独撤下，
+             * 不设按城市开关 —— 曾经用 disabledObjectives 让个别城市单独撤下，
              * 现改为全部城市一致（需求：所有城市都不再计算距离最短方案）。
              *
              * 里程本身仍然保留：结果里的 distance 字段、等时圈的用时口径、
@@ -281,7 +281,131 @@
          * @returns {object|Map|null} 不可达或起讫点未开通时返回 null
          */
         function plan(from, to, objectiveKey = "time", options) {
+            /**
+             * 虚拟中途点（共享层中立能力）：options.vias = [sid, …]
+             * 逐段规划后拼接，用于「强行经过某站」的查询（例如要求必须经过某座
+             * 换乘闸机型车站）。共享层不理解为何要经过，只负责拼接。
+             * 递归时清空 vias，避免自我递归。
+             */
+            const vias = Array.isArray(options?.vias) ? options.vias.filter(Boolean) : null;
+            if (vias && vias.length && from && to) {
+                /**
+                 * 节点可写成字符串（只表示经过）或 { id, banLines }（从该节点出发的那一段
+                 * 禁乘这些线路）。后者用于「必须从特定线路进入某站」的强制经由。
+                 */
+                /**
+                 * 节点字段：
+                 *   banIn  —— 到达该站这一段禁乘的线路（逼你换别的线进站）
+                 *   banOut —— 从该站出发这一段禁乘的线路（逼你换别的线出站）
+                 *   banLines 是 banIn 的旧写法，保留兼容。
+                 */
+                const asNode = (v) => {
+                    if (typeof v === "string") return { id: v, banIn: null, banOut: null };
+                    const o = v || {};
+                    return {
+                        id: o.id,
+                        banIn: o.banIn || o.banLines || null,
+                        banOut: o.banOut || null
+                    };
+                };
+                const nodes = [from, ...vias.filter((v) => {
+                    const id = typeof v === "string" ? v : v && v.id;
+                    return id && id !== from && id !== to;
+                }), to].map(asNode);
+                const chain = nodes.map((n) => n.id);
+                const legs = [];
+                for (let i = 1; i < nodes.length; i += 1) {
+                    const leg = plan(nodes[i - 1].id, nodes[i].id, objectiveKey, {
+                        // 本段禁线 = 出发站的 banOut ∪ 到达站的 banIn
+                        ...options,
+                        vias: null,
+                        banLines: [].concat(nodes[i - 1].banOut || [], nodes[i].banIn || [])
+                    });
+                    if (!leg) return null;
+                    legs.push(leg);
+                }
+                /**
+                 * 换乘型经由（options.viaTransfer = true）：
+                 * 「经过某站」不等于「在该站换乘」。拼接后逐段核对 ——
+                 * 上一段的末段线路与下一段的首段线路必须不同，否则说明只是同一趟车
+                 * 穿过该站，不构成换乘闸机计费，直接判定本次经由无解。
+                 */
+                if (options?.viaTransfer === true) {
+                    for (let i = 1; i < legs.length; i += 1) {
+                        const prevRides = (legs[i - 1].steps || []).filter((x) => x.t === "ride");
+                        const nextRides = (legs[i].steps || []).filter((x) => x.t === "ride");
+                        const arriveLine = prevRides.length
+                            ? String(prevRides[prevRides.length - 1].line || "").split("#")[0] : null;
+                        const departLine = nextRides.length
+                            ? String(nextRides[0].line || "").split("#")[0] : null;
+                        if (!arriveLine || !departLine || arriveLine === departLine) return null;
+                    }
+                }
+                /**
+                 * 段之间必须插入换乘步骤：否则下游（面板）看到「上一段最后一段ride」
+                 * 紧跟「下一段第一段ride」且中间没有 xfer，会判定为**同一列车贯通**，
+                 * 于是把前后两条线合并成一条并沿用后一条线的终点站名。
+                 */
+                const steps = [];
+                let xferTotal = 0;
+                legs.forEach((leg, i) => {
+                    if (i > 0) {
+                        const prevRides = (legs[i - 1].steps || []).filter((x) => x.t === "ride");
+                        const nextRides = (leg.steps || []).filter((x) => x.t === "ride");
+                        const fromLine = prevRides.length
+                            ? String(prevRides[prevRides.length - 1].line).split("#")[0] : null;
+                        const toLine = nextRides.length
+                            ? String(nextRides[0].line).split("#")[0] : null;
+                        // 换乘发生在两段的交汇站，即第 i 段的起点（chain[i]）
+                        const at = chain[i];
+                        const mm = xferMinutes(at, fromLine, toLine,
+                            prevRides.length ? prevRides[prevRides.length - 1].dir : null,
+                            nextRides.length ? nextRides[0].dir : null);
+                        xferTotal += mm;
+                        steps.push({ t: "xfer", at, minutes: mm, from: fromLine, to: toLine });
+                    }
+                    steps.push(...(leg.steps || []));
+                });
+                const minutes = legs.reduce((n, l) => n + (l.minutes || 0), 0) + xferTotal;
+                const stops = legs.reduce((n, l) => n + (l.stops || 0), 0);
+                const distance = Math.round(legs.reduce((n, l) => n + (l.distance || 0), 0) * 10) / 10;
+                const transfers = legs.reduce((n, l) => n + (l.transfers || 0), 0) + Math.max(0, legs.length - 1);
+                return { minutes, stops, transfers, distance, fare: computeFare(steps), steps, vias: chain.slice(1, -1) };
+            }
             const objective = OBJECTIVES[objectiveKey] || OBJECTIVES.time;
+            /** 禁乘线路：经由（vias）逐段禁线依赖它，供「某一段不走某条线」使用 */
+            const banned = new Set((options?.banLines || []).map((x) => String(x).split("#")[0]));
+            /** 站内换乘优先：true 时禁止「付费出站换乘」（出站再进站，等于买两张票） */
+            const noPaidWalk = options?.noPaidWalk === true;
+            /**
+             * 线路代价（分钟/跳）：城市用它表达「尽量少坐某条线」。
+             * 软约束 —— 该线是唯一解法时照常乘坐（机场、大数据、首占只有快线）。
+             */
+            const linePenalty = options?.linePenalty || null;
+            const linePenaltyPerKm = options?.linePenaltyPerKm || null;
+            /**
+             * 线路代价：城市用它表达「尽量少坐某条线」。
+             *   linePenalty      : { 线路ID: 分钟/跳 }
+             *   linePenaltyPerKm : { 线路ID: 分钟/公里 } —— 快线按里程计费时用它更贴合
+             * 软约束：该线是唯一解法时照常乘坐（机场 / 大数据 / 首占 只有快线）。
+             */
+            const penaltyOf = (lineId, a, b) => {
+                const base = String(lineId).split("#")[0];
+                let total = 0;
+                if (linePenalty) {
+                    const v = Number(linePenalty[base] ?? linePenalty[lineId]);
+                    if (Number.isFinite(v)) total += v;
+                }
+                if (linePenaltyPerKm) {
+                    const rate = Number(linePenaltyPerKm[base] ?? linePenaltyPerKm[lineId]);
+                    if (Number.isFinite(rate) && rate > 0) {
+                        const km = hopKm(lineById.get(lineId), a, b);
+                        if (Number.isFinite(km)) total += km * rate;
+                    }
+                }
+                return total;
+            };
+
             const full = options?.full === true;
             if (!from) return null;
             if (!canBoardAt(from)) return null;
@@ -306,6 +430,7 @@
                 if (!canBoardAt(sid)) return;
                 (boardable.get(sid) || []).forEach(({ lineId, wi, idx }) => {
                     const line = lineById.get(lineId);
+                    if (banned.size && banned.has(String(lineId)) || banned.has(String(lineId).split("#")[0])) return;
                     [1, -1].forEach((dir) => {
                         if (!hasService(line, wi, idx, dir)) return;
                         relax(stateKey(sid, lineId, wi, dir), base, fromKey, info);
@@ -316,6 +441,7 @@
             board(from, 0, null, null);
             // 起点直接出站步行：属于前往乘车，不计换乘
             (walkMap[from] || []).forEach((link) => {
+                if (noPaidWalk && link.free === false) return;
                 const minutes = Number(link.minutes) || 0;
                 board(link.to, objective.walk(minutes), null,
                     { t: "walk", a: from, b: link.to, minutes, free: link.free !== false });
@@ -339,7 +465,7 @@
                     const minutes = hopMinutes(line, sid, next.sid);
                     const weight = objective.hop(line, sid, next.sid);
                     // 该目标缺数据（如区间无坐标）时退化为时间口径，保证各目标的连通性一致
-                    const stepCost = Number.isFinite(weight) ? weight : minutes;
+                    const stepCost = (Number.isFinite(weight) ? weight : minutes) + penaltyOf(lineId, sid, next.sid);
                     if (stepCost !== null) {
                         relax(stateKey(next.sid, lineId, wi, dir), cost + stepCost, key, { t: "ride", line: lineId });
                     }
@@ -351,6 +477,7 @@
                 // ② 同站换乘：切到本站其他线路（同线不同支也算换乘）。
                 //    命中贯通声明的则不是换乘——那是同一列车换了条线继续开，代价为 0。
                 (boardable.get(sid) || []).forEach(({ lineId: toLineId, wi: toWi, idx: toIdx }) => {
+                    if (banned.size && banned.has(String(toLineId)) || banned.has(String(toLineId).split("#")[0])) return;
                     if (toLineId === lineId && toWi === wi) return;
                     if (!lineById.has(toLineId)) return;
                     const throughPair = throughMap.get(`${sid}|${lineId}|${toLineId}`) || null;
@@ -379,6 +506,12 @@
                 (walkMap[sid] || []).forEach((link) => {
                     const minutes = Number(link.minutes) || 0;
                     const toGoal = Boolean(to) && String(link.to) === String(to);
+                    /**
+                     * 「仅站内换乘」只约束**换乘**：付费出站后走到终点属于「出站步行」，
+                     * 不是换乘，不该被禁（例如 三叉街 1号线 → 三叉街(滨海快线)，
+                     * 出站穿过商场即可到达）。
+                     */
+                    if (noPaidWalk && link.free === false && !toGoal) return;
                     const weight = toGoal ? objective.walk(minutes) : objective.boardingWalk(minutes);
                     board(link.to, cost + weight, key,
                         { t: "walk", a: sid, b: link.to, minutes, free: link.free !== false });
@@ -580,14 +713,25 @@
             const rules = network?.fare;
             if (!rules) return null;
             let total = 0, system = null, entry = null, exit = null, riddenKm = 0, stops = [];
+            /**
+             * 本计费段用过的线路与换线地点。
+             *
+             * 为什么要传：有些城市同一对起终点有**多种计费口径**，取决于走法与换乘闸机
+             * （如同一换乘站设闸机、经闸机换乘走分段计费，票价更低；
+             *  绕行不经该闸机则按连续里程，票价 B，两者可差数倍）。
+             * 只给 entry/exit 城市无法判断走了哪条，故把这些一并放进结算上下文；
+             * 其它城市不读这两个字段，行为不受影响。
+             */
+            let lines = [], transfersAt = [];
             const settle = () => {
                 if (!system || !entry) return;
                 const rule = rules[system];
                 if (typeof rule === "function") {
                     const billed = minKmWithin(entry, exit, system) ?? riddenKm;
-                    if (billed > 0) total += rule(billed, { entry, exit, stops });
+                    if (billed > 0) total += rule(billed, { entry, exit, stops, lines, transfersAt });
                 }
                 system = null; entry = exit = null; riddenKm = 0; stops = [];
+                lines = []; transfersAt = [];
             };
             steps.forEach((s) => {
                 // 付费出站换乘：计费段到此为止，后半程另行购票
@@ -600,6 +744,15 @@
                 exit = s.stops[s.stops.length - 1];
                 riddenKm += s.km || 0;
                 stops.push(...(s.stops || []));
+                // 记录线路与换线站（线 id 归一，去掉 #2 这类交路后缀）
+                const lineId = String(s.line || "").split("#")[0];
+                if (!lineId) return;
+                if (lines.length && lines[lines.length - 1] !== lineId) {
+                    // 换线发生在「本段乘车的第一站」，即乘客下车换乘的那座车站
+                    const at = (s.stops && s.stops[0]) || null;
+                    if (at) transfersAt.push(at);
+                }
+                if (lines[lines.length - 1] !== lineId) lines.push(lineId);
             });
             settle();
             return total;
@@ -628,12 +781,12 @@
          * 按多种优先级分别寻路，再合并完全相同的路线（labels 记录它赢得的优先级）；
          * 结果按时间升序，第一条即最推荐。
          */
-        function planAll(from, to) {
+        function planAll(from, to, options) {
             const found = new Map();
             const fareLabel = OBJECTIVES.fare.label;
             const hasFareObjective = Object.keys(OBJECTIVES).includes("fare");
             Object.entries(OBJECTIVES).forEach(([key, objective]) => {
-                const result = plan(from, to, key);
+                const result = plan(from, to, key, options);
                 if (!result) return;
                 const signature = result.steps.map((s) => (s.t === "ride"
                     ? `R:${String(s.line).split("#")[0]}:${s.dir}`
@@ -647,13 +800,56 @@
                 if (seen) { seen.labels.push(...mine); return; }
                 found.set(signature, { id: key, labels: [...mine], ...result });
             });
+            // 城市可选：穷举候选后按票价表选出的真最便宜走法
+            if (typeof network?.fareBest === "function") {
+                try {
+                    /**
+                     * 穷举比价也要遵守本次查询的约束（禁线 / 仅站内换乘等），
+                     * 否则「票价最低」会给出违反开关的方案；只去掉 vias 相关（那是本次查询的目标本身）。
+                     */
+                    const constraintOpts = { ...options };
+                    delete constraintOpts.vias;
+                    delete constraintOpts.viaTransfer;
+                    delete constraintOpts.fallback;
+                    const best = network.fareBest(from, to,
+                        (a, b, opts) => plan(a, b, "time", { ...constraintOpts, ...(opts || {}) }));
+                    if (window.CGO_ROUTE_DEBUG) {
+                        console.log("[planAll] fareBest 结果：",
+                            best ? `${best.fare} 元 / ${Math.round(best.minutes)} 分 / ${best.stops} 站` : "null");
+                    }
+                    if (best && Array.isArray(best.steps) && best.steps.length) {
+                        const sig = best.steps.map((s) => (s.t === "ride"
+                            ? `R:${String(s.line).split("#")[0]}:${s.dir}`
+                            : s.t === "xfer" ? `X:${s.at}` : `W:${s.a}-${s.b}`)).join(">");
+                        const seen = found.get(sig);
+                        const bestLabel = best.__label || fareLabel;
+                        if (seen) {
+                            if (!seen.labels.includes(bestLabel)) seen.labels.push(bestLabel);
+                            if (window.CGO_ROUTE_DEBUG) console.log("[planAll] fareBest 与既有路线相同，仅加标签");
+                        } else {
+                            found.set(sig, { id: "fare", labels: [bestLabel], ...best });
+                            if (window.CGO_ROUTE_DEBUG) console.log("[planAll] fareBest 作为新方案加入列表");
+                        }
+                    }
+                } catch (e) { /* 城市实现异常不影响主流程 */ }
+            }
             const list = [...found.values()];
             const fareWinner = hasFareObjective ? list.reduce((pick, item) => (
                 Number.isFinite(item.fare) && (!pick || item.fare < pick.fare) ? item : pick
             ), null) : null;
-            if (fareWinner) {
-                // 只挂在**实际结算票价最低**的那条上（横比全部候选，而非看它是否由票价目标找到）
-                if (!fareWinner.labels.includes(fareLabel)) fareWinner.labels.push(fareLabel);
+            // 先把历史遗留的「票价最低」标签全部清掉，再只挂到真正的赢家头上，
+            // 避免「穷举候选」与「票价目标」各自贴过标签、结果贴错人。
+            list.forEach((item) => {
+                item.labels = item.labels.filter((x) => x !== fareLabel);
+            });
+            if (fareWinner && !fareWinner.labels.some((x) => x.includes("票价最低"))) {
+                // 只挂在**实际结算票价最低**的那条上（横比全部候选，而非看它是否由票价目标找到）；
+                // 城市已给出带「票价最低」字样的专属标签时不再叠加通用标签。
+                fareWinner.labels.push(fareLabel);
+            }
+            if (window.CGO_ROUTE_DEBUG) {
+                console.log("[planAll] 候选：" + list.map((i) =>
+                    `${i.labels.join("/") || "(无标签)"}=${i.fare}元/${Math.round(i.minutes)}分`).join(" ｜ "));
             }
             // 丢掉遍历结束后仍无标签的候选：找到它的优先级已被移除（如「距离最短」已不再
             // 作为寻路目标），本就不该出现在候选列表里。留着会让页签渲染 labels[0] 得到 undefined。

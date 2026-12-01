@@ -273,7 +273,8 @@
         nearOpen: false,     // 「最近 10 站」列表是否展开（纯界面状态，重绘时沿用）
         last: null,          // 上一次绘制的输入（换「范围」时只重分档重绘，不再算一遍值）
         view: null,          // 上一次绘制的成品（图例重画直接用它与 picks/bands，见 renderLegend）
-        rangeQueued: false   // 重分档期间又点了别的档位：等这一轮画完再补一轮
+        rangeQueued: false,  // 重分档期间又点了别的档位：等这一轮画完再补一轮
+        fareTier: -1,         // 票价图的档位（-1 = 最低价；0/1 = 城市定义的 A/B 档）
     };
 
     const emit = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
@@ -964,10 +965,16 @@
      * 不可达（返回 null）与未开通车站跳过 —— 它们在图上是空洞，而不是某个错误的档位。
      * @returns {Promise<Map<string, number>|null>} null 表示该城市拿不到这类取值（如未配票价）
      */
+    /** 票价图档位表：渲染与取值共用（在 computeValues 里重置） */
+    let fareTierMap = new Map();
+    const fareConfig = window.CGO_ROUTE_CONFIG || {};
+
     async function computeValues(tool, from, planner) {
         const list = Object.keys(stations());
         const values = new Map();
+        fareTierMap = new Map();
         let fareMissing = true;
+        /** 票价图：同一 OD 存在多档票价时记录档位（渲染函数与取值函数共用，故放模块级） */
         // 起点自身也要入图 —— 它是**最低档的锚点**。不留它的话，图上起点那一片是由邻站
         // 插值出来的：值被邻站抬高，距离场里它还离"最近站点"有一个站距那么远，正好落进
         // 淡化带被淡掉 —— 于是"最低档填色区"偏偏不含选定的那一站。
@@ -997,10 +1004,30 @@
                 // 边际票价的近似（票价按计费里程分段结算、不可分解为边权和），未必真最便宜。
                 // 等时圈仍按「时间最快」。
                 if (tool === "fare") {
-                    const fare = planner.cheapestFare?.(from, sid);
+                    const tierIndex = state.fareTier;
+                    const fare = tierIndex >= 0 && typeof fareConfig.fareTierFare === "function"
+                        ? (() => { try { return fareConfig.fareTierFare(from, sid, tierIndex); } catch (e) { return null; } })()
+                        : planner.cheapestFare?.(from, sid);
                     if (!Number.isFinite(fare)) return;
                     fareMissing = false;
                     values.set(sid, fare);
+                    // 官方同一 OD 可能有两档（A 经闸机 / B 不经）；只读展示，用于图元提示
+                    // 城市官方票价档（如福州 A 经闸机 / B 不经）；未配置返回 null
+                    const tiers = typeof fareConfig.fareTiers === "function"
+                        ? (() => { try { return fareConfig.fareTiers(from, sid); } catch (e) { return null; } })()
+                        : null;
+                    if (Array.isArray(tiers) && tiers.length > 1) {
+                        // 文案在这里定稿（此处 from / 城市配置都在作用域内），渲染侧只负责贴上去
+                        let label = null;
+                        if (typeof fareConfig.fareTierText === "function") {
+                            try { label = fareConfig.fareTierText(from, sid); } catch (e) { label = null; }
+                        }
+                        if (!label) {
+                            label = tiers.slice().sort((x, y) => x - y)
+                                .map((v, i) => `${String.fromCharCode(65 + i)} ${v} 元`).join(" / ");
+                        }
+                        fareTierMap.set(sid, label);
+                    }
                     return;
                 }
                 const result = planner.plan(from, sid, "time");
@@ -1955,7 +1982,17 @@
             // 车站检索与上一站 / 下一站，这里只保证读屏能念出「哪一站、读数多少」。
             badge.setAttribute("role", "button");
             badge.setAttribute("tabindex", "-1");
-            badge.setAttribute("aria-label", `${station.cn || ""} ${text}`);
+            /**
+             * 票价图：同一 OD 有 A / B 两档时，图元本体仍按较低的票价上色与标数，
+             * 但把两档都写进 title / 读屏名，避免「明明官网两个价，图上只有一个」的误解。
+             */
+            const tierLabel = fareTierMap.get(sid);
+            if (tierLabel) {
+                badge.title = `票价档：${tierLabel}`;
+                badge.setAttribute("aria-label", `${station.cn || ""} ${text} 元（${tierLabel}）`);
+            } else {
+                badge.setAttribute("aria-label", `${station.cn || ""} ${text}`);
+            }
             frag.appendChild(badge);
         });
         // 汇合图：各出发点的原图元整个让位，位置由 A / B / C 标记顶上；
@@ -2352,6 +2389,10 @@
             ${rangeHtml}
             ${picksHtml}
             ${hintHtml}
+            ${state.tool === "fare" && typeof fareConfig.fareTierLabels === "function" ? `<div class="cgo-mt-actions" data-tierbar>
+                ${(fareConfig.fareTierLabels() || []).map((opt) => `<button type="button" class="cgo-mt-quick" data-tier="${opt.index}" ${Number(state.fareTier) === Number(opt.index) ? 'aria-pressed="true" style="background:var(--primary-color,#006098);color:#fff;"' : 'aria-pressed="false"'}>
+                    ${esc(opt.text)}</button>`).join("")}
+            </div>` : ""}
             <div class="cgo-mt-actions">
                 <button type="button" class="cgo-mt-quick" data-act="repick">
                     <cgo-icon name="location" size="14"></cgo-icon>重新选站
@@ -2369,6 +2410,14 @@
             </div>
             ${nearListHtml}
         `;
+        body.querySelectorAll("[data-tier]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const next = Number(btn.dataset.tier);
+                if (Number(state.fareTier) === next) return;
+                state.fareTier = next;
+                run("fare", state.last && state.last.targets ? state.last.targets : (Array.isArray(state.stationId) ? state.stationId : [state.stationId]));
+            });
+        });
         body.querySelector('[data-act="repick"]').addEventListener("click", () => {
             if (state.tool) startPick(state.tool);
         });
