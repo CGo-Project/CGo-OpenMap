@@ -916,144 +916,208 @@ const GLOBAL_SCHEDULE_DATA = {
         }
     },
     "M6": {
+        "M620": {
+            cn: "十八孔闸",
+            url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=十八孔闸",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
+            directions: {
+                "十八孔闸": { first: "06:53", last: "22:40" },
+                "潘墩": { first: "06:00", last: "22:30" }
+            }
+        },
+        "M619": {
+            cn: "文武砂·国际学校",
+            url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=文武砂·国际学校",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
+            directions: {
+                "十八孔闸": { first: "06:51", last: "22:38" },
+                "潘墩": { first: "06:02", last: "22:32" }
+            }
+        },
+        "M618": {
+            cn: "沙尾",
+            url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=沙尾",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
+            directions: {
+                "十八孔闸": { first: "06:49", last: "22:36" },
+                "潘墩": { first: "06:04", last: "22:34" }
+            }
+        },
+        "BE03": {
+            cn: "滨海中央商务区",
+            url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=滨海中央商务区",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
+            directions: {
+                "十八孔闸": { first: "06:47", last: "22:34" },
+                "潘墩": { first: "06:06", last: "22:36" }
+            }
+        },
+        "M617": {
+            cn: "万沙·三中滨海",
+            url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=万沙·三中滨海",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
+            directions: {
+                "十八孔闸": { first: "06:45", last: "22:32" },
+                "潘墩": { first: "06:08", last: "22:38" }
+            }
+        },
         "M601": {
             cn: "万寿",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=万寿",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:41:03",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
-                "万寿": { first: "06:42", last: "23:12" },
-                "潘墩": { first: "06:00", last: "22:30" }
+                "万寿": { first: "06:43", last: "23:12" },
+                "十八孔闸": { first: "06:43", last: "22:30" },
+                "潘墩": { first: "06:00", last: "22:40", note: "小交路 06:00 自本站始发" }
             }
         },
         "M603": {
             cn: "下吴",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=下吴",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:40:34",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:38", last: "23:08" },
-                "潘墩": { first: "06:04", last: "22:34" }
+                "十八孔闸": { first: "06:38", last: "22:23" },
+                "潘墩": { first: "06:04", last: "22:44" }
             }
         },
         "M605": {
             cn: "沙京",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=沙京",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:40:01",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:33", last: "23:03" },
-                "潘墩": { first: "06:09", last: "22:39" }
+                "十八孔闸": { first: "06:33", last: "22:18" },
+                "潘墩": { first: "06:09", last: "22:49" }
             }
         },
         "M606": {
             cn: "鹤上",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=鹤上",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:39:27",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:31", last: "23:01" },
-                "潘墩": { first: "06:11", last: "22:41" }
+                "十八孔闸": { first: "06:31", last: "22:16" },
+                "潘墩": { first: "06:11", last: "22:51" }
             }
         },
         "M607": {
             cn: "吴航",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=吴航",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:39:00",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:28", last: "22:58" },
-                "潘墩": { first: "06:14", last: "22:44" }
+                "十八孔闸": { first: "06:28", last: "22:13" },
+                "潘墩": { first: "06:14", last: "22:54" }
             }
         },
         "M608": {
             cn: "十洋",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=十洋",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:38:40",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:25", last: "22:55" },
-                "潘墩": { first: "06:16", last: "22:46" }
+                "十八孔闸": { first: "06:25", last: "22:10" },
+                "潘墩": { first: "06:16", last: "22:57" }
             }
         },
         "M609": {
             cn: "郑和",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=郑和",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:38:12",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:23", last: "22:53" },
-                "潘墩": { first: "06:18", last: "22:48" }
+                "十八孔闸": { first: "06:23", last: "22:08" },
+                "潘墩": { first: "06:18", last: "22:59" }
             }
         },
         "M610": {
             cn: "航城",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=航城",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:37:40",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:21", last: "22:51" },
-                "潘墩": { first: "06:21", last: "22:51" }
+                "十八孔闸": { first: "06:21", last: "22:06" },
+                "潘墩": { first: "06:21", last: "23:01" }
             }
         },
         "M611": {
             cn: "营前",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=营前",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:37:04",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:18", last: "22:48" },
-                "潘墩": { first: "06:24", last: "22:54" }
+                "十八孔闸": { first: "06:18", last: "22:03" },
+                "潘墩": { first: "06:24", last: "23:04" }
             }
         },
         "M124": {
             cn: "下洋",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=下洋",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:36:38",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:10", last: "22:40" },
-                "潘墩": { first: "06:32", last: "23:02" }
+                "十八孔闸": { first: "06:10", last: "21:55" },
+                "潘墩": { first: "06:32", last: "23:12" }
             }
         },
         "M123": {
             cn: "梁厝",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=梁厝",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:36:06",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:08", last: "22:38" },
-                "潘墩": { first: "06:34", last: "23:04" }
+                "十八孔闸": { first: "06:08", last: "21:53" },
+                "潘墩": { first: "06:34", last: "23:14" }
             }
         },
         "M614": {
             cn: "樟岚",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=樟岚",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:35:31",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:05", last: "22:35" },
-                "潘墩": { first: "06:37", last: "23:07" }
+                "十八孔闸": { first: "06:05", last: "21:50" },
+                "潘墩": { first: "06:37", last: "23:18" }
             }
         },
         "M420": {
             cn: "林浦",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=林浦",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-03-11 17:50:23",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:02", last: "22:32" },
-                "潘墩": { first: "06:40", last: "23:10" }
+                "十八孔闸": { first: "06:02", last: "21:47" },
+                "潘墩": { first: "06:40", last: "23:21" }
             }
         },
         "M616": {
             cn: "潘墩",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=6号线&stationName=潘墩",
-            source: "福州地铁官网「站点查询」",
-            updatedAt: "2026-02-02 17:34:41",
+            source: "福州地铁官网「时刻表」",
+            updatedAt: "2026-12-01 00:00:00",
             directions: {
                 "万寿": { first: "06:00", last: "22:30" },
-                "潘墩": { first: "06:42", last: "23:12" }
+                "十八孔闸": { first: "06:00", last: "21:45" },
+                "潘墩": { first: "06:42", last: "23:23" }
             }
         }
     },
@@ -1061,155 +1125,143 @@ const GLOBAL_SCHEDULE_DATA = {
         "BE01": {
             cn: "文岭",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=文岭",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-06 17:53:46",
             directions: {
-                "文岭": { first: "06:55", last: "23:18", text: "第三列(普通) 06:55 | 末班车(普通) 23:18" },
-                "福州火车站": { first: "06:00", last: "22:30", text: "第二列(普通) 06:00 | 末班车(普通) 22:30" }
-            },
-            fast: {
-                "文岭": { text: "第一列(直达) 06:34 | 第二列(大站) 06:41" },
-                "福州火车站": { text: "第一列(大站) 05:55" }
+                "文岭 · 直达": { first: "06:34", last: "06:34", daily: true },
+                "文岭 · 大站": { first: "06:41", last: "06:41" },
+                "文岭 · 普通": { first: "06:55", last: "23:18" },
+                "福州火车站 · 大站": { first: "05:55", last: "05:55" },
+                "福州火车站 · 普通": { first: "06:00", last: "22:30" }
             }
         },
         "BE02": {
             cn: "机场",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=机场",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-06 17:53:33",
             directions: {
-                "文岭": { first: "06:51", last: "23:14", text: "第三列(普通) 06:51 | 末班车(普通) 23:14" },
-                "福州火车站": { first: "06:04", last: "22:34", text: "第二列(普通) 06:04 | 末班车(普通) 22:34" }
-            },
-            fast: {
-                "文岭": { text: "第一列(直达) 06:30 | 第二列(大站) 06:38" },
-                "福州火车站": { text: "第一列(大站) 06:00" }
+                "文岭 · 直达": { first: "06:30", last: "06:30", daily: true },
+                "文岭 · 大站": { first: "06:38", last: "06:38" },
+                "文岭 · 普通": { first: "06:51", last: "23:14" },
+                "福州火车站 · 大站": { first: "06:00", last: "06:00" },
+                "福州火车站 · 普通": { first: "06:04", last: "22:34" }
             }
         },
         "BE03": {
             cn: "滨海中央商务区",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=滨海中央商务区",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-02 17:57:29",
             directions: {
-                "文岭": { first: "06:44", last: "23:07", text: "第三列(普通) 06:44 | 末班车(普通) 23:07" },
-                "福州火车站": { first: "06:10", last: "22:40", text: "第二列(普通) 06:10 | 末班车(普通) 22:40" }
+                "文岭 · 普通": { first: "06:44", last: "23:07" },
+                "福州火车站 · 普通": { first: "06:10", last: "22:40" }
             }
         },
         "BE04": {
             cn: "大数据",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=大数据",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-07-29 17:17:40",
             directions: {
-                "文岭": { first: "06:42", last: "23:05", text: "第三列(普通) 06:42 | 末班车(普通) 23:05" },
-                "福州火车站": { first: "06:12", last: "22:42", text: "第二列(普通) 06:12 | 末班车(普通) 22:42" }
-            },
-            fast: {
-                "文岭": { text: "第二列(大站) 06:29" },
-                "福州火车站": { text: "第一列(大站) 06:07" }
+                "文岭 · 大站": { first: "06:29", last: "06:29" },
+                "文岭 · 普通": { first: "06:42", last: "23:05" },
+                "福州火车站 · 大站": { first: "06:07", last: "06:07" },
+                "福州火车站 · 普通": { first: "06:12", last: "22:42" }
             }
         },
         "BE06": {
             cn: "首占",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=首占",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-02 17:55:57",
             directions: {
-                "文岭": { first: "06:34", last: "22:57", text: "第三列(普通) 06:34 | 末班车(普通) 22:57" },
-                "福州火车站": { first: "06:21", last: "22:51", text: "第二列(普通) 06:21 | 末班车(普通) 22:51" }
+                "文岭 · 普通": { first: "06:34", last: "22:57" },
+                "福州火车站 · 普通": { first: "06:21", last: "22:51" }
             }
         },
         "BE07": {
             cn: "祥谦",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=祥谦",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-02 17:55:36",
             directions: {
-                "文岭": { first: "06:27", last: "22:50", text: "第三列(普通) 06:27 | 末班车(普通) 22:50" },
-                "福州火车站": { first: "06:27", last: "22:57", text: "第二列(普通) 06:27 | 末班车(普通) 22:57" }
+                "文岭 · 普通": { first: "06:27", last: "22:50" },
+                "福州火车站 · 普通": { first: "06:27", last: "22:57" }
             }
         },
         "M423": {
             cn: "帝封江",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=帝封江",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-06 17:52:33",
             directions: {
-                "文岭": { first: "06:21", last: "22:44", text: "第三列(普通) 06:21 | 末班车(普通) 22:44" },
-                "福州火车站": { first: "06:33", last: "23:03", text: "第二列(普通) 06:33 | 末班车(普通) 23:03" }
-            },
-            fast: {
-                "文岭": { text: "第二列(大站) 06:11" },
-                "福州火车站": { text: "第一列(大站) 06:25" }
+                "文岭 · 大站": { first: "06:11", last: "06:11" },
+                "文岭 · 普通": { first: "06:21", last: "22:44" },
+                "福州火车站 · 大站": { first: "06:25", last: "06:25" },
+                "福州火车站 · 普通": { first: "06:33", last: "23:03" }
             }
         },
         "BE09": {
-            cn: "三叉街（滨海快线）",
-            url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=三叉街（滨海快线）",
-            source: "福州地铁官网「站点查询」",
+            cn: "三叉街(滨海快线)",
+            url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=三叉街(滨海快线)",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-06 17:51:48",
             directions: {
-                "文岭": { first: "06:16", last: "22:39", text: "第三列(普通) 06:16 | 末班车(普通) 22:39" },
-                "福州火车站": { first: "06:38", last: "23:08", text: "第二列(普通) 06:38 | 末班车(普通) 23:08" }
-            },
-            fast: {
-                "文岭": { text: "第一列(直达) 06:02 | 第二列(大站) 06:07" },
-                "福州火车站": { text: "第一列(大站) 06:29" }
+                "文岭 · 直达": { first: "06:02", last: "06:02", daily: true },
+                "文岭 · 大站": { first: "06:07", last: "22:07" },
+                "文岭 · 普通": { first: "06:16", last: "22:39" },
+                "福州火车站 · 大站": { first: "06:29", last: "22:39" },
+                "福州火车站 · 普通": { first: "06:38", last: "23:08" }
             }
         },
         "BE10": {
             cn: "南公园",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=南公园",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-02 17:53:33",
             directions: {
-                "文岭": { first: "06:13", last: "22:36", text: "第三列(普通) 06:13 | 末班车(普通) 22:36" },
-                "福州火车站": { first: "06:41", last: "23:11", text: "第二列(普通) 06:41 | 末班车(普通) 23:11" }
+                "文岭 · 普通": { first: "06:13", last: "22:36" },
+                "福州火车站 · 普通": { first: "06:41", last: "23:11" }
             }
         },
         "BE11": {
             cn: "闽都",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=闽都",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-02 18:44:10",
             directions: {
-                "文岭": { first: "06:11", last: "22:34", text: "第三列(普通) 06:11 | 末班车(普通) 22:34" },
-                "福州火车站": { first: "06:43", last: "23:13", text: "第二列(普通) 06:43 | 末班车(普通) 23:13" }
-            },
-            fast: {
-                "文岭": { text: "第一列(直达) 05:59" }
+                "文岭 · 直达": { first: "05:59", last: "05:59", daily: true },
+                "文岭 · 普通": { first: "06:11", last: "22:34" },
+                "福州火车站 · 普通": { first: "06:43", last: "23:13" }
             }
         },
         "M410": {
             cn: "东门",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=东门",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-06 17:50:37",
             directions: {
-                "文岭": { first: "06:09", last: "22:32", text: "第三列(普通) 06:09 | 末班车(普通) 22:32" },
-                "福州火车站": { first: "06:45", last: "23:15", text: "第二列(普通) 06:45 | 末班车(普通) 23:15" }
-            },
-            fast: {
-                "文岭": { text: "第二列(大站) 06:02" },
-                "福州火车站": { text: "第一列(大站) 06:35" }
+                "文岭 · 大站": { first: "06:02", last: "06:02" },
+                "文岭 · 普通": { first: "06:09", last: "22:32" },
+                "福州火车站 · 大站": { first: "06:35", last: "06:35" },
+                "福州火车站 · 普通": { first: "06:45", last: "23:15" }
             }
         },
         "M104": {
             cn: "福州火车站",
             url: "https://www.fzmtr.com/services/siteQuery?lineName=滨海快线&stationName=福州火车站",
-            source: "福州地铁官网「站点查询」",
+            source: "福州地铁官网「时刻表」",
             updatedAt: "2026-02-06 17:49:56",
             directions: {
-                "文岭": { first: "06:07", last: "22:30", text: "第三列(普通) 06:07 | 末班车(普通) 22:30" },
-                "福州火车站": { first: "06:48", last: "23:18", text: "第二列(普通) 06:48 | 末班车(普通) 23:18" }
-            },
-            fast: {
-                "文岭": { text: "第一列(直达) 05:55 | 第二列(大站) 06:00" },
-                "福州火车站": { text: "第一列(大站) 06:37" }
+                "文岭 · 直达": { first: "05:55", last: "05:55", daily: true },
+                "文岭 · 大站": { first: "06:00", last: "06:00" },
+                "文岭 · 普通": { first: "06:07", last: "22:30" },
+                "福州火车站 · 大站": { first: "06:37", last: "06:37" },
+                "福州火车站 · 普通": { first: "06:48", last: "23:18" }
             }
         }
-    }
+    },
 };
 
 /** 各线路的行车间隔（来源同上，官网按高峰 / 平峰 / 低峰分别给出） */
@@ -1240,7 +1292,7 @@ const FUZHOU_LINE_INTERVALS = {
         lowPeak: "低峰时段(工作日及休息日 22:00-23:00，6号线部分至22:30)：行车间隔约 10分钟 / 班"
     },
     "BE": {
-        peak: "大站快车(每日 7:00-22:00)：行车间隔约 60分钟 / 班（中间仅停靠东门、三叉街（滨海快线）、帝封江、大数据、机场共5个站）",
+        peak: "大站快车(每日 7:00-22:00)：行车间隔约 60分钟 / 班（中间仅停靠东门、三叉街(滨海快线)、帝封江、大数据、机场共5个站）",
         offPeak: "普通列车(全天运营时段)：行车间隔最小 7分30秒 / 班",
         lowPeak: ""
     }

@@ -102,7 +102,7 @@ const stationsData = {
     "M601": { type: "dot", x: 1793.5, y: 1130.5, cn: "万寿", en: "wanshou", align: "top", offset: { x: 0, y: 0 } },
     "BE11": { type: "dot", x: 816, y: 467.5, cn: "闽都", en: "Mindu", align: "right", offset: { x: 0, y: 0 } },
     "BE10": { type: "dot", x: 816, y: 531.3, cn: "南公园", en: "Nangongyuan", align: "left", offset: { x: 0, y: 0 } },
-    "BE09": { type: "dot", x: 816, y: 722.5, cn: "三叉街（滨海快线）", en: "Sanchajie (Binhai Express)", align: "left", offset: { x: 0, y: 0 } },
+    "BE09": { type: "dot", x: 816, y: 722.5, cn: "三叉街(滨海快线)", en: "Sanchajie (Binhai Express)", align: "left", offset: { x: 0, y: 0 } },
     "BE07": { type: "dot", x: 1177.3, y: 1211.3, cn: "祥谦", en: "Xiangqian", align: "top", offset: { x: 0, y: 0 } },
     "BE06": { type: "dot", x: 1507.9, y: 1211.3, cn: "首占", en: "Shouzhan", align: "top", offset: { x: 0, y: 0 } },
     "BE05": { type: "no", x: 1651.6, y: 1211.3, cn: "滨海西", en: "Binhaixi", align: "top", offset: { x: 0, y: 0 } },
@@ -118,7 +118,7 @@ const stationsData = {
     "M228": {"x":1369.95,"y":915.23,"cn":"船政文化景区","en":"Chuanzheng Shipbuilding<br>Heritage Park","align":"top-right","type":"no"},
     "M229": {"x":1449.7,"y":915.23,"cn":"罗星塔","en":"Luoxinta","align":"bottom-right","type":"no"},
     "M230": {"x":1500,"y":865,"cn":"青洲","en":"Qingzhou","align":"bottom-right","type":"no"},
-    "M617": {"x":1840.3,"y":1170,"cn":"万沙·滨海三中","en":"Wansha / Sanzhong Binhai","align":"left","type":"dot"},
+    "M617": {"x":1840.3,"y":1170,"cn":"万沙·三中滨海","en":"Wansha / Sanzhong Binhai","align":"left","type":"dot"},
     "M618": {"x":1840.3,"y":1255,"cn":"沙尾","en":"Shawei","align":"right","type":"dot"},
     "M619": {"x":1840.3,"y":1290,"cn":"文武砂·国际学校","en":"Wenwusha / Guoji Xuexiao","align":"right","type":"dot"},
     "M620": {"x":1840.3,"y":1330,"cn":"十八孔闸","en":"Shibakongzha","align":"right","type":"dot"}

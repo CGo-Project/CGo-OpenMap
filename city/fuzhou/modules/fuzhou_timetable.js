@@ -25,10 +25,9 @@
 
     /** 某方向的时间文本：官网原文优先，否则用结构化的首末班拼接 */
     function directionText(bound) {
-        if (!bound) return "—";
-        if (bound.text) return bound.text;
-        const first = bound.first || "—";
-        const last = bound.last || "—";
+        if (bound && bound.text) return bound.text;
+        const first = bound && bound.first ? bound.first : "";
+        const last = bound && bound.last ? bound.last : "";
         return "首班 " + first + " | 末班 " + last;
     }
 
@@ -66,7 +65,12 @@
                             <cgo-icon name="arrow-right" size="11"></cgo-icon><span>往${dest}</span>
                         </div>
                         ${fastText ? `<div style="color:var(--text-light); padding-left:14px;">快车 ${fastText}</div>` : ""}
-                        <div style="color:var(--text-main); padding-left:14px;">${directionText(bound)}</div>
+                        ${bound.daily
+                            ? `<div style="color:var(--text-main); padding-left:14px;">每天 ${bound.first}</div>`
+                            : (bound.lines && bound.lines.length
+                                ? bound.lines.map((t) => `<div style="color:var(--text-light); padding-left:14px; font-size:12px;">${t}</div>`).join("")
+                                : `<div style="color:var(--text-main); padding-left:14px;">${directionText(bound)}</div>`)}
+                        ${bound.note ? `<div style="color:var(--text-light); padding-left:14px; font-size:11px;">${bound.note}</div>` : ""}
                     </div>
                 `;
             }).join("");
