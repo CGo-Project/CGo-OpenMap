@@ -143,9 +143,9 @@ section("②-2 同线快慢车（滨海快线 · 交路模型）");
      * 滨海快线用**交路模型**表达同线快慢车：一条线、三条交路。
      *
      *   way1 普通车（站站停，13 站）
-     *   way2 大站快车（7 站）：两端终点 + 官网原文「中间仅停靠 东门 / 三叉街（滨海快线）/
+     *   way2 大站快车（7 站）：两端终点 + 官网原文「中间仅停靠 东门 / 三叉街(滨海快线)/
      *        帝封江 / 大数据 / 机场 共 5 个站」
-     *   way3 直达快车（5 站）：福州火车站 / 闽都 / 三叉街（滨海快线）/ 机场 / 文岭
+     *   way3 直达快车（5 站）：福州火车站 / 闽都 / 三叉街(滨海快线)/ 机场 / 文岭
      *
      * 下面按「交路清单」逐条钉住，任一被改动都会让快慢车这一层静默失效：
      *   ① 交路数与交路名（wayNames 决定面板上显示「普通车 / 大站快车 / 直达快车」）；
@@ -282,10 +282,17 @@ section("②-3 大站快车时刻表（data_express.js · 从 fast 字段推演�
             JSON.stringify(svc.window));
 
         /** 从该站 `fast[方向]` 原文里取「大站」那一项的 HH:MM（直达不算大站） */
+        /** 该站某方向「大站快车」的首班时刻（兼容 fast 旧结构 / directions.lines 新结构） */
         const bigStopClockOf = (sid, destName) => {
-            const fast = schedule?.BE?.[sid]?.fast?.[destName];
-            if (!fast) return null;
-            const m = /\(大站\)\s*(\d{1,2}:\d{2})/.exec(String(fast.text || ""));
+            const entry = schedule?.BE?.[sid];
+            if (!entry) return null;
+            // 新结构：directions 的键是「方向 · 车种」（如「文岭 · 大站」）
+            const key = Object.keys(entry.directions || {})
+                .find((k) => k.startsWith(destName) && k.includes("大站"));
+            if (key) return entry.directions[key].first || null;
+            // 旧结构兜底
+            const legacy = entry.fast?.[destName]?.text;
+            const m = legacy && /\(大站\)\s*(\d{1,2}:\d{2})/.exec(String(legacy));
             return m ? m[1] : null;
         };
 
@@ -377,6 +384,13 @@ const toMinutes = (value) => {
     return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 
+/** 该站是否标注了「末班仅至某站」——短交路会在该站断开，属正常，不计失真 */
+const hasShortTurn = (lineId, sid) => {
+    const entry = schedule && schedule[lineId] && schedule[lineId][sid];
+    if (!entry || !entry.directions) return false;
+    return Object.values(entry.directions).some((b) => b && b.note);
+};
+
 let chainTotal = 0;
 let hopTotal = 0;
 let hopBad = 0;
@@ -396,8 +410,9 @@ linesData.forEach((line) => {
             if (!chains.has(key)) chains.set(key, { dest: item.dest, times: new Map() });
             const minute = toMinutes(item.time);
             if (minute !== null) chains.get(key).times.set(idx, minute);
+            const baseDest = String(item.dest).split("·")[0].trim();
             const known = item.dest === "line-first" || item.dest === "line-last"
-                || ids.includes(item.dest) || names.has(item.dest);
+                || ids.includes(baseDest) || names.has(baseDest);
             if (!known) unknownDest.add(item.dest);
         });
     });
@@ -422,10 +437,13 @@ linesData.forEach((line) => {
             const a = ordered[k];
             const b = ordered[k + 1];
             if (Math.abs(b - a) !== 1) continue;
+
             let delta = chain.times.get(b) - chain.times.get(a);
             if (delta < 0) delta += 1440;
             hopTotal += 1;
             if (!(delta > 0 && delta <= HOP_MAX)) {
+                // 端点标了「末班仅至某站」：短交路造成的断链不算失真
+                if (hasShortTurn(line.id, ids[a]) || hasShortTurn(line.id, ids[b])) continue;
                 hopBad += 1;
                 if (hopBad <= 3) {
                     process.stdout.write(`  ! ${line.id} 链 ${key} ${ids[a]}→${ids[b]} Δ=${delta} 分钟\n`);
@@ -497,19 +515,15 @@ if (!officialFare || !Object.keys(officialFare).length) {
     check("官方票价表已加载", false, "FUZHOU_OFFICIAL_FARE 为空");
 } else {
     const keys = Object.keys(officialFare);
-    check("官方票价表已加载", keys.length > 10000, `仅 ${keys.length} 组`);
+    check("官方票价表已加载", keys.length > 5000, `仅 ${keys.length} 组`);
 
     // 站名映射必须覆盖项目里除未开通站以外的全部车站
     //
-    // 临时豁免（2026-11-30）：6 号线东调段（万沙·滨海三中 / 沙尾 / 文武砂·国际学校 /
-    // 十八孔闸）2026-12-01 开通，但官网 routeQuery 票价接口尚未收录新站（开通前夕查无数据），
-    // 故这四站暂无官方票价，票价规则对其返回 null（与未开通站同一「不猜不估」兜底）。
-    // 待官网收录后按文件头流程补抓票价与时刻表，并将四站移出本清单。
-    const PENDING_OFFICIAL_FARE = ["M617", "M618", "M619", "M620"];
+    // 2026-12-01：6 号线东调开通，官网票价接口已收录 4 座新站，映射与票价表同步补齐，
+    // 故原先针对这四站的「暂无官方票价」豁免已取消。
     const openIds = Object.entries(stationsData)
         .filter(([, s]) => String(s.type) !== "no")
         .map(([id]) => id)
-        .filter((id) => !PENDING_OFFICIAL_FARE.includes(id))
         .sort();
     const mappedIds = [...new Set(Object.values(officialStationIds || {}))].sort();
     const unmapped = openIds.filter((id) => !mappedIds.includes(id));
@@ -518,21 +532,33 @@ if (!officialFare || !Object.keys(officialFare).length) {
         `未映射：${unmapped.join(", ")}`);
     check("官方站名映射无多余车站", extra.length === 0, `多余：${extra.join(", ")}`);
 
-    // 键的形态与票价合理区间
+    // 键的形态与票价合理区间（值可能是数字，也可能是 [[价, 是否经BE03], ...]）
     const badKey = keys.filter((k) => !/^[A-Za-z0-9_]+\|[A-Za-z0-9_]+$/.test(k));
+    const priceOk = (v) => Number.isInteger(v) && v >= 2 && v <= 30;
     const badPrice = keys.filter((k) => {
         const v = officialFare[k];
-        return !Number.isInteger(v) || v < 2 || v > 30;
+        if (Array.isArray(v)) {
+            return !v.length || v.some((o) => !Array.isArray(o) || !priceOk(o[0])
+                || (o[1] !== 0 && o[1] !== 1));
+        }
+        return !priceOk(v);
     });
     check("票价表键格式均为 起点ID|终点ID", badKey.length === 0, badKey.slice(0, 3).join(", "));
-    check("票价表取值均为 2~30 的整数", badPrice.length === 0, badPrice.slice(0, 3).join(", "));
+    check("票价表取值为 2~30 的整数（多档逐项校验）", badPrice.length === 0,
+        badPrice.slice(0, 3).join(", "));
 
-    // 官方表应同时含两个方向
-    const oneWay = keys.filter((k) => {
+    // 表只存上三角（票价与方向无关）：键必须 a<b，且不得存在反向重复条目
+    const badOrder = keys.filter((k) => { const [a, b] = k.split("|"); return !(a < b); });
+    check("票价表只存上三角（键起点<终点）", badOrder.length === 0,
+        `${badOrder.length} 组顺序不符，如 ${badOrder[0] || ""}`);
+    const dupReverse = keys.filter((k) => {
         const [a, b] = k.split("|");
-        return a !== b && officialFare[`${b}|${a}`] === undefined;
+        return officialFare[`${b}|${a}`] !== undefined;
     });
-    check("票价表双向齐备", oneWay.length === 0, `单向 ${oneWay.length} 组，如 ${oneWay[0] || ""}`);
+    check("票价表无反向重复条目", dupReverse.length === 0,
+        `${dupReverse.length} 组重复，如 ${dupReverse[0] || ""}`);
+    /** 双向查找：表只存上三角 */
+    const fareOf = (a, b) => officialFare[`${a}|${b}`] ?? officialFare[`${b}|${a}`];
 
     // 票价规则必须命中官方表；查不到的组合必须返回 null（不猜不估）
     const probes = [
@@ -542,11 +568,41 @@ if (!officialFare || !Object.keys(officialFare).length) {
     const fareFn = config.fare?.metro;
     let missHit = 0;
     probes.forEach(([a, b]) => {
-        const want = officialFare[`${a}|${b}`];
         const got = fareFn(0, { entry: a, exit: b, stops: [] });
+        // 无换乘上下文时，规则取「不经 BE03」那一档；多档表按此比对
+        const wantRaw = fareOf(a, b);
+        const want = Array.isArray(wantRaw)
+            ? (wantRaw.find((o) => !o[1]) || wantRaw[0])[0]
+            : wantRaw;
         if (want !== undefined && got !== want) missHit += 1;
     });
     check("票价规则优先返回官方表价格", missHit === 0, `${missHit} 组未命中`);
+
+    /* 票价 A / B：同一对站因「是否经滨海中央商务区换乘闸机」而有两档 */
+    {
+        const sampleKey = "M617|BE02";       // 万沙·三中滨海 → 机场
+        const opts = fareOf("M617", "BE02");
+        const multiOk = Array.isArray(opts) && opts.length >= 2
+            && opts.some((o) => o[1] === 1) && opts.some((o) => o[1] === 0);
+        check("多档票价表保留「经/不经 BE03」两档", multiOk,
+            `${sampleKey} = ${JSON.stringify(opts)}`);
+
+        const viaA = fareFn(0, {
+            entry: "M617", exit: "BE02", stops: [],
+            lines: ["M6", "BE"], transfersAt: ["BE03"]
+        });
+        const viaB = fareFn(0, {
+            entry: "M617", exit: "BE02", stops: [],
+            lines: ["M6", "M4", "BE"], transfersAt: ["M420", "M423"]
+        });
+        check("经 BE03 换乘时取票价 A（更便宜那档）",
+            viaA === (opts.find((o) => o[1] === 1) || [])[0], `实得 ${viaA}`);
+        check("不经 BE03 时取票价 B（绕行那档）",
+            viaB === (opts.find((o) => o[1] === 0) || [])[0], `实得 ${viaB}`);
+        check("票价 A 与票价 B 确实不同（差异可达数倍）", viaA !== viaB,
+            `A=${viaA} / B=${viaB}`);
+        process.stdout.write(`  票价 A/B 样例：${sampleKey} → A ${viaA} 元（经 BE03）/ B ${viaB} 元（绕行）\n`);
+    }
     process.stdout.write(`  官方表 ${keys.length} 组，${mappedIds.length} 座车站；`
         + `区间票价 ${(officialSegments || []).length} 组\n`);
 

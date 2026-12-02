@@ -204,12 +204,32 @@
             if (!info) return [];
             const slot = window.CGoRouteData.hourSlots;
             const terminuses = buildTerminusIndex()[line.id] || {};
-            return Object.entries(info.directions || {}).flatMap(([destName, times]) => {
-                const dest = terminuses[destName] || destName;
-                // 滨海快线一格里混排普通 / 大站 / 直达，必须按类别分链；其余线路官网只有一类车
-                const entries = line.id === "BE"
-                    ? binhaiEntries(times)
-                    : [["first", "首", times.first], ["last", "末", times.last]];
+            return Object.entries(info.directions || {}).flatMap(([key, times]) => {
+                /**
+                 * 方向键有两种写法：
+                 *   · 普通线路 / 6 号线：「潘墩」
+                 *   · 滨海快线：「文岭 · 普通」「文岭 · 大站」「文岭 · 直达」
+                 * 后者必须拆出车种，让构建器把不同车种分成不同的链（大站快车跳站，
+                 * 与普通车串在一根链上逐站差值会立刻失真），同时终点名仍要能解析成站 id。
+                 */
+                const matched = /^(.+?)\s*·\s*(直达|大站|普通)$/.exec(key);
+                const baseName = matched ? matched[1] : key;
+                const cls = matched ? matched[2] : null;
+                const dest = terminuses[baseName] || baseName;
+                // 只登记确有时刻的项：某站不停该车种时不要产出空链，否则链内会出现
+                // 「本站无时刻 → 相邻站时刻」的巨大伪差值（自检会判失真）。
+                const first = times.first;
+                const last = times.last;
+                /**
+                 * 快车类（大站 / 直达）多数格子只有「第 N 列」首班、没有末班，
+                 * 数据里 last 与 first 相同即为「无末班信息」，此时不产出末班链，
+                 * 否则链内会拿别的站的真末班去比，出现几百分钟的伪差值。
+                 */
+                const hasLast = cls && cls !== "普通" ? Boolean(last) && last !== first : Boolean(last);
+                const entries = [
+                    ["first", cls ? cls + "首" : "首", first],
+                    hasLast ? ["last", cls ? cls + "末" : "末", last] : null
+                ].filter((item) => item && item[2]);
                 return slot(dest, entries);
             });
         },
@@ -237,25 +257,304 @@
             return mod && typeof mod.renderPills === "function"
                 ? mod.renderPills(line, fromSid, toSid, stopsCount, minutes) : "";
         },
+        /**
+         * 官方票价档（同一 OD 可能有 A / B 两档，例如是否经滨海中央商务区闸机）。
+         * 供票价图等只读消费者区分展示；寻路仍走 fareBest。
+         */
+        /** 票价图「档位」切换用：0 = A 档（不经闸机），1 = B 档（经闸机）；index < 0 表示取最低 */
+        fareTierFare(from, to, index) {
+            const tiers = this.fareTiers(from, to);
+            if (!Array.isArray(tiers) || !tiers.length) return null;
+            const i = Number(index);
+            if (!Number.isFinite(i) || i < 0) return Math.min(...tiers);
+            return Number.isFinite(tiers[i]) ? tiers[i] : null;
+        },
+        /** 票价图的档位按钮文案（福州专属语义，共享层只负责渲染） */
+        fareTierLabels() {
+            return [
+                { index: -1, text: "最低价" },
+                { index: 0, text: "A 不经闸机" },
+                { index: 1, text: "B 经闸机" }
+            ];
+        },
+        fareTierText(from, to) {
+            const tiers = this.fareTiers(from, to);
+            if (!Array.isArray(tiers) || tiers.length < 2) return null;
+            return `A ${tiers[0]} 元（不经闸机）/ B ${tiers[1]} 元（经闸机）`;
+        },
+        fareTiers(from, to) {
+            const table = typeof FUZHOU_OFFICIAL_FARE !== "undefined" ? FUZHOU_OFFICIAL_FARE : null;
+            if (!table || !from || !to) return null;
+            const raw = table[`${from}|${to}`] ?? table[`${to}|${from}`];
+            if (raw === undefined || raw === null) return null;
+            /**
+             * 官方表里每档带一个「是否经滨海中央商务区换乘闸机」标记：
+             *   标记 0 = **不经过**闸机  → A 档
+             *   标记 1 = **经过**闸机    → B 档
+             * 返回时按 A→B 排序，调用方可以直接用下标 0/1 取档。
+             */
+            const list = (Array.isArray(raw) ? raw : [raw]).map((item) => {
+                if (Array.isArray(item)) return { price: item[0], via: Number(item[1]) === 1 };
+                return { price: item, via: false };
+            });
+            list.sort((x, y) => Number(x.via) - Number(y.via));
+            return list.map((item) => item.price);
+        },
         fareSystems: {},
+        /**
+         * 官方票价结算（表内查，不做任何里程推算）。
+         *
+         * 福州同一对起终点可能有两套计价口径 —— 取决于是否在**滨海中央商务区（BE03）
+         * 经换乘闸机**进滨海快线：经闸机走分段计费（票价 A，常更便宜），
+         * 绕行不经闸机则按连续里程（票价 B，常更贵）。二者差距可达数倍
+         * （万沙·三中滨海 → 机场：5 元 vs 20 元）。
+         *
+         * 表结构因此允许两种形态：
+         *   "起点|终点" = 数字                    单一口径
+         *   "起点|终点" = [[价, 经BE03], ...]      多口径
+         * 共享层结算时会把本段用过的线路与换线站放进 context（lines / transfersAt），
+         * 这里据此挑出**与乘客实际走法对应**的那一档，而不是永远取最低价。
+         */
         fare: {
             [FUZHOU_FARE_SYSTEM](km, context = {}) {
                 const entry = String(context.entry ?? "");
                 const exit = String(context.exit ?? "");
                 const table = typeof FUZHOU_OFFICIAL_FARE !== "undefined" ? FUZHOU_OFFICIAL_FARE : null;
                 if (!table || !entry || !exit || entry === exit) return null;
-                const price = table[`${entry}|${exit}`];
-                return Number.isFinite(price) ? price : null;
+                // 票价与方向无关，表只存上三角，两个方向都试
+                const raw = table[`${entry}|${exit}`] ?? table[`${exit}|${entry}`];
+                if (Array.isArray(raw)) {
+                    const transfers = Array.isArray(context.transfersAt) ? context.transfersAt : [];
+                    const lines = Array.isArray(context.lines) ? context.lines : [];
+                    const viaBE03 = transfers.includes("BE03")
+                        && lines.some((id) => String(id).startsWith("BE"));
+                    const hit = raw.find((o) => Boolean(o[1]) === viaBE03) || raw[0];
+                    return hit && Number.isFinite(hit[0]) ? hit[0] : null;
+                }
+                return Number.isFinite(raw) ? raw : null;
             }
         },
+        /**
+         * 「票价最低」的真正实现：**穷举候选走法再按票价表比价**。
+         *
+         * 票价矩阵不可按边分解（A/B 两档且关系不固定），无法用 Dijkstra 直接优化，
+         * 故改用枚举：直达 + 逐个换乘站作为强制换乘点，各规划一次，
+         * 取官方表结算后票价最低的那条（同价取用时短的）。
+         * 共享层只负责把它并入结果列表，不参与任何城市判断。
+         */
+        fareBest(from, to, plan) {
+            if (window.CGO_ROUTE_DEBUG) console.log("[fz-fareBest] 开始穷举", from, "→", to);
+            const stations = typeof stationsData !== "undefined" ? stationsData : null;
+            if (!stations || !from || !to) return null;
+
+            const hubs = new Set();
+            Object.entries(stations).forEach(([id, st]) => {
+                if (st && String(st.type) === "tsf") hubs.add(id);
+            });
+            const maps = [
+                typeof VIRTUAL_TRANSFER_MAP !== "undefined" ? VIRTUAL_TRANSFER_MAP : null,
+                typeof VIRTUAL_FREE_TRANSFER_MAP !== "undefined" ? VIRTUAL_FREE_TRANSFER_MAP : null
+            ];
+            maps.forEach((m) => {
+                if (!m) return;
+                Object.entries(m).forEach(([a, list]) => {
+                    hubs.add(a);
+                    (list || []).forEach((b) => hubs.add(b));
+                });
+            });
+
+            const cands = [];
+
+            /**
+             * 付费出站换乘候选：vias 只能在同站换线，跨站步行（水部⇄闽都、三叉街⇄三叉街）
+             * 这种「两段分别购票」的走法拆不出来，导致「票价最低」漏掉更便宜的方案。
+             * 这里直接按站对拼两段：from→A（乘车）+ A→B（出站步行）+ B→to（乘车），
+             * 票价按两段分别查表相加。
+             */
+            const walkPairs = [
+                ["M216", "BE11", 10], ["BE11", "M216", 10],   // 水部 ⇄ 闽都
+                ["M113", "BE09", 6], ["BE09", "M113", 6]      // 三叉街 ⇄ 三叉街(滨海快线)
+            ];
+            walkPairs.forEach(([a, b, minutes]) => {
+                if (!a || !b) return;
+                const legA = plan(from, a);
+                const legB = plan(b, to);
+                if (!legA || !legB || !legA.steps || !legB.steps) return;
+                const steps = [...legA.steps,
+                    { t: "walk", a, b, minutes, free: false, kind: "transfer" },
+                    ...legB.steps];
+                const ridesA = legA.steps.filter((x) => x.t === "ride");
+                const ridesB = legB.steps.filter((x) => x.t === "ride");
+                if (!ridesA.length || !ridesB.length) return;
+                const p1 = priceOf(ridesA[0].stops[0], ridesA[ridesA.length - 1].stops.slice(-1)[0],
+                    viaBE03(legA.steps));
+                const p2 = priceOf(ridesB[0].stops[0], ridesB[ridesB.length - 1].stops.slice(-1)[0],
+                    viaBE03(legB.steps));
+                if (p1 === null || p2 === null) return;
+                cands.push({
+                    steps,
+                    fare: p1 + p2,
+                    minutes: (legA.minutes || 0) + minutes + (legB.minutes || 0),
+                    stops: (legA.stops || 0) + (legB.stops || 0),
+                    transfers: (legA.transfers || 0) + 1 + (legB.transfers || 0)
+                });
+            });
+
+            const dbg = Boolean(window.CGO_ROUTE_DEBUG);
+            const seqOf = (route) => (route.steps || []).filter((x) => x.t === "ride")
+                .map((x) => String(x.line || "").split("#")[0]).join(">");
+            let tried = 0, failed = 0;
+            const consider = (route, note) => {
+                if (route && Array.isArray(route.steps) && route.steps.length
+                    && Number.isFinite(route.fare)) {
+                    cands.push(route);
+                    if (dbg) console.log("[fz-fareBest]  ✓", note, "｜", seqOf(route), "｜", route.fare, "元 /", Math.round(route.minutes), "分");
+                } else {
+                    failed += 1;
+                    if (dbg) console.log("[fz-fareBest]  ✗", note, "无解");
+                }
+            };
+            consider(plan(from, to), "直达");
+            hubs.forEach((hub) => {
+                if (hub === from || hub === to) return;
+                tried += 1;
+                /**
+                 * 滨海中央商务区的特殊处理：
+                 * 只写 vias:[BE03] 时，第一条腿可能**直接坐滨海快线**过去
+                 *（福州火车站本身就在滨海快线上），两条腿同线 → viaTransfer 判为
+                 * 「穿过该站」而拒绝。故追加「先换到 6 号线、再在 BE03 换滨海快线」的组合，
+                 * 保证在闸机处真的换线。其它换乘站按普通经由处理。
+                 */
+                if (hub === "BE03") {
+                    // 第一段禁乘滨海快线 → 必然从 6 号线进 BE03；第二段再换滨海快线
+                    const combos = [
+                        [{ id: "BE03", banIn: ["BE"] }],    // 必须从 6 号线进站
+                        [{ id: "BE03", banOut: ["BE"] }],   // 必须换出到 6 号线
+                        ["BE03"]                            // 不限
+                    ];
+                    let picked = false;
+                    combos.forEach((vias) => {
+                        if (picked) return;
+                        const label = "经" + vias.map((v) => (typeof v === "string" ? v : v.id)).join("→");
+                        const r = plan(from, to, { vias, viaTransfer: true });
+                        if (window.CGO_ROUTE_DEBUG) {
+                            console.log("[fz-fareBest]  BE03 试", label,
+                                "→", r ? `有解 ${r.fare} 元 / ${Math.round(r.minutes)} 分` : "无解");
+                        }
+                        if (r && Number.isFinite(r.fare)) {
+                            picked = true;
+                            consider(r, label);
+                        }
+                    });
+                    if (!picked) failed += 1;
+                    return;
+                }
+                consider(plan(from, to, { vias: [hub], viaTransfer: true }), "经" + hub);
+            });
+            if (dbg) console.log("[fz-fareBest] 统计：尝试", tried, "个换乘点，成功", cands.length - 1, "个，无解", failed, "个；BE03 在候选里？",
+                hubs.has("BE03") ? "是" : "否");
+            if (!cands.length) return null;
+            /**
+             * 按**线路序列**去重：
+             * 有些相邻站是同两条线共用的（如 1号线与 6号线 共用梁厝、下洋），
+             * 从哪个站换乘票价完全一样，只差一站路程。若按「步骤签名」去重会得到两条
+             * 各自挂着「票价最低」的方案，页签重复且毫无意义。
+             * 同一线路序列只保留「票价最低、其次用时最短」的一条。
+             */
+            // 开关处于「不经过」态时，剔除经该站换乘的候选
+            /**
+             * 拒绝「下车后又上同一条线」的候选。
+             * 例：闽都 --滨海快线--> 帝封江 --4号线--> … --6号线--> 滨商 --滨海快线--> 机场
+             * 票价表会把它算成经 BE03 换乘的 11 元，但它只是靠分段计费刷低票价，
+             * 对乘客毫无意义（同一趟车下车上车），必须剔除。
+             */
+            const reboardSameLine = (route) => {
+                const seq = lineSeq(route) || [];
+                const seen = new Set();
+                for (let i = 0; i < seq.length; i += 1) {
+                    const id = String(seq[i]).split("#")[0];
+                    // 相邻重复不算（同线续乘），隔段再出现才算「下车又上车」
+                    if (i > 0 && String(seq[i - 1]).split("#")[0] === id) continue;
+                    if (seen.has(id)) return true;
+                    seen.add(id);
+                }
+                return false;
+            };
+
+            const seqKey = (route) => (route.steps || []).filter((x) => x.t === "ride")
+                .map((x) => String(x.line || "").split("#")[0]).join(">");
+            const bySeq = new Map();
+            cands.filter((route) => !reboardSameLine(route)).forEach((route) => {
+                const key = seqKey(route);
+                const cur = bySeq.get(key);
+                if (!cur || route.fare < cur.fare
+                    || (route.fare === cur.fare && route.minutes < cur.minutes)) {
+                    bySeq.set(key, route);
+                }
+            });
+            const uniq = [...bySeq.values()];
+            /**
+             * 排序：票价 → 用时 → 站数。
+             * 用时已把「同台换乘 1 分钟」与「站厅/通道换乘 2~5 分钟」算进去，
+             * 所以 1号线 ⇄ 6号线 这种双站可换的情形会自然选**梁厝（同向同台，1 分钟）**
+             * 而不是下洋（站厅换乘，2 分钟）；站数只做最后的同分裁决。
+             */
+            uniq.sort((x, y) => (x.fare - y.fare)
+                || (x.minutes - y.minutes)
+                || ((x.stops || 0) - (y.stops || 0)));
+            if (window.CGO_ROUTE_DEBUG) {
+                console.log("[fz-fareBest]", from, "→", to,
+                    "候选项", uniq.length,
+                    "｜最优", uniq[0].fare, "元 /", Math.round(uniq[0].minutes), "分",
+                    "｜其它", uniq.slice(1, 4).map((c) => `${c.fare}元/${Math.round(c.minutes)}分`).join(" , "));
+            }
+            return uniq[0];
+        },
+        /**
+         * 结果下方的「另一套计价口径」提示，交给 modules/fuzhou_route_schemes.js。
+         * 共享层只调用这个钩子，不含福州判断；其它城市不实现即无影响。
+         */
+        /**
+         * 摘要区说明：当前方案若在滨海中央商务区换乘闸机换线，就在「约 X 分钟」右侧
+         * 提示这一点，并给一个可点的入口切换「强制经闸机」方案。
+         * 这里**自己算**，不依赖 city/fuzhou/modules 里那个模块是否加载成功
+         *（模块只负责滑块开关与路线枚举，缺了也不该让说明文字消失）。
+         */
+        routeSummaryExtrasHtml(route) {
+            const steps = (route && route.steps ? route.steps : []).filter((x) => x.t === "ride");
+            let via = false;
+            for (let i = 1; i < steps.length; i += 1) {
+                const prev = (steps[i - 1].stops || []);
+                const cur = (steps[i].stops || []);
+                const tail = prev[prev.length - 1];
+                const head = cur[0];
+                if (tail === "BE03" && head === "BE03"
+                    && String(steps[i].line || "").startsWith("BE")) { via = true; break; }
+            }
+            if (window.CGO_ROUTE_DEBUG) {
+                console.log("[fz-summary] 经BE03？", via, "｜强制？", Boolean(window.__FZ_BE03_FORCED),
+                    "｜线路：", steps.map((x) => x.line).join(">"));
+            }
+            if (!via) return "";
+            return '<div class="fz-be03-note" style="margin:4px 0 2px;font-size:11px;'
+                + 'line-height:1.5;color:var(--text-light)">'
+                + '本方案需经过滨海中央商务区换乘闸机</div>';
+        },
+
         /* 站外换乘步行时间（分钟），逐对覆盖共享层默认 6 分：水部⇄闽都 10 分、三叉街⇄三叉街 6 分 */
         walkMinutes: {
             "M216|BE11": 10, "BE11|M216": 10,     // 水部 ⇄ 闽都
-            "M113|BE09": 6, "BE09|M113": 6        // 三叉街 ⇄ 三叉街（滨海快线）
+            "M113|BE09": 6, "BE09|M113": 6        // 三叉街 ⇄ 三叉街(滨海快线)
         },
         /* 站内换乘方式与用时（分钟），键为换乘站 ID；出站换乘走上面的 walkMinutes。
            未列出的换乘站用共享层默认 2 分；pairs 用于同一站不同线路对方式不同的情形。 */
         transferAt: {
+            /**
+             * 滨海中央商务区：6 号线 ⇄ 滨海快线，经换乘闸机换乘（该闸机也是官方分档计费的
+             * 判定点，见 data_official_fare.js 的多档票价）。站台为站厅换乘，用时暂按共享层
+             * 默认 2 分——官网未公布该站换乘步行实测值，取得后替换。
+             */
+            "BE03": { mode: "站厅换乘（经换乘闸机）", minutes: 2 },  // 滨海中央商务区 6号线 ⇄ 滨海快线
             "M104": { mode: "通道换乘", minutes: 5 },      // 福州火车站 1号线 ⇄ 滨海快线
             "M108": { mode: "十字节点换乘", minutes: 1 },  // 东街口 1号线 ⇄ 4号线
             "M109": { mode: "通道换乘", minutes: 4 },      // 南门兜 1号线 ⇄ 2号线
@@ -312,16 +611,52 @@
        route-data → route-planner → route-panel 顺序不可颠倒，sidebar-refit / map-tools 须晚于 route-panel */
     function loadStationBoardModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261130.225200";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261202.014713";
         const shared = "./core/shared";
         const write = (src) => document.write(`<script src="${src}?v=${version}"><\/script>`);
 
         // 官方站间票价表（行程规划与票价图唯一价格来源；须早于 route-data / route-panel 建图）
         write("./city/fuzhou/data_official_fare.js");
+      write("./city/fuzhou/data_search_pinyin.js");   // 拼音全拼 / 简拼索引（检索用）
+      // 载入后把拼音补进车站别名：检索面板对别名与中英文名同等打分
+      /**
+       * 拼音别名要同时写进两处：
+       *   · stationsData —— 城市原始数据；
+       *   · window.processedStations —— 核心克隆（检索优先读它）。
+       * 核心可能在城市脚本之后才克隆，故延后一拍再补一次。
+       */
+      (function applyPinyinAliases() {
+          if (typeof FUZHOU_STATION_PINYIN === "undefined") return;
+          const targets = [typeof stationsData !== "undefined" ? stationsData : null,
+              window.processedStations || null].filter(Boolean);
+          targets.forEach((table) => {
+              const byName = {};
+              Object.entries(table).forEach(([id, st]) => { byName[st.cn] = id; });
+              Object.entries(FUZHOU_STATION_PINYIN).forEach(([cn, list]) => {
+                  const id = byName[cn];
+                  if (!id) return;
+                  const st = table[id];
+                  st.aliases = Array.from(new Set([...(st.aliases || []), ...list]));
+              });
+          });
+      })();
+      // 核心克隆可能晚于本脚本：有定时器时延后补一次（自检环境无 setTimeout，跳过）
+      if (typeof setTimeout === "function") {
+          setTimeout(() => {
+              if (!window.processedStations || typeof FUZHOU_STATION_PINYIN === "undefined") return;
+              Object.entries(FUZHOU_STATION_PINYIN).forEach(([cn, list]) => {
+                  const hit = Object.values(window.processedStations).find((st) => st.cn === cn);
+                  if (!hit) return;
+                  hit.aliases = Array.from(new Set([...(hit.aliases || []), ...list]));
+              });
+          }, 1200);
+      }
       // 大站快车 / 直达快车时刻（同线快慢车的时刻依据；须早于规划面板建图）
       write("./city/fuzhou/data_express.js");
       // 滨海快线的车种药丸（普通车 / 大站快车 / 直达快车）；须早于规划面板渲染
       write("./city/fuzhou/modules/fuzhou_express_service.js");
+      // 多经由方案（票价 A / B 对照），仅福州；共享层通过 routeAlternativesHtml 调用
+      write("./city/fuzhou/modules/fuzhou_route_schemes.js");
         // 文旅景点名录（含建库时算好的最近车站与直线距离），供车站信息板的文旅卡片使用
         write("./city/fuzhou/data_attractions.js");
         // 环线方向文案（内环 / 外环）：须早于行程规划与时刻表渲染

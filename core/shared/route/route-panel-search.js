@@ -36,7 +36,10 @@
                 // allStations() 拿到的城市原始数据 stationsData 是**两个不同对象**，故必须显式从
                 // window.processedStations 取（核心在 script.js:4328 导出）。核心检索让别名与中英文名
                 // **同等**参与打分，这里沿用同一口径，否则「搜旧名搜不到」（用户反馈）。
-                const aliases = window.processedStations?.[sid]?.aliases || station.aliases;
+                const coreAliases = window.processedStations?.[sid]?.aliases;
+                const cityAliases = station.aliases;
+                const aliases = [...(Array.isArray(coreAliases) ? coreAliases : []),
+                    ...(Array.isArray(cityAliases) ? cityAliases : [])];
                 const names = [cn, en, ...(Array.isArray(aliases) ? aliases : [])]
                     .map((name) => String(name).toLowerCase())
                     .filter(Boolean);

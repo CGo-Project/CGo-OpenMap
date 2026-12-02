@@ -4,952 +4,755 @@
  * 数据源：福州地铁官网「站点查询」，2026-09-23 抓取，各站更新日期见 updatedAt。
  * 换乘站各线登记的是同一张图，只留体积最小的一份，来源线路记在 sourceLine。
  * 图片为官网 CDN 外链（需联网）；两种 URL 形态按官网原样保留，改写即 404。
- * 出入口只取「A出入口:位置」这类条目，标题与位置行已清理。
+ * 出入口：官网旧数据（仅 1 号线 21 站）已从页面下线，不再登记；本文件只保留站厅示意图。
  */
 
 const FUZHOU_SITE_SPACE_DATA = {
     "M101": {
         cn: "象峰",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/755002534559813.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873541866127429.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "C出入口：秀峰路西侧",
-            "D出入口：秀峰路西侧",
-            "E1出入口：秀峰路西侧",
-            "E2出入口：秀峰路东侧",
-            "F出入口：秀峰路东侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:12:11"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M102": {
         cn: "秀山",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/01/16/763560058695749.png",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873541938008133.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "B出入口:秀峰路北侧",
-            "C出入口:秀峰路北侧",
-            "D出入口:秀峰路南侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:12:20"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M103": {
         cn: "罗汉山",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421538378770000/desigDrawing/03罗汉山.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873541992857669.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A1出入口:厦坊路北侧",
-            "A2出入口(预留):厦坊路北侧",
-            "A3出入口:厦坊路南侧",
-            "B出入口:厦坊路南侧",
-            "C1出入口:厦坊路北侧",
-            "C2出入口:厦坊路南侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:12:31"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M104": {
         cn: "福州火车站",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754976509575237.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873542511861829.jpg",
         sourceLine: "M1",
         lines: ["M1", "BE"],
-        exits: [
-            "A2出入口:火车站南广场",
-            "D2出入口:站前路南侧",
-            "E出入口:火车站南广场"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:12:44"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M105": {
         cn: "斗门",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421538533050000/desigDrawing/05斗门.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873542650961989.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:华林路北侧",
-            "B出入口:华林路北侧",
-            "C出入口:华林路南侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:12:51"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M106": {
         cn: "树兜",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421538603080000/desigDrawing/06树兜.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873542816485445.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:华林路北侧",
-            "B出入口:五四路西侧",
-            "C出入口:华林路南侧",
-            "D出入口:五四路东侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:13:00"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M107": {
         cn: "屏山",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421538672530000/desigDrawing/07屏山.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873542930333765.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "B出入口:鼓屏路西侧",
-            "D出入口:鼓屏路东侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:13:06"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M108": {
         cn: "东街口",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754978513014853.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874313130229829.jpg",
         sourceLine: "M1",
         lines: ["M1", "M4"],
-        exits: [
-            "A出入口:八一七北路与杨桥路交叉口东北侧",
-            "B出入口:八一七北路与杨桥路交叉口西北侧",
-            "C出入口:八一七北路与杨桥路交叉口西南侧",
-            "D出入口:八一七北路与杨桥路交叉口东南侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:13:12"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M109": {
         cn: "南门兜",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754978586701893.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873543426707525.jpg",
         sourceLine: "M1",
         lines: ["M1", "M2"],
-        exits: [
-            "A出入口:八一七北路与道山路交叉口西南侧",
-            "B出入口:冠亚广场东侧",
-            "C出入口:接入冠亚广场侧",
-            "D2出入口:八一七北路与乌山路交叉口西南侧",
-            "E出入口:八一七北路与古田路交叉口东北侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:13:18"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M110": {
         cn: "茶亭",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421538895840000/desigDrawing/10茶亭.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873543574483013.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:群众路与八一七路交叉口东北角",
-            "B出入口:群众路与八一七路交叉口东南角",
-            "C出入口:群众路与八一七路交叉口西南角",
-            "D出入口:群众路与八一七路交叉口西北角"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:13:25"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M111": {
         cn: "达道",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421538962120000/desigDrawing/11达道.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873543647293509.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:广达路与达道路交叉口北侧",
-            "C出入口:达道路与广达路交叉口南侧",
-            "D出入口:达道路与广达路交叉口东南侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:13:32"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M112": {
         cn: "上藤",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421539047970000/desigDrawing/12上藤.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873543720501317.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:中藤路北侧",
-            "B出入口:中藤路西侧",
-            "C出入口:中藤路南侧",
-            "D出入口:为与东北地块附属用房的连通口"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-08-28 17:58:57"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M113": {
         cn: "三叉街",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421539120640000/desigDrawing/13三叉街.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873543788146757.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:六一南路以东、三高路以北",
-            "B出入口:六一南路以西、南台大道以东、上三路以北",
-            "C出入口:则徐大道以西、南台大道以东、上三路以南",
-            "D1出入口:则徐大道以东、三高路以南",
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-08-28 17:59:24"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M114": {
         cn: "白湖亭",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421539180800000/desigDrawing/14白湖亭.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873543855484997.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:则徐大道以东、连江南路以西",
-            "B出入口:则徐大道以西、盖山路以北",
-            "C出入口:则徐大道以西、盖山路以南",
-            "D出入口:则徐大道以东、连江南路以西"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:13:53"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M115": {
         cn: "葫芦阵",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421539262030000/desigDrawing/15葫芦阵.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873543930585157.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:则徐大道以东、高旺路以北",
-            "B出入口:则徐大道以西、南二环路以南",
-            "C出入口:则徐大道以东、高旺路以南、潘墩路以北"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:14:00"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M116": {
         cn: "黄山",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421539331090000/desigDrawing/16黄山.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873543996313669.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:潘墩路南侧、福峡路东侧",
-            "B出入口:叶厦路南侧、福峡路西侧",
-            "C出入口:九江路北侧、福峡路东侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:14:08"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M117": {
         cn: "排下",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421539421880000/desigDrawing/17排下.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873544071323717.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:南三环路以北、福峡路以西",
-            "B出入口:南三环路以北、福峡路以西",
-            "C出入口:南三环路以北、福峡路以东"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:14:14"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M118": {
         cn: "城门",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754979192893509.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874313300049989.jpg",
         sourceLine: "M1",
         lines: ["M1", "M4"],
-        exits: [
-            "A出入口（预留):南三环路南侧、福峡路东侧",
-            "B出入口:南三环路南侧、福峡路西侧",
-            "C出入口:南三环路南侧、福峡路西侧",
-            "D出入口:南三环路南侧、福峡路东侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:14:20"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M119": {
         cn: "三角埕",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421539569870000/desigDrawing/19三角埕.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873544490532933.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A出入口:福峡路北侧",
-            "B出口（预留）:福峡路南侧",
-            "C出入口:福峡路南侧",
-            "D出入口:福峡路北侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:14:26"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M120": {
         cn: "胪雷",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/910421539646960000/desigDrawing/20胪雷.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873544562430021.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [
-            "A1出入口:永南路南侧、福峡路东侧",
-            "A2出入口:永南路南侧、福峡路东侧",
-            "A3出入口:永南路南侧、福峡路东侧",
-            "B出入口:永南路南侧、福峡路东侧",
-            "C出入口:永南路南侧、福峡路东侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:14:32"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M121": {
         cn: "福州火车南站",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754979399761989.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873544656957509.jpg",
         sourceLine: "M1",
         lines: ["M1", "M5"],
-        exits: [
-            "A1出入口:永南路南侧、胪雷路东侧",
-            "A2出入口:永南路南侧、胪雷路东侧",
-            "B出入口:永南路南侧、胪雷路东侧",
-            "C出入口:永南路南侧、胪雷路东侧",
-            "D1出入口:永南路南侧、胪雷路东侧",
-            "D2出入口:永南路南侧、胪雷路东侧",
-            "E:永南路南侧、胪雷路东侧",
-            "F:永南路南侧、胪雷路东侧"
-        ],
-        exitsLine: "M1",
-        updatedAt: "2026-09-11 18:14:38"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M122": {
         cn: "安平",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/10514679746290000/desigDrawing/22安平.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873544730062917.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [],
-        updatedAt: "2026-09-11 18:14:46"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M123": {
         cn: "梁厝",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754969767141445.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873544934387781.jpg",
         sourceLine: "M1",
         lines: ["M1", "M6"],
-        exits: [],
-        updatedAt: "2026-09-11 18:14:52"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M124": {
         cn: "下洋",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754970611474501.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873545082417221.jpg",
         sourceLine: "M1",
         lines: ["M1", "M6"],
-        exits: [],
-        updatedAt: "2026-09-11 18:14:57"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M125": {
         cn: "三江口",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/10514680893110000/desigDrawing/25三江口.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873545224675397.jpg",
         sourceLine: "M1",
         lines: ["M1"],
-        exits: [],
-        updatedAt: "2026-09-11 18:15:03"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M201": {
         cn: "苏洋",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754982947168325.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871469887909957.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        exitsLine: "",
-        updatedAt: "2026-09-11 18:16:16"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M202": {
         cn: "沙堤",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754982871543877.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871470030491717.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:16:22"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M203": {
         cn: "上街",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439660093920000/desigDrawing/03上街.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871470145265733.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:16:29"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M204": {
         cn: "金屿",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439660041070000/desigDrawing/04金屿.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871470257147973.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:16:34"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M205": {
         cn: "福州大学",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439659995960000/desigDrawing/05福大.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871470411624517.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:16:40"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M206": {
         cn: "董屿·福建师大",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439659955850000/desigDrawing/06董屿.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871470523940933.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:16:47"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M207": {
         cn: "厚庭",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439659890380000/desigDrawing/07厚庭.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871470639972421.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:16:54"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M208": {
         cn: "桔园洲",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439659779780000/desigDrawing/08%E6%A1%94%E5%9B%AD%E6%B4%B2-%E6%94%B9.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871470757048389.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:17:01"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M209": {
         cn: "洪湾",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439659700240000/desigDrawing/09洪湾-改.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871470806716485.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:17:08"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M210": {
         cn: "金山",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754981436452933.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873548093927493.jpg",
         sourceLine: "M2",
         lines: ["M2", "M5"],
-        exits: [],
-        updatedAt: "2026-08-28 18:11:48"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M211": {
         cn: "金祥",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439659377410000/desigDrawing/11金祥.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871471029133381.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-08-28 18:12:18"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M212": {
         cn: "祥坂",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439659322270000/desigDrawing/12-祥坂-改.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871471228039237.jpeg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-08-28 18:12:46"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M213": {
         cn: "宁化",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439659209720000/desigDrawing/13-宁化-改.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871471373213765.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:17:22"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M214": {
         cn: "西洋",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439657409470000/desigDrawing/14西洋-改.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871471533121605.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:17:33"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M216": {
         cn: "水部",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754981033668677.png",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871472113045573.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:17:50"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M217": {
         cn: "紫阳",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439657195300000/desigDrawing/17紫阳-改.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871473541640261.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:17:57"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M218": {
         cn: "五里亭",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439657129570000/desigDrawing/18五里亭-改.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871473683157061.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:18:05"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M219": {
         cn: "前屿",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754980820357189.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874313558229061.jpg",
         sourceLine: "M2",
         lines: ["M2", "M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:18:12"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M220": {
         cn: "上洋",
-        map: "https://www.fzmtr.com/fzmtrstorage/metroSite/920439656471170000/desigDrawing/20上洋.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871473853878341.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:18:20"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M221": {
         cn: "鼓山",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754979649343557.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871473967542341.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:18:28"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M222": {
         cn: "洋里",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754983214907461.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871474088222789.jpg",
         sourceLine: "M2",
         lines: ["M2"],
-        exits: [],
-        updatedAt: "2026-09-11 18:18:35"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M401": {
         cn: "半洲",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/24/755193819586629.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874299662929989.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:18:52"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M402": {
         cn: "建新",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/24/755193870151749.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874299791544389.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:18:59"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M403": {
         cn: "洪塘",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/24/755193974042693.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874300090359877.jpg",
         sourceLine: "M4",
         lines: ["M4", "M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:19:06"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M404": {
         cn: "金牛山",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/24/755194077859909.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874300251156549.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:19:13"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M405": {
         cn: "凤凰池",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754974790008901.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874300401979461.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:19:19"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M406": {
         cn: "陆庄",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754974857121861.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874300553310277.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:19:25"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M407": {
         cn: "西门",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754974924476485.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874300884107333.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:19:30"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M409": {
         cn: "省立医院",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975112396869.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874301479604293.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:19:42"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M410": {
         cn: "东门",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975171870789.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/30/876204619337797.jpg",
         sourceLine: "M4",
         lines: ["M4", "BE"],
-        exits: [],
-        updatedAt: "2026-09-11 18:19:48"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M411": {
         cn: "三角池",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975240028229.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874301773967429.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:19:53"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M412": {
         cn: "竹屿",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975296962629.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874302186197061.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-08-28 18:22:29"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M413": {
         cn: "横屿",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975394545733.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874308021289029.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-08-28 18:22:46"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M414": {
         cn: "后屿",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975493570629.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874308266221637.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-08-28 18:22:59"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M416": {
         cn: "光明港",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975646048325.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874309132214341.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:20:11"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M417": {
         cn: "鳌峰洲",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975717720133.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874309291900997.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:20:20"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M418": {
         cn: "花海公园",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975788961861.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874309461336133.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:20:27"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M419": {
         cn: "会展中心",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754975845912645.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874309685907525.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:20:34"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M420": {
         cn: "林浦",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/03/11/782691800043589.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874309835087941.jpg",
         sourceLine: "M4",
         lines: ["M4", "M6"],
-        exits: [],
-        updatedAt: "2026-09-11 18:20:41"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M422": {
         cn: "螺洲温泉",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754976036458565.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874310193340485.jpg",
         sourceLine: "M4",
         lines: ["M4"],
-        exits: [],
-        updatedAt: "2026-09-11 18:20:54"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M423": {
         cn: "帝封江",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754976125173829.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/20/872568137744453.jpg",
         sourceLine: "M4",
         lines: ["M4", "M5", "BE"],
-        exits: [],
-        updatedAt: "2026-09-11 18:21:02"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M501": {
         cn: "荆溪厚屿",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754971405234245.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873545378922565.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:21:37"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M502": {
         cn: "农林大学",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754971514953797.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873545434660933.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:21:44"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M504": {
         cn: "阵坂",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754971716145221.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873545811537989.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:21:59"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M505": {
         cn: "马榕",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754971793322053.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873545868890181.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:22:05"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M507": {
         cn: "凤岗里",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754971941695557.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873545985052741.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:22:18"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M508": {
         cn: "浦上大道",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972000157765.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546045632581.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:22:25"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M509": {
         cn: "霞镜",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972083003461.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546157621317.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:22:32"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M510": {
         cn: "东岭",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972151582789.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546228228165.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-08-28 18:20:42"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M511": {
         cn: "台屿",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972225876037.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546290196549.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-08-28 18:21:04"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M512": {
         cn: "盘屿",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972303368261.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546349105221.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:22:44"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M513": {
         cn: "吴山",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972390944837.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546412421189.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:22:53"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M514": {
         cn: "盖山竹榄",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972464853061.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546475520069.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:22:59"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M515": {
         cn: "义序",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972526747717.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546521358405.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:23:05"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M517": {
         cn: "螺洲古镇",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754972769919045.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546725474373.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:23:20"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M518": {
         cn: "前锦",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754974392201285.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546830827589.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:23:27"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M519": {
         cn: "龙江",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754974458347589.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/23/873546942140485.jpg",
         sourceLine: "M5",
         lines: ["M5"],
-        exits: [],
-        updatedAt: "2026-09-11 18:23:35"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M601": {
         cn: "万寿",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973918851141.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871477868580933.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:41:03"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M603": {
         cn: "下吴",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973851910213.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871477738573893.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:40:34"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M605": {
         cn: "沙京",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973766950981.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871477609570373.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:40:01"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M606": {
         cn: "鹤上",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973708398661.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871477475749957.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:39:27"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M607": {
         cn: "吴航",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973640982597.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871477347676229.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:39:00"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M608": {
         cn: "十洋",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973581422661.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871477173895237.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:38:40"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M609": {
         cn: "郑和",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973510004805.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871477042606149.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:38:12"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M610": {
         cn: "航城",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973440077893.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871476910473285.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:37:40"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M611": {
         cn: "营前",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973375479877.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871476644958277.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:37:04"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M614": {
         cn: "樟岚",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973164920901.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871476193452101.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:35:31"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "M616": {
         cn: "潘墩",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754973041717317.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871475953938501.jpg",
         sourceLine: "M6",
         lines: ["M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:34:41"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE01": {
         cn: "文岭",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977695551557.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871416739344453.jpg",
         sourceLine: "BE",
         lines: ["BE"],
-        exits: [],
-        updatedAt: "2026-02-06 17:53:46"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE02": {
         cn: "机场",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977623257157.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/25/874299423072325.jpg",
         sourceLine: "BE",
         lines: ["BE"],
-        exits: [],
-        updatedAt: "2026-02-06 17:53:33"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE03": {
         cn: "滨海中央商务区",
         /* 2026-12-01 起为滨海快线 ⇄ 6 号线换乘站；官网尚未更新，示意图仍是旧版（仅滨海快线） */
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977560854597.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871478051123269.jpg",
         sourceLine: "BE",
         lines: ["BE", "M6"],
-        exits: [],
-        updatedAt: "2026-02-02 17:57:29"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE04": {
         cn: "大数据",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977495478341.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871416004042821.jpg",
         sourceLine: "BE",
         lines: ["BE"],
-        exits: [],
-        updatedAt: "2026-07-29 17:17:40"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE06": {
         cn: "首占",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977407705157.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871415879323717.jpg",
         sourceLine: "BE",
         lines: ["BE"],
-        exits: [],
-        updatedAt: "2026-02-02 17:55:57"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE07": {
         cn: "祥谦",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977330352197.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871415623413829.jpg",
         sourceLine: "BE",
         lines: ["BE"],
-        exits: [],
-        updatedAt: "2026-02-02 17:55:36"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE09": {
-        cn: "三叉街（滨海快线）",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977185230917.jpg",
+        cn: "三叉街(滨海快线)",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871415157727301.jpg",
         sourceLine: "BE",
         lines: ["BE"],
-        exits: [],
-        updatedAt: "2026-02-06 17:51:48"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE10": {
         cn: "南公园",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977114009669.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871415004631109.jpg",
         sourceLine: "BE",
         lines: ["BE"],
-        exits: [],
-        updatedAt: "2026-02-02 17:53:33"
+        updatedAt: "2026-11-23 00:00:00"
     },
     "BE11": {
         cn: "闽都",
-        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2025/12/23/754977045082181.jpg",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871414867247173.jpg",
         sourceLine: "BE",
         lines: ["BE"],
-        exits: [],
-        updatedAt: "2026-02-02 18:44:10"
-    }
+        updatedAt: "2026-11-23 00:00:00"
+    },
+    "M617": {
+        cn: "万沙·三中滨海",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871477997817925.jpg",
+        sourceLine: "M6",
+        lines: ["M6"],
+        /* updatedAt 记的是本次核对日期：官网 payload 不含逐站更新时间字段 */
+        updatedAt: "2026-11-23 00:00:00"
+    },
+    "M618": {
+        cn: "沙尾",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871478184435781.jpg",
+        sourceLine: "M6",
+        lines: ["M6"],
+        /* updatedAt 记的是本次核对日期：官网 payload 不含逐站更新时间字段 */
+        updatedAt: "2026-11-23 00:00:00"
+    },
+    "M619": {
+        cn: "文武砂·国际学校",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871478280171589.jpg",
+        sourceLine: "M6",
+        lines: ["M6"],
+        /* updatedAt 记的是本次核对日期：官网 payload 不含逐站更新时间字段 */
+        updatedAt: "2026-11-23 00:00:00"
+    },
+    "M620": {
+        cn: "十八孔闸",
+        map: "https://www.fzmtr.com/fzmtrstorage/resources/image/2026/11/17/871478233829445.jpg",
+        sourceLine: "M6",
+        lines: ["M6"],
+        /* updatedAt 记的是本次核对日期：官网 payload 不含逐站更新时间字段 */
+        updatedAt: "2026-11-23 00:00:00"
+    },
 };

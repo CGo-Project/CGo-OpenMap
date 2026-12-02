@@ -77,7 +77,7 @@
      * 规格：
      *   · 键为换乘站 ID；pairs 的键是「线路A|线路B」，两条线的顺序无关，内部会归一化；
      *   · pairs 命中时覆盖本站的默认 mode / minutes，故「同站不同线路对换乘方式不同」
-     *     （如帝封江：4/5 号线同台 1 分钟、换滨海快线通道 4 分钟）可以直接表达；
+     *     （如同一站不同线路对：同台 1 分钟、通道 4 分钟）可以直接表达；
      *   · pairs 的键也可写成**有向**的「线路A>线路B」（从 A 线换到 B 线，不排序），
      *     用于「同一线对的两个乘车方向换乘方式不同」的情形 —— 这种不对称由站体结构
      *     决定（如沈阳青年大街：1 号线换 2 号线从站台层楼梯直上、2 号线换 1 号线要经
@@ -533,8 +533,8 @@
         const transfers = (config.virtualTransfers === undefined || config.virtualTransfers === true)
             ? collectVirtualTransfers() : config.virtualTransfers;
         // 步行时间：默认全城同一个 walkMinutes；城市要按站对区分时，传
-        // walkMinutes: { "起点ID|终点ID": 分钟 } 逐对覆盖（福州水部→闽都 10 分、
-        // 三叉街（滨海快线）→三叉街 6 分即走这条路）。逐对表优先于统一值。
+        // walkMinutes: { "起点ID|终点ID": 分钟 } 逐对覆盖（同一城市内不同站外换乘步行差异较大
+        // ）。逐对表优先于统一值。
         const walkOverride = (config.walkMinutes && typeof config.walkMinutes === "object")
             ? config.walkMinutes : null;
         const walk = {};
@@ -606,7 +606,12 @@
                 walk,
                 through,
                 xferMinutes: Number(config.xferMinutes) || DEFAULTS.xferMinutes,
-                fare: config.fare || null
+                fare: config.fare || null,
+        /**
+         * 票价候选穷举（城市可选）：fareBest(from, to, plan) -> route|null
+         * 票价矩阵不可按边分解时，用「枚举候选 + 查表比价」替代近似寻路。
+         */
+        fareBest: config.fareBest || null
             },
             stats
         };
