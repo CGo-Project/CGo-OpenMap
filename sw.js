@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261202.014713';
+const CACHE_NAME = 'cgo-openmap-v261203.224949';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -590,6 +590,7 @@ const ASSETS_TO_CACHE = [
     './city/fuzhou/data_timetable.js',
     './city/fuzhou/data_site_space.js',
     './city/fuzhou/data_search_pinyin.js',
+    './city/fuzhou/data_opening_history.js',
     // 官方站间票价表（官网「票价线路查询」接口抓取，10302 组）
     './city/fuzhou/data_official_fare.js',
     './city/fuzhou/data_express.js',
