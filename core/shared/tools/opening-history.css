@@ -337,6 +337,14 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* 里程口径注：「不计入地铁里程」的市域 / 城际线在开通后补一行小字 */
+.cgo-oh-mileage-note {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.5;
+    opacity: 0.5;
+}
+
 .cgo-oh-sum b {
     font-weight: 700;
 }
