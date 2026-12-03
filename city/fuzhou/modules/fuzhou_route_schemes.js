@@ -418,9 +418,18 @@
                 mo.observe(document.body, { childList: true, subtree: true });
             }
         };
+        /**
+         * 节流：演示动画（线网发展史）每帧都会改动 DOM，若不限制，
+         * 这里会跟着每帧重建药丸/快速选择，页面会越用越卡。
+         * 只在「距上次执行 ≥ 400ms」时才真正干活。
+         */
+        let lastRunAt = 0;
         const mo = new MutationObserver(() => {
             if (queued) return;
+            const now = Date.now();
+            if (now - lastRunAt < 400) return;
             queued = true;
+            lastRunAt = now;
             (window.requestAnimationFrame || ((cb) => setTimeout(cb, 16)))(run);
         });
         mo.observe(document.body, { childList: true, subtree: true });

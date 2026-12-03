@@ -73,6 +73,8 @@ function loadCity(sandbox) {
     run("data_attractions.js");              // 文旅景点名录（第 ⑧ 节校验其自洽性）
     expose("FUZHOU_ATTRACTIONS");
     expose("FUZHOU_STATION_BINDINGS");
+    run("data_opening_history.js");          // 沿革时间线与演示专用幽灵站台点
+    expose("CGO_OFFSTATION_PLATFORMS");
     run("data_scattered.js");                // 水域层与枢纽徽标（第 ⑧ 节）
     expose("SCATTERED_DATA");
     run("fuzhou.js");
@@ -84,6 +86,7 @@ function loadCity(sandbox) {
         officialFare: sandbox.FUZHOU_OFFICIAL_FARE,
         officialSegments: sandbox.FUZHOU_OFFICIAL_SEGMENT_FARE,
         officialStationIds: sandbox.FUZHOU_OFFICIAL_STATION_IDS,
+        offStationPlatforms: sandbox.CGO_OFFSTATION_PLATFORMS,
         config: sandbox.window.CGO_ROUTE_CONFIG
     };
 }
@@ -104,11 +107,16 @@ sandbox.CGoRouteData = {
 };
 
 const city = loadCity(sandbox);
-const { stationsData, linesData, schedule, config, officialFare, officialSegments, officialStationIds } = city;
+const { stationsData, linesData, schedule, config, officialFare, officialSegments, officialStationIds, offStationPlatforms } = city;
 
 /* ── 1. 车站引用完整性 ─────────────────────────────────────────────── */
 section("① 车站引用完整性");
 const stationIds = Object.keys(stationsData);
+/**
+ * 发展史的「站台级幽灵点」（CGO_OFFSTATION_PLATFORMS）：
+ * 仅供线网发展史演示使用，不参与线网、票表与站名映射，故不计入孤立车站 / 站名覆盖。
+ */
+const phantomStationIds = new Set((offStationPlatforms || []).map((pf) => pf && pf.id).filter(Boolean));
 /** 跨交路去重后的车站 ID（支持 way1…way99，不再假定只有两条交路） */
 const groupIds = (line) => Routing.allStationIds(line);
 const referenced = new Set();
@@ -116,7 +124,7 @@ linesData.forEach((line) => groupIds(line).forEach((sid) => referenced.add(sid))
 
 const missing = [...referenced].filter((sid) => !stationsData[sid]);
 check("线路引用的车站均已定义", missing.length === 0, `未定义：${missing.join(", ")}`);
-const orphans = stationIds.filter((sid) => !referenced.has(sid));
+const orphans = stationIds.filter((sid) => !referenced.has(sid) && !phantomStationIds.has(sid));
 check("无孤立车站", orphans.length === 0, `孤立：${orphans.join(", ")}`);
 process.stdout.write(`  车站 ${stationIds.length} 座，线路 ${linesData.length} 条，引用 ${referenced.size} 座\n`);
 
@@ -522,7 +530,7 @@ if (!officialFare || !Object.keys(officialFare).length) {
     // 2026-12-01：6 号线东调开通，官网票价接口已收录 4 座新站，映射与票价表同步补齐，
     // 故原先针对这四站的「暂无官方票价」豁免已取消。
     const openIds = Object.entries(stationsData)
-        .filter(([, s]) => String(s.type) !== "no")
+        .filter(([id, s]) => String(s.type) !== "no" && !phantomStationIds.has(id))
         .map(([id]) => id)
         .sort();
     const mappedIds = [...new Set(Object.values(officialStationIds || {}))].sort();
