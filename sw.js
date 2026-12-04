@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261203.224949';
+const CACHE_NAME = 'cgo-openmap-v261204.102319';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -26,7 +26,6 @@ const ASSETS_TO_CACHE = [
     "./city/singapore/assets/line/PTC.svg",
     "./city/singapore/assets/line/STC.svg",
     "./city/singapore/assets/line/TEL.svg",
-    "./city/singapore/README.md",
     "./city/singapore/MAINTAINER_GUIDE.md",
     "./city/singapore/FONT-NOTICE.md",
     "./city/singapore/assets/water-light.svg",
@@ -64,7 +63,6 @@ const ASSETS_TO_CACHE = [
     './CONTRIBUTING.md',
     './PORTING.md',
     './QUICKSTART.md',
-    './README.md',
     './docs/QUALITY_STANDARDS.md',
 
     // 样式表
@@ -883,44 +881,59 @@ const ASSETS_TO_CACHE = [
 
 /**
  * 预缓存架构策略：
- * 1. CORE_SHELL_PATTERNS：核心 App Shell 外壳资产（HTML、CSS、核心通用 JS、北京基准数据及图标）。
- *    在 install 事件中优先以毫秒级并行预缓存，就绪后立即 skipWaiting() 激活接管页面，
- *    确保 PWABuilder、Lighthouse 等自动化审计工具在 0.5 秒内通过离线支持检测，彻底杜绝无头浏览器 OOM 崩溃。
- * 2. 其余城市资源：在激活后转入后台平滑缓行预热，同时由 fetch 拦截器的运行时按需缓存（Runtime Stale-While-Revalidate）
- *    提供第二道离线可用性兜底保障。
+ * 1. CORE_SHELL_PATTERNS：最小化核心 App Shell 外壳资产（约 28 项：入口 HTML、manifest、CSS、核心运行脚本、城市注册表与主图标）。
+ *    在 install 事件中以小批量节流预缓存（跳过已缓存项），就绪后立即 skipWaiting() 激活接管页面，
+ *    确保在启用「Update on reload」时也不产生百余并发风暴，并让 PWABuilder、Lighthouse 等审计工具快速通过离线检测。
+ * 2. 其余核心/共享与城市资源：待页面加载完成并进入空闲期后，由客户端通过 PRECACHE_REMAINING 触发后台平滑缓行预热，
+ *    同时由 fetch 拦截器的运行时按需缓存提供第二道离线可用性兜底保障。
  */
 const CORE_SHELL_PATTERNS = [
-    /^\.\/(?:index\.html|main\.html|readme\.html|privacy\.html|offline\.html)?$/,
-    /^\.\/css\//,
-    /^\.\/core\//,
-    /^\.\/city\/data\.js$/,
-    /^\.\/city\/beijing\//,
+    /^\.\/(?:index\.html|main\.html|offline\.html)?$/,
     /^\.\/manifest\.json$/,
-    /^\.\/assets\/icons\//,
-    /^\.\/assets\/images\//
+    /^\.\/css\//,
+    /^\.\/core\/(?:cgo-ui|tool-theme|portal-data|portal-view|a11y|script|station-board|station-icons|line-routing|path-geometry|mobile-sheet|panel-tab-swipe)\.js$/,
+    /^\.\/city\/data\.js$/,
+    /^\.\/assets\/icons\/(?:favicon\.ico|icon-192\.png|mapicon\.png|mapicon2\.png)$/
 ];
 
 const CACHE_VERSION = CACHE_NAME.replace(/^cgo-openmap-v/, '');
+const CORE_PRECACHE_BATCH_SIZE = 4;
+const CORE_PRECACHE_BATCH_GAP_MS = 40;
 const PRECACHE_BATCH_SIZE = 2;
 const PRECACHE_BATCH_GAP_MS = 180;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function precacheBatch(cache, assets) {
+async function cacheAssetSafe(cache, url) {
+    const matched = await cache.match(url);
+    if (matched) return { status: 'hit' };
+
+    const res = await fetch(url);
+    if (res.status === 429 || res.status === 503) {
+        return { status: 'rate_limited', httpStatus: res.status };
+    }
+    if (!res || !res.ok) {
+        return { status: 'skip', httpStatus: res ? res.status : 0 };
+    }
+    await cache.put(url, res);
+    return { status: 'added' };
+}
+
+async function precacheBatch(cache, assets, batchSize = PRECACHE_BATCH_SIZE, gapMs = PRECACHE_BATCH_GAP_MS) {
     let added = 0;
-    for (let i = 0; i < assets.length; i += PRECACHE_BATCH_SIZE) {
-        const batch = assets.slice(i, i + PRECACHE_BATCH_SIZE);
-        await Promise.allSettled(batch.map(async (url) => {
-            try {
-                const matched = await cache.match(url);
-                if (!matched) {
-                    await cache.add(url);
-                    added++;
-                }
-            } catch (err) {
-                // 单项非核心资源失败只静默跳过，不阻断运行
+    for (let i = 0; i < assets.length; i += batchSize) {
+        const batch = assets.slice(i, i + batchSize);
+        const results = await Promise.allSettled(batch.map((url) => cacheAssetSafe(cache, url)));
+        let rateLimited = false;
+        for (const r of results) {
+            if (r.status === 'fulfilled') {
+                if (r.value.status === 'added') added++;
+                if (r.value.status === 'rate_limited') rateLimited = true;
             }
-        }));
-        await sleep(PRECACHE_BATCH_GAP_MS);
+        }
+        if (rateLimited) break;
+        if (i + batchSize < assets.length && gapMs > 0) {
+            await sleep(gapMs);
+        }
     }
     return added;
 }
@@ -977,7 +990,7 @@ async function runPrecacheRemaining(notifyClients = false) {
     }
 }
 
-// 1. Service Worker 安装：App Shell 秒级预缓存并立即激活，其余城市资源转入后台队列
+// 1. Service Worker 安装：最小化 App Shell 节流预缓存并立即激活，其余资源待页面空闲后由客户端触发后台预热
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
         try {
@@ -986,20 +999,11 @@ self.addEventListener('install', (event) => {
                 CORE_SHELL_PATTERNS.some(re => re.test(url))
             );
 
-            // ① 核心 App Shell 优先高速并行预缓存（约 35 项，保证离线外壳与基准城市秒级就绪）
-            await Promise.allSettled(coreAssets.map(async (url) => {
-                try {
-                    await cache.add(url);
-                } catch (err) {
-                    console.warn('[SW] App Shell 单项跳过:', url, err);
-                }
-            }));
+            // ① 核心 App Shell 小批量节流预缓存（跳过已缓存项，避免 Update on reload 时产生高并发风暴）
+            await precacheBatch(cache, coreAssets, CORE_PRECACHE_BATCH_SIZE, CORE_PRECACHE_BATCH_GAP_MS);
 
             // ② 核心就绪后立即跳过等待，秒级激活 Service Worker，彻底解决云端审计超时崩溃问题
             await self.skipWaiting();
-
-            // ③ 启动断点续传后台预热（后续由客户端页面通过 message + waitUntil 继续续命守护）
-            runPrecacheRemaining(false).catch(() => { });
         } catch (err) {
             console.error('[SW] 缓存安装异常:', err);
         }
@@ -1053,7 +1057,7 @@ self.addEventListener('fetch', (event) => {
                 const networkRes = await fetch(event.request);
                 if (networkRes && networkRes.status === 200) {
                     const cache = await caches.open(CACHE_NAME);
-                    cache.put(event.request, networkRes.clone());
+                    cache.put(event.request, networkRes.clone()).catch(() => { });
                 }
                 return networkRes;
             } catch (err) {
@@ -1091,7 +1095,7 @@ self.addEventListener('fetch', (event) => {
         try {
             const networkRes = await fetch(event.request);
             if (networkRes && networkRes.status === 200) {
-                cache.put(event.request, networkRes.clone());
+                cache.put(event.request, networkRes.clone()).catch(() => { });
             }
             return networkRes;
         } catch (err) {
