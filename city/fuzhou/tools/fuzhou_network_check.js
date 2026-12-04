@@ -439,6 +439,39 @@ const hasPaidWalk = (route) => (route && Array.isArray(route.steps) ? route.step
             process.stdout.write(`  ok 仅站内换乘：${probes.length} 个抽样 OD 的 planAll 结果均无付费出站换乘`
                 + `（允许出站时 ${new Set(paidVisible).size}/${probes.length} 个 OD 可检出该候选）\n`);
         }
+
+        // #95 验收①：同时给 vias 与 banLines 时，禁乘线路不得出现在结果里
+        // （route-planner 拆经由时曾用两端节点的 banIn/banOut 覆盖调用方 banLines）
+        {
+            const banned = "M1";
+            const banProbes = [
+                ["M216", "M601", "M123"],   // 水部 → 万寿，经梁厝
+                ["M113", "BE01", "M104"],   // 三叉街 → 文岭，经福州火车站
+                ["M210", "M219", "M109"]    // 金山 → 前屿，经南门兜
+            ];
+            let solvedBan = 0;
+            let leakedBan = [];
+            let noBanUsed = 0;
+            for (const [a, b, via] of banProbes) {
+                // 先用「不设禁线」确认这条经由本身有解，避免把「无解」误当成约束生效
+                const free = planner.plan(a, b, "time", { vias: [via] });
+                if (!free) continue;
+                noBanUsed += 1;
+                const banned2 = planner.plan(a, b, "time", { vias: [via], banLines: [banned] });
+                if (!banned2) continue;
+                solvedBan += 1;
+                const leaked = (banned2.steps || []).filter((s) => s.t === "ride" && s.line === banned);
+                if (leaked.length) leakedBan.push(`${nameOf(a)}→${nameOf(b)}`);
+            }
+            if (!noBanUsed) {
+                fail("禁线校验：抽样经由本身都无解，用例失效");
+            } else if (leakedBan.length) {
+                fail(`vias + banLines 同时设置时禁乘线路仍出现在结果：${leakedBan.join("、")}`);
+            } else {
+                process.stdout.write(`  ok vias + banLines 同时设置：${noBanUsed} 条经由有解，`
+                    + `其中 ${solvedBan} 条在禁乘 ${banned} 后仍给出方案，且都不含该线路\n`);
+            }
+        }
     }
 
     process.stdout.write(`\n${"─".repeat(60)}\n`);
