@@ -55,7 +55,8 @@
    短横中心本就偏离线路中心线，一旦整体放大就会离开线路显得错位；
    发光则会在这么小的图元上糊成一团。改成与选中站名同一个红，边缘依旧是清晰的。 */
 .map-shanghai .station.sh-marker.active {
-    transform: translate(-50%, -50%);
+    /* 居中已由 .station 负 margin 承担，这里只需压掉核心 .active 的 scale */
+    transform: none;
     filter: none;
 }
 
