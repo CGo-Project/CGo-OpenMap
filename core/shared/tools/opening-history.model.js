@@ -745,8 +745,12 @@
                 prev.addedMileage = (prev.addedMileage || 0) + (s.addedMileage || 0);
                 prev.excludedMileage = (prev.excludedMileage || 0) + (s.excludedMileage || 0);
                 (s.excludedNames || []).forEach((n) => { if (prev.excludedNames.indexOf(n) < 0) prev.excludedNames.push(n); });
-                (prev.stations || []).forEach((x) => { x.t = (x.t || 0) * (laneA.len / maxLen); });
-                (s.stations || []).forEach((x) => { x.t = (x.t || 0) * (laneB.len / maxLen); });
+                // 站点的涟漪跟着**本线画笔**的颜色走（内核 ripple 读 x.laneColor）：
+                // 合并后 step.color 只剩首条线的颜色，不打 laneColor 的话另一条线的站
+                // 会冒出异色涟漪（福州 2023-08-27 合并拍里 5 号线后通段的涟漪曾画成 4 号线橙）。
+                // prev.stations 用「没标过才标」：三连及以上合并时前一拍的标记要保住。
+                (prev.stations || []).forEach((x) => { x.t = (x.t || 0) * (laneA.len / maxLen); if (!x.laneColor) x.laneColor = laneA.color; });
+                (s.stations || []).forEach((x) => { x.t = (x.t || 0) * (laneB.len / maxLen); x.laneColor = laneB.color; });
                 prev.stations = (prev.stations || []).concat(s.stations || []);
                 const xs = prev.pts.map((pt) => pt.x), ys = prev.pts.map((pt) => pt.y);
                 if (xs.length) {
