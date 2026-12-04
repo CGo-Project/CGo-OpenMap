@@ -8,7 +8,9 @@
  *   1. 站外换乘步行时间（walkMinutes）：逐对打印网络里实际的分钟数；
  *   2. 站内换乘方式与用时（transferAt）：逐站逐线路对、并区分方向打印；
  *   3. 区间用时来源：哪些区间来自时刻表实测、哪些走了距离模型兜底；
- *   4. 抽样实算几条路径，确认换乘方式与用时进了结果步骤。
+ *   4. 抽样实算几条路径，确认换乘方式与用时进了结果步骤；
+ *   5. fareBest 票价穷举（#94）与 noPaidWalk / banLines 约束（#95）：
+ *      直接执行城市钩子、核对「仅站内换乘」开关前后的候选差异。
  *
  * 用法（在仓库根目录执行）：
  *     node city/fuzhou/tools/fuzhou_network_check.js
@@ -33,7 +35,15 @@ const readShared = (n) => fs.readFileSync(path.join(SHARED_DIR, n), "utf8");
 const sandbox = { console };
 sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
-sandbox.document = { write() { }, addEventListener() { }, getElementById: () => null };
+sandbox.document = {
+    readyState: "loading",
+    write() { },
+    addEventListener() { },
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    body: {}
+};
 sandbox.CityDataManager = { registerCity() { } };
 // 坐标索引仅用于「官方站距缺失」的区间兜底；福州站距已补全，这里给个空响应即可
 sandbox.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
@@ -61,10 +71,15 @@ run(fs.readFileSync(path.join(CORE_DIR, "line-routing.js"), "utf8"), "line-routi
 run(readShared("route/route-data.js"), "route-data.js");
 run(readShared("route/route-planner.js"), "route-planner.js");
 run(readCity("fuzhou.js"), "fuzhou.js");
+// 浏览器里由 fuzhou.js 的 document.write 同步加载；Node 桩的 document.write 是空操作，
+// 这里显式补上，fareBest 才能取到 priceOf / viaBE03 / lineSeq。
+run(readCity("modules/fuzhou_route_schemes.js"), "fuzhou_route_schemes.js");
 
 const nameOf = (sid) => sandbox.stationsData[sid]?.cn || sid;
 let problems = 0;
 const fail = (msg) => { problems += 1; process.stdout.write(`  ✗ ${msg}\n`); };
+const hasPaidWalk = (route) => (route && Array.isArray(route.steps) ? route.steps : [])
+    .some((s) => s && s.t === "walk" && s.free === false && s.kind === "transfer");
 
 (async () => {
     const cfg = sandbox.CGO_ROUTE_CONFIG;
@@ -236,6 +251,8 @@ const fail = (msg) => { problems += 1; process.stdout.write(`  ✗ ${msg}\n`); }
     const emptyLabel = [];
     const weirdLabel = [];
     const wrongFareLabel = [];
+    const paidWalkGroups = new Set();
+    const paidWalkSamples = [];
     for (let i = 0; i < boardableIds.length; i += 1) {
         for (let j = 0; j < boardableIds.length; j += 1) {
             if (i === j) continue;
@@ -247,6 +264,12 @@ const fail = (msg) => { problems += 1; process.stdout.write(`  ✗ ${msg}\n`); }
             // ① 每条候选至少有一枚非空字符串标签
             list.forEach((r) => {
                 routes += 1;
+                if (hasPaidWalk(r)) {
+                    paidWalkGroups.add(tag);
+                    if (paidWalkSamples.length < 3) {
+                        paidWalkSamples.push({ a: boardableIds[i], b: boardableIds[j], tag });
+                    }
+                }
                 const labels = r.labels || [];
                 if (!labels.length) emptyLabel.push(tag);
                 else if (labels.some((x) => typeof x !== "string" || !x.trim())) {
@@ -281,8 +304,142 @@ const fail = (msg) => { problems += 1; process.stdout.write(`  ✗ ${msg}\n`); }
         `  ${emptyLabel.length === 0 && weirdLabel.length === 0 ? "ok" : "✗"} ${pairs} 个站对、${routes} 条候选，`
         + `全部至少有一枚非空标签\n`
         + `  ${wrongFareLabel.length === 0 ? "ok" : "✗"} ${multiGroups} 个多候选站对，`
-        + `「票价最低」均落在最便宜的那条上\n`);
+        + `「票价最低」均落在最便宜的那条上\n`
+        + `  ·  允许出站换乘时，${paidWalkGroups.size} 个站对检出付费出站候选`
+        + `${paidWalkGroups.size ? `（如 ${[...paidWalkGroups].slice(0, 3).join("、")}）` : ""}\n`);
 
+    /* ⑨ fareBest 真实执行（#94 / #95）──────────────────────────────── */
+    process.stdout.write("\n⑨ 票价穷举 fareBest（#94 / #95）\n");
+    const fareBest = sandbox.CGO_ROUTE_CONFIG && sandbox.CGO_ROUTE_CONFIG.fareBest;
+    // fareBest 内部人工拼接的四组付费步行站对（用于确认 noPaidWalk 是否真的跳过它们）
+    const walkPairCalls = new Set(["M216>BE11", "BE11>M216", "M113>BE09", "BE09>M113"]);
+    if (typeof fareBest !== "function") {
+        fail("CGO_ROUTE_CONFIG.fareBest 缺失");
+    } else {
+        const planFn = (a, b, opts) => planner.plan(a, b, "time", opts || {});
+        const probes = [
+            ["M216", "BE01"], ["M113", "BE01"], ["M216", "M601"],
+            ["M113", "M601"], ["M101", "BE01"], ["M104", "BE01"]
+        ];
+        let threw = null;
+        let solved = 0;
+        let paidSample = null;
+        for (const [a, b] of probes) {
+            let r = null;
+            try {
+                r = fareBest.call(sandbox.CGO_ROUTE_CONFIG, a, b, planFn, {});
+            } catch (e) {
+                threw = { a, b, e };
+                break;
+            }
+            if (r) {
+                solved += 1;
+                if (!paidSample && hasPaidWalk(r)) paidSample = { a, b, r };
+                process.stdout.write(`  ok ${nameOf(a)} → ${nameOf(b)}：`
+                    + `${r.fare} 元 / ${Math.round(r.minutes)} 分`
+                    + `${hasPaidWalk(r) ? "（含付费出站换乘）" : ""}\n`);
+            } else {
+                process.stdout.write(`  ·  ${nameOf(a)} → ${nameOf(b)}：无解\n`);
+            }
+        }
+        if (threw) {
+            fail(`fareBest 抛错（${nameOf(threw.a)} → ${nameOf(threw.b)}）：${threw.e.message}`);
+        } else {
+            process.stdout.write(`  ${solved > 0 ? "ok" : "✗"} ${solved}/${probes.length} 个抽样 OD 返回了方案，`
+                + "未出现 ReferenceError\n");
+        }
+
+        // 仅站内换乘：fareBest 不得再返回付费出站换乘候选
+        if (!threw) {
+            const [a, b] = paidSample ? [paidSample.a, paidSample.b] : probes[0];
+            const callsAllowed = [];
+            const callsNoPaid = [];
+            const spyPlan = (x, y, opts) => {
+                callsAllowed.push(`${x}>${y}`);
+                return planner.plan(x, y, "time", opts || {});
+            };
+            fareBest.call(sandbox.CGO_ROUTE_CONFIG, a, b, spyPlan, {});
+            const allowedWalk = callsAllowed.filter((c) => walkPairCalls.has(c));
+            callsAllowed.length = 0;
+            const spyNoPaid = (x, y, opts) => {
+                callsNoPaid.push(`${x}>${y}`);
+                return planner.plan(x, y, "time", opts || {});
+            };
+            const noPaid = fareBest.call(sandbox.CGO_ROUTE_CONFIG, a, b, spyNoPaid, { noPaidWalk: true });
+            const noPaidWalkCalls = callsNoPaid.filter((c) => walkPairCalls.has(c));
+            if (!allowedWalk.length) {
+                fail(`允许出站换乘时 fareBest 未尝试付费步行组合（${nameOf(a)} → ${nameOf(b)}），用例失效`);
+            } else if (noPaid && hasPaidWalk(noPaid)) {
+                fail(`仅站内换乘时 fareBest 仍返回付费出站换乘（${nameOf(a)} → ${nameOf(b)}）`);
+            } else if (noPaidWalkCalls.length) {
+                fail(`仅站内换乘时 fareBest 仍尝试付费步行组合：${noPaidWalkCalls.slice(0, 3).join("、")}`);
+            } else {
+                process.stdout.write(`  ok 仅站内换乘：跳过付费步行组合（允许时尝试 ${allowedWalk.length} 组），`
+                    + `fareBest 结果无付费出站换乘${noPaid ? `（${noPaid.fare} 元）` : "（无解）"}\n`);
+            }
+        }
+
+        // 模块未加载时也不能 ReferenceError（显式降级为跳过查表组合）
+        const savedSchemes = sandbox.CGO_FuzhouRouteSchemes;
+        let fallbackThrew = null;
+        let fallback = null;
+        const fallbackCalls = [];
+        const spyFallback = (x, y, opts) => {
+            fallbackCalls.push(`${x}>${y}`);
+            return planner.plan(x, y, "time", opts || {});
+        };
+        try {
+            sandbox.CGO_FuzhouRouteSchemes = undefined;
+            fallback = fareBest.call(sandbox.CGO_ROUTE_CONFIG, probes[0][0], probes[0][1], spyFallback, {});
+        } catch (e) {
+            fallbackThrew = e;
+        } finally {
+            sandbox.CGO_FuzhouRouteSchemes = savedSchemes;
+        }
+        if (fallbackThrew) {
+            fail(`CGO_FuzhouRouteSchemes 缺失时 fareBest 抛错：${fallbackThrew.message}`);
+        } else if (fallbackCalls.some((c) => walkPairCalls.has(c))) {
+            fail("CGO_FuzhouRouteSchemes 缺失时 fareBest 仍尝试付费步行组合（应显式跳过）");
+        } else {
+            process.stdout.write("  ok 票价辅助模块缺失时 fareBest 不会 ReferenceError，且显式跳过查表组合"
+                + `（返回 ${fallback ? `${fallback.fare} 元方案` : "null"}）\n`);
+        }
+
+        // 共享层集成：仅站内换乘时，所有返回方案（含 fareBest 候选）都不得含付费出站换乘
+        const noPaidLeaks = [];
+        const paidVisible = [];
+        for (const [a, b] of probes) {
+            planner.planAll(a, b, { noPaidWalk: true }).forEach((r) => {
+                if (hasPaidWalk(r)) noPaidLeaks.push(`${nameOf(a)}→${nameOf(b)}`);
+            });
+            planner.planAll(a, b, { noPaidWalk: false }).forEach((r) => {
+                if (hasPaidWalk(r)) paidVisible.push(`${nameOf(a)}→${nameOf(b)}`);
+            });
+        }
+        // 用全量遍历中真实检出的付费出站候选做一次开关对照
+        if (paidWalkSamples.length) {
+            const sample = paidWalkSamples[0];
+            const allowedSample = planner.planAll(sample.a, sample.b, { noPaidWalk: false });
+            const noPaidSample = planner.planAll(sample.a, sample.b, { noPaidWalk: true });
+            const allowedHasPaid = allowedSample.some(hasPaidWalk);
+            const noPaidHasPaid = noPaidSample.some(hasPaidWalk);
+            if (!allowedHasPaid) {
+                fail(`全量遍历检出付费候选，但复查 ${sample.tag} 时允许出站却不见了`);
+            } else if (noPaidHasPaid) {
+                fail(`真实站对 ${sample.tag}：仅站内换乘时仍返回付费出站换乘`);
+            } else {
+                process.stdout.write(`  ok 真实付费候选 ${sample.tag}：允许出站时可见，`
+                    + "切换仅站内换乘后消失\n");
+            }
+        }
+
+        if (noPaidLeaks.length) {
+            fail(`仅站内换乘时 planAll 仍返回付费出站换乘：${noPaidLeaks.slice(0, 3).join("、")}`);
+        } else {
+            process.stdout.write(`  ok 仅站内换乘：${probes.length} 个抽样 OD 的 planAll 结果均无付费出站换乘`
+                + `（允许出站时 ${new Set(paidVisible).size}/${probes.length} 个 OD 可检出该候选）\n`);
+        }
+    }
 
     process.stdout.write(`\n${"─".repeat(60)}\n`);
     if (problems === 0) {
