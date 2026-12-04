@@ -3442,6 +3442,13 @@ section('线上编辑器：不提供在线城市库，已有城市只能从本�
         !fs.existsSync(path.join(ROOT, 'city/shenyang/shared')),
         'Core: city/shenyang/shared 已整体迁移至 core/shared/ 且已清理过时中继文件');
 
+    const ohKernelSrc = fs.readFileSync(path.join(ROOT, 'core/shared/tools/opening-history.js'), 'utf8');
+    const ohModelSrc = fs.readFileSync(path.join(ROOT, 'core/shared/tools/opening-history.model.js'), 'utf8');
+    check(/if \(!x\.laneColor\) x\.laneColor = laneA\.color/.test(ohModelSrc) &&
+        /x\.laneColor = laneB\.color/.test(ohModelSrc) &&
+        /ripple\(x, x\.laneColor \|\| step\.color\)/.test(ohKernelSrc),
+        '沿革: 同日并行生长步的站点涟漪按所属线路 laneColor 上色（不再一刀切 step.color）');
+
     const mainHtmlSrc = fs.readFileSync(path.join(ROOT, 'main.html'), 'utf8');
     const swFileSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     check(!/city\/shenyang\/shared/.test(mainHtmlSrc) && !/city\/shenyang\/shared/.test(swFileSrc),
@@ -3609,6 +3616,79 @@ section('线上编辑器：不提供在线城市库，已有城市只能从本�
         '#65: 初始与切换后的 aria-pressed 都会同步');
     check(/\.cgo-rt-routebar \.tab-item:focus-visible/.test(routeCssSrc),
         '#65: 路线页签保留可见焦点样式');
+
+    // ========================================================================
+    // 行程规划内核：#95 经由 + 禁线合并、fareBest 约束校验
+    // ========================================================================
+    section('行程规划内核：vias 禁线与 fareBest 约束（#95）');
+    new Function(fs.readFileSync(path.join(ROOT, 'core/shared/route/route-planner.js'), 'utf8'))();
+    const RP = global.window.CGoRoutePlanner;
+    const rideLines = (route) => (route?.steps || [])
+        .filter((s) => s.t === 'ride')
+        .map((s) => String(s.line || '').split('#')[0]);
+    const hasPaidTransferWalk = (route) => (route?.steps || [])
+        .some((s) => s.t === 'walk' && s.free === false && s.kind === 'transfer');
+
+    // 1) vias 与 banLines 同时出现：全局禁线不能被节点 banIn/banOut 覆盖
+    const netVias = {
+        stations: { A: { type: 'dot' }, B: { type: 'dot' }, C: { type: 'dot' }, D: { type: 'dot' } },
+        lines: [
+            { id: 'L1', ways: [['A', 'B', 'C']], hop: () => 1 },
+            { id: 'L2', ways: [['A', 'C', 'D']], hop: () => 5 }
+        ],
+        walk: {},
+        xferMinutes: 1
+    };
+    const pVias = RP.create(netVias);
+    const viaAllowed = pVias.plan('A', 'D', 'time', { vias: ['C'] });
+    const viaBanned = pVias.plan('A', 'D', 'time', { vias: ['C'], banLines: ['L1'] });
+    check(viaAllowed && rideLines(viaAllowed).includes('L1'),
+        '#95: 未设禁线时，经 C 的路线会使用更快的 L1（用例有区分度）');
+    check(viaBanned && rideLines(viaBanned).length > 0 && !rideLines(viaBanned).includes('L1'),
+        '#95: 同时设置 vias 与 banLines 时，全局禁线仍生效（L1 不再出现）');
+
+    // 2) fareBest 候选必须遵守 noPaidWalk / banLines，且能收到本次查询约束
+    const seenFareOptions = [];
+    const netFare = {
+        stations: { A: { type: 'dot' }, B: { type: 'dot' }, C: { type: 'dot' }, D: { type: 'dot' } },
+        lines: [
+            { id: 'L1', ways: [['A', 'B']], hop: () => 1 },
+            { id: 'L3', ways: [['B', 'C']], hop: () => 1 },
+            { id: 'L2', ways: [['C', 'D']], hop: () => 1 },
+            { id: 'L4', ways: [['A', 'C', 'D']], hop: () => 10 }
+        ],
+        walk: {},
+        xferMinutes: 1,
+        fareBest(from, to, plan, options) {
+            seenFareOptions.push(options);
+            return {
+                minutes: 3, stops: 2, transfers: 1, distance: 1, fare: 1,
+                steps: [
+                    { t: 'ride', line: 'L1', dir: 1, stops: ['A', 'B'], minutes: 1 },
+                    { t: 'walk', a: 'B', b: 'C', minutes: 2, free: false, kind: 'transfer' },
+                    { t: 'ride', line: 'L2', dir: 1, stops: ['C', 'D'], minutes: 1 }
+                ]
+            };
+        }
+    };
+    const pFare = RP.create(netFare);
+    const allowedList = pFare.planAll('A', 'D', { noPaidWalk: false });
+    const noPaidList = pFare.planAll('A', 'D', { noPaidWalk: true });
+    check(allowedList.some(hasPaidTransferWalk),
+        '#95: 允许出站换乘时，fareBest 返回的付费出站候选会进入结果');
+    check(!noPaidList.some(hasPaidTransferWalk),
+        '#95: 仅站内换乘时，付费出站候选被共享层校验丢弃');
+
+    const beforeOpts = seenFareOptions.length;
+    pFare.planAll('A', 'D', { noPaidWalk: true, vias: ['B'], viaTransfer: true });
+    const fareOpts = seenFareOptions[seenFareOptions.length - 1];
+    check(seenFareOptions.length > beforeOpts && fareOpts && fareOpts.noPaidWalk === true
+        && fareOpts.vias === undefined && fareOpts.viaTransfer === undefined,
+        '#95: fareBest 收到 noPaidWalk 等查询约束，且不带本次查询的 vias / viaTransfer');
+
+    const bannedList = pFare.planAll('A', 'D', { banLines: ['L1'] });
+    check(bannedList.length > 0 && bannedList.every((r) => !rideLines(r).includes('L1')),
+        '#95: fareBest 返回的禁乘线路候选同样被丢弃，其余合法方案保留');
 })().then(finish, err => { failed++; console.log('  ✗ 本地目录载入自检异常：' + (err && err.stack || err)); finish(); });
 
 function finish() {
