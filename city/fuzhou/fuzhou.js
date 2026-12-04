@@ -611,7 +611,7 @@
        route-data → route-planner → route-panel 顺序不可颠倒，sidebar-refit / map-tools 须晚于 route-panel */
     function loadStationBoardModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261202.014713";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261203.224949";
         const shared = "./core/shared";
         const write = (src) => document.write(`<script src="${src}?v=${version}"><\/script>`);
 
@@ -663,6 +663,7 @@
         write(`${shared}/route/loop-direction.js`);
         // 浮层遮挡：声明浮层占用的边缘尺寸，由引擎据此收窄平移边界与居中区
         write(`${shared}/base/viewport-inset.js`);
+
         // 行程规划：数据构建器 → 内核 → 面板（顺序不可颠倒）
         write(`${shared}/route/route-data.js`);
         write(`${shared}/route/route-planner.js`);
@@ -681,6 +682,11 @@
         // 地图小工具（票价图 / 等时圈 / 多人汇合）：入口在车站详情与路线结果的页签栏
         write(`${shared}/tools/map-tools-color.js`);
         write(`${shared}/tools/map-tools.js`);
+        // 线网发展史：沿革时间线（城市数据）→ 内核 → 状态计算 → 视频导出，顺序不可颠倒
+        document.write(`<script src="./city/fuzhou/data_opening_history.js?v=${version}"><\/script>`);
+        document.write(`<script src="./core/shared/tools/opening-history.js?v=${version}"><\/script>`);
+        document.write(`<script src="./core/shared/tools/opening-history.model.js?v=${version}"><\/script>`);
+        document.write(`<script src="./core/shared/tools/opening-history.export.js?v=${version}"><\/script>`);
 
         // 城市专属数据与模块（城市数据文件由 main.html 统一加载，此处只补模块所需的数据）
         write("./city/fuzhou/data_site_space.js");
@@ -688,6 +694,113 @@
             write(`./city/fuzhou/${scriptPath}`);
         });
     }
+
+    /**
+     * 福州官方换乘图标（矢量重绘，按官方 PNG 实测比例）：
+     *   外环 = 按经停线路分色的圆环（左上 225° 处起，依次顺时针分段）；
+     *   内部 = 与线路同色的**实心箭头**（弧带 + 楔形箭头一体，官方为手绘造型），
+     *          箭杆两端各一枚，顺时针推进。
+     *
+     * 实测归一化（以外环外径 = 20 为基准，量自官方 931px 图标）：
+     *   环中心半径 18.4 / 环宽 3.3 / 白芯 16.75
+     *   箭头中心半径 9.1 / 杆宽 3.7 / 头长 6.2 / 头底半宽 3.8
+     */
+    function fuzhouInterchangeSvg(colors) {
+        const list = (Array.isArray(colors) ? colors : []).filter(Boolean);
+        const palette = list.length ? list : ["#006098"];
+        const n = palette.length;
+
+        const C = 20;
+        const RING_R = 17.6;   // 环中心半径（外缘 17.6+1.49=19.1，留 0.9 余量防裁切）
+        const RING_W = 3.12;
+        const ARROW_R = 10.15;
+        const ARROW_W = 3.52;
+        const HEAD_LEN = 6.84;
+        const HEAD_HALF = 3.47;   // 头略收窄：头太宽会「漏」进相邻箭头的缺口，看起来就不匀
+        const TAIL_RATIO = 0.35;   // 箭尾宽度 = 杆宽 × 0.35（尾部收细）
+        const START = -135;
+
+        const rad = (deg) => (deg * Math.PI) / 180;
+        const pt = (r, deg) => [C + r * Math.cos(rad(deg)), C + r * Math.sin(rad(deg))];
+        const fmt = (p) => p[0].toFixed(2) + " " + p[1].toFixed(2);
+
+        /** 沿圆弧采样成折线（SVG 里直接当折线路径用，1.5° 一步足够平滑） */
+        const arcPts = (r, a0, a1) => {
+            const steps = Math.max(2, Math.round(Math.abs(a1 - a0) / 3));   // 3°/步，17.5px 图标已足够平滑
+            const out = [];
+            for (let i = 0; i <= steps; i += 1) out.push(pt(r, a0 + ((a1 - a0) * i) / steps));
+            return out;
+        };
+
+        /** 实心箭头：内弧 → 内角 → 尖 → 外角 → 外弧，闭合成一个填充多边形 */
+        const arrowPath = (a0, a1) => {
+            const delta = (HEAD_LEN / ARROW_R) * (180 / Math.PI);
+            const base = a1 - delta;
+            const N = 24;
+            const widthAt = (t) => ARROW_W * (TAIL_RATIO + (1 - TAIL_RATIO) * t);
+            const pts = [];
+            // 外缘：从尾部细 → 头部粗
+            for (let i = 0; i <= N; i += 1) {
+                const t = i / N;
+                pts.push(pt(ARROW_R + widthAt(t) / 2, a0 + (base - a0) * t));
+            }
+            pts.push(pt(ARROW_R + HEAD_HALF, base));   // 外角
+            pts.push(pt(ARROW_R, a1));                 // 尖
+            pts.push(pt(ARROW_R - HEAD_HALF, base));   // 内角
+            // 内缘：从头部粗 → 尾部细（回程）
+            for (let i = N; i >= 0; i -= 1) {
+                const t = i / N;
+                pts.push(pt(ARROW_R - widthAt(t) / 2, a0 + (base - a0) * t));
+            }
+            return "M " + pts.map(fmt).join(" L ") + " Z";
+        };
+
+        /**
+         * ① 分色外环
+         * 先画一整圈底色（第一段颜色），再把后续分段**略微压到前一段上**（重叠 0.8°）。
+         * 若各段严格首尾相接，抗锯齿会在接缝处留出一道白线/台阶（看着像「平口」）；
+         * 重叠一点就没有缝了。
+         */
+        const step = 360 / n;
+        const ringParts = ['<path d="' + "M " + arcPts(RING_R, 0, 360).map(fmt).join(" L ")
+            + '" fill="none" stroke="' + palette[0] + '" stroke-width="' + RING_W + '"/>'];
+        for (let i = 1; i < n; i += 1) {
+            const a0 = START + i * step - 0.8;
+            const a1 = START + (i + 1) * step;
+            ringParts.push('<path d="' + "M " + arcPts(RING_R, a0, a1).map(fmt).join(" L ")
+                + '" fill="none" stroke="' + palette[i] + '" stroke-width="' + RING_W + '"/>');
+        }
+        const ring = ringParts.join("");
+
+        /* ② 内部实心箭头：两线用实测角度，多线按线路数等分 */
+        const spans = n <= 2
+            ? [[196, 341], [8, 172]]
+            : Array.from({ length: n }, (_, i) => [
+                START + i * step + 5,
+                START + (i + 1) * step - 5   // 每枚 110°，n 枚合计留白 30°
+            ]);
+        const arrows = spans
+            .map((span, i) => '<path d="' + arrowPath(span[0], span[1]) + '" fill="'
+                + palette[i % n] + '"/>')
+            .join("");
+
+        return '<svg viewBox="0 0 40 40" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+            // 白芯（贴色环内缘）；不再额外加白晕，否则会在图标外留一圈白边
+            + '<circle cx="20" cy="20" r="' + (RING_R - RING_W / 2).toFixed(2) + '" fill="#fff"/>'
+            + ring + arrows + '</svg>';
+    }
+
+    /**
+     * 核心钩子：换乘站用官方风格图标；普通站 / 未开通站返回 null 交回核心默认画法。
+     * 返回对象形态 { html, width, height } —— 核心只认对象，字符串会被忽略。
+     */
+    FuzhouCity.renderStationIcon = function (station) {
+        if (!station || station.type !== "tsf") return null;
+        const colors = Array.isArray(station.lineColors) ? station.lineColors : [];
+        if (colors.length < 2) return null;
+        const size = window.CGoStationIcons?.sizeFor?.("tsf") || 17.5;
+        return { html: fuzhouInterchangeSvg(colors), width: size, height: size };
+    };
 
     window.FUZHOU_CITY = FuzhouCity;
     window.CURRENT_CITY = FuzhouCity;

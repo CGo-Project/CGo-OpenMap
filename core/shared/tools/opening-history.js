@@ -208,6 +208,7 @@
         shown: new Map(),   // sid → form：已经出现在画布上的车站（引线重建后据此补状态）
         segPieces: [],      // 已画段落注册表 [{ lineId, s0, s1, pts, style, color, nodes }]：段形态转换的唯一对象
         dotColors: new Map(), // sid → dot 形态的环色（首条开通线路的颜色）
+        dotShift: new Map(),  // sid → { dx, dy }：普通站「贴在当时那条线上」的临时位移（升为换乘即撤）
         alwaysOn: new Set(), // 全程固定显示的车站（国铁散点等，不参与逐个弹出）
         railStations: new Set(), // 国铁散点（type "rdot"）：按时间入场，但不参与全览取景
         demoOnly: new Set(),    // 演示专用车站（站台级幽灵点）：不计入站数统计、也不进全览取景
@@ -488,6 +489,10 @@
                         // 操作可自带 title / desc 覆盖事件级说明（同一事件各拍说各拍的事）
                         title: op.title || ev.title || "",
                         desc: op.desc || ev.desc || "",
+                        // 事件级说明另存一份：`together` 事件合并成一拍时用它拼解说
+                        evDesc: ev.desc || "",
+                        // 同日同拍（两条线并行生长）：model 建完步后把这几拍合并成一步
+                        together: !!ev.together,
                         // 事件级原文标题另存一份（不掺操作覆盖）：事件清单按**事件**列时用它
                         evTitle: ev.title || "",
                         evIdx: evIdx,
@@ -721,7 +726,24 @@
     }
 
     /** 应用站点形态（未开通 / 普通站 / 换乘站） */
+    /**
+     * 「升为换乘」这一刻解除主点让位：由**状态事件**驱动，而不是步内时间阈值。
+     * 幽灵点的 leave 与主点的 upgrade 本来就写在同一拍、同一 t，
+     * 因此这里一解开，两者就是同一帧交接。
+     */
+    function releaseHostOnUpgrade(x) {
+        // ⚠️ 模型的形态词表是 real / dot / no / gone —— 没有 "tsf"（早先按 "tsf" 判，这里永远不成立，
+        //    长春幽灵点退场那一拍的主点因此从没解除让位）。"real" 即「正式形态」。
+        if (!x || x.mode !== "upgrade" || x.form === "dot" || x.form === "no") return;
+        const step = state.index;
+        if (!state.hostRelease || state.hostRelease.step !== step) {
+            state.hostRelease = { step: step, set: new Set() };
+        }
+        state.hostRelease.set.add(x.sid);
+    }
+
     function applyForm(x, fallbackColor) {
+        releaseHostOnUpgrade(x);
         const form = x.form;
         const isDot = form === "dot";
         const isNo = form === "no";
@@ -730,10 +752,81 @@
         const line = calloutOf(x.sid);
         [node, label].forEach((el) => el && el.classList.toggle(DOT_CLASS, isDot));
         if (line) line.classList.toggle(DOT_CLASS, isDot);
-        if (label) label.classList.toggle(NO_CLASS, isNo);   // 站名转「未开通」文字色
+        if (label) label.classList.toggle(NO_CLASS, isNo);
         if (!node) return;
         setNoIcon(node, isNo);
         setDotIcon(node, x.sid, isDot, fallbackColor);
+        setTsfIcon(node, x, form);
+        // 不再是普通站（升为换乘 / 转未开通 / 拆除）：把「贴线」位移撤掉，回到底图坐标
+        if (!isDot) clearDotShift(x.sid);
+    }
+
+    /**
+     * 普通站「贴线」位移（`translate`，与核心的 left/top 定位正交）。
+     *
+     * 背景：共站换乘站的站点坐标取在两条线之间（如福州梁厝 / 下洋，1 号线与 6 号线相距约 6px），
+     * 静态图上 17.5px 的换乘图元足以盖住这点偏移；但发展史里「还没成为换乘站」时画的是
+     * 10px 的普通站圆点，离线 3~4px 一眼可见。
+     *
+     * 模型已把这段时期的站点坐标投影到**当时唯一通车的那条线**上（`step.stations[].x/y`），
+     * 这里只把图元挪过去。等新线的画笔真正画到本站（`upgrade`）再撤掉位移、落回主点，
+     * 于是「线到哪儿、站就在哪儿」，不会在新线还没出现时先飘到两线中间。
+     *
+     * 只挪图元、不挪站名：导出层的站名是**导出开始时一次性缓存**的锚点（`buildLabelCache`），
+     * 跟着挪会让后续帧的站名停在旧位置；图元是逐帧栅格化的，位移天然跟着画面走。
+     */
+    function applyDotShift(sid, dx, dy) {
+        const on = Math.abs(dx) >= 0.05 || Math.abs(dy) >= 0.05;
+        const node = document.getElementById("node_" + sid);
+        if (node) node.style.translate = on ? dx.toFixed(2) + "px " + dy.toFixed(2) + "px" : "";
+        if (on) state.dotShift.set(sid, { dx: dx, dy: dy });
+        else state.dotShift.delete(sid);
+    }
+
+    function clearDotShift(sid) {
+        if (!state.dotShift.has(sid) && !document.getElementById("node_" + sid)?.style.translate) return;
+        applyDotShift(sid, 0, 0);
+    }
+
+    /** 退出演示 / 跳步 / 重播：把还在贴线的图元一次性复位（底图坐标本来就是原值，清掉 translate 即可） */
+    function clearAllDotShifts() {
+        state.dotShift.forEach((v, sid) => {
+            const node = document.getElementById("node_" + sid);
+            if (node) node.style.translate = "";
+        });
+        state.dotShift.clear();
+    }
+
+    /**
+     * 换乘图元：按本步的 lineColors 重绘（历史回放里当时可能还没那么多线路）。
+     * 城市没实现 renderStationIcon 时回落到核心模板。
+     *
+     * ⚠️ `form` 传的是模型的形态词（`real` / `dot` / `no`），**没有 `tsf`**；
+     *    `"tsf"` 只是 `pass` 入口显式传的字面量。早先判 `form !== "tsf"` 直接返回，
+     *    于是「升为换乘」这一拍从不重绘 —— 福州帝封江 2023-08-27 只通 4、5 号线时
+     *    仍挂着核心初始渲染的三色（含 2025 年才开通的滨海快线）即此因。
+     */
+    function setTsfIcon(node, x, form) {
+        // 没有配色就不要重写节点：否则会画出无色图元，页面上只剩站名
+        if (!Array.isArray(x.lineColors) || !x.lineColors.length) return;
+        if (form === "dot" || form === "no") return;
+        // 只重绘真正的换乘站：type 为 dot 的普通站即使有两条线配色也不该换成换乘图元
+        const st = stationMap()[x.sid];
+        if (!st || st.type !== "tsf") return;
+        const old = node.querySelector("." + DOT_ICON_CLASS);
+        if (old) old.remove();
+        // 带上原站的全部字段（城市的 renderStationIcon 可能读 marker / code 等私有字段），
+        // 只把 type 与「此刻在服务的线路配色」覆盖成历史口径
+        const fake = Object.assign({}, st, { type: "tsf", lineColors: Array.isArray(x.lineColors) ? x.lineColors : [] });
+        const city = window.CURRENT_CITY;
+        const custom = city && typeof city.renderStationIcon === "function"
+            ? city.renderStationIcon(fake, x.sid) : null;
+        if (custom && custom.html) {
+            node.innerHTML = custom.html;
+            return;
+        }
+        const api = window.CGoStationIcons;
+        if (api && typeof api.iconHtmlFor === "function") node.innerHTML = api.iconHtmlFor(fake);
     }
 
     /**
@@ -820,6 +913,12 @@
     function resyncShown() {
         state.shown.forEach((form, sid) => {
             applyForm({ sid: sid, form: form });
+            // 核心可能重建过站点节点 —— 重建后内联 `translate` 会丢，按账重写一次（只对普通站）
+            if (form === "dot") {
+                const sh = state.dotShift.get(sid);
+                const node = document.getElementById("node_" + sid);
+                if (sh && node) node.style.translate = sh.dx.toFixed(2) + "px " + sh.dy.toFixed(2) + "px";
+            }
             popStation(sid);
             applyPopProgress(sid, 1);
         });
@@ -990,26 +1089,104 @@
      * 主点按正式形态回来。只挂类名、样式仅在演示态生效（见 opening-history.css 的
      * `.cgo-oh-host-off`）。
      */
-    function syncPhantomHosts(stepIdx) {
-        // 同一站可能有多条线的幽灵点（各自的进出步不同）—— 取**并集**：
-        // 只要还有一座站台的幽灵点在场上，主点就要让位（不能按后一条线把它提前放回来）。
-        const off = new Map();
-        (state.offPairs || []).forEach((p) => {
-            if (!p.host || p.ghostIn == null || p.ghostOut == null || p.ghostOut < 0) return;
-            const inSpan = stepIdx >= p.ghostIn && stepIdx < p.ghostOut;
-            off.set(p.host, (off.get(p.host) || false) || inSpan);
-        });
-        off.forEach((hidden, host) => {
-            ["node_", "label_"].forEach((prefix) => {
-                document.getElementById(prefix + host)?.classList.toggle(HOST_CLASS, hidden);
+    /**
+     * 主点让位：幽灵点在场上时把主点（node + label + 引线）隐藏。
+     *
+     * 支持**步内时刻**：入口/出口除步号外还带 ghostInT / ghostOutT（0~1 的进度），
+     * 因此幽灵点可以一直留到「新线的画笔真正画到本站」那一刻，主点也在同一刻归位 ——
+     * 既不会同拍重影，也不会提前撤点导致站点离开线路。
+     */
+    /**
+     * 只读调试入口（不改任何行为）：列出幽灵点配对及其所在的拍。
+     * 控制台用法：
+     *   CGoOpeningHistory.debugPairs()                       // 全部
+     *   CGoOpeningHistory.debugPairs().filter(p => /M12[34]/.test(p.ghost))
+     * 「节拍流水」用 CGoOpeningHistory.debugSteps()。
+     */
+    function debugPairs() {
+        const list = (state.timeline && state.timeline.list) || [];
+        return (state.offPairs || []).map((p) => ({
+            host: p.host, ghost: p.ghost,
+            ghostIn: p.ghostIn, ghostInT: p.ghostInT,
+            ghostOut: p.ghostOut, ghostOutT: p.ghostOutT,
+            inDate: (list[p.ghostIn] && list[p.ghostIn].step && list[p.ghostIn].step.date) || null,
+            outDate: (list[p.ghostOut] && list[p.ghostOut].step && list[p.ghostOut].step.date) || null,
+            outStepSegs: (list[p.ghostOut] && list[p.ghostOut].step && (list[p.ghostOut].step.segs || []).length) || 0
+        }));
+    }
+
+    /** 只读调试入口：当前时间线的节拍流水（步号、日期、标题、有无绘制段） */
+    function debugSteps() {
+        const list = (state.timeline && state.timeline.list) || [];
+        return list.map((r, i) => ({
+            i,
+            date: (r.step && r.step.date) || null,
+            label: (r.step && (r.step.title || r.step.kind)) || null,
+            segs: (r.step && (r.step.segs || []).length) || 0,
+            stations: (r.step && (r.step.stations || []).length) || 0,
+            growEnd: r.growEnd
+        }));
+    }
+
+    /**
+     * 只读诊断：某站某一拍被推入的事件（形态 + 配色）。
+     * 用法：CGoOpeningHistory.debugStation("M423", "2023-08-27")
+     */
+    function debugStation(sid, date) {
+        const list = (state.timeline && state.timeline.list) || [];
+        const out = [];
+        list.forEach((r) => {
+            const d = r.step && r.step.date;
+            if (date && String(d) !== String(date)) return;
+            (r.step && r.step.stations || []).forEach((x) => {
+                if (x.sid === sid) out.push({ date: d, form: x.form, mode: x.mode, colors: x.lineColors || null, t: x.t });
             });
-            calloutOf(host)?.classList.toggle(HOST_CLASS, hidden);
         });
-        // 让位状态一变，**已归档的线路端点**与**已画段落（含镂空双线）**都要跟着挪：让位期端点
-        // 落在幽灵点上、让位结束后再挪回主点。**每帧都跑**（内部先比对 d、只在真的不同才写属性）——
-        // 早先只用「集合签名」当闸门，结果跳转 / 回拖后签名虽变、视觉却可能错过那一帧的重写。
+        return out;
+    }
+
+    /**
+     * 站点级视图判定（**唯一真源**）：给一座站算出此刻该显示哪一种状态。
+     *
+     *   状态1 @ 位置1：幽灵点（贴在「当时那条线」上）
+     *   状态2 @ 位置2：主点（该站自身坐标，换乘图元）
+     *
+     * 判据只有两类，全部来自事件账，不看任何时间进度：
+     *   · 拍号区间 [ghostIn, ghostOut)：幽灵点顶替主点；
+     *   · 拍内「本站 upgrade 事件已触发」：主点就位、幽灵点让位。
+     * 生长、涟漪、跳转、重播都走这一个函数，因此任何入口下都只有一种状态可见。
+     */
+    function stationViewAt(sid, stepIdx) {
+        const pair = (state.offPairs || []).find((p) => p.host === sid || p.ghost === sid);
+        if (!pair) return { host: true, ghost: false };
+        const released = !!(state.hostRelease && state.hostRelease.step === stepIdx
+            && state.hostRelease.set.has(pair.host));
+        const inGhostSpan = stepIdx >= pair.ghostIn
+            && (stepIdx < pair.ghostOut || !released);
+        const pairOf = (id) => (id === pair.host ? !inGhostSpan : inGhostSpan);
+        return { host: pairOf(pair.host), ghost: pairOf(pair.ghost) };
+    }
+
+    /** 把 stationViewAt 的判定落到 DOM 上（主点 + 幽灵点一起处理） */
+    function applyStationViews(stepIdx) {
+        (state.offPairs || []).forEach((p) => {
+            [[p.host, true], [p.ghost, false]].forEach(([sid]) => {
+                if (!sid) return;
+                const v = stationViewAt(sid, stepIdx);
+                const visible = sid === p.host ? v.host : v.ghost;
+                const hidden = !visible;
+                document.getElementById("node_" + sid)?.classList.toggle(HOST_CLASS, hidden);
+                document.getElementById("label_" + sid)?.classList.toggle(HOST_CLASS, hidden);
+                calloutOf(sid)?.classList.toggle(HOST_CLASS, hidden);
+            });
+        });
         realignArchivedPaths(stepIdx);
         realignPiecePaths(stepIdx);
+    }
+
+    /** 兼容旧调用名 */
+    function syncPhantomHosts(stepIdx) {
+        applyStationViews(stepIdx);
     }
 
     /**
@@ -1265,6 +1442,7 @@
             "#stations-layer .station, #labels-layer .label-group, [data-cgo-callout-layer] [data-cgo-callout]"
         ).forEach((el) => vars.forEach((v) => el.style.removeProperty(v)));
         state.shown.clear();
+        clearAllDotShifts();   // 普通站「贴线」位移一并复位（底图坐标没动过，清掉 translate 即可）
         restoreNames();
     }
 
@@ -1289,6 +1467,8 @@
     const liveGroup = () => layer()?.querySelector(".cgo-oh-live");
 
     function clearCanvas() {
+        // 清空画布时一并丢弃「本拍解除让位」的记录（跳转 / 重播 / 回到起点都要复位）
+        state.hostRelease = null;
         doneGroup()?.replaceChildren();
         liveGroup()?.replaceChildren();
         state.segPieces = [];
@@ -1628,6 +1808,11 @@
     function growthPhases(step, drawTotal) {
         const segs = (step.segs && step.segs.length) ? step.segs : null;
         const total = step.lengthPx || 0;
+        // 同日同拍（`step.parallel`）：两条线共用一段「draw」阶段、进度 0→1 同时推进，
+        // 不做段间运镜（镜头由 buildTimeline 固定在「两线同框」的取景上）
+        if (step.parallel && segs && segs.length) {
+            return [{ kind: "draw", k: 0, t0: 0, t1: drawTotal, p0: 0, p1: 1 }];
+        }
         if (!segs || segs.length < 2 || !(total > 0)) {
             return [{ kind: "draw", k: 0, t0: 0, t1: drawTotal, p0: 0, p1: 1 }];
         }
@@ -1780,6 +1965,9 @@
             const convT0 = t + head;
             const convEnd = convT0 + convDur;
             const growT0 = mixed ? convEnd : convT0;
+            // 同日同拍（两条线并行生长）：镜头**同时框住两段**，整段生长不跟笔走
+            // （两枝笔各在各的线上，跟谁都会把另一条甩出画外）
+            const syncCam = step.parallel ? camTailOf(step) : null;
             const rec = {
                 i: i, step: step,
                 from: t,
@@ -1803,8 +1991,8 @@
                 progAt: (dt) => (phases.length ? progAtDt(phases, dt)
                     : (growDur2 > 0 ? Math.max(0, Math.min(1, dt / growDur2)) : 1)),
                 camFrom: prevCam,
-                camHead: camForPoint(convAnims ? (convHeadPt || brushAt(step, 0)) : brushAt(step, 0), state.zoom),
-                camGrowEnd: camForPoint(multi ? stops[stops.length - 1]
+                camHead: syncCam || camForPoint(convAnims ? (convHeadPt || brushAt(step, 0)) : brushAt(step, 0), state.zoom),
+                camGrowEnd: syncCam || camForPoint(multi ? stops[stops.length - 1]
                     : (convOnly ? (convEndPt || brushAt(step, 1)) : brushAt(step, 1)), state.zoom),
                 camTail: camTailOf(step)
             };
@@ -1912,6 +2100,8 @@
                 return camLerp(here, next, EASE((off - STOP_HOLD) / move)) || here || r.camHead;
             }
             const ph = (r.phases && r.phases.length) ? phaseAtDt(r.phases, dt) : null;
+            // 同日同拍：镜头始终停在「两线同框」的取景上（两条笔各走各的，没有单一笔尖可跟）
+            if (r.step.parallel) return r.camHead;
             // 段间运镜：笔停着不动，镜头从上一段收笔点平移到下一段起笔点
             if (ph && ph.kind === "glide" && r.step.segs && r.step.segs.length > 1) {
                 const a = r.step.segs[ph.k - 1], b = r.step.segs[ph.k];
@@ -1966,6 +2156,9 @@
         const group = liveGroup();
         if (!group || REDUCE) return;
         [[6.5, 3.8, 1], [10, 1.4, 0.6]].forEach(([radius, width, opacity]) => {
+        // 涟漪是独立于站点事件的另一条入口：先按统一判定收口一次，
+        // 避免「涟漪已出现、站还没换成对应状态」的那一帧空窗。
+        applyStationViews(state.index);
             const ring = document.createElementNS(NS, "circle");
             ring.setAttribute("class", "cgo-oh-pulse");
             ring.setAttribute("cx", st.x);
@@ -1989,6 +2182,7 @@
     function leaveStation(sid) {
         state.shown.delete(sid);
         state.dotColors.delete(sid);
+        clearDotShift(sid);
         ["node_", "label_"].forEach((prefix) => {
             document.getElementById(prefix + sid)?.classList.add(GONE_CLASS);
         });
@@ -1999,9 +2193,23 @@
     /** 车站到点了：切形态、弹出、涟漪（`mode: "leave"` 的则是拆除，见 leaveStation） */
     function showStation(x, step, stepIdx) {
         if (x.mode === "leave") { leaveStation(x.sid); return; }
+        if (x.mode === "pass") {
+            // 新线接入既有站：形态不变，但要按新配色重画图元（否则仍显示旧线路数），再给一次涟漪
+            setTsfIcon(document.getElementById("node_" + x.sid), x, "tsf");
+            ripple(x, step.color);
+            return;
+        }
         state.shown.set(x.sid, x.form);
         if (x.dotColor) state.dotColors.set(x.sid, x.dotColor);
         applyForm(x, step.color);
+        // 普通站：把图元挪到「此刻这条线」上（模型给的 x/y 就是投影点）。
+        // 新线的画笔真正画到本站那一拍会走 upgrade → applyForm 里撤掉位移、落回主点。
+        if (x.form === "dot") {
+            const s0 = stationMap()[x.sid];
+            if (s0 && Number.isFinite(s0.x) && Number.isFinite(s0.y)) {
+                applyDotShift(x.sid, x.x - s0.x, x.y - s0.y);
+            }
+        }
         // 旧名不在这里切 —— 统一交给每帧的 syncRenameNames（按步号判，同日多事件也不会错）
         popStation(x.sid);
         state.activePops.push({ sid: x.sid, t0: state.frameT });
@@ -2012,6 +2220,9 @@
             ripple(x, x.form === "no" ? (themeVar("--not-open-color") || step.color) : step.color);
         }
         syncVirtualConnectors();   // 站到齐了，站外连通那条虚线可以画了
+        // 站点刚显示出来的这一帧就补一次「主点让位」判定：
+        // 否则站会被重置为可见，而 HOST_CLASS 要等下一帧才加回去 —— 那一瞬间就会闪出主点。
+        syncPhantomHosts(state.index, state.tCur);
     }
 
     /**
@@ -2034,25 +2245,35 @@
             group.dataset.no = String(step.no);
             let acc = 0;
             const made = [];
+            const laneLen = new Map();   // lane → 该线的总长（并行生长的「同速」基准）
             segs.forEach((sg) => {
                 if (!sg.pts || sg.pts.length < 2) return;
                 const node = document.createElementNS(NS, "path");
                 node.setAttribute("class", "cgo-oh-grow");
                 node.setAttribute("d", toD(alignEndsToVisible(sg.pts, sg.headSid, sg.tailSid, step.no - 1)));
-                node.setAttribute("stroke", step.color);
+                node.setAttribute("stroke", sg.color || step.color);
                 node.setAttribute("stroke-width", "5.4");   // 与核心 .line-visual-inner 同宽
                 node.setAttribute("vector-effect", "non-scaling-stroke");
                 let len = sg.len;
                 try { len = node.getTotalLength() || len; } catch (e) { /* 用折线长度 */ }
                 node.style.strokeDasharray = `${len} ${len}`;
                 node.style.strokeDashoffset = String(len);
-                made.push({ node: node, len: len, start: acc, pts: sg.pts, headSid: sg.headSid, tailSid: sg.tailSid });
+                const lane = sg.lane == null ? 0 : sg.lane;
+                made.push({
+                    node: node, len: len, start: acc, pts: sg.pts,
+                    headSid: sg.headSid, tailSid: sg.tailSid,
+                    lane: lane, base: sg.base || 0,
+                    color: sg.color || step.color, lineId: sg.lineId || step.lineId
+                });
+                laneLen.set(lane, (laneLen.get(lane) || 0) + len);
                 acc += len;
             });
             if (!made.length) return null;
             group.replaceChildren(...made.map((m) => m.node));
             group.__segs = made;
             group.__len = acc;
+            group.__laneLen = laneLen;
+            group.__maxLane = Math.max.apply(null, [1].concat(Array.from(laneLen.values())));
         }
         return (group.__segs && group.__segs.length) ? group : null;
     }
@@ -2091,10 +2312,23 @@
             if (g) {
                 realignLiveSegs(g, rec.i);   // 端点按步号对齐（让位期连到幽灵点，不受弹出时刻影响）
                 const p = rec.progAt(t - rec.growT0);   // 逐段绘制 + 段间运镜，由阶段表反算
-                const drawn = g.__len * p;   // 整步已画长度 → 按段分摊成各自的描边偏移
-                g.__segs.forEach((m) => {
-                    m.node.style.strokeDashoffset = String(m.len - Math.max(0, Math.min(m.len, drawn - m.start)));
-                });
+                if (rec.step.parallel) {
+                    // 同日同拍：两条线**同速**推进 —— 已画长度 = p × 最长线的长度，
+                    // 短的那条到了自己的全长就停住（先开完），长的那条继续画到 p=1
+                    const laneLen = g.__laneLen || new Map();
+                    const maxLane = g.__maxLane || 1;
+                    const drawnAbs = maxLane * p;
+                    g.__segs.forEach((m) => {
+                        const ll = laneLen.get(m.lane) || m.len || 1;
+                        const laneDrawn = Math.min(ll, drawnAbs);
+                        m.node.style.strokeDashoffset = String(m.len - Math.max(0, Math.min(m.len, laneDrawn - (m.base || 0))));
+                    });
+                } else {
+                    const drawn = g.__len * p;   // 整步已画长度 → 按段分摊成各自的描边偏移
+                    g.__segs.forEach((m) => {
+                        m.node.style.strokeDashoffset = String(m.len - Math.max(0, Math.min(m.len, drawn - m.start)));
+                    });
+                }
             }
         }
 
@@ -2130,7 +2364,7 @@
 
         // ── 站外换乘：连线两端都在画布上才画；主点在换乘期让位给幽灵点 ──
         syncOffStationLinks(rec.i, t, settle);   // 连线画法（付费/免费）：跳转时直接按最终画法
-        syncPhantomHosts(rec.i);
+        syncPhantomHosts(rec.i, t);
         syncGhostForms(rec.i, t, settle);   // 幽灵点形态（本线停运 → 未开通圈；播放时等镜头到位 + 停一小段）
         syncGhostLabels();       // 同站同名幽灵点：只留一个站名标签
         // ── 底图的「站外连通」连线（核心画在 #lines-layer .virtual-connectors 里的那批）：
@@ -2153,7 +2387,7 @@
         tl.list.forEach((r) => { if (r.renameStops && r.renameStops.length) applyRenameAt(r, t); });
 
         // ── 面板 ──
-        applyPanel(t, rec);
+        applyPanel(t, rec, settle);
     }
 
     /**
@@ -2408,14 +2642,14 @@
             if (!sg.pts || sg.pts.length < 2) return;
             const p = document.createElementNS(NS, "path");
             p.setAttribute("data-no", String(step.no));
-            p.setAttribute("data-line", String(step.lineId));   // 供「画布上正在展示的线路数」统计
+            p.setAttribute("data-line", String(sg.lineId || step.lineId));   // 供「画布上正在展示的线路数」统计
             if (k) p.setAttribute("data-part", String(k));
             p.setAttribute("d", toD(alignEndsToVisible(sg.pts, sg.headSid, sg.tailSid, step.no - 1)));
             // 原始折线 + 端点站 ID 留一份：让位状态变化时按它重算端点（见 realignArchivedPaths）
             p.__rawPts = sg.pts;
             p.__headSid = sg.headSid;
             p.__tailSid = sg.tailSid;
-            p.setAttribute("stroke", step.color);
+            p.setAttribute("stroke", sg.color || step.color);
             p.setAttribute("stroke-width", "5.4");
             p.setAttribute("fill", "none");
             p.setAttribute("vector-effect", "non-scaling-stroke");
@@ -2425,12 +2659,12 @@
                 // 节点就是刚画的这条 path 本尊（形态转换直接动它）。
                 // ⚠️ 端点站 ID 也跟着 flip 翻过来：注册表里的 pts 是正向的（首端对应 lo 端）。
                 state.segPieces.push({
-                    lineId: step.lineId,
+                    lineId: sg.lineId || step.lineId,
                     s0: Math.min(sg.s0, sg.s1), s1: Math.max(sg.s0, sg.s1),
                     pts: sg.flip ? sg.pts.slice().reverse() : sg.pts,
                     headSid: sg.flip ? sg.tailSid : sg.headSid,
                     tailSid: sg.flip ? sg.headSid : sg.tailSid,
-                    style: "solid", color: step.color, nodes: [p]
+                    style: "solid", color: sg.color || step.color, nodes: [p]
                 });
             }
         });
@@ -2463,14 +2697,17 @@
      * 与画面上严格对应（生长中的那条线还没归档就不算）。
      */
     function lineCountAround(i) {
+        // 同日同拍的一步可能同时画两条线（`lineIds`），逐条都算
+        const lineIdsOf = (s) => (Array.isArray(s.lineIds) && s.lineIds.length)
+            ? s.lineIds : (s.lineId ? [s.lineId] : []);
         const set = new Set();
         for (let k = 0; k < i; k++) {
             const s = state.steps[k];
-            if (s.pts && s.pts.length > 1) set.add(s.lineId);
+            if (s.pts && s.pts.length > 1) lineIdsOf(s).forEach((lid) => set.add(lid));
         }
         const before = set.size;
         const cur = state.steps[i];
-        if (cur.pts && cur.pts.length > 1) set.add(cur.lineId);
+        if (cur.pts && cur.pts.length > 1) lineIdsOf(cur).forEach((lid) => set.add(lid));
         return { before: before, after: set.size };
     }
 
@@ -2480,7 +2717,7 @@
      * 日期与进度条在起笔运镜期间从上一事件收到本事件；车站 / 里程随生长一起滚；
      * 线路数在段落归档后补上。
      */
-    function panelModel(t, rec) {
+    function panelModel(t, rec, settle) {
         const i = rec.i;
         const step = state.steps[i];
         const prev = i > 0 ? state.steps[i - 1] : null;
@@ -2493,7 +2730,9 @@
         const stFrom = prev ? prev.stationCount : 0, stTo = step.stationCount;
         const miFrom = prev ? prev.mileage : 0, miTo = step.mileage;
         const lc = lineCountAround(i);
-        const lp = Math.max(0, Math.min(1, (t - rec.growEnd) / 150));
+        // 线路数在生长结束后补上（150ms 淡入）。落定（跳转 / 暂停 / 收尾）时必须直接取「本步之后」——
+        // 否则停在 growEnd 那一刻会永远显示上一档（首步显示 0 条、滨海快线那步少一条）。
+        const lp = settle ? 1 : Math.max(0, Math.min(1, (t - rec.growEnd) / 150));
 
         const isRename = step.kind === "rename";
         return {
@@ -2502,6 +2741,10 @@
             trackPct: rolling ? pctFrom + (trackPercentAt(i) - pctFrom) * p : trackPercentAt(i),
             stations: Math.round(stFrom + (stTo - stFrom) * gp),
             mileage: miFrom + (miTo - miFrom) * gp,
+            // 不计入地铁里程的那部分（市域 / 城际线，事件上写 `mileage: false`）：
+            // 面板与导出进度卡据此加一句口径注，别让「里程没涨」看起来像数据缺失
+            mileageExcluded: step.mileageExcluded || 0,
+            mileageExcludedNames: step.mileageExcludedNames || [],
             lines: Math.round(lc.before + (lc.after - lc.before) * lp),
             badge: badgeOf(step),
             badgeColor: step.color,
@@ -2521,14 +2764,25 @@
     }
 
     /** 把 panelModel 的取值落到面板 DOM；徽标 / 说明 / 清单高亮只在事件切换时刷一次 */
-    function applyPanel(t, rec) {
+    function applyPanel(t, rec, settle) {
         if (!state.els) return;
-        const m = panelModel(t, rec);
+        const m = panelModel(t, rec, settle);
         state.els.date.textContent = m.date;
         setTrack(m.trackPct);
         state.els.stations.textContent = String(m.stations);
         state.els.mileage.textContent = m.mileage.toFixed(1);
         state.els.lines.textContent = String(m.lines);
+        // 里程口径注：有「不计入地铁里程」的线路（市域 / 城际）时补一行小字，
+        // 免得用户看到「开了 61.8 km 的线、里程却一点没涨」以为数据漏了
+        if (state.els.mileageNote) {
+            const km = m.mileageExcluded || 0;
+            const names = (m.mileageExcludedNames || []).join("、");
+            const txt = km > 0
+                ? `里程不含${names} ${km.toFixed(1)} km（市域 / 城际口径，不计入地铁运营里程）`
+                : "";
+            if (state.els.mileageNote.textContent !== txt) state.els.mileageNote.textContent = txt;
+            state.els.mileageNote.hidden = !txt;
+        }
 
         if (state.lastPanelI !== m.i) {
             state.lastPanelI = m.i;
@@ -2597,6 +2851,7 @@
                         <span>运营车站 <b data-oh="stations">0</b> 座</span>
                         <span>里程 <b data-oh="mileage">0</b> km</span>
                     </div>
+                    <div class="cgo-oh-mileage-note" hidden></div>
                     <div class="cgo-oh-track"><div class="cgo-oh-bar"></div></div>
                     <div class="cgo-oh-actions cgo-mt-actions">
                         <button type="button" class="cgo-mt-quick cgo-oh-icon-btn" data-oh="back" title="返回工具列表">
@@ -2934,6 +3189,7 @@
             state.els.lines.textContent = "0";
             state.els.stations.textContent = "0";
             state.els.mileage.textContent = "0.0";
+            if (state.els.mileageNote) { state.els.mileageNote.textContent = ""; state.els.mileageNote.hidden = true; }
             setTrack(0);
             state.els.list.querySelectorAll(".cgo-oh-item").forEach((li) => li.classList.remove("is-active", "is-done"));
             syncPlayBtn();
@@ -2985,6 +3241,7 @@
     function mount(body) {
         state.body = body;
         pathCache.clear();   // 换城市 / 重进演示：旧的路径采样作废，按需重新采
+        clearAllDotShifts(); // 上一次会话若被异常中断，残留的「贴线」位移先归零
         // 一打开就收干净：从车站详情 / 路线结果点进来时，那些浮窗与线路、车站的高亮
         // 会残留在画布上（这个面板本就要接管画布，留着很突兀）
         resetMapSelection();
@@ -3012,6 +3269,7 @@
             lines: q('[data-oh="lines"]'),
             stations: q('[data-oh="stations"]'),
             mileage: q('[data-oh="mileage"]'),
+            mileageNote: q(".cgo-oh-mileage-note"),
             play: q('[data-oh="play"]'),
             replay: q('[data-oh="replay"]'),
             exportToggle: q('[data-oh="exportToggle"]'),
@@ -3068,6 +3326,7 @@
         state.dotColors.clear();
         state.renamed.clear();
         state.els.mileage.textContent = "0.0";
+        if (state.els.mileageNote) { state.els.mileageNote.textContent = ""; state.els.mileageNote.hidden = true; }
         state.els.root.classList.remove("is-list");   // 每次挂载都回到「信息区」那一态
         syncToggle();
         state.els.speedSet.hidden = true;
@@ -3388,20 +3647,35 @@
         watchPhantomNodes: watchPhantomNodes,
         hasData: hasData,
         register: register,
+        debugPairs: debugPairs,
+        debugSteps: debugSteps,
+        debugStation: debugStation,
         // 四笔计数的展示定义（导出层的进度卡状态行与面板清单同源同序）
         COUNT_CHIPS: COUNT_CHIPS,
     });
 
     window.CGoOpeningHistory = {
         hasData: hasData,
+        /** 只读调试：幽灵点配对 / 节拍流水（控制台直接调用） */
+        debugPairs: debugPairs,
+        debugSteps: debugSteps,
+        debugStation: debugStation,
         mount: mount,
         unmount: unmount,
         open: () => window.CGoMapTools?.openTool?.(TOOL_ID)
     };
 
     /** 数据要在注册前就位：本脚本须晚于 data_opening_history.js 加载 */
-    function register() {
-        if (!window.CGoMapTools?.registerTool) return;
+    function register(retry = 0) {
+        /**
+         * 地图小工具可能在“发展史内核”之后才加载（城市 document.write 顺序不同），
+         * 此时直接放弃会导致入口静默消失 —— 改为有限重试（约 5 秒），并留一条日志便于排查。
+         */
+        if (!window.CGoMapTools?.registerTool) {
+            if (retry < 25) setTimeout(() => register(retry + 1), 200);
+            else console.warn("[线网发展史] 未找到 CGoMapTools.registerTool，入口未注册");
+            return;
+        }
         window.CGoMapTools.registerTool({
             id: TOOL_ID,
             icon: "route",
@@ -3411,11 +3685,12 @@
             mount: mount,
             unmount: unmount
         });
+        console.info("[线网发展史] 入口已注册（工具 id: " + TOOL_ID + "）");
     }
 
     if (phantomIds().size > 0) {
         watchPhantomNodes();                // 幽灵车站不进选择器 / 搜索候选（底图与演示态都要）
-        setInterval(watchPhantomNodes, 800); // 两个容器可能晚于本脚本进 DOM（core 是 module）
+        setInterval(watchPhantomNodes, 2000); // 两个容器可能晚于本脚本进 DOM（core 是 module）
     }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", register);

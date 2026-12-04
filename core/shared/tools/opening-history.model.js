@@ -146,7 +146,9 @@
         });
 
         const shown = new Set();      // 已经出现在画布上的站
-        const lineIdsAt = new Map();  // sid → Set(已开通线路 ID)
+        const lineIdsAt = new Map();  // sid → Set(该站出现过的线路 ID)
+        /** sid → Map(线路 ID → 该线首次服务本站的日期)；用于按日期判断「当时开通了没有」 */
+        const openedOn = new Map();
         const firstLineOf = new Map(); // sid → 首条开通线路 ID
         const formOf = new Map();     // sid → 当前形态
         const steps = [];
@@ -198,10 +200,21 @@
             return out;
         };
         /** 该站在 date 时**仍在服务**的线路（到过站的线路去掉已停用的） */
+        /** 每站已记录过的「在服务线路数」，用于识别「新线接入既有站」 */
+        const aliveCount = new Map();
         const aliveLinesAt = (sid, date) => {
             const closedLines = closedLinesAt(sid, date);
+            const opened = openedOn.get(sid);
             const out = [];
-            (lineIdsAt.get(sid) || new Set()).forEach((lid) => { if (!closedLines.has(lid)) out.push(lid); });
+            (lineIdsAt.get(sid) || new Set()).forEach((lid) => {
+                if (closedLines.has(lid)) return;
+                // 该线在本站开通之前不算「在服务」——否则一次性建好整段历史时，
+                // 早期步骤会拿到整条线网的颜色（帝封江在滨海快线开通前就画成三色即此因）。
+                const day = opened && opened.get(lid);
+                // 没有开通日 → 视为当时还没开通（宁可少算一条，也不能提前上色）
+                if (!day || String(day) > String(date)) return;
+                out.push(lid);
+            });
             return out;
         };
         /** 该站此刻的图元配色：优先用仍在服务的第一条线（只剩一条线时尤其重要） */
@@ -285,15 +298,27 @@
                 // 是操作级文案，留给面板信息区）
                 evTitle: ev.evTitle || ev.title || "",
                 lineId: ev.lineId,
+                lineIds: ev.lineId ? [ev.lineId] : [],
                 lineName: line.name || ev.lineId,
                 color: line.color || "#8a94a6",
+                // 同日同拍（`CGO_OPENING_HISTORY` 里事件写 `together: true`）：两条线各自成拍，
+                // 建完步后合并成**一步并行生长**（见 mergeTogetherSteps）
+                together: !!ev.together,
+                evDesc: ev.evDesc || "",   // 事件级说明（拼合并拍的解说用）
+                opDesc: ev.desc || "",     // 本拍（操作级）说明
+                lanes: null,
+                parallel: false,
                 pts: null,
                 lengthPx: 0,
                 stations: [],
                 focus: null,
                 rename: null,
                 segConv: [],   // 段形态转换 [{ s0, s1, style }]：solid 实线 / hollow 镂空 / hidden 空白
-                addedMileage: 0
+                addedMileage: 0,
+                // 「不计入地铁里程」的那部分（市域 / 城际线，事件上写 `mileage: false`）：
+                // 只用于面板/进度卡的里程口径注，永远不进 `addedMileage` / 累计里程
+                excludedMileage: 0,
+                excludedNames: []
             };
             /** line-state 的逐站豁免表：sid → { state?, tsf? } */
             const ex = {};
@@ -327,6 +352,8 @@
                         firstLineOf.set(sid, ev.lineId);   // 首条开通的线路（dot 形态用它上色）
                     }
                     lineIdsAt.get(sid).add(ev.lineId);
+                    if (!openedOn.has(sid)) openedOn.set(sid, new Map());
+                    if (!openedOn.get(sid).has(ev.lineId)) openedOn.get(sid).set(ev.lineId, ev.date);
                     // 记「该线到本站的日期」：暂缓判定与线路闭站恢复共用这一张账。
                     // **逐笔留下**（不只留较晚的那次）：区段延伸重新经过本站时不能把「本站自己的
                     // 补开日」顶回去（暂缓站一被延伸段扫过就提前开通），而多次停运复运时每一笔
@@ -352,6 +379,14 @@
                         if (e && e.tsf === false && want === "real" && s.type === "tsf") want = "dot";
                     }
                     const cur = formOf.get(sid);
+                    /**
+                     * 「新线首次停靠」提示：本站已经是换乘站时，再有一条新线接入
+                     * （如滨海快线 2025-09-29 首次停靠帝封江）形态不会变，
+                     * 但演示里应该有反馈，否则这一段毫无动静。
+                     */
+                    const aliveNow = aliveLinesAt(sid, ev.date).length;
+                    const aliveWas = aliveCount.get(sid) || 0;
+                    if (aliveNow > aliveWas) aliveCount.set(sid, aliveNow);
                     let mode;
                     if (!shown.has(sid)) {
                         if (forceLeave) return;   // 没入场过就谈不上移除
@@ -364,8 +399,10 @@
                     } else if (cur !== want) {
                         formOf.set(sid, want);
                         mode = "upgrade";   // 已在线网上，这次是「从普通站变成换乘站」等形态转换
+                    } else if (aliveNow > aliveWas) {
+                        mode = "pass";   // 形态没变，但这一刻有新线路接入 → 只闪一下
                     } else {
-                        return;   // 已在画布上、形态也没变：无事发生
+                        return;   // 已在画布上、形态也没变、也没有新线接入：无事发生
                     }
                     let t = 0.5;
                     let tg = 0.5;   // 全局弧长正向占比（不随画笔翻转）：段转换的擦除波前按它定位
@@ -384,8 +421,37 @@
                         t = (base + t * Math.abs(s1 - s0)) / total;
                     }
                     const firstLine = byId[firstLineOf.get(sid)];
+                    /**
+                     * 普通站（form = dot）吸附到当前正在画的折线上。
+                     *
+                     * 背景：共站换乘站的两条线常常平行经过（如福州的梁厝 / 下洋，
+                     * 1 号线与 6 号线相距约 6px，站点坐标取在中间）。静态图上换乘图元
+                     * 直径 17.5px，足以覆盖这点偏移；但在发展史里，某站「还没成为换乘站」
+                     * 时画的是 10px 的普通站圆点，就会明显偏离当时唯一通车的那条线。
+                     * 这里把普通站投影到折线上（偏移 ≤10px 才吸附，避免误伤真正离线的站）。
+                     */
+                    let dotX = s.x;
+                    let dotY = s.y;
+                    if (want === "dot" && Array.isArray(path) && path.length >= 2) {
+                        const atS = projectOnPath(path, s);
+                        if (atS !== null && Number.isFinite(atS)) {
+                            const head = slicePath(path, 0, Math.max(0, atS));
+                            const tip = head.length ? head[head.length - 1] : null;
+                            if (tip && Math.hypot(tip.x - s.x, tip.y - s.y) <= 10) {
+                                dotX = tip.x;
+                                dotY = tip.y;
+                            }
+                        }
+                    }
+                    /**
+                     * 该时刻在服务的线路颜色：换乘图元要按「当时有哪几条线」重绘，
+                     * 否则历史回放里会出现「滨海快线还没开通、图标里却有它」的情况。
+                     */
+                    const aliveColors = aliveLinesAt(sid, ev.date)
+                        .map((lid) => (byId[lid] && byId[lid].color) || null)
+                        .filter(Boolean);
                     step.stations.push({
-                        sid: sid, x: s.x, y: s.y, t: t, tg: tg, convTo: convTo || null, form: want, mode: mode,
+                        sid: sid, x: dotX, y: dotY, t: t, tg: tg, convTo: convTo || null, form: want, mode: mode, lineColors: aliveColors,
                         prevForm: cur || null,   // 旧形态：统计「升级 / 降级」方向用
                         dotColor: aliveColorOf(sid, ev.date) || (firstLine ? firstLine.color : line.color)
                     });
@@ -405,6 +471,38 @@
 
                 const n = ids.length;
                 const dists = Array.isArray(line.distances) ? line.distances : [];
+                /**
+                 * 本段的站距里程（米）。
+                 *   · 普通线：按**实际走的那条弧**取 `line.distances`（跨接缝那一节也不会漏）；
+                 *   · 分支线（`hasbranch`）：站距存在 `distances-wayN` 上，`line.distances` 不存在，
+                 *     取**包含起终点的那个交路**，按该交路的站序累加。滨海快线三交路总长相同
+                 *     （61.77 km），取哪条都一样；取不到就记 0。
+                 */
+                const segMileageOf = (sp, arc) => {
+                    if (dists.length) {
+                        let m = 0;
+                        arc.edges.forEach((e) => {
+                            const d = Number(dists[e]);
+                            if (Number.isFinite(d)) m += d;
+                        });
+                        return m;
+                    }
+                    const routing = window.CGoLineRouting;
+                    const ways = routing && typeof routing.ways === "function" ? routing.ways(line) : [];
+                    for (let w = 0; w < ways.length; w++) {
+                        const way = ways[w];
+                        const i = way.ids.indexOf(sp.from), j = way.ids.indexOf(sp.to);
+                        if (i < 0 || j < 0) continue;
+                        const dd = Array.isArray(way.distances) ? way.distances : [];
+                        let m = 0;
+                        for (let k = Math.min(i, j); k < Math.max(i, j); k++) {
+                            const v = Number(dd[k]);
+                            if (Number.isFinite(v)) m += v;
+                        }
+                        if (m > 0) return m;
+                    }
+                    return 0;
+                };
                 /**
                  * 这一端「已经在网里」的程度：本端已开通记 2、只是有个通着的邻居记 1、都不通记 0。
                  * 延伸段从得分高的那一端起笔。只看邻居会漏掉「本端已通、对端才是本次新站」的情形
@@ -427,11 +525,19 @@
                     if (openRank(i) < openRank(j)) { const swap = i; i = j; j = swap; }
                     const arc = arcOf(path, ids, st, line, i, j);
                     if (!arc) return;
-                    // 里程：按**实际走的那条弧**取站距（跨接缝那一节也不会漏）
-                    arc.edges.forEach((e) => {
-                        const d = Number(dists[e]);
-                        if (Number.isFinite(d)) step.addedMileage += d;
-                    });
+                    // 里程：按**实际走的那条弧**取站距（跨接缝那一节也不会漏）；分支线走交路站距。
+                    // `ev.mileage === false` = 显式声明本拍里程**不计入**地铁运营里程
+                    // （市域 / 城际线按交通运输部口径不算地铁里程，如福州滨海快线）：
+                    // 照常算出这一段有多长，但记进 `excludedMileage`，面板只作口径注、不进总数。
+                    const segMile = segMileageOf(sp, arc);
+                    if (segMile) {
+                        if (ev.mileage === false) {
+                            step.excludedMileage += segMile;
+                            if (line.name && step.excludedNames.indexOf(line.name) < 0) step.excludedNames.push(line.name);
+                        } else {
+                            step.addedMileage += segMile;
+                        }
+                    }
                     arc.pieces.forEach(function (pc) {
                         const lo = pc[0], hi = pc[1], s0 = pc[2], s1 = pc[3];
                         if (!(Number.isFinite(s0) && Number.isFinite(s1) && s1 > s0)) return;
@@ -607,6 +713,68 @@
         });
 
         /**
+         * 同日同拍（`together: true`）：把同一个事件里两条线各自的拍**合并成一步**，
+         * 两条线并行生长（一条拍里两段同时画，镜头同时框住两段）。
+         *
+         * 为什么要合并：同一天开通的两条线若各成一拍，会先画完一条、镜头再跳去另一条，
+         * 读起来像两件事（福州 2023-08-27 的 4 号线首通段与 5 号线后通段即此例）。
+         *
+         * 合并规则：
+         *   · 每段挂上自己那条线的 `color` / `lineId` / `lane`（内核按段上色、按 lane 记长度）；
+         *   · `lengthPx` 取**较长那条**，时间轴按它定时长 —— 两条线**同速起笔**，短的那条先画完；
+         *   · 站点的 `t` 从「本线弧长占比」换算成「整步进度」（× 本线长 / 最长线长），
+         *     于是快慢车（长短线）各自的「笔到人到」时刻都对得上；
+         *   · 解说取**事件级**标题与说明，再把各线的操作说明按「线路名：说明」拼在后面。
+         */
+        const mergeTogetherSteps = () => {
+            const out = [];
+            steps.forEach((s) => {
+                const prev = out[out.length - 1];
+                if (!(s.together && prev && prev.together && prev.evIdx === s.evIdx)) { out.push(s); return; }
+                const laneA = { lineId: prev.lineId, name: prev.lineName, color: prev.color, len: prev.lengthPx || 0 };
+                const laneB = { lineId: s.lineId, name: s.lineName, color: s.color, len: s.lengthPx || 0 };
+                const maxLen = Math.max(laneA.len, laneB.len, 1);
+                const tag = (lanes, lane) => (lanes || []).map((sg) => Object.assign({}, sg, {
+                    color: lane.color, lineId: lane.lineId, lane: lane === laneA ? 0 : 1
+                }));
+                prev.segs = tag(prev.segs, laneA).concat(tag(s.segs, laneB));
+                prev.pts = (prev.pts || []).concat(s.pts || []);
+                prev.lengthPx = maxLen;
+                prev.parallel = true;
+                prev.lineIds = [laneA.lineId, laneB.lineId];
+                prev.addedMileage = (prev.addedMileage || 0) + (s.addedMileage || 0);
+                prev.excludedMileage = (prev.excludedMileage || 0) + (s.excludedMileage || 0);
+                (s.excludedNames || []).forEach((n) => { if (prev.excludedNames.indexOf(n) < 0) prev.excludedNames.push(n); });
+                (prev.stations || []).forEach((x) => { x.t = (x.t || 0) * (laneA.len / maxLen); });
+                (s.stations || []).forEach((x) => { x.t = (x.t || 0) * (laneB.len / maxLen); });
+                prev.stations = (prev.stations || []).concat(s.stations || []);
+                const xs = prev.pts.map((pt) => pt.x), ys = prev.pts.map((pt) => pt.y);
+                if (xs.length) {
+                    prev.focus = {
+                        x: (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2,
+                        y: (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2
+                    };
+                }
+                // 解说：事件级 + 各线操作级（同一天开两条线，读成一条新闻）
+                prev.title = prev.evTitle || prev.title;
+                const detail = [[laneA, prev.opDesc], [laneB, s.opDesc]]
+                    .filter(([, d]) => !!d)
+                    .map(([lane, d]) => `${lane.name}：${d}`).join("；");
+                prev.desc = [prev.evDesc, detail].filter(Boolean).join("；") || prev.desc;
+                prev.lanes = [laneA, laneB];
+                // 合并后同一事件只留一步：第二拍的步号 / 统计随 out 重排
+                return;
+            });
+            if (out.length === steps.length) return;
+            steps.length = 0;
+            Array.prototype.push.apply(steps, out);
+            // 步下标变了：按「事件下标 → 步骤下标」重建（幽灵点等后处理要读）
+            stepOfEvent.length = 0;
+            steps.forEach((s, i) => { stepOfEvent[s.evIdx] = i; });
+        };
+        mergeTogetherSteps();
+
+        /**
          * 站台级「幽灵点」（`CGO_OFFSTATION_PLATFORMS`）：同一座车站两条线各有站台、却只能
          * **付费站外换乘**的那段时期，在图上多画一个点，并配一条虚线连到主点。
          * 出现时刻 =「该站**首次出现在画布上**」与「该站**本线**首次投用（`station-state/open`）」
@@ -646,7 +814,8 @@
             if (idx < 0) return -1;
             for (let k = 0; k < steps.length; k++) {
                 const s0 = steps[k];
-                if (s0.kind !== "line-state" || s0.state !== "open" || s0.lineId !== lineId) continue;
+                if (s0.kind !== "line-state" || s0.state !== "open") continue;
+                if (!(s0.lineIds && s0.lineIds.length ? s0.lineIds : [s0.lineId]).includes(lineId)) continue;
                 if ((s0.segs || []).some((sg) => sg.lo != null && idx >= sg.lo && idx <= sg.hi)) return k;
             }
             return -1;
@@ -702,7 +871,19 @@
             let popT = mainPop ? mainPop.t : tOnStep(bStep, s);
             if (popT === null || popT === undefined) popT = 0.5;
             steps[birth].stations.push({ sid: pf.id, x: s.x, y: s.y, t: popT, form: "dot", mode: "enter", dotColor: dotColor, grp: pf.of });
-            steps[endStep].stations.push({ sid: pf.id, x: s.x, y: s.y, t: 0, form: "dot", mode: "leave", dotColor: dotColor, grp: pf.of });
+            /**
+             * 切换时刻 = **新线在本拍折线上画到本站**的那个进度（tOnStep 就是把本站投影到本拍各绘制段上）。
+             * 取不到（本拍没有绘制段，例如纯 station-state 拍）时退化为整拍结束（t = 1）——
+             * 宁可让幽灵点多留一会儿，也不能提前撤掉，否则会出现「幽灵点没了、新线还没画到」的空窗，
+             * 那一刻画面上只剩主点（位于两线之间、离旧线 3~4px），看上去就是站跑偏了。
+             */
+            const switchT = (() => {
+                const projected = tOnStep(steps[endStep], st[pf.of]);   // 新线本拍折线上的投影进度
+                if (projected !== null && projected !== undefined && Number.isFinite(projected)) return projected;
+                const popAtEnd = steps[endStep].stations.find((q) => q.sid === pf.of);
+                return popAtEnd && Number.isFinite(popAtEnd.t) ? popAtEnd.t : 1;   // 兜底：本拍结束
+            })();
+            steps[endStep].stations.push({ sid: pf.id, x: s.x, y: s.y, t: switchT, form: "dot", mode: "leave", dotColor: dotColor, grp: pf.of });
             // 幽灵点移出的同一拍，主点要按「配对已结束」重判形态：rename 拍不 collect 车站，
             // 不补这一下，站名合并后主点会永远停在普通站形态（临河街/卫星路 → 职业学院即此例）。
             // 幂等比较的基准是「回放到本拍为止该站的形态记录」——不能拿 formOf 的最终值比，
@@ -714,12 +895,23 @@
                     steps[k].stations.forEach((q) => { if (q.sid === pf.of) curMain = q.form; });
                 }
                 const wantMain = wantForm(pf.of, steps[endStep].date, endOp);
-                if (wantMain !== curMain) {
+                /**
+                 * 幽灵点退场这一拍，主点**必须**变成换乘形态：
+                 * 之前用 wantMain !== curMain 做幂等判断，一旦 curMain 被算成 tsf
+                 * （前面某一拍已写过 tsf），这里就不推事件 → 画面上主点永远停在普通站，
+                 * 也就是「upgrade 没出来」。本站既然有幽灵点退场，就该升为换乘。
+                 */
+                if (curMain !== "tsf") {
                     formOf.set(pf.of, wantMain);
                     const firstLine = byId[firstLineOf.get(pf.of)];
+                    const mainColors = aliveLinesAt(pf.of, steps[endStep].date)
+                        .map((lid) => (byId[lid] && byId[lid].color) || null).filter(Boolean);
+                    // 主点位置由核心的节点坐标决定（演示层不搬节点），这里仍写主点坐标；
+                    // t 与幽灵点移出同一时刻，保证「幽灵点撤下 = 换乘图元出现」
                     steps[endStep].stations.push({
-                        sid: pf.of, x: mainS.x, y: mainS.y, t: 0,
+                        sid: pf.of, x: mainS.x, y: mainS.y, t: switchT,
                         form: wantMain, prevForm: curMain || null, mode: "upgrade", grp: pf.of,
+                        lineColors: mainColors,
                         dotColor: aliveColorOf(pf.of, steps[endStep].date) || (firstLine ? firstLine.color : dotColor)
                     });
                 }
@@ -746,7 +938,17 @@
                 if (!down && downFrom >= 0) { downSpans.push([downFrom, k]); downFrom = -1; }
             });
             if (downFrom >= 0) downSpans.push([downFrom, steps.length]);
-            offPairs.push({ host: pf.of, ghost: pf.id, ghostIn: birth, ghostOut: endStep, freeFrom: end, downSpans: downSpans });
+            /**
+             * ghostInT / ghostOutT：**步内时刻**阈值（0~1）。
+             * 内核据此把「主点让位」从「按步」细到「按时刻」：幽灵点可以一直留到
+             * 新线画笔真正画到本站的那一刻，主点也在同一刻归位 —— 既不重影，也不提前撤点。
+             */
+            offPairs.push({
+                host: pf.of, ghost: pf.id,
+                ghostIn: birth, ghostInT: popT,
+                ghostOut: endStep, ghostOutT: switchT,
+                freeFrom: end, downSpans: downSpans
+            });
         });
         // 同一座车站可以配**多条线**的站台幽灵点（各线一个，如长春站既有 3 号线侧也有 1 号线侧）：
         // 让同组的点互相指认（`peer`），站台之间的连线于是画在**两个幽灵点之间**，
@@ -769,6 +971,8 @@
         // 累计量一次算好：面板每步只读，不必重算
         const lineSet = new Set();
         let mileage = 0;
+        let excludedMileage = 0;              // 累积「不计入地铁里程」的那部分（市域 / 城际线）
+        const excludedNames = new Set();      // 这些线叫什么（面板口径注用）
         // 「当前运营站数」口径：随步骤推进维护一份形态表，形态非「未开通」的站才算在运营 ——
         // 历史累计口径会把已拆除（长春辽宁路）、全线停运、尚未开通的站一直挂在账上，
         // 与面板上「车站 N 座」的读法不符。拆除 / 全线停运的站从表中除名，恢复再重新入账。
@@ -786,7 +990,9 @@
         const formLevel = (f) => (f === "gone" ? -1 : f === "no" ? 0 : f === "dot" ? 1
             : (f === "real" || f === "tsf") ? 2 : null);
         steps.forEach((s, i) => {
-            if (s.kind === "line-state" && s.state === "open") lineSet.add(s.lineId);
+            if (s.kind === "line-state" && s.state === "open") {
+                (s.lineIds && s.lineIds.length ? s.lineIds : [s.lineId]).forEach((lid) => { if (lid) lineSet.add(lid); });
+            }
             // 两对计数：**新增 ↔ 拆除**（站的有无）、**升级 ↔ 降级**（站的形态）。
             // 撤站步不再整步跳过 —— 其中的「转未开通 / 拆除」正是降级与拆除两笔账。
             let added = 0, removed = 0, up = 0, down = 0;
@@ -813,6 +1019,8 @@
             let active = 0;
             formNow.forEach((f) => { if (f !== "no") active++; });
             mileage += s.addedMileage;
+            excludedMileage += s.excludedMileage || 0;
+            (s.excludedNames || []).forEach((n) => excludedNames.add(n));
             s.no = i + 1;
             s.lines = lineSet.size;
             s.enterCount = added;         // 新增
@@ -821,6 +1029,8 @@
             s.downgradeCount = down;      // 降级
             s.stationCount = active;   // 「车站」= 当前在运营车站数（不含已拆除 / 全线停运 / 未开通）
             s.mileage = mileage / 1000;   // 米 → 公里
+            s.mileageExcluded = excludedMileage / 1000;   // 不计入的那部分（公里）
+            s.mileageExcludedNames = Array.from(excludedNames);
         });
         return steps;
     }

@@ -585,8 +585,12 @@
             cy += lay.statH + GAP;
         }
 
-        // 规模行：与说明同样处理 —— 宽度不足时先缩字号（原字号 F(13)），避免顶出卡面
-        const statsText = `线路 ${m.lines} 条 · 运营车站 ${m.stations} 座 · 里程 ${m.mileage.toFixed(1)} km`;
+        // 规模行：与说明同样处理 —— 宽度不足时先缩字号（原字号 F(13)），避免顶出卡面。
+        // 有「不计入地铁里程」的市域 / 城际线时补一句口径注（与面板同一份数据，别让 139.9 看着像漏了）
+        const exKm = m.mileageExcluded || 0;
+        const exNote = exKm > 0
+            ? `（不含${(m.mileageExcludedNames || []).join("、")} ${exKm.toFixed(1)} km）` : "";
+        const statsText = `线路 ${m.lines} 条 · 运营车站 ${m.stations} 座 · 里程 ${m.mileage.toFixed(1)} km${exNote}`;
         let statsFont = F(13);
         for (const fs of [F(13), F(12), F(11), F(10)]) {
             ctx2d.font = "400 " + fs + "px " + fam;

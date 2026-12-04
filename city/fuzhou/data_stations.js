@@ -8,6 +8,11 @@ const stationsData = {
     "M101": { type: "dot", x: 807.5, y: 85, cn: "象峰", en: "Xiangfeng", align: "right", offset: { x: 0, y: 0 } },
     "M102": { type: "dot", x: 807.5, y: 127.5, cn: "秀山", en: "Xiushan", align: "right", offset: { x: 0, y: 0 } },
     "M103": { type: "dot", x: 807.5, y: 170, cn: "罗汉山", en: "Luohanshan", align: "right", offset: { x: 0, y: 0 } },
+    /**
+     * 主点落在 1 号线与滨海快线之间（到两条线各约 4px）：静态图上 17.5px 的换乘图元盖得住；
+     * 发展史里滨海快线 2025-09-29 到达前只有 1 号线，那一时期由演示层把普通站图元投影到
+     * 1 号线走向上（见 core/shared/tools/opening-history.js 的 applyDotShift），到达后再落回本点。
+     */
     "M104": { type: "tsf", x: 811.8, y: 212.5, cn: "福州火车站", en: "Fuzhou Railway Station", align: "left", offset: { x: -5, y: 0 } },
     "M105": { type: "dot", x: 773.5, y: 255, cn: "斗门", en: "Doumen", align: "bottom", offset: { x: 0, y: 0 } },
     "M106": { type: "dot", x: 731, y: 255, cn: "树兜", en: "Shudou", align: "bottom", offset: { x: 0, y: 0 } },
@@ -68,7 +73,7 @@ const stationsData = {
     "M417": { type: "dot", x: 986, y: 609.4, cn: "鳌峰洲", en: "Aofengzhou", align: "left", offset: { x: 0, y: 0 } },
     "M418": { type: "dot", x: 1037, y: 697, cn: "花海公园", en: "Huahai Park", align: "bottom-left", offset: { x: 0, y: 0 } },
     "M419": { type: "dot", x: 1079.5, y: 739.5, cn: "会展中心", en: "Exhibition Center", align: "top-right", offset: { x: 0, y: 0 } },
-    "M420": { type: "tsf", x: 1092.3, y: 811.8, cn: "林浦", en: "Linpu", align: "right", offset: { x: 10, y: 0 } },
+    "M420": { type: "tsf", x: 1090.15, y: 809.65, cn: "林浦", en: "Linpu", align: "right", offset: { x: 10, y: 0 } },
     "M422": { type: "dot", x: 943.5, y: 956.3, cn: "螺洲温泉", en: "Luozhou Hot Spring", align: "bottom-right", offset: { x: 0, y: 0 } },
     "M423": { type: "tsf", x: 816, y: 1024.3, cn: "帝封江", en: "Difengjiang", align: "top-left", offset: { x: -5, y: 0 } },
     "M501": { type: "dot", x: 327.3, y: 233.8, cn: "荆溪厚屿", en: "Jinxi Houyu", align: "top", offset: { x: 0, y: 0 } },
@@ -110,13 +115,13 @@ const stationsData = {
     "BE03": { type: "tsf", x: 1840.3, y: 1211.3, cn: "滨海中央商务区", en: "Binhai CBD", align: "bottom-right", offset: { x: 0, y: 0 } },
     "BE02": { type: "dot", x: 1887, y: 1113.5, cn: "机场", en: "Airport", align: "right", offset: { x: 0, y: 0 } },
     "BE01": { type: "dot", x: 1887, y: 1014.1, cn: "文岭", en: "Wenling", align: "right", offset: { x: 0, y: 0 } },
-    "M223": {"x":1154.85,"y":699.95,"cn":"魁岐","en":"Kuiqi","align":"top-right","type":"no"},
-    "M224": {"x":1195.35,"y":739.5,"cn":"葆桢路","en":"Baozhenlu","align":"top-right","type":"no"},
-    "M225": {"x":1234.95,"y":779.23,"cn":"儒江","en":"Rujiang","align":"top-right","type":"no"},
-    "M226": {"x":1280.22,"y":824.5,"cn":"下德","en":"Xiade","align":"top-right","type":"no"},
-    "M227": {"x":1326,"y":870.63,"cn":"马江渡","en":"Majingdu","align":"top-right","type":"no"},
-    "M228": {"x":1369.95,"y":915.23,"cn":"船政文化景区","en":"Chuanzheng Shipbuilding<br>Heritage Park","align":"top-right","type":"no"},
-    "M229": {"x":1449.7,"y":915.23,"cn":"罗星塔","en":"Luoxinta","align":"bottom-right","type":"no"},
+    "M223": {"x":1154.85,"y":700.15,"cn":"魁岐","en":"Kuiqi","align":"top-right","type":"no"},
+    "M224": {"x":1195.35,"y":740.65,"cn":"葆桢路","en":"Baozhenlu","align":"top-right","type":"no"},
+    "M225": {"x":1234.95,"y":780.25,"cn":"儒江","en":"Rujiang","align":"top-right","type":"no"},
+    "M226": {"x":1280.22,"y":825.52,"cn":"下德","en":"Xiade","align":"top-right","type":"no"},
+    "M227": {"x":1326,"y":871.3,"cn":"马江渡","en":"Majingdu","align":"top-right","type":"no"},
+    "M228": {"x":1369.95,"y":915.25,"cn":"船政文化景区","en":"Chuanzheng Shipbuilding<br>Heritage Park","align":"top-right","type":"no"},
+    "M229": {"x":1449.7,"y":915.3,"cn":"罗星塔","en":"Luoxinta","align":"bottom-right","type":"no"},
     "M230": {"x":1500,"y":865,"cn":"青洲","en":"Qingzhou","align":"bottom-right","type":"no"},
     "M617": {"x":1840.3,"y":1170,"cn":"万沙·三中滨海","en":"Wansha / Sanzhong Binhai","align":"left","type":"dot"},
     "M618": {"x":1840.3,"y":1255,"cn":"沙尾","en":"Shawei","align":"right","type":"dot"},
