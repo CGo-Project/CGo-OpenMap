@@ -80,7 +80,7 @@
 }
 
 .map-shenzhen .station.sz-marker.active {
-    transform: translate(-50%, -50%) scale(1.35);
+    transform: scale(1.35);
     filter: none;
 }
 

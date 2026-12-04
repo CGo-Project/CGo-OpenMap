@@ -59,7 +59,7 @@
 @media (max-width: 380px) {
     .map-singapore .sg-line-badges .sg-sentosa-brand { height: 20px; width: 112.5px; }
 }
-.map-singapore .station.sg-station-sign.active { transform: translate(-50%, -50%) scale(1.12); }
+.map-singapore .station.sg-station-sign.active { transform: scale(1.12); }
 .map-singapore #scattered-layer { pointer-events: none; }
 .map-singapore #scattered-layer .scattered-item:has(img[src*="water-dark.svg"]) { display: none; }
 .map-singapore[data-theme="dark"] #scattered-layer .scattered-item:has(img[src*="water-light.svg"]) { display: none; }
@@ -110,7 +110,7 @@
 .sg-transfer-button { display: block; margin: 10px 0 6px; padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 5px; background: var(--map-bg); color: var(--text-main); cursor: pointer; }
 .sg-unpaid-transfer a { color: var(--text-main); text-decoration: underline; }
 /* Both sides may be selected together; preserve the visible gap between fare-paid areas. */
-.map-singapore .station.sg-tap-out-sign.active { transform: translate(-50%, -50%); }
+.map-singapore .station.sg-tap-out-sign.active { transform: none; }
 
 /* Fallback widths before the city geometry finishes loading. */
 .map-singapore :is(#lines-layer, #highlight-layer) .line-visual-group { --sg-line-width: 9.52445px; --sg-casing-extra: 8.272px; }

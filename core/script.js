@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261204.102319";
+const APP_VERSION = "261204.234700";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -1308,8 +1308,13 @@ function renderStations() {
         if (customIcon && customIcon.html) {
             stationDiv.innerHTML = customIcon.html;
             if (customIcon.className) stationDiv.className += ' ' + customIcon.className;
+            // 自定义尺寸的图元同步写负 margin 居中（.station 已弃用 translate(-50%,-50%)，
+            // 见 css/style.css；只写一半尺寸是因为定位锚点在站点坐标上）
             if (customIcon.width) stationDiv.style.width = customIcon.width + 'px';
             if (customIcon.height) stationDiv.style.height = customIcon.height + 'px';
+            if (customIcon.width && customIcon.height) {
+                stationDiv.style.margin = (-customIcon.height / 2) + 'px 0 0 ' + (-customIcon.width / 2) + 'px';
+            }
             if (customIcon.zIndex !== undefined) stationDiv.style.zIndex = customIcon.zIndex;
         } else if (s.type === 'dot' || s.type === 'tsfo') {
             const stationColor = s.lineColors.length > 0 ? s.lineColors[0] : 'var(--station-stroke)';
