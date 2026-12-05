@@ -191,18 +191,36 @@ export const BeijingStaCard = {
         const sid = station.id || '';
         const name = (station.cn || station.name || '').trim();
 
+        // 构造匹配候选：原名、去“站/火车站”后缀、去括号主名及括号内旧名/副名
+        const candidates = [];
+        const addCandidate = (v) => {
+            const s = (v || '').trim();
+            if (s && !candidates.includes(s)) candidates.push(s);
+        };
+        addCandidate(name);
+        addCandidate(name.replace(/(火车站|站)$/, ''));
+        const parenMatch = name.match(/^(.+?)\s*[（(]([^）)]+)[）)]\s*$/);
+        if (parenMatch) {
+            const mainPart = parenMatch[1].trim();
+            const subPart = parenMatch[2].trim();
+            addCandidate(mainPart);
+            addCandidate(mainPart.replace(/(火车站|站)$/, ''));
+            addCandidate(subPart);
+            addCandidate(subPart.replace(/(火车站|站)$/, ''));
+        }
+
         // 2. 查本模块维护的索引表
         if (sid && this.geoMapById[sid]) return this.geoMapById[sid];
-        if (name && this.geoMapByName[name]) return this.geoMapByName[name];
-
-        const cleanName = name.replace(/(火车站|站)$/, '');
-        if (cleanName && this.geoMapByName[cleanName]) return this.geoMapByName[cleanName];
+        for (const cand of candidates) {
+            if (this.geoMapByName[cand]) return this.geoMapByName[cand];
+        }
 
         // 3. 查全局 STATION_GEO_MAP (由 core/script.js 加载)
         if (typeof STATION_GEO_MAP !== 'undefined') {
-            if (name && STATION_GEO_MAP[name]) return STATION_GEO_MAP[name];
-            if (cleanName && STATION_GEO_MAP[cleanName]) return STATION_GEO_MAP[cleanName];
-            if (STATION_GEO_MAP[`${name}站`]) return STATION_GEO_MAP[`${name}站`];
+            for (const cand of candidates) {
+                if (STATION_GEO_MAP[cand]) return STATION_GEO_MAP[cand];
+                if (STATION_GEO_MAP[`${cand}站`]) return STATION_GEO_MAP[`${cand}站`];
+            }
         }
 
         return null;
