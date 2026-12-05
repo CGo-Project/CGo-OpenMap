@@ -21,7 +21,7 @@
     "maintainers": [
         {
             "name": "Deming ZHOU",
-            "role": "城市主理人（申请中）",
+            "role": "城市主理人",
             "github": "https://github.com/betaxiaozhou/"
         }
     ],
@@ -106,6 +106,10 @@
             C0 ${n(.3733*h)} ${n(.02875*h)} ${n(.2526*h)} ${n(.0854*h)} ${n(.1402*h)}
             C${n(.102*h)} ${n(.1075*h)} ${n(.165*h)} 0 ${n(.276*h)} 0 Z`;
         const clipId = idPrefix + codes.join('-');
+        // Open the plate outline only where the paid-area connector joins it.
+        const peer = !compact && station.paidAreaTransfer && typeof stationsData !== 'undefined' && stationsData[station.paidAreaTransfer.peerId];
+        const maskId = clipId + '-neck';
+        const neckMask = peer ? `<mask id="${maskId}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="${w+4}" height="${h+4}"><rect x="-2" y="-2" width="${w+4}" height="${h+4}" fill="white"/><rect x="0" y="-5.25" width="${Math.hypot(peer.x-station.x, peer.y-station.y)}" height="10.5" fill="black" transform="translate(${w/2} ${h/2}) rotate(${Math.atan2(peer.y-station.y, peer.x-station.x)*180/Math.PI})"/></mask>` : '';
         let x = 0;
         const plates = codes.map((code, index) => {
             const [, prefix, number = ''] = code.match(/^([A-Z]+)(\d*)$/);
@@ -118,13 +122,22 @@
             return plate;
         }).join('');
         return {
-            html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${width+2} ${height+2}" aria-hidden="true"><defs><clipPath id="${clipId}"><path d="${shape}"/></clipPath></defs><g clip-path="url(#${clipId})">${plates}</g><path d="${shape}" fill="none" stroke="#ffffff" stroke-width="1.2"/></svg>`,
+            html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${width+2} ${height+2}" aria-hidden="true"><defs><clipPath id="${clipId}"><path d="${shape}"/></clipPath>${neckMask}</defs><g clip-path="url(#${clipId})">${plates}</g><path d="${shape}" fill="none" stroke="#ffffff" stroke-width="1.2"${peer ? ` mask="url(#${maskId})"` : ''}/></svg>`,
             width: width + 2, height: height + 2, color: palette[codes[0].match(/^[A-Z]+/)[0]],
             className: station.type === 'tsfo' ? 'sg-station-sign sg-transfer-sign sg-tap-out-sign' : transfer ? 'sg-station-sign sg-transfer-sign' : 'sg-station-sign', zIndex: transfer ? 22 : 18
         };
     };
     // The generic 'free interchange' wording does not describe Singapore distance fares.
     City.stationBoard = { modules: { transfers: { enabled: false } } };
+    City.stacard = {
+        script: './city/singapore/stacard/script.js',
+        geoDataUrl: './city/singapore/station_geo.json',
+        getRenderer: () => window.SingaporeStaCard
+    };
+    City.initStaCard = options => City.stacard.getRenderer()?.init(options);
+    City.hasStaCard = (...args) => Boolean(City.stacard.getRenderer()?.hasCard(...args));
+    City.getStaCardHtml = (...args) => City.stacard.getRenderer()?.getCardPlaceholderHtml(...args) || '';
+    City.renderStaCards = (...args) => City.stacard.getRenderer()?.renderPanelCards(...args);
     City.stationBoard.modules['adjacent-stations'] = {
         shouldRender: ({ lineInfo }) => !linesData.find(line => line.id === lineInfo?.id)?.serviceSelector
     };
@@ -294,6 +307,12 @@
                 polygon.setAttribute('stroke', 'none');
                 group.appendChild(polygon);
             }
+            const outline = document.createElementNS(svgNS, 'path');
+            outline.setAttribute('d', `M0 ${-height/2} H${length} M0 ${height/2} H${length}`);
+            outline.setAttribute('fill', 'none');
+            outline.setAttribute('stroke', '#ffffff');
+            outline.setAttribute('stroke-width', '1.2');
+            group.appendChild(outline);
             layer.appendChild(group);
         }
     };
@@ -304,6 +323,16 @@
     City.formatCompanyString = list => [...new Set(list)].join(' / ');
     City.getNavigationUrl = (name, rail, { station } = {}) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((station?.en || name) + (station?.sentosaExpress ? ' Sentosa Express station Singapore' : ' MRT station Singapore'));
     document.addEventListener('DOMContentLoaded', async () => {
+        // Coordinate loading may keep the core initializer pending after DOMContentLoaded.
+        const stationLayer = document.getElementById('stations-layer');
+        if (!stationLayer.querySelector('.station')) await new Promise(resolve => {
+            const observer = new MutationObserver(() => {
+                if (!stationLayer.querySelector('.station')) return;
+                observer.disconnect();
+                resolve();
+            });
+            observer.observe(stationLayer, { childList: true });
+        });
         await City.renderReferenceGeometry();
         City.renderTapOutBridges();
         City.renderConstruction();

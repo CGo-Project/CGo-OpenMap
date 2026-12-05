@@ -73,7 +73,7 @@
     "maintainers": [
         {
             "name": "Deming ZHOU",
-            "role": "城市主理人（申请中）",
+            "role": "城市主理人",
             "github": "https://github.com/betaxiaozhou/"
         }
     ],
@@ -84,7 +84,7 @@
     "plannedStationCount": 3,
     "totalNodeCount": 194,
     "outOfPaidAreaTransferCount": 3,
-    "status": "updating",
+    "status": "active",
     "registerDate": "2026-11-23",
     "isDefault": false,
     "lang": "zh-Hans-SG"

@@ -171,3 +171,7 @@
 .sg-service-neighbor { border: 0; padding: 0; min-height: 24px; background: transparent; color: var(--text-main); font: inherit; font-weight: 600; cursor: pointer; }
 .sg-service-patterns button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
 .sg-service-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--text-light); }
+
+/* Keep map attribution visible without taking space from adjacent-station rows. */
+.map-singapore .stacard-map-attribution { position: absolute; right: 0; bottom: 0; z-index: 12; padding: 1px 4px; font-size: 10px; line-height: 14px; color: #28343b; background: rgba(255,255,255,.9); }
+.map-singapore .stacard-map-attribution a { color: inherit; }
