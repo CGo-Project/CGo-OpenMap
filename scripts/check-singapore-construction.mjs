@@ -39,6 +39,7 @@ assert(entryX(tel, joint.y + 16) < joint.x, 'TEL enters the bottom of the brown 
 assert(stations.DT36.x < dtl.points[0].x && stations.DT36.y < joint.y, 'Xilin follows the southwest bend before Sungei Bedok');
 assert.equal(annotation.filter(item => item['stroke-dasharray']).length, 2, 'Dotted top and bottom boundary');
 assert(annotation.some(item => item.tag === 'path' && !item['stroke-dasharray'] && item.d.includes('C')), 'Solid curved left bracket');
-assert(annotation.some(item => item.tag === 'rect' && item.fill === '#231f20'), 'Dark construction callout');
+assert(annotation.some(item => item.tag === 'rect' && item.fill === 'var(--sg-construction-callout-bg)'), 'Construction callout background follows theme');
 assert.deepEqual(annotation.filter(item => item.tag === 'text').map(item => item.text), ['施工中']);
-console.log('PASS: 3 unopened stations; official DTL curve before Xilin and separate coloured Sungei Bedok plate entries; dotted enclosure and dark callout; no operating-route leakage.');
+assert(annotation.filter(item => item.tag === 'text').every(item => item.fill === 'var(--sg-construction-callout-text)'), 'Construction callout text follows the same theme palette');
+console.log('PASS: 3 unopened stations; official DTL curve before Xilin and separate coloured Sungei Bedok plate entries; dotted enclosure and theme-aware callout; no operating-route leakage.');

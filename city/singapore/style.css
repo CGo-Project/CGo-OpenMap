@@ -141,10 +141,10 @@
 .sg-sentosa-hours a { color: var(--text-main); text-decoration: underline; }
 
 /* LTA construction enclosure: coloured tracks/codes, dotted limits and a solid left bracket. */
-.map-singapore { --sg-construction-ink: #2d2a26; }
-.map-singapore[data-theme="dark"] { --sg-construction-ink: #d5d2ce; }
+.map-singapore { --sg-construction-ink: #2d2a26; --sg-construction-callout-bg: #231f20; --sg-construction-callout-text: #ffffff; }
+.map-singapore[data-theme="dark"] { --sg-construction-ink: #d5d2ce; --sg-construction-callout-bg: #d5d2ce; --sg-construction-callout-text: #231f20; }
 @media (prefers-color-scheme: dark) {
-    .map-singapore:not([data-theme="light"]) { --sg-construction-ink: #d5d2ce; }
+    .map-singapore:not([data-theme="light"]) { --sg-construction-ink: #d5d2ce; --sg-construction-callout-bg: #d5d2ce; --sg-construction-callout-text: #231f20; }
 }
 .map-singapore .sg-construction-annotation { pointer-events: none; }
 .map-singapore .sg-construction-annotation text { font-family: 'Singapore Chinese', sans-serif; font-weight: 700; }
@@ -155,7 +155,7 @@
 .sg-construction-info p { margin: 8px 0; }
 .sg-construction-info a { color: var(--text-main); text-decoration: underline; }
 .sg-construction-key { display: flex; align-items: center; gap: 12px; font-weight: 400; }
-.sg-construction-key > span { flex: 0 0 auto; padding: 7px 10px; border-radius: 7px; background: #231f20; color: #ffffff; font-family: 'Singapore Lato', sans-serif; font-weight: 700; text-align: center; line-height: 1.2; }
+.sg-construction-key > span { flex: 0 0 auto; padding: 7px 10px; border-radius: 7px; background: var(--sg-construction-callout-bg); color: var(--sg-construction-callout-text); font-family: 'Singapore Lato', sans-serif; font-weight: 700; text-align: center; line-height: 1.2; }
 .sg-construction-key p { margin: 0; font-size: 12px; line-height: 1.5; }
 
 /* A single line may expose several complete operating patterns without duplicating its track. */

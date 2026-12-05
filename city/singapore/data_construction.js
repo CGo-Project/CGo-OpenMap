@@ -36,7 +36,7 @@ const SG_CONSTRUCTION_ANNOTATION = [
     "width": 116.992,
     "height": 50.171,
     "rx": 7,
-    "fill": "#231f20"
+    "fill": "var(--sg-construction-callout-bg)"
   },
   {
     "tag": "text",
@@ -44,7 +44,7 @@ const SG_CONSTRUCTION_ANNOTATION = [
     "y": 1270.731,
     "text-anchor": "middle",
     "dominant-baseline": "central",
-    "fill": "#ffffff",
+    "fill": "var(--sg-construction-callout-text)",
     "font-size": 25.5,
     "text": "施工中"
   }
