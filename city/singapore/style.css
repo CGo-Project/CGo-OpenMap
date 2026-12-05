@@ -43,11 +43,11 @@
 .sg-terminal-key svg { width: 28px; height: 28px; flex-shrink: 0; }
 /* Same card code-cell height and lettering for ordinary, interchange and tap-out signs. */
 .map-singapore .panel-badges.sg-station-badges { --sg-card-sign-height: 24px; gap: 0; margin-right: 0; }
-.map-singapore .sg-card-station-sign { display: block; flex-shrink: 0; height: var(--sg-card-sign-height); width: calc(var(--sg-card-sign-height) * var(--sg-card-sign-ratio)); }
+.map-singapore .sg-card-station-sign { position: relative; z-index: 1; display: block; flex-shrink: 0; height: var(--sg-card-sign-height); width: calc(var(--sg-card-sign-height) * var(--sg-card-sign-ratio)); }
 .map-singapore .sg-card-station-sign > svg { display: block; width: 100%; height: 100%; }
 /* Chinese legend: 24.134pt neck / 67.792pt colour plate. Scale to the card's 25/27 colour/viewBox ratio;
    overlap the bowed ends so the station outlines do not cut white seams across the connection. */
-.map-singapore .sg-card-transfer-connector { display: block; flex-shrink: 0; position: relative; z-index: 1; width: calc(var(--sg-card-sign-height) * .712774); height: calc(var(--sg-card-sign-height) * .329627); margin: 0 calc(var(--sg-card-sign-height) * -.123634); }
+.map-singapore .sg-card-transfer-connector { display: block; flex-shrink: 0; position: relative; z-index: 0; overflow: visible; width: calc(var(--sg-card-sign-height) * .712774); height: calc(var(--sg-card-sign-height) * .329627); margin: 0 calc(var(--sg-card-sign-height) * -.123634); }
 @media (max-width: 380px) {
     .map-singapore .panel-badges.sg-station-badges { --sg-card-sign-height: 22px; }
 }
@@ -109,8 +109,11 @@
 .sg-unpaid-transfer p { margin: 6px 0; }
 .sg-transfer-button { display: block; margin: 10px 0 6px; padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 5px; background: var(--map-bg); color: var(--text-main); cursor: pointer; }
 .sg-unpaid-transfer a { color: var(--text-main); text-decoration: underline; }
-/* Both sides may be selected together; preserve the visible gap between fare-paid areas. */
-.map-singapore .station.sg-tap-out-sign.active { transform: translate(-50%, -50%); }
+/* Scale and shadow the joined silhouette once, while retaining two click targets. */
+.map-singapore .sg-tap-out-pair { position: absolute; width: 0; height: 0; pointer-events: none; transform-origin: 0 0; transition: transform .2s; z-index: 22; }
+.map-singapore .sg-tap-out-pair > svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.map-singapore .sg-tap-out-pair:has(.station.active) { transform: scale(1.12); filter: drop-shadow(0 0 5px rgba(0,0,0,.5)); z-index: 100; }
+.map-singapore .sg-tap-out-pair .station.active { transform: translate(-50%, -50%); filter: none; }
 
 /* Fallback widths before the city geometry finishes loading. */
 .map-singapore :is(#lines-layer, #highlight-layer) .line-visual-group { --sg-line-width: 9.52445px; --sg-casing-extra: 8.272px; }

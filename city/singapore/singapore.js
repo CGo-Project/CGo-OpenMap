@@ -78,7 +78,7 @@
         });
     };
     // Bow-sided station codes; interchange segments share one continuous silhouette.
-    City.renderStationIcon = function (station, { compact = false, idPrefix = 'sg-code-' } = {}) {
+    City.renderStationIcon = function (station, { compact = false, idPrefix = 'sg-code-', neckDirection = 0 } = {}) {
         if (station.sentosaExpress) {
             return {
                 html: '<img class="sg-sentosa-mark" data-symbol="monorail" data-source="lta-system-map" src="./city/singapore/assets/line/sentosa-express.svg' + (window.CGO_ASSET_VERSION ? '?v=' + window.CGO_ASSET_VERSION : '') + '" alt="" width="36" height="34">',
@@ -108,8 +108,12 @@
         const clipId = idPrefix + codes.join('-');
         // Open the plate outline only where the paid-area connector joins it.
         const peer = !compact && station.paidAreaTransfer && typeof stationsData !== 'undefined' && stationsData[station.paidAreaTransfer.peerId];
+        const hasNeck = Boolean(peer || neckDirection);
+        const neckHeight = compact ? h * 24.134 / 67.792 : 10.5;
+        const neckAngle = peer ? Math.atan2(peer.y-station.y, peer.x-station.x)*180/Math.PI : neckDirection < 0 ? 180 : 0;
+        const neckLength = peer ? Math.hypot(peer.x-station.x, peer.y-station.y) : w;
         const maskId = clipId + '-neck';
-        const neckMask = peer ? `<mask id="${maskId}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="${w+4}" height="${h+4}"><rect x="-2" y="-2" width="${w+4}" height="${h+4}" fill="white"/><rect x="0" y="-5.25" width="${Math.hypot(peer.x-station.x, peer.y-station.y)}" height="10.5" fill="black" transform="translate(${w/2} ${h/2}) rotate(${Math.atan2(peer.y-station.y, peer.x-station.x)*180/Math.PI})"/></mask>` : '';
+        const neckMask = hasNeck ? `<mask id="${maskId}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="${w+4}" height="${h+4}"><rect x="-2" y="-2" width="${w+4}" height="${h+4}" fill="white"/><rect x="0" y="${-neckHeight/2}" width="${neckLength}" height="${neckHeight}" fill="black" transform="translate(${w/2} ${h/2}) rotate(${neckAngle})"/></mask>` : '';
         let x = 0;
         const plates = codes.map((code, index) => {
             const [, prefix, number = ''] = code.match(/^([A-Z]+)(\d*)$/);
@@ -122,7 +126,7 @@
             return plate;
         }).join('');
         return {
-            html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${width+2} ${height+2}" aria-hidden="true"><defs><clipPath id="${clipId}"><path d="${shape}"/></clipPath>${neckMask}</defs><g clip-path="url(#${clipId})">${plates}</g><path d="${shape}" fill="none" stroke="#ffffff" stroke-width="1.2"${peer ? ` mask="url(#${maskId})"` : ''}/></svg>`,
+            html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${width+2} ${height+2}" aria-hidden="true"><defs><clipPath id="${clipId}"><path d="${shape}"/></clipPath>${neckMask}</defs><g clip-path="url(#${clipId})">${plates}</g><path d="${shape}" fill="none" stroke="#ffffff" stroke-width="1.2"${hasNeck ? ` mask="url(#${maskId})"` : ''}/></svg>`,
             width: width + 2, height: height + 2, color: palette[codes[0].match(/^[A-Z]+/)[0]],
             className: station.type === 'tsfo' ? 'sg-station-sign sg-transfer-sign sg-tap-out-sign' : transfer ? 'sg-station-sign sg-transfer-sign' : 'sg-station-sign', zIndex: transfer ? 22 : 18
         };
@@ -156,14 +160,13 @@
             }
             const escape = window.CGoA11y.escapeHtml;
             // Card signs share the map silhouette, with a single size for all code cells.
-            const sign = item => City.renderStationIcon(item, { compact: true, idPrefix: 'sg-card-code-' });
             const peer = station.paidAreaTransfer && stationsData[station.paidAreaTransfer.peerId];
             const items = peer ? [station, peer] : [station];
-            const signs = items.map(sign);
+            const signs = items.map((item, index) => City.renderStationIcon(item, { compact: true, idPrefix: 'sg-card-code-', neckDirection: peer ? (index ? -1 : 1) : 0 }));
             if (signs.some(item => !item)) return '';
             const plates = signs.map((item, index) => {
                 // LTA Chinese legend paths 1371/1372: solid two-colour neck with an oblique join.
-                const connector = index ? `<svg class="sg-card-transfer-connector" viewBox="0 0 52.186 24.134" aria-hidden="true"><path d="M0 0 H52.186 V24.134 H0 Z" fill="${item.color}"/><path d="M0 0 H30.766 L21.406 24.134 H0 Z" fill="${signs[index - 1].color}"/></svg>` : '';
+                const connector = index ? `<svg class="sg-card-transfer-connector" viewBox="0 0 52.186 24.134" aria-hidden="true"><path d="M0 0 H52.186 V24.134 H0 Z" fill="${item.color}"/><path d="M0 0 H30.766 L21.406 24.134 H0 Z" fill="${signs[index - 1].color}"/><path d="M0 0 H52.186 M0 24.134 H52.186" fill="none" stroke="#ffffff" stroke-width="3.254"/></svg>` : '';
                 return connector + `<span class="sg-card-station-sign" data-codes="${escape(items[index].stationCodes)}" style="--sg-card-sign-ratio:${item.width / item.height}">${item.html}</span>`;
             }).join('');
             const description = items.map(item => item.stationCodes).join('，出闸换乘，');
@@ -282,20 +285,38 @@
         layer.appendChild(group);
     };
     City.renderTapOutBridges = function () {
-        const layer = document.querySelector('#lines-layer .virtual-connectors');
+        const layer = document.getElementById('stations-layer');
         if (!layer || typeof VIRTUAL_FREE_CONNECT_LINES === 'undefined') return;
-        layer.querySelectorAll('.sg-tap-out-bridge').forEach(element => element.remove());
+        // Restore nodes before rebuilding: repeated geometry renders must not nest pairs.
+        layer.querySelectorAll('.sg-tap-out-pair').forEach(pair => {
+            pair.querySelectorAll('.station').forEach(node => {
+                const station = stationsData[node.dataset.sid];
+                node.style.left = station.x + 'px';
+                node.style.top = station.y + 'px';
+                layer.appendChild(node);
+            });
+            pair.remove();
+        });
         const svgNS = 'http://www.w3.org/2000/svg';
         for (const { from, to } of VIRTUAL_FREE_CONNECT_LINES) {
             const a = stationsData[from], b = stationsData[to];
-            if (!a?.paidAreaTransfer || !b?.paidAreaTransfer) continue;
+            const nodeA = document.getElementById('node_' + from), nodeB = document.getElementById('node_' + to);
+            if (!a?.paidAreaTransfer || !b?.paidAreaTransfer || !nodeA || !nodeB) continue;
+            const center = { x: (a.x+b.x)/2, y: (a.y+b.y)/2 };
+            const pair = document.createElement('div');
+            pair.className = 'sg-tap-out-pair';
+            pair.style.left = center.x + 'px';
+            pair.style.top = center.y + 'px';
+            const svg = document.createElementNS(svgNS, 'svg');
+            svg.setAttribute('aria-hidden', 'true');
+            pair.appendChild(svg);
             const dx = b.x - a.x, dy = b.y - a.y, length = Math.hypot(dx, dy);
             const height = 10.5, midpoint = length / 2, bevel = 2.2;
             const group = document.createElementNS(svgNS, 'g');
             group.setAttribute('class', 'sg-tap-out-bridge');
             group.dataset.from = from;
             group.dataset.to = to;
-            group.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`);
+            group.setAttribute('transform', `translate(${a.x-center.x} ${a.y-center.y}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`);
             const shapes = [
                 [`0,${-height/2} ${midpoint+bevel},${-height/2} ${midpoint-bevel},${height/2} 0,${height/2}`, from],
                 [`${midpoint+bevel},${-height/2} ${length},${-height/2} ${length},${height/2} ${midpoint-bevel},${height/2}`, to]
@@ -313,7 +334,13 @@
             outline.setAttribute('stroke', '#ffffff');
             outline.setAttribute('stroke-width', '1.2');
             group.appendChild(outline);
-            layer.appendChild(group);
+            svg.appendChild(group);
+            for (const [node, station] of [[nodeA, a], [nodeB, b]]) {
+                node.style.left = (station.x-center.x) + 'px';
+                node.style.top = (station.y-center.y) + 'px';
+                pair.appendChild(node);
+            }
+            layer.appendChild(pair);
         }
     };
     City.minScale = 0.1;
