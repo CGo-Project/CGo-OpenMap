@@ -1,6 +1,6 @@
 # 新加坡地铁、轻轨与圣淘沙捷运线路图
 
-本地预览：在仓库根目录运行 `python3 -m http.server 8080`，打开 <http://localhost:8080/main.html?city=singapore>。无需安装依赖或构建。主理人申请署名：**Deming ZHOU**（[betaxiaozhou](https://github.com/betaxiaozhou/)）。这项本地登记不代表官方已批准申请。
+本地预览：在仓库根目录运行 `python3 -m http.server 8080`，打开 <http://localhost:8080/main.html?city=singapore>。无需安装依赖或构建。城市主理人：**Deming ZHOU**（[betaxiaozhou](https://github.com/betaxiaozhou/)）。
 
 ## 收录范围
 
@@ -115,7 +115,7 @@ MRT、LRT、机场双轨的彩色实体保留官方中文图原始曲线，底�
 
 `data_stations.js` 保存车站与搜索别名，`data_lines.js` 保存站序、中心线与站距；`data_legend.js` 保存分组图例；`singapore.js` 配置城市导航与初始取景；`style.css` 调整中文标签。MRT/LRT 普通站由城市钩子自绘两端弧形、上下平直的站码色块，换乘站采用较大的连续外形、多线路无缝拼接，去除独立切角、白缝与黑色外框；所有 194 个站点节点（含 3 个施工站、4 个圣淘沙单轨站）均不使用引擎默认圆点或默认换乘图元。其余数据文件满足标准加载链，未承诺尚未提供的功能。`stacard/script.js` 为合法空模块，未启用地图卡片服务。
 
-本城市在注册表中设为 `updating`，等待上游评审和官方主理人接纳，不自行宣称达到 B/A 级。
+城市贡献已由 PR #91 合入主仓库，注册表更新为 `active`（已上线），主理人登记为 Deming ZHOU。质量分数仍为贡献方自评，持续维护与上游评审记录分别保留。
 
 修改后必须同步全站缓存版本并运行：
 
@@ -159,3 +159,9 @@ python scripts/check-singapore-route-casings.py 'http://127.0.0.1:8080/main.html
 ## 审查材料
 
 城市入口和地图标题使用 LTA 公共交通双向箭头标志（首页跟随通用单色，地图随城市绿色主题适配），不使用 SMRT 公司标志或默认车辆图标。见 [质量自评](QUALITY_REVIEW.md)、[PR 范围说明](PR-READINESS.md)。
+
+### 车站周边地图
+
+复用共享 StaCard 渲染器，为全部 191 个运营站点节点（含 4 座圣淘沙捷运站）显示以本站为中心、可缩放的周边地图。示意线网坐标不参与地理定位；未开放站暂不展示周边地图。图源为 OpenStreetMap，需联网，保留贡献者署名。
+
+`station_geo.json` 单独保存 WGS84 真实坐标及逐条来源。地铁/轻轨使用 URA 车站中心点，经 [Wu Tingfeng 数据集固定版本](https://github.com/elliotwutingfeng/singapore_train_station_coordinates/blob/9f5972c71db8a529801eee9c527946a45a78e409/operational_and_future_stations.csv)按站号与英文名双重匹配；CC34 使用同一物理站 DT16 的坐标。圣淘沙使用 [OpenStreetMap 站点记录](https://github.com/cheeaun/sgraildata/blob/0534c8dae96e169b72fc4efe9bb60a3ab47c21e9/data/raw/sentosa-express-osm.json)，原始节点 ID 记录在数据中。坐标用于周边定位，不代表出口位置或步行路线。

@@ -76,6 +76,9 @@ function lngLatToPoint(lng, lat, zoom) {
  * @param {{className:string, margin:string}|null} [config.crossPlatform=null]
  *        同台换乘置顶卡片的外观变体
  * @param {boolean} [config.attribution=false] - 是否在视窗内显示「高德地图」署名
+ * @param {function} [config.tileUrl] - 城市可选的 XYZ 瓦片地址函数 (x, y, z)
+ * @param {string} [config.attributionText] - 自定义图源署名
+ * @param {string} [config.attributionUrl] - 图源署名链接
  * @param {{default:number, min:number, max:number}} [config.zoom]
  * @param {{wheel:boolean, dblclick:boolean}} [config.interactions]
  * @returns {object} 渲染器实例（对外接口：init / hasCard / getCardPlaceholderHtml /
@@ -88,6 +91,11 @@ export function createStaCard(config = {}) {
     const placeholderMode = config.placeholder || "always";
     const crossPlatform = config.crossPlatform || null;
     const attribution = Boolean(config.attribution);
+    const tileUrl = config.tileUrl || getTileUrl;
+    const attributionText = escapeHtml(config.attributionText || '高德地图');
+    const attributionHtml = config.attributionUrl
+        ? `<a href="${escapeHtml(config.attributionUrl)}" target="_blank" rel="noopener noreferrer">${attributionText}</a>`
+        : attributionText;
     const zoomRange = Object.assign({ default: 15, min: 12, max: 18 }, config.zoom || {});
     const interactions = Object.assign({ wheel: true, dblclick: true }, config.interactions || {});
 
@@ -318,7 +326,7 @@ export function createStaCard(config = {}) {
                     <button type="button" class="stacard-ctrl-btn zoom-in" aria-label="放大地图" title="放大地图">+</button>
                     <button type="button" class="stacard-ctrl-btn zoom-out" aria-label="缩小地图" title="缩小地图">−</button>
                 </div>
-                ${attribution ? '<span class="stacard-map-attribution">高德地图</span>' : ""}
+                ${attribution ? `<span class="stacard-map-attribution">${attributionHtml}</span>` : ""}
             </div>
         `;
 
@@ -344,7 +352,7 @@ export function createStaCard(config = {}) {
                         const wrappedTileX = ((tileX % maxTile) + maxTile) % maxTile;
                         const tile = document.createElement("img");
                         tile.className = "stacard-tile-img";
-                        tile.src = getTileUrl(wrappedTileX, tileY, currentZoom);
+                        tile.src = tileUrl(wrappedTileX, tileY, currentZoom);
                         tile.alt = "";
                         tile.draggable = false;
                         tile.onerror = () => { tile.style.opacity = "0"; };

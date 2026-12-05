@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261205.132220';
+const CACHE_NAME = 'cgo-openmap-v261205.151117';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -48,6 +48,7 @@ const ASSETS_TO_CACHE = [
     "./city/singapore/data_notopen.js",
     "./city/singapore/data_lines.js",
     "./city/singapore/stacard/script.js",
+    "./city/singapore/station_geo.json",
 
     // 页面与入口
     './',
