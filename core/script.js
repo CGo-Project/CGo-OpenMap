@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261205.132220";
+const APP_VERSION = "261208.690000";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -1433,13 +1433,39 @@ function renderScatteredObjects() {
             div.style.transform = `translate(-50%, -50%) rotate(${item.rotation}deg)`;
         }
         if (item.file) {
-            const img = document.createElement('img');
-            img.src = getSvgPath(item.file);
-            img.alt = ''; // 纯装饰图
-            img.style.cssText = "width:100%; height:100%; display:block;";
-            img.draggable = false;
-            div.appendChild(img);
+            const src = getSvgPath(item.file);
+            if (item.inline) {
+                fetch(src)
+                    .then((response) => response.text())
+                    .then((markup) => {
+                        if (!div.isConnected) return;
+                        div.innerHTML = markup.replace(/<\?xml[^>]*\?>/i, "");
+                        const svg = div.querySelector("svg");
+                        if (svg) {
+                            svg.setAttribute("width", "100%");
+                            svg.setAttribute("height", "100%");
+                            svg.style.display = "block";
+                        }
+                    })
+                    .catch(() => {
+                        const img = document.createElement("img");
+                        img.src = src;
+                        img.alt = "";
+                        img.style.cssText = "width:100%; height:100%; display:block;";
+                        img.draggable = false;
+                        div.appendChild(img);
+                    });
+            } else {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = ''; // 纯装饰图
+                img.style.cssText = "width:100%; height:100%; display:block;";
+                img.draggable = false;
+                div.appendChild(img);
+            }
         }
+
+
         layer.appendChild(div);
     });
 }

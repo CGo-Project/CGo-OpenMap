@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261205.132220';
+const CACHE_NAME = 'cgo-openmap-v261208.690000';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -622,6 +622,7 @@ const ASSETS_TO_CACHE = [
 
     // 青岛线路徽标（核心统一从根目录 assets/svg/ 读取）
     './assets/svg/icon@01.svg', './assets/svg/icon@02.svg',
+    './assets/svg/icon@jy.svg', './assets/svg/icon@yb.svg',
     './assets/svg/icon@03.svg',
     './assets/svg/icon@04.svg',
     './assets/svg/icon@05.svg',
@@ -877,7 +878,23 @@ const ASSETS_TO_CACHE = [
     "./city/wuhu/data_scattered.js",
     "./city/wuhu/data_timetable.js",
     "./city/wuhu/data_virtual_transfers.js",
-    "./city/wuhu/stacard/script.js",];
+    "./city/wuhu/stacard/script.js",
+    "./city/jinan/assets/jinan_water_water_873.svg",
+    "./city/jinan/assets/jinan_text_labels.svg",
+    "./city/jinan/data_legend.js",
+    "./city/jinan/data_lines.js",
+    "./city/jinan/data_notopen.js",
+    "./city/jinan/data_scattered.js",
+    "./city/jinan/data_stations.js",
+    "./city/jinan/data_timetable.js",
+    "./city/jinan/data_virtual_transfers.js",
+    "./city/jinan/data_station_board.js",
+    "./city/jinan/data_station_details.js",
+    "./city/jinan/data_station_full.js",
+    "./city/jinan/data_station_globals.js",
+    "./city/jinan/modules/jinan_station_board.js",
+    "./city/jinan/jinan.js",
+    "./city/jinan/stacard/script.js",];
 
 /**
  * 预缓存架构策略：
@@ -1085,13 +1102,11 @@ self.addEventListener('fetch', (event) => {
         const exactMatch = await cache.match(event.request);
         if (exactMatch) return exactMatch;
 
-        // 2. 若请求携带的 ?v= 与当前 CACHE_NAME 版本完全一致，允许直接复用无 query 的预缓存副本
-        if (reqUrl.searchParams.get('v') === CACHE_VERSION) {
-            const verMatch = await cache.match(event.request, { ignoreSearch: true });
-            if (verMatch) return verMatch;
-        }
+        // 2. 不再用 ignoreSearch 复用无 query 的预缓存副本。
+        //    旧版实现会在版本号一致时把旧预缓存当成新文件返回，导致模块更新后页面仍显示旧内容。
+        //    在线时直接走网络，确保 ?v= 对应的文件是最新的；离线时在 catch 中模糊回退。
 
-        // 3. 未命中或版本号已变更：网络拉取最新版本并写入缓存
+        // 3. 未命中：网络拉取最新版本并写入缓存
         try {
             const networkRes = await fetch(event.request);
             if (networkRes && networkRes.status === 200) {
