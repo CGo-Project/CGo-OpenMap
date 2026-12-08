@@ -293,3 +293,512 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
         transition: none;
     }
 }
+
+/**
+ * ==============================================================================
+ * 方向与下两班车 + 逐班车时刻表（仿照 centralgo.site/map 构造，适配亮暗主题）
+ * ------------------------------------------------------------------------------
+ * 由 city/lanzhou/modules/lanzhou_full_timetable.js 使用：
+ *   - .lz-directions-container  各方向「开往XX / 下一站XX XXX米」及下方「下两班车」；
+ *   - .lz-timetable-module      可折叠「时刻表」模块（小时行背景使用线路颜色 --lz-tt-line-color）；
+ *   - #lz-tt-special-tooltip    全程末班车悬浮/点击提示气泡。
+ * ==============================================================================
+ */
+
+/* ── 方向与下两班车 ──────────────────────────────────────────────────────── */
+
+.lz-directions-container {
+    margin: 2px 0 8px;
+}
+
+.lz-dir-block {
+    margin-bottom: 10px;
+}
+
+.lz-dir-block:last-child {
+    margin-bottom: 4px;
+}
+
+.lz-dir-header-row {
+    margin-bottom: 0 !important;
+    padding-bottom: 3px !important;
+    align-items: center !important;
+    border-bottom: none !important;
+}
+
+.lz-dir-dest {
+    min-width: 0;
+    max-width: 46%;
+    flex-shrink: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lz-dir-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.lz-dir-dist-badge {
+    display: inline-block;
+    background: var(--border-color);
+    color: var(--text-light);
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 6px;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.lz-nt-wrapper {
+    margin: 3px 0 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.lz-nt-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    min-height: 23px;
+    box-sizing: border-box;
+}
+
+.lz-nt-green-1,
+.lz-nt-green-2 {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid #4caf50;
+}
+
+.lz-nt-gold {
+    background: #fff8e1;
+    color: #f57f17;
+    border-left: 4px solid #ffca28;
+}
+
+.lz-nt-item.lz-nt-gray {
+    background: #f0f2f5;
+    color: #999999;
+    border-left: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    justify-content: center;
+    font-weight: 400;
+    box-shadow: none;
+}
+
+.lz-nt-left {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.lz-nt-label,
+.lz-nt-time-val {
+    font-weight: 700;
+}
+
+.lz-nt-label {
+    margin-right: 8px;
+}
+
+.lz-nt-time-val {
+    font-variant-numeric: tabular-nums;
+}
+
+.lz-nt-time-val.arriving {
+    color: #e65100;
+}
+
+.lz-nt-right {
+    font-size: 11.5px;
+    opacity: 0.92;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 1px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .lz-nt-green-1,
+[data-theme="dark"] .lz-nt-green-2 {
+    background: #1b5e20;
+    color: #a5d6a7;
+    border-left-color: #66bb6a;
+}
+
+[data-theme="dark"] .lz-nt-gold {
+    background: #4a3b0a;
+    color: #ffe082;
+    border-left-color: #ffd54f;
+}
+
+[data-theme="dark"] .lz-nt-item.lz-nt-gray {
+    background: #2a2a2a;
+    color: #777777;
+}
+
+[data-theme="dark"] .lz-nt-time-val.arriving {
+    color: #ffb74d;
+}
+
+[data-theme="dark"] .lz-nt-right {
+    background: rgba(0, 0, 0, 0.22);
+}
+
+/* ── 时刻表折叠模块 ──────────────────────────────────────────────────────── */
+
+.lz-timetable-module {
+    margin: 8px 0 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.lz-tt-header-row-split {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+}
+
+.lz-tt-split-toggle {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--ctrl-btn-bg);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.lz-tt-split-toggle:hover {
+    background: var(--ctrl-hover);
+}
+
+.lz-tt-split-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+    transform: rotate(90deg);
+}
+
+.lz-timetable-module.active .lz-tt-split-arrow {
+    transform: rotate(-90deg);
+}
+
+.lz-tt-ext-btn {
+    flex: 0 0 auto;
+    width: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--lz-tt-line-color, var(--primary-color));
+    color: var(--lz-tt-line-text, #ffffff);
+    text-decoration: none;
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.lz-tt-ext-btn:hover {
+    filter: brightness(1.08);
+}
+
+.lz-tt-ext-btn:active {
+    transform: scale(0.95);
+}
+
+.lz-tt-module-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.22s ease;
+}
+
+.lz-timetable-module.active .lz-tt-module-body {
+    grid-template-rows: 1fr;
+}
+
+.lz-tt-module-body-inner {
+    overflow: hidden;
+}
+
+.lz-tt-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 2px 6px;
+}
+
+.lz-tt-current-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.lz-tt-day-type-select {
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--ctrl-btn-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 3px 8px;
+    cursor: pointer;
+    outline: none;
+}
+
+.lz-tt-day-type-select:focus-visible {
+    outline: 2px solid var(--focus-ring, var(--primary-color));
+    outline-offset: 1px;
+}
+
+[data-theme="dark"] .lz-tt-day-type-select {
+    background: var(--ctrl-btn-bg);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.lz-tt-empty {
+    padding: 18px 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-light);
+    background: var(--card-sub-bg, var(--ctrl-btn-bg));
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+/* ── 时刻表沙漏网格（与 centralgo.site/map 对齐，小时行取线路色） ─────────── */
+
+.lz-timetable-scroll-area {
+    width: 100%;
+    max-height: 360px;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--card-bg, var(--map-bg));
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.lz-tt-grid {
+    display: table;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--card-bg, var(--map-bg));
+}
+
+.lz-tt-row {
+    display: table-row;
+}
+
+.lz-tt-cell {
+    display: table-cell;
+    padding: 3px 2px;
+    text-align: center;
+    font-size: 11.5px;
+    border-right: 1px dashed var(--divider);
+    min-width: 24px;
+    box-sizing: border-box;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main);
+}
+
+.lz-tt-cell:last-child {
+    border-right: none;
+}
+
+.lz-tt-cell.lz-tt-col-even {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="dark"] .lz-tt-cell.lz-tt-col-even {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.lz-tt-row-up .lz-tt-cell {
+    vertical-align: bottom;
+    padding-top: 6px;
+    padding-bottom: 4px;
+}
+
+.lz-tt-row-down .lz-tt-cell {
+    vertical-align: top;
+    padding-top: 4px;
+    padding-bottom: 6px;
+}
+
+.lz-tt-dir-header {
+    display: table-cell;
+    width: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    position: sticky;
+    left: 0;
+    z-index: 15;
+    background: var(--bg-color, var(--ctrl-btn-bg));
+    color: var(--text-main);
+    border-right: 1px solid var(--divider);
+    vertical-align: middle;
+    text-align: center;
+    padding: 4px 2px;
+    box-sizing: border-box;
+}
+
+.lz-tt-dir-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+}
+
+.lz-tt-dir-inner span {
+    writing-mode: vertical-lr;
+    text-orientation: upright;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+/* 小时行：背景色严格采用当前线路颜色（而非固定蓝色） */
+.lz-tt-hour-row {
+    background: var(--lz-tt-line-color, var(--primary-color));
+    color: var(--lz-tt-line-text, #ffffff);
+}
+
+.lz-tt-hour-row .lz-tt-cell,
+.lz-tt-hour-row .lz-tt-dir-placeholder {
+    background: var(--lz-tt-line-color, var(--primary-color));
+    color: var(--lz-tt-line-text, #ffffff);
+    font-weight: 700;
+    height: 24px;
+    line-height: 24px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-right-color: rgba(255, 255, 255, 0.22);
+    position: sticky;
+    top: 0;
+    bottom: 0;
+    z-index: 25;
+}
+
+.lz-tt-hour-row .lz-tt-dir-placeholder {
+    z-index: 30;
+    border-right: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.lz-tt-hour-row .lz-tt-cell.lz-tt-col-now {
+    outline: 2px solid rgba(255, 255, 255, 0.65);
+    outline-offset: -3px;
+}
+
+/* 分钟数字、下一班车框选、全程末班车橙标 */
+.lz-tt-min {
+    display: block;
+    width: 17px;
+    height: 17px;
+    line-height: 17px;
+    text-align: center;
+    margin: 0 auto 1px;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 50%;
+    color: var(--text-main);
+    box-sizing: border-box;
+}
+
+.lz-tt-dash {
+    display: block;
+    font-size: 10px;
+    color: var(--text-light);
+    opacity: 0.6;
+    line-height: 17px;
+}
+
+.lz-tt-min-now {
+    outline: 2px solid var(--text-main, #222222);
+    outline-offset: -1px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+}
+
+.lz-tt-special {
+    color: #ffffff !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.lz-tt-special-status-3 {
+    background: #fb923c;
+}
+
+.lz-tt-special-status-3:hover,
+.lz-tt-special-status-3:focus-visible {
+    background: #ea580c;
+    outline: none;
+}
+
+[data-theme="dark"] .lz-tt-special-status-3 {
+    background: #f97316;
+}
+
+[data-theme="dark"] .lz-tt-special-status-3:hover,
+[data-theme="dark"] .lz-tt-special-status-3:focus-visible {
+    background: #ea580c;
+}
+
+/* 全局悬浮提示气泡（全程末班车） */
+#lz-tt-special-tooltip {
+    position: fixed;
+    z-index: 100000;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(3px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    background: rgba(18, 22, 26, 0.94);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: 5px 9px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    white-space: pre-line;
+    text-align: center;
+}
+
+#lz-tt-special-tooltip.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+[data-theme="dark"] #lz-tt-special-tooltip {
+    background: rgba(48, 52, 58, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
