@@ -52,7 +52,7 @@ It is built with native Web technologies and is designed to be **ready to use, l
 >
 > The only exception is a narrow class of background monitoring tasks, such as monitoring station operating status or external Web pages, where Node.js/PM2 may be used for lightweight background services. The map engine and all major interactive map features must remain native front-end code.
 
-The repository currently includes complete or reference implementations for **Beijing, Jinan, Shenyang, Dalian, Changchun, Qingdao, Fuzhou, Shanghai, Sydney, and Hong Kong**. The common rendering engine is separated from city-specific business data, so new cities can be ported by following the standardized data model without rewriting the core renderer.
+The repository currently includes complete or reference implementations for **Beijing, Shenyang, Dalian, Changchun, Qingdao, Fuzhou, Shanghai, Sydney, and Hong Kong**. The common rendering engine is separated from city-specific business data, so new cities can be ported by following the standardized data model without rewriting the core renderer.
 
 > 🏅 **Transit Map Quality Standards & PR Acceptance Criteria**:  
 > To guarantee professional visual aesthetics and rigorous topological integrity across all cities, the project adopts a quantified evaluation model and PR gatekeeper mechanism (contributors should self-evaluate to Tier C / ≥60 pts before submitting a PR, and collaborate with reviewers to reach Tier B / ≥70 pts before formal merge). For detailed scoring metrics and S-tier benchmarks (Beijing, Shanghai, Shenyang), see **[Transit Map Quality Standards & Governance Specification (docs/QUALITY_STANDARDS.md)](./docs/QUALITY_STANDARDS.md)**.
