@@ -120,6 +120,8 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
         `;
 
+        const currentYear = Math.max(2023, new Date().getFullYear());
+
         if (window.CGoDialogs?.showHelp) {
             const container = document.createElement('div');
             container.className = 'help-container';
@@ -134,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ${modalContent}
                 <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--divider, #e5e7eb);display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--text-light);">
                     <img src="./assets/icons/beian.png" alt="备案图标" style="width:14px;height:14px;object-fit:contain;">
-                    <span>Copyright &copy; 2026 Central Go</span>
+                    <span>Copyright &copy; 2023-${currentYear} Central Go</span>
                 </div>
             `;
             window.CGoDialogs.showHelp(container, {
@@ -147,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 subtitle: '🍈开放地图平台 - 2026年10月版本🍊',
                 iconPath: './assets/icons/mapicon.png',
                 branding: {
-                    copyright: 'Copyright © 2026 Central Go',
+                    copyright: `Copyright © 2023-${currentYear} Central Go`,
                     links: [],
                     beianPath: './assets/icons/beian.png',
                     beianAlt: '备案图标'
