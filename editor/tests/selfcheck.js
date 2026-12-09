@@ -3689,6 +3689,86 @@ section('线上编辑器：不提供在线城市库，已有城市只能从本�
     const bannedList = pFare.planAll('A', 'D', { banLines: ['L1'] });
     check(bannedList.length > 0 && bannedList.every((r) => !rideLines(r).includes('L1')),
         '#95: fareBest 返回的禁乘线路候选同样被丢弃，其余合法方案保留');
+
+    // ========================================================================
+    // 门户质量评分与 Ponytail 审计守护（PortalScore）
+    // ========================================================================
+    section('门户质量评分与 Ponytail 审计守护（PortalScore）');
+    const vmMod = require('node:vm');
+    const portalCtx = vmMod.createContext({
+        window: { location: { search: '', pathname: '' } },
+        URLSearchParams,
+        console: { log() {}, warn() {}, error() {} },
+        document: { querySelector: () => null, getElementById: () => null },
+        location: { search: '', pathname: '' },
+        localStorage: { getItem: () => null, setItem() {} }
+    });
+    vmMod.runInContext(fs.readFileSync(path.join(ROOT, 'city/data.js'), 'utf8'), portalCtx);
+    vmMod.runInContext(fs.readFileSync(path.join(ROOT, 'core/portal-data.js'), 'utf8'), portalCtx);
+
+    const portalReg = portalCtx.window.CITY_REGISTRY || {};
+    const portalScores = portalCtx.window.PortalData && portalCtx.window.PortalData.CITY_QUALITY_SCORES || {};
+    const portalRegIds = Object.keys(portalReg);
+
+    const qualityMdSrc = fs.readFileSync(path.join(ROOT, 'docs/QUALITY_STANDARDS.md'), 'utf8');
+    const qualityRows = {};
+    for (const line of qualityMdSrc.split('\n')) {
+        const m = line.match(/\|\s*[^|]*\*\*([SABCD])\s*级\*\*[^|]*\|\s*`([a-z0-9_]+)`\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*\+(\d+)\s*\|\s*\*\*(\d+)\s*分\*\*/);
+        if (m) {
+            qualityRows[m[2]] = {
+                score: Number(m[8]),
+                grade: m[1],
+                visual: Number(m[4]),
+                engineering: Number(m[5]),
+                maintenance: Number(m[6]),
+                bonus: Number(m[7])
+            };
+        }
+    }
+
+    const allAligned = portalRegIds.length > 0 && portalRegIds.every((id) => {
+        const a = portalScores[id];
+        const b = qualityRows[id];
+        return a && b && a.score === b.score && a.grade === b.grade &&
+            a.visual === b.visual && a.engineering === b.engineering &&
+            a.maintenance === b.maintenance && a.bonus === b.bonus;
+    });
+    check(allAligned && Object.keys(qualityRows).length === portalRegIds.length,
+        `PortalScore: 全部 ${portalRegIds.length} 座注册城市在 CITY_QUALITY_SCORES 与 QUALITY_STANDARDS.md 1:1 对齐`);
+
+    const sumErrors = Object.entries(portalScores).filter(([, s]) =>
+        (s.visual + s.engineering + s.maintenance + s.bonus) !== s.score);
+    check(sumErrors.length === 0,
+        'PortalScore: 全部城市四项分项之和严格等于总分（无算术漂移）');
+
+    check(portalScores.singapore && portalScores.singapore.score === 97 && portalScores.singapore.grade === 'S' &&
+        portalScores.hefei && portalScores.hefei.score === 79 && portalScores.hefei.grade === 'B',
+        'PortalScore: 新加坡(97/S)与合肥重校(79/B)基准值准确');
+
+    const portalViewSrc = fs.readFileSync(path.join(ROOT, 'core/portal-view.js'), 'utf8');
+    const portalIndexSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const scoreFnStart = portalViewSrc.indexOf('function renderScoreView');
+    const scoreFnEnd = portalViewSrc.indexOf('// 渲染视图 5：', scoreFnStart);
+    const scoreFnSlice = portalViewSrc.slice(scoreFnStart, scoreFnEnd > scoreFnStart ? scoreFnEnd : undefined);
+    const scoreCssMatch = portalIndexSrc.match(/\/\* 评分梯队导航与徽章样式 \*\/[\s\S]*?\/\* 字母列表顶部快速检索条 \*\//);
+
+    check(/function calibrateCustomSvgEmblems\s*\(/.test(portalViewSrc) &&
+        /calibrateCustomSvgEmblems\(activeViewEl\)/.test(portalViewSrc) &&
+        /function escAttr\s*\(/.test(portalViewSrc) &&
+        /scoreVal === scoredEntries\[idx - 1\]\.scoreVal/.test(portalViewSrc) &&
+        !/onclick="window\.enterCity/.test(scoreFnSlice),
+        'PortalScore: 已具备切页 SVG viewBox 校准、并列排名、XSS 转义与事件委托绑定');
+
+    check(/id="view-mode-score"/.test(portalIndexSrc) &&
+        /\.compact-score-badge\s*\{[^}]*border:\s*1px solid transparent/.test(portalIndexSrc) &&
+        Boolean(scoreCssMatch) && !/11(?:\.5)?px/.test(scoreCssMatch[0]),
+        'PortalScore: index.html 评分排序入口、徽章描边与 Ponytail 偶数字号阶梯完整');
+
+    const portalEmojiRe = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u;
+    check(!portalEmojiRe.test(portalIndexSrc) &&
+        !portalEmojiRe.test(fs.readFileSync(path.join(ROOT, 'core/portal-data.js'), 'utf8')) &&
+        !portalEmojiRe.test(portalViewSrc),
+        'PortalScore: index.html / portal-data.js / portal-view.js 严格零 Emoji');
 })().then(finish, err => { failed++; console.log('  ✗ 本地目录载入自检异常：' + (err && err.stack || err)); finish(); });
 
 function finish() {

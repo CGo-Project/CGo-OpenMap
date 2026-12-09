@@ -24,6 +24,38 @@
         window.location.href = './main.html?city=' + encodeURIComponent(cityId);
     };
 
+    function escAttr(val) {
+        return String(val == null ? '' : val)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function safeCssColor(val) {
+        const s = String(val || '').trim();
+        return /^(#[0-9a-fA-F]{3,8}|(?:rgb|hsl)a?\([\d\s.,%+-]+\)|var\(--[a-zA-Z0-9_-]+\))$/.test(s) ? s : '';
+    }
+
+    function calibrateCustomSvgEmblems(rootEl) {
+        if (typeof requestAnimationFrame !== 'function') return;
+        const scope = rootEl || document;
+        if (!scope || typeof scope.querySelectorAll !== 'function') return;
+        requestAnimationFrame(() => {
+            scope.querySelectorAll('.city-emblem svg, .compact-emblem svg').forEach(svg => {
+                if (svg.classList.contains('cgo-icon') || svg.dataset?.vbCalibrated === '1') return;
+                try {
+                    const bbox = svg.getBBox();
+                    if (bbox && bbox.width > 0 && bbox.height > 0) {
+                        svg.setAttribute('viewBox', `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`);
+                        if (svg.dataset) svg.dataset.vbCalibrated = '1';
+                    }
+                } catch (e) { }
+            });
+        });
+    }
+
     // CGoUI 标准 Toast 统一弹出调度器
     function showToast(message, type = 'info', duration = 2800) {
         if (window.CGO && typeof window.CGO.showToast === 'function') {
@@ -95,6 +127,7 @@
             { id: 'recent', btn: recentBtn, view: recentView, display: 'flex' }
         ];
 
+        let activeViewEl = null;
         modes.forEach(item => {
             const isActive = item.id === mode;
             if (item.btn) {
@@ -103,6 +136,7 @@
             }
             if (item.view) {
                 item.view.style.display = isActive ? item.display : 'none';
+                if (isActive) activeViewEl = item.view;
             }
         });
 
@@ -115,6 +149,7 @@
         } else if (mode === 'recent') {
             renderRecentView();
         }
+        if (activeViewEl) calibrateCustomSvgEmblems(activeViewEl);
     }
 
     function requestUserLocation() {
@@ -725,6 +760,8 @@
                 }
             });
         });
+
+        if (currentViewMode === 'distance') calibrateCustomSvgEmblems(container);
     }
 
     // 渲染视图 4：按质量客观评分由高到低排序（梯队分组紧凑列表）
@@ -763,7 +800,9 @@
         });
 
         scoredEntries.forEach((entry, idx) => {
-            entry.rank = idx + 1;
+            entry.rank = (idx > 0 && entry.scoreVal === scoredEntries[idx - 1].scoreVal)
+                ? scoredEntries[idx - 1].rank
+                : idx + 1;
         });
 
         const TIERS = [
@@ -812,7 +851,8 @@
             const itemsHtml = groupEntries.map(({ city, info, gradeKey, rank, stationCount }) => {
                 const meta = getMeta(city);
                 const gradeLabel = gradeKey === 'U' ? '待评定' : `${gradeKey}级`;
-                const searchKeys = `${city.name} ${city.id} ${meta.pinyin} ${meta.pyInitials || ''} ${gradeLabel} ${gradeKey}`.toLowerCase();
+                const gradeSpaced = gradeKey === 'U' ? '待评定' : `${gradeKey} 级`;
+                const searchKeys = `${city.name} ${city.id} ${meta.pinyin} ${meta.pyInitials || ''} ${gradeLabel} ${gradeSpaced} ${gradeKey}`.toLowerCase();
 
                 let maintainerSnippet = '主理人招募中';
                 if (Array.isArray(city.maintainers) && city.maintainers.length > 0) {
@@ -830,9 +870,16 @@
                 const breakdownTitle = info && typeof info.score === 'number'
                     ? `美观 ${info.visual} · 工程 ${info.engineering} · 维护 ${info.maintenance} · 特色 +${info.bonus}`
                     : '暂无质量评分记录';
+                const safeId = escAttr(city.id);
+                const safeName = escAttr(city.name);
+                const safeMaintainer = escAttr(maintainerSnippet);
+                const safeBreakdown = escAttr(breakdownTitle);
+                const safeKeys = escAttr(searchKeys);
+                const themeClr = safeCssColor(city.themeColor);
+                const btnStyle = themeClr ? ` style="background-color: ${themeClr}; border-color: ${themeClr};"` : '';
 
                 return `
-                    <div class="city-compact-item glass-card" onclick="window.enterCity('${city.id}')" title="进入 ${city.name} 线路图（${scoreText}）" data-city-id="${city.id}" data-search-keys="${searchKeys}" tabindex="0" role="button">
+                    <div class="city-compact-item glass-card" title="进入 ${safeName} 线路图（${escAttr(scoreText)}）" data-city-id="${safeId}" data-search-keys="${safeKeys}" tabindex="0" role="button">
                         <div class="liquid-glass-effect"></div>
                         <div class="compact-main-info">
                             <span class="score-rank-num" aria-label="第 ${rank} 名">#${rank}</span>
@@ -841,20 +888,20 @@
                             </div>
                             <div class="compact-text-box">
                                 <div class="compact-city-title">
-                                    <span class="compact-city-name">${city.name}</span>
-                                    <span class="compact-city-code">${city.id.toUpperCase()}</span>
+                                    <span class="compact-city-name">${safeName}</span>
+                                    <span class="compact-city-code">${escAttr(String(city.id || '').toUpperCase())}</span>
                                 </div>
-                                <div class="compact-meta-maintainer">${maintainerSnippet}</div>
+                                <div class="compact-meta-maintainer">${safeMaintainer}</div>
                                 <div class="compact-badge-row">
-                                    <span class="compact-meta-badge compact-score-badge grade-${gradeKey}" title="${breakdownTitle}">
-                                        <cgo-icon name="star" size="11"></cgo-icon>
-                                        <span>${scoreText}</span>
+                                    <span class="compact-meta-badge compact-score-badge grade-${escAttr(gradeKey)}" title="${safeBreakdown}">
+                                        <cgo-icon name="star" size="12"></cgo-icon>
+                                        <span>${escAttr(scoreText)}</span>
                                     </span>
                                 </div>
                             </div>
                         </div>
                         <div class="compact-action">
-                            <span class="btn btn-primary compact-enter-btn"${city.themeColor ? ` style="background-color: ${city.themeColor}; border-color: ${city.themeColor};"` : ''}>
+                            <span class="btn btn-primary compact-enter-btn"${btnStyle}>
                                 <span>进入</span>
                                 <cgo-icon name="arrow-right" size="12" class="compact-enter-arrow"></cgo-icon>
                             </span>
@@ -864,13 +911,13 @@
             }).join('');
 
             return `
-                <div class="alpha-group score-group alpha-group-multi" id="score-group-${tier.id}" data-tier="${tier.id}">
+                <div class="alpha-group score-group alpha-group-multi" id="score-group-${escAttr(tier.id)}" data-tier="${escAttr(tier.id)}">
                     <div class="alpha-group-header">
-                        <span class="alpha-letter-badge score-tier-badge grade-${tier.id}">
-                            <cgo-icon name="${tier.icon}" size="12"></cgo-icon>
+                        <span class="alpha-letter-badge score-tier-badge grade-${escAttr(tier.id)}">
+                            <cgo-icon name="${escAttr(tier.icon)}" size="12"></cgo-icon>
                         </span>
-                        <span class="compact-city-name">${tier.label}</span>
-                        <span class="score-tier-range">${tier.range}</span>
+                        <span class="compact-city-name">${escAttr(tier.label)}</span>
+                        <span class="score-tier-range">${escAttr(tier.range)}</span>
                         <span class="alpha-group-count">${groupEntries.length} 个城市</span>
                     </div>
                     <div class="alpha-group-items">
@@ -895,6 +942,7 @@
         navBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
+                if (btn.disabled) return;
                 navBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 const tierId = btn.dataset.tier;
@@ -913,21 +961,36 @@
 
         function filterScoreCities() {
             const q = (searchInput.value || '').trim().toLowerCase();
+            const qCompact = q.replace(/\s+/g, '');
             if (clearBtn) clearBtn.style.display = q ? 'flex' : 'none';
 
             let totalVisible = 0;
+            const visibleTiers = new Set();
             groupEls.forEach(group => {
                 const items = group.querySelectorAll('.city-compact-item');
                 let groupVisible = 0;
                 items.forEach(item => {
                     const keys = item.dataset.searchKeys || '';
-                    const match = !q || keys.includes(q);
+                    const match = !q || keys.includes(q) || (qCompact && keys.replace(/\s+/g, '').includes(qCompact));
                     item.style.display = match ? 'flex' : 'none';
                     if (match) groupVisible++;
                 });
                 group.style.display = groupVisible > 0 ? '' : 'none';
+                if (groupVisible > 0 && group.dataset.tier) visibleTiers.add(group.dataset.tier);
                 totalVisible += groupVisible;
             });
+
+            let firstVisibleBtn = null;
+            let activeStillVisible = false;
+            navBtns.forEach(btn => {
+                const hasVisible = visibleTiers.has(btn.dataset.tier);
+                btn.disabled = !hasVisible;
+                btn.style.display = hasVisible ? '' : 'none';
+                if (hasVisible && !firstVisibleBtn) firstVisibleBtn = btn;
+                if (!hasVisible) btn.classList.remove('active');
+                else if (btn.classList.contains('active')) activeStillVisible = true;
+            });
+            if (!activeStillVisible && firstVisibleBtn) firstVisibleBtn.classList.add('active');
 
             if (emptyState) emptyState.style.display = totalVisible === 0 ? 'flex' : 'none';
         }
@@ -944,6 +1007,10 @@
         }
 
         allItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const cityId = item.dataset.cityId;
+                if (cityId) window.enterCity(cityId);
+            });
             item.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -1165,6 +1232,8 @@
                 }
             });
         });
+
+        if (currentViewMode === 'recent') calibrateCustomSvgEmblems(container);
     }
 
     /**
@@ -1211,19 +1280,8 @@
             }
         });
 
-        // 为去 viewBox 的自定义 SVG 图标执行边界校准 (自动校准为精确图形外包围盒)
-        requestAnimationFrame(() => {
-            document.querySelectorAll('.city-emblem svg, .compact-emblem svg').forEach(svg => {
-                if (!svg.classList.contains('cgo-icon')) {
-                    try {
-                        const bbox = svg.getBBox();
-                        if (bbox && bbox.width > 0 && bbox.height > 0) {
-                            svg.setAttribute('viewBox', `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`);
-                        }
-                    } catch (e) { }
-                }
-            });
-        });
+        // 为当前可见视图中的去 viewBox 自定义 SVG 图标执行边界校准
+        calibrateCustomSvgEmblems(document);
     }
 
     // DOM 就绪后自启动

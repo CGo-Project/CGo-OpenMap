@@ -47,14 +47,14 @@
     <title>CGo OpenMap - 城市轨道交通线路图开放平台</title>
 
     <!-- CGoUI 核心 Web Components 脚本预加载 -->
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261210.001424">
-    <script type="module" src="core/cgo-ui.js?v=261210.001424"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261210.002155">
+    <script type="module" src="core/cgo-ui.js?v=261210.002155"></script>
 
     <!-- 仅引用本地 css/ 样式表以保证项目完全独立性 -->
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261210.001424">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261210.001424">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261210.001424">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261210.001424">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261210.002155">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261210.002155">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261210.002155">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261210.002155">
 
     <style>
         html {
@@ -164,7 +164,7 @@
         }
 
         .score-tier-range {
-            font-size: 11px;
+            font-size: 12px;
             font-family: var(--font-mono);
             color: var(--text-light);
             font-weight: 600;
@@ -174,11 +174,19 @@
             min-width: 24px;
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--text-light);
             text-align: right;
             flex-shrink: 0;
+        }
+
+        .compact-score-badge {
+            border: 1px solid transparent;
+        }
+
+        .recent-tab-label {
+            display: none;
         }
 
         .score-tier-badge.grade-S,
@@ -715,6 +723,10 @@
 
             #view-mode-recent {
                 grid-column: 1 / -1;
+            }
+
+            #view-mode-recent .recent-tab-label {
+                display: inline;
             }
         }
 
@@ -1316,6 +1328,7 @@
                     <button class="tab-btn" id="view-mode-recent" role="tab" aria-selected="false"
                         title="最近浏览过的城市（按时间区间分类）" aria-label="最近浏览">
                         <cgo-icon name="time" size="14"></cgo-icon>
+                        <span class="recent-tab-label">最近浏览</span>
                     </button>
                 </div>
             </div>
@@ -1393,10 +1406,10 @@
     </footer>
 
     <!-- 脚本加载 -->
-    <script src="city/data.js?v=261210.001424"></script>
-    <script src="core/tool-theme.js?v=261210.001424"></script>
-    <script src="core/portal-data.js?v=261210.001424"></script>
-    <script src="core/portal-view.js?v=261210.001424"></script>
+    <script src="city/data.js?v=261210.002155"></script>
+    <script src="core/tool-theme.js?v=261210.002155"></script>
+    <script src="core/portal-data.js?v=261210.002155"></script>
+    <script src="core/portal-view.js?v=261210.002155"></script>
 
     <!-- 离线 Service Worker 注册 -->
     <script>
