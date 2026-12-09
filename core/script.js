@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261205.132220";
+const APP_VERSION = "261205.151117";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 

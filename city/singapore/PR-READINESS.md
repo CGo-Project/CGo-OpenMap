@@ -20,7 +20,7 @@ git diff fix/adjacent-jump-styles...feat/singapore-review --stat
 - 最新上游功能及资源登记已保留；新加坡目录之外没有修改其他城市业务数据。
 - 新加坡新增文件集中于城市目录、来源派生作者工具及专项校验；常规接入改`city/data.js`、README、README_EN、readme.html和`sw.js`。
 - 全站缓存版本一致、完整站距占位、施工状态隔离；开源字体附许可，无LTA Identity。
-- 贡献方质量自评79/B，附扣分、证据与未验证范围；申请中署名和updating状态保留。
+- 贡献方质量自评79/B，附扣分、证据与未验证范围；城市贡献已由 PR #91 合入，后续改为正式主理人署名和 active 状态。
 - 城市入口/地图标题接入绿色公共交通双向箭头，标志出处已登记。
 
 ## 城市 PR 描述草稿

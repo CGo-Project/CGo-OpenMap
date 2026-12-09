@@ -1,4 +1,6 @@
-# Deming ZHOU 申请新加坡城市主理人的流程
+# 新加坡城市主理人登记与维护流程
+
+当前登记：Deming ZHOU（betaxiaozhou）。城市贡献已由 PR #91 合入主仓库；城市状态为已上线，身份为城市主理人。以下保留申请流程和后续维护要求。
 
 依据本次克隆版本的 [CONTRIBUTING.md](../../CONTRIBUTING.md)、[PORTING.md](../../PORTING.md)、[AGENTS.md](../../AGENTS.md) 与 [质量规范](../../docs/QUALITY_STANDARDS.md) 整理（2026-11-23）。规则最终由项目核心团队解释；本地代码登记、Fork 或提交 PR 本身均不等于已获官方身份。
 
