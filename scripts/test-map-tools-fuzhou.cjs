@@ -26,7 +26,7 @@ const context = vm.createContext({ window, document, console, MutationObserver: 
     requestAnimationFrame: callback => callback(), getComputedStyle: () => ({ getPropertyValue: () => '' }) });
 function load(file) { vm.runInContext(read(file), context, { filename: file }); }
 for (const file of ['data_stations.js', 'data_lines.js', 'data_official_fare.js', 'data_timetable.js',
-    'data_virtual_transfers.js', 'data_notopen.js', 'fuzhou.js']) load(`city/fuzhou/${file}`);
+    'data_virtual_transfers.js', 'data_notopen.js', 'modules/fuzhou_route_schemes.js', 'fuzhou.js']) load(`city/fuzhou/${file}`);
 for (const file of ['route-data.js', 'route-planner.js']) load(`core/shared/route/${file}`);
 const city = vm.runInContext('({stations: stationsData, lines: linesData})', context);
 window.processedStations = city.stations;
@@ -52,17 +52,24 @@ vm.runInContext(source, context, { filename: 'core/shared/tools/map-tools.js' })
     const { network } = await window.CGoRouteData.build({ ...window.CGO_ROUTE_CONFIG,
         coords: null, stationsData: city.stations, linesData: city.lines });
     const planner = window.CGoRoutePlanner.create(network);
-    const expectedFares = { BE07: 8, BE06: 11, BE04: 14, BE03: 9 };
+    const expectedFares = { BE07: 8, BE06: 11, BE04: 9, BE03: 9, BE02: 12 };
     const values = await api.computeValues('fare', 'M404', planner);
     ok(values && values.size > 0, 'real planner supplies the full operating-station fare field');
     for (const [sid, fare] of Object.entries(expectedFares)) {
         close(planner.cheapestFare('M404', sid), fare, `planner M404→${sid}`);
         close(values.get(sid), fare, `computeValues M404→${sid}`);
     }
-    // The cheapest matrix tier need not correspond to a route returned by the actual planner.
+    // Multi-tier official fare: with PR #98's fareBest fix, planner finds the 9-yuan via-BE03 tier rather than 14.
     const officialTiers = window.CGO_ROUTE_CONFIG.fareTiers('M404', 'BE04');
-    close(Math.min(...officialTiers), 9, 'official M404→BE04 minimum tier demonstrates the distinct fare policy');
-    ok(values.get('BE04') !== Math.min(...officialTiers), 'fare terrain must not substitute a raw matrix minimum for planner output');
+    close(Math.min(...officialTiers), 9, 'official M404→BE04 minimum tier matches fareBest planner output');
+    ok(officialTiers.includes(14) && values.get('BE04') === 9, 'planner picks cheapest official tier (9) over faster 14-yuan route');
+    // Still prove computeValues strictly trusts planner.cheapestFare instead of reading raw fareTiers directly.
+    const wrappedValues = await api.computeValues('fare', 'M404', {
+        linesAt: sid => planner.linesAt(sid),
+        boardingFare: sid => planner.boardingFare(sid),
+        cheapestFare: (a, b) => (b === 'BE04' ? 14 : planner.cheapestFare(a, b))
+    });
+    close(wrappedValues.get('BE04'), 14, 'computeValues trusts planner.cheapestFare over raw fareTiers minimum');
     ok(city.stations.BE05.type === 'no' && !values.has('BE05'), 'unopened BE05 is excluded from the fare field');
     const before = JSON.stringify([...values]);
     const bands = api.buildBands('fare', values, { min: 0, max: 20 });
@@ -74,8 +81,8 @@ vm.runInContext(source, context, { filename: 'core/shared/tools/map-tools.js' })
     const sample = (x, y) => api.sampleDisplayField(field.smooth, field.lowW, field.lowH,
         (x - field.offsetX) / api.FIELD_CELL - 0.5, (y - field.offsetY) / api.FIELD_CELL - 0.5,
         terrain, field.offsetX, field.offsetY);
-    console.log(`M404 planner fares: ${Object.entries(expectedFares).map(([sid, fare]) => `${sid}=${fare}`).join(', ')}; BE05 skipped; matrix BE04 minimum=9`);
-    for (const [from, to] of [['BE07', 'BE06'], ['BE06', 'BE04'], ['BE04', 'BE03']]) {
+    console.log(`M404 planner fares: ${Object.entries(expectedFares).map(([sid, fare]) => `${sid}=${fare}`).join(', ')}; BE05 skipped; official BE04 tiers=${officialTiers.join('/')}`);
+    for (const [from, to] of [['BE07', 'BE06'], ['BE06', 'BE04'], ['BE04', 'BE03'], ['BE03', 'BE02']]) {
         const matches = terrain.edges.filter(edge => (edge.a === from && edge.b === to) || (edge.a === to && edge.b === from));
         ok(matches.length === 1, `${from}→${to}: one physical operating interval, without duplicate fast-service constraints`);
         const edge = matches[0];
