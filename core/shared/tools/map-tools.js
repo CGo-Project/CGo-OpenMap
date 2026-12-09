@@ -971,6 +971,7 @@
 
     async function computeValues(tool, from, planner) {
         const list = Object.keys(stations());
+        const retired = (tool === "fare" || tool === "iso") ? new Set(window.CGO_RETIRED_STATIONS || []) : new Set();
         const values = new Map();
         fareTierMap = new Map();
         let fareMissing = true;
@@ -982,7 +983,7 @@
         // 但地铁不会因此免费，收的是起步价（见内核 boardingFare）。
         // 只是放进值场，**不画数值图元**（renderOverlay 里已把出发点排除在叠加之外）。
         const startStation = stations()[from];
-        if (startStation && startStation.type !== "no" && planner.linesAt(from).length) {
+        if (startStation && startStation.type !== "no" && !retired.has(from) && planner.linesAt(from).length) {
             if (tool === "fare") {
                 const boarding = planner.boardingFare?.(from);
                 if (Number.isFinite(boarding)) {
@@ -996,7 +997,7 @@
         for (let i = 0; i < list.length; i += BATCH) {
             list.slice(i, i + BATCH).forEach((sid) => {
                 const station = stations()[sid];
-                if (!station || station.type === "no") return;
+                if (!station || station.type === "no" || retired.has(sid)) return;
                 if (sid === from) return;                       // 起点已按上面的口径单独入图
                 if (!planner.linesAt(sid).length) return;       // 国铁散点等不参与规划
                 // 票价图要的是**最低票价**：走 cheapestFare（内核把各优先级的候选都算出来、
@@ -1371,6 +1372,275 @@
     }
 
     /**
+     * 票价/用时展示走廊。倒角仍由核心生成；这里只把它的 M/L/Q 输出细分（误差 ≤0.125px）。
+     * 模糊背景沿弧长约 2px 采样后做保序回归，只合并反向块，保留原有非均匀变化。
+     * 不修改站点取值，不向不存在的走向补直线。端点度数不为 2 的地方断链，避免猜分支。
+     * 修正量叠加到原背景，保留横向变化；异值交叉无法同时满足时连续减弱修正，保留地形。
+     * 所有限额都是防御上限；几何过大/歧义/未知取值时保留背景场，不声称全域单调保证。
+     */
+    function buildRouteTerrain(lines, list, values, geometry, routing, backgroundAt, skipped = new Set()) {
+        const terrain = { buckets: new Map(), edges: [], limited: false, backgroundAt };
+        if (!geometry?.generateRoundedPath || !routing?.ways) return terrain;
+        const MAX_PIECES = 24000, MAX_WORK = 2000000, BUCKET = 48, PAD = 64;
+        let work = 0, pieces = 0, profileSamples = 0;
+        const edgeKeys = new Set();
+        const valid = (p) => p && Number.isFinite(p.x) && Number.isFinite(p.y);
+        const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+        const key = (p) => `${Math.round(p.x * 10000)},${Math.round(p.y * 10000)}`;
+        const flatten = (points, strict) => {
+            const tokens = geometry.generateRoundedPath(points, strict).match(/[MLQ]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:e[-+]?\d+)?/gi) || [];
+            const out = [];
+            let i = 0, current;
+            const readPoint = () => ({ x: Number(tokens[i++]), y: Number(tokens[i++]) });
+            const add = (p) => {
+                if (!valid(p)) throw new Error("Invalid route geometry");
+                if (++pieces > MAX_PIECES) throw new Error("Route geometry budget");
+                if (!out.length || dist(out[out.length - 1], p) > 1e-8) out.push(p);
+            };
+            const quad = (a, c, b, depth) => {
+                const error = Math.hypot(a.x - 2 * c.x + b.x, a.y - 2 * c.y + b.y) / 4;
+                if (error <= 0.125 || depth >= 12) { add(b); return; }
+                const ac = { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 };
+                const cb = { x: (c.x + b.x) / 2, y: (c.y + b.y) / 2 };
+                const mid = { x: (ac.x + cb.x) / 2, y: (ac.y + cb.y) / 2 };
+                quad(a, ac, mid, depth + 1); quad(mid, cb, b, depth + 1);
+            };
+            while (i < tokens.length) {
+                const command = tokens[i++];
+                if (command === "M" || command === "L") { current = readPoint(); add(current); }
+                else if (command === "Q") {
+                    const control = readPoint(), end = readPoint();
+                    quad(current, control, end, 0); current = end;
+                } else throw new Error("Unsupported route geometry");
+            }
+            return out;
+        };
+        const addEdge = (path, a, b, from, to) => {
+            if (!Number.isFinite(from) || !Number.isFinite(to) || path.length < 2) return;
+            const forward = path.map(key).join(";"), reverse = path.slice().reverse().map(key).join(";");
+            const signature = a < b ? `${a}|${b}|${forward}` : `${b}|${a}|${reverse}`;
+            if (edgeKeys.has(signature)) return;
+            edgeKeys.add(signature);
+            const lengths = [0];
+            for (let i = 1; i < path.length; i++) lengths.push(lengths[i - 1] + dist(path[i - 1], path[i]));
+            const total = lengths[lengths.length - 1];
+            if (total < 1e-6) return;
+            const edge = { a, b, from, to, path, lengths, total, id: terrain.edges.length };
+            if (backgroundAt && from !== to) {
+                const count = Math.max(1, Math.ceil(total / 2));
+                profileSamples += count + 1;
+                if (profileSamples > 200000) throw new Error("Route profile budget");
+                const profile = new Float64Array(count + 1), blocks = [];
+                const direction = Math.sign(to - from), lo = Math.min(from, to), hi = Math.max(from, to);
+                let segment = 1;
+                // Equal arc-length samples: PAVA changes only descending blocks after normalising
+                // direction. Already monotone, non-uniform shapes keep their original samples.
+                for (let j = 1; j < count; j++) {
+                    const at = total * j / count;
+                    while (segment < path.length - 1 && lengths[segment] < at) segment++;
+                    const p = path[segment - 1], q = path[segment];
+                    const t = (at - lengths[segment - 1]) / (lengths[segment] - lengths[segment - 1]);
+                    const raw = backgroundAt(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t);
+                    if (!Number.isFinite(raw)) throw new Error("Unknown route background");
+                    blocks.push({ start: j, end: j, sum: direction * Math.max(lo, Math.min(hi, raw)), weight: 1 });
+                    while (blocks.length > 1) {
+                        const right = blocks[blocks.length - 1], left = blocks[blocks.length - 2];
+                        if (left.sum / left.weight <= right.sum / right.weight) break;
+                        left.end = right.end; left.sum += right.sum; left.weight += right.weight; blocks.pop();
+                    }
+                }
+                for (const block of blocks) profile.fill(direction * block.sum / block.weight, block.start, block.end + 1);
+                // Clipped interior values cannot violate these fixed, real station endpoints.
+                profile[0] = from; profile[count] = to; edge.profile = profile;
+            }
+            terrain.edges.push(edge);
+            for (let i = 1; i < path.length; i++) {
+                const p = path[i - 1], q = path[i], len = lengths[i] - lengths[i - 1];
+                if (!len) continue;
+                // Split long straight pieces so a diagonal's bounding box cannot fill the whole map.
+                const count = Math.max(1, Math.ceil(len / BUCKET));
+                if (pieces + count > MAX_PIECES) throw new Error("Route corridor budget");
+                pieces += count;
+                for (let j = 0; j < count; j++) {
+                    const x = p.x + (q.x - p.x) * j / count, y = p.y + (q.y - p.y) * j / count;
+                    const x2 = p.x + (q.x - p.x) * (j + 1) / count, y2 = p.y + (q.y - p.y) * (j + 1) / count;
+                    const item = { x, y, dx: x2 - x, dy: y2 - y, start: lengths[i - 1] + len * j / count,
+                        length: len / count, edge };
+                    for (let gy = Math.floor((Math.min(y, y2) - PAD) / BUCKET); gy <= Math.floor((Math.max(y, y2) + PAD) / BUCKET); gy++) {
+                        for (let gx = Math.floor((Math.min(x, x2) - PAD) / BUCKET); gx <= Math.floor((Math.max(x, x2) + PAD) / BUCKET); gx++) {
+                            const k = `${gx},${gy}`;
+                            if (!terrain.buckets.has(k)) terrain.buckets.set(k, []);
+                            const bucket = terrain.buckets.get(k);
+                            // Saturated buckets use the unmodified background rather than partial constraints.
+                            if (bucket && bucket.length < 256) bucket.push(item);
+                            else { terrain.buckets.set(k, null); terrain.limited = true; }
+                        }
+                    }
+                }
+            }
+        };
+        try {
+            for (const line of lines || []) {
+                const segments = geometry.lineSegments(line, list).filter((s) => s.points.every(valid))
+                    .map((s) => ({ ...s, flat: flatten(s.points, line.useStrictRounding) }));
+                // Fast/local services on the same track share physical station intervals.
+                // Merge their station anchors before fitting; a skipped stop is not a second terrain.
+                const sharedChains = new Map();
+                const pair = (a, b) => JSON.stringify(a < b ? [a, b] : [b, a]);
+                for (const way of routing.ways(line)) {
+                    const ids = way.ids.filter(sid => list[sid]?.type !== "no" && !skipped.has(sid));
+                    const parts = segments.filter((s) => s.ways.has(way.key) && s.flat.length > 1);
+                    const ends = new Map();
+                    parts.forEach((s, i) => [s.flat[0], s.flat[s.flat.length - 1]].forEach((p) => {
+                        const k = key(p); if (!ends.has(k)) ends.set(k, []); ends.get(k).push(i);
+                    }));
+                    const used = new Set(), chains = [];
+                    const walk = (index, start) => {
+                        const chain = [];
+                        while (!used.has(index)) {
+                            used.add(index);
+                            const flat = parts[index].flat;
+                            const ps = key(flat[0]) === start ? flat : flat.slice().reverse();
+                            chain.push(...(chain.length ? ps.slice(1) : ps));
+                            start = key(ps[ps.length - 1]);
+                            const links = ends.get(start);
+                            if (links.length !== 2) break;
+                            index = links.find((n) => !used.has(n));
+                            if (index === undefined) break;
+                        }
+                        chains.push(chain);
+                    };
+                    parts.forEach((s, i) => {
+                        const a = key(s.flat[0]), b = key(s.flat[s.flat.length - 1]);
+                        if (!used.has(i) && (ends.get(a).length !== 2 || ends.get(b).length !== 2)) {
+                            walk(i, ends.get(a).length !== 2 ? a : b);
+                        }
+                    });
+                    parts.forEach((s, i) => { if (!used.has(i)) walk(i, key(s.flat[0])); });
+                    const adjacent = new Set();
+                    for (let i = 1; i < ids.length; i++) adjacent.add(pair(ids[i - 1], ids[i]));
+                    if (line.isLoop && ids.length > 2) adjacent.add(pair(ids[ids.length - 1], ids[0]));
+                    for (const chain of chains) {
+                        const forward = chain.map(key).join(";"), reverse = chain.slice().reverse().map(key).join(";");
+                        const signature = forward < reverse ? forward : reverse;
+                        if (!sharedChains.has(signature)) sharedChains.set(signature, { chain, ids: new Set(), services: [] });
+                        const shared = sharedChains.get(signature);
+                        ids.forEach(sid => shared.ids.add(sid));
+                        shared.services.push({ ids: new Set(ids), adjacent });
+                    }
+                }
+                for (const { chain, ids, services } of sharedChains.values()) {
+                    const cumulative = [0];
+                    for (let i = 1; i < chain.length; i++) cumulative.push(cumulative[i - 1] + dist(chain[i - 1], chain[i]));
+                    const total = cumulative[cumulative.length - 1];
+                    const closed = dist(chain[0], chain[chain.length - 1]) < 1e-4;
+                    const stops = [];
+                    for (const sid of new Set(ids)) {
+                        const station = list[sid]; if (!valid(station)) continue;
+                        let best = null, ambiguous = false;
+                        for (let i = 1; i < chain.length; i++) {
+                            if (++work > MAX_WORK) throw new Error("Route projection budget");
+                            const p = chain[i - 1], q = chain[i], dx = q.x - p.x, dy = q.y - p.y;
+                            const len = cumulative[i] - cumulative[i - 1]; if (!len) continue;
+                            const t = Math.max(0, Math.min(1, ((station.x - p.x) * dx + (station.y - p.y) * dy) / (len * len)));
+                            const point = { x: p.x + t * dx, y: p.y + t * dy };
+                            const d = dist(station, point), at = cumulative[i - 1] + len * t;
+                            if (!best || d < best.d - 1e-5) { best = { sid, d, at, point }; ambiguous = false; }
+                            else if (Math.abs(d - best.d) < 1e-5 && Math.abs(at - best.at) > 1
+                                && !(closed && Math.abs(at - best.at) > total - 1)) ambiguous = true;
+                        }
+                        // Operating stops with unknown values remain barriers; non-operating stops were skipped.
+                        if (best && best.d <= 12) stops.push({ ...best, ambiguous });
+                    }
+                    stops.sort((a, b) => a.at - b.at);
+                    const covered = [];
+                    for (const service of services) {
+                        const own = stops.filter(s => service.ids.has(s.sid));
+                        for (let i = 1; i < own.length; i++) {
+                            if (service.adjacent.has(pair(own[i - 1].sid, own[i].sid))) covered.push([own[i - 1].at, own[i].at]);
+                        }
+                        if (closed && own.length > 1 && service.adjacent.has(pair(own[own.length - 1].sid, own[0].sid))) {
+                            covered.push([own[own.length - 1].at, total], [0, own[0].at]);
+                        }
+                    }
+                    const covers = (lo, hi) => covered.some(([a, b]) => a <= lo + 1e-6 && b >= hi - 1e-6);
+                    const slice = (lo, hi, a, b) => [a, ...chain.filter((p, i) => cumulative[i] > lo + 1e-6 && cumulative[i] < hi - 1e-6), b];
+                    const emitPair = (a, b, wrap) => {
+                        if (a.ambiguous || b.ambiguous || !(wrap ? covers(a.at, total) && covers(0, b.at) : covers(a.at, b.at))) return;
+                        if (list[a.sid].type === "no" || list[b.sid].type === "no") return;
+                        const path = wrap
+                            ? [...slice(a.at, total, a.point, chain[chain.length - 1]), ...slice(0, b.at, chain[0], b.point).slice(1)]
+                            : slice(a.at, b.at, a.point, b.point);
+                        addEdge(path, a.sid, b.sid, values.get(a.sid), values.get(b.sid));
+                    };
+                    for (let i = 1; i < stops.length; i++) emitPair(stops[i - 1], stops[i], false);
+                    if (closed && stops.length > 1) emitPair(stops[stops.length - 1], stops[0], true);
+                }
+            }
+        } catch (error) {
+            // Never leave a partially indexed edge claiming coverage after exhausting a budget.
+            terrain.buckets.clear(); terrain.edges.length = 0; terrain.limited = true;
+        }
+        return terrain;
+    }
+
+    function routeEdgeValueAt(edge, at) {
+        const ratio = Math.max(0, Math.min(1, at / edge.total));
+        if (!edge.profile) return edge.from + (edge.to - edge.from) * ratio;
+        const position = ratio * (edge.profile.length - 1);
+        const i = Math.min(edge.profile.length - 2, Math.floor(position)), t = position - i;
+        return edge.profile[i] * (1 - t) + edge.profile[i + 1] * t;
+    }
+
+    function sampleRouteTerrain(terrain, x, y, background) {
+        if (!terrain) return background;
+        const bucket = terrain.buckets.get(`${Math.floor(x / 48)},${Math.floor(y / 48)}`);
+        if (!bucket) return background;
+        let nearest = null, distance = 64, target = background, nearestAt = 0, nearestX = 0, nearestY = 0;
+        // Query is bounded by 256 small pieces. Ties retain stable geometry order.
+        for (const p of bucket) {
+            const t = Math.max(0, Math.min(1, ((x - p.x) * p.dx + (y - p.y) * p.dy) / (p.length * p.length)));
+            const d = Math.hypot(x - p.x - t * p.dx, y - p.y - t * p.dy);
+            if (d < distance) {
+                distance = d; nearest = p;
+                nearestAt = p.start + t * p.length;
+                nearestX = p.x + t * p.dx; nearestY = p.y + t * p.dy;
+                target = routeEdgeValueAt(p.edge, nearestAt);
+            }
+        }
+        if (!nearest) return background;
+        const smoothstep = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+        let relaxation = 1;
+        for (const p of bucket) {
+            const e = p.edge, n = nearest.edge;
+            const t = Math.max(0, Math.min(1, ((x - p.x) * p.dx + (y - p.y) * p.dy) / (p.length * p.length)));
+            const d = Math.hypot(x - p.x - t * p.dx, y - p.y - t * p.dy);
+            if (d - distance >= 4) continue;
+            const at = p.start + t * p.length;
+            // Adjacent pieces of the same arc are one constraint, not a competing route.
+            if (e.id === n.id && Math.abs(at - nearestAt) <= d + distance + 1) continue;
+            // A shared station's endpoint cap is also compatible with its incident arc.
+            if ((at < 1e-6 && (e.a === n.a || e.a === n.b))
+                || (e.total - at < 1e-6 && (e.b === n.a || e.b === n.b))) continue;
+            const disagreement = Math.min(1, Math.abs(routeEdgeValueAt(e, at) - target) / 0.05);
+            // Fade back to the original terrain at an incompatible nearest-route boundary.
+            // This includes crossings/self-overlaps; no holes and no arbitrary winning value.
+            relaxation = Math.min(relaxation, 1 - disagreement * (1 - smoothstep((d - distance) / 4)));
+        }
+        const centre = terrain.backgroundAt ? terrain.backgroundAt(nearestX, nearestY) : background;
+        // A compact C2 falloff has no flat shoulder or abrupt curvature at the outer edge.
+        const weight = (1 - (distance / 64) ** 2) ** 3 * relaxation;
+        return background + weight * (target - centre);
+    }
+
+    /** One post-blur sampler for fare/iso pixels, contours and hover; meet retains bilinear sampling. */
+    function sampleDisplayField(field, w, h, fx, fy, terrain, offsetX, offsetY) {
+        const value = sampleField(field, w, h, fx, fy);
+        return terrain ? sampleRouteTerrain(terrain, offsetX + (fx + 0.5) * FIELD_CELL,
+            offsetY + (fy + 0.5) * FIELD_CELL, value) : value;
+    }
+
+    /**
      * 值场平滑：3×3 盒式，横向一趟、纵向一趟算一遍，可分离所以代价是 2 × 像素数。
      * 只对已知像素取平均，未知区域不会被 0 拖低。
      */
@@ -1409,7 +1679,17 @@
      * 该点等值线的走向（度）。等值线垂直于值场梯度，故取梯度法向量作切线；
      * 结果归一到 (-90, 90]，免得标签读起来是倒的。
      */
-    function lineAngle(field, w, h, fx, fy) {
+    function lineAngle(field, w, h, fx, fy, terrain, offsetX, offsetY) {
+        if (terrain) {
+            const at = (x, y) => sampleDisplayField(field, w, h, x, y, terrain, offsetX, offsetY);
+            const gx = at(fx + 1, fy) - at(fx - 1, fy);
+            const gy = at(fx, fy + 1) - at(fx, fy - 1);
+            if (!Number.isFinite(gx + gy)) return 0;
+            let deg = Math.atan2(-gx, gy) * 180 / Math.PI;
+            if (deg > 90) deg -= 180;
+            if (deg <= -90) deg += 180;
+            return Math.round(deg * 10) / 10;
+        }
         const x = Math.max(1, Math.min(w - 2, Math.round(fx)));
         const y = Math.max(1, Math.min(h - 2, Math.round(fy)));
         const gx = field[y * w + x + 1] - field[y * w + x - 1];
@@ -1474,14 +1754,16 @@
             && state.fieldCache.offsetX === offsetX
             && state.fieldCache.offsetY === offsetY
             ? state.fieldCache : null;
-        let lowW, lowH, smooth, distance, known, cell, sparseRadius, pointCount;
+        let lowW, lowH, smooth, distance, known, cell, sparseRadius, pointCount, routeTerrain;
         if (cacheHit) {
-            ({ lowW, lowH, smooth, distance, known, cell, sparseRadius, pointCount } = cacheHit);
+            ({ lowW, lowH, smooth, distance, known, cell, sparseRadius, pointCount, routeTerrain } = cacheHit);
         } else {
         const points = [];
+        const retired = (tool === "fare" || tool === "iso") ? new Set(window.CGO_RETIRED_STATIONS || []) : new Set();
         values.forEach((value, sid) => {
             const station = stations()[sid];
             if (!station || !Number.isFinite(station.x) || !Number.isFinite(station.y)) return;
+            if ((tool === "fare" || tool === "iso") && (station.type === "no" || retired.has(sid))) return;
             points.push({ x: station.x, y: station.y, v: value });
         });
         if (!points.length) return null;
@@ -1567,10 +1849,14 @@
 
         // ② 平滑值场
         smooth = boxBlur(field, known, lowW, lowH, SMOOTH_PASSES);
+        routeTerrain = (tool === "fare" || tool === "iso") ? buildRouteTerrain(window.linesData || [], stations(), values,
+            window.CGoPathGeometry, window.CGoLineRouting, (x, y) => sampleField(smooth, lowW, lowH,
+                (x - offsetX) / FIELD_CELL - 0.5, (y - offsetY) / FIELD_CELL - 0.5),
+            new Set(window.CGO_RETIRED_STATIONS || [])) : null;
         // ①② 的产物入缓存：③ 每轮都要读，故必须存全（用完在 clearOverlay 里释放）
         state.fieldCache = {
             tool, values, coverW, coverH, offsetX, offsetY,
-            lowW, lowH, smooth, distance, known, cell, sparseRadius, pointCount
+            lowW, lowH, smooth, distance, known, cell, sparseRadius, pointCount, routeTerrain
         };
         }   // ← 结束「未命中缓存」分支
 
@@ -1601,7 +1887,8 @@
                 // 距离蒙版：离最近车站越远越淡，远离线网的空白处干脆不铺色
                 const dist = sampleField(distance, lowW, lowH, fx, fy);
                 if (dist >= fadeEnd) continue;
-                const value = sampleField(smooth, lowW, lowH, fx, fy);
+                const value = sampleDisplayField(smooth, lowW, lowH, fx, fy, routeTerrain, offsetX, offsetY);
+                if (!Number.isFinite(value)) continue;
                 // 等时圈的「范围」上限：高于它的地方整片不填色。这里不直接跳过，而是打一个
                 // 哨兵 —— 描线的下一步要把"色块 ⇄ 裁剪区"那条交界画成等级线（量程的右界）
                 if (bands.clipMax != null && value > bands.clipMax) {
@@ -1731,7 +2018,8 @@
                 if (!labelFits(x, y, obstacles)) continue;   // 避让站点、站名标签与线路
                 isolines.push({
                     x, y, text,
-                    angle: lineAngle(smooth, lowW, lowH, (ox + 0.5) / ratio - 0.5, (oy + 0.5) / ratio - 0.5)
+                    angle: lineAngle(smooth, lowW, lowH, (ox + 0.5) / ratio - 0.5, (oy + 0.5) / ratio - 0.5,
+                        routeTerrain, offsetX, offsetY)
                 });
             }
             if ((oy & (SLICE_ROWS - 1)) === SLICE_ROWS - 1) {
@@ -1754,7 +2042,7 @@
 
         return {
             tool, lowW, lowH, cell, offsetX, offsetY,
-            values: smooth, bands, isolines,
+            values: smooth, bands, isolines, routeTerrain,
             // 现场插值（汇合图的悬停读数）要按与建图同一口径的支撑域来，故把两轮半径一并带出去
             radius: cell,
             sparseRadius
@@ -2158,7 +2446,9 @@
             tip.classList.remove("show");
             return;
         }
-        const value = sampleField(field.values, field.lowW, field.lowH, fx, fy);
+        const value = sampleDisplayField(field.values, field.lowW, field.lowH, fx, fy,
+            field.routeTerrain, field.offsetX, field.offsetY);
+        if (!Number.isFinite(value)) { tip.classList.remove("show"); return; }
         const band = field.bands.bandOf(value);
         const rgb = field.bands.colors[band] || [255, 255, 255];
         // 读数文案：`main` 自带颜色（各工具的口径不同），`unit` 跟在后面
