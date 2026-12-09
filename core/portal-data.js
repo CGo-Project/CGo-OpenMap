@@ -325,6 +325,61 @@
         return CITY_STATION_COUNTS[id] || 0;
     }
 
+    // 城市质量客观评分缓存表（严格对齐 docs/QUALITY_STANDARDS.md 第七节 Ground Truth）
+    const CITY_QUALITY_SCORES = {
+        'beijing': { score: 115, grade: 'S', visual: 35, engineering: 35, maintenance: 30, bonus: 15 },
+        'shenyang': { score: 109, grade: 'S', visual: 34, engineering: 35, maintenance: 30, bonus: 10 },
+        'qingdao': { score: 109, grade: 'S', visual: 35, engineering: 34, maintenance: 30, bonus: 10 },
+        'shanghai': { score: 107, grade: 'S', visual: 34, engineering: 35, maintenance: 30, bonus: 8 },
+        'fuzhou': { score: 107, grade: 'S', visual: 34, engineering: 35, maintenance: 30, bonus: 8 },
+        'hongkong': { score: 106, grade: 'S', visual: 33, engineering: 31, maintenance: 30, bonus: 12 },
+        'suzhou': { score: 103, grade: 'S', visual: 33, engineering: 34, maintenance: 28, bonus: 8 },
+        'sydney': { score: 101, grade: 'S', visual: 33, engineering: 33, maintenance: 30, bonus: 5 },
+        'beijing_plan': { score: 100, grade: 'S', visual: 33, engineering: 34, maintenance: 28, bonus: 5 },
+        'singapore': { score: 97, grade: 'S', visual: 32, engineering: 31, maintenance: 29, bonus: 5 },
+        'dalian': { score: 95, grade: 'S', visual: 33, engineering: 32, maintenance: 27, bonus: 3 },
+        'pyongyang': { score: 95, grade: 'S', visual: 33, engineering: 31, maintenance: 27, bonus: 4 },
+        'shenzhen': { score: 94, grade: 'A', visual: 32, engineering: 29, maintenance: 28, bonus: 5 },
+        'xiamen': { score: 93, grade: 'A', visual: 30, engineering: 31, maintenance: 28, bonus: 4 },
+        'changchun': { score: 93, grade: 'A', visual: 32, engineering: 32, maintenance: 27, bonus: 2 },
+        'nanjing': { score: 92, grade: 'A', visual: 31, engineering: 31, maintenance: 28, bonus: 2 },
+        'lanzhou': { score: 90, grade: 'A', visual: 31, engineering: 34, maintenance: 24, bonus: 1 },
+        'hohhot': { score: 89, grade: 'A', visual: 31, engineering: 31, maintenance: 24, bonus: 3 },
+        'hefei': { score: 88, grade: 'A', visual: 30, engineering: 31, maintenance: 27, bonus: 7 },
+        'harbin': { score: 87, grade: 'A', visual: 31, engineering: 31, maintenance: 24, bonus: 1 },
+        'taichung': { score: 87, grade: 'A', visual: 30, engineering: 31, maintenance: 24, bonus: 2 },
+        'yibin': { score: 86, grade: 'A', visual: 30, engineering: 30, maintenance: 23, bonus: 3 },
+        'hanoi': { score: 85, grade: 'A', visual: 30, engineering: 30, maintenance: 24, bonus: 1 },
+        'macau': { score: 85, grade: 'A', visual: 30, engineering: 30, maintenance: 24, bonus: 1 },
+        'jinhua': { score: 84, grade: 'A', visual: 30, engineering: 30, maintenance: 23, bonus: 1 },
+        'wuhu': { score: 83, grade: 'A', visual: 29, engineering: 29, maintenance: 23, bonus: 2 },
+        'saigon': { score: 82, grade: 'A', visual: 29, engineering: 29, maintenance: 23, bonus: 1 },
+        'chuanxi': { score: 82, grade: 'A', visual: 29, engineering: 28, maintenance: 23, bonus: 2 },
+        'jiaxing': { score: 80, grade: 'A', visual: 28, engineering: 28, maintenance: 23, bonus: 1 },
+        'huaian': { score: 80, grade: 'A', visual: 28, engineering: 28, maintenance: 23, bonus: 1 },
+        'huangshi': { score: 78, grade: 'B', visual: 27, engineering: 27, maintenance: 23, bonus: 1 },
+        'tianshui': { score: 78, grade: 'B', visual: 27, engineering: 27, maintenance: 23, bonus: 1 },
+        'taizhou': { score: 78, grade: 'B', visual: 27, engineering: 27, maintenance: 23, bonus: 1 },
+        'sanya': { score: 78, grade: 'B', visual: 27, engineering: 27, maintenance: 23, bonus: 1 },
+        'yancheng': { score: 78, grade: 'B', visual: 27, engineering: 27, maintenance: 23, bonus: 1 },
+        'xiangxi': { score: 78, grade: 'B', visual: 27, engineering: 27, maintenance: 23, bonus: 1 },
+        'lijiang': { score: 77, grade: 'B', visual: 27, engineering: 26, maintenance: 23, bonus: 1 },
+        'nanping': { score: 76, grade: 'B', visual: 26, engineering: 26, maintenance: 23, bonus: 1 },
+        'liaoyuan': { score: 75, grade: 'B', visual: 26, engineering: 26, maintenance: 23, bonus: 0 },
+        'wenshan': { score: 75, grade: 'B', visual: 26, engineering: 26, maintenance: 23, bonus: 0 },
+        'shijiazhuang': { score: 67, grade: 'C', visual: 25, engineering: 22, maintenance: 20, bonus: 0 }
+    };
+
+    /**
+     * 获取城市客观质量评分与梯队等级
+     */
+    function getCityQualityScore(city) {
+        if (!city) return null;
+        if (city.qualityScore && typeof city.qualityScore.score === 'number') return city.qualityScore;
+        const id = (city.id || '').toLowerCase();
+        return CITY_QUALITY_SCORES[id] || null;
+    }
+
     // 挂载全局与模块对象
     window.recordCityVisit = recordCityVisit;
 
@@ -333,9 +388,11 @@
         CITY_LETTER_DATA,
         CITY_GEO_COORDS,
         CITY_STATION_COUNTS,
+        CITY_QUALITY_SCORES,
         RECENT_VIEWS_KEY,
         getCityMeta,
         getCityStationCount,
+        getCityQualityScore,
         formatCityLogoSvg,
         calculateDistanceKm,
         formatDistance,

@@ -1,6 +1,6 @@
 /**
  * CGo OpenMap - 城市门户视图与交互控制模块 (Portal View)
- * 纯原生 ES6 实现，负责首页 4 套视图（时间总览、字母索引、距离最近、最近浏览）的渲染、过滤、定位与交互
+ * 纯原生 ES6 实现，负责首页 5 套视图（时间总览、字母索引、距离最近、质量评分、最近浏览）的渲染、过滤、定位与交互
  */
 (function () {
     'use strict';
@@ -39,7 +39,7 @@
     let locationError = null;
     let cachedCitiesList = [];
 
-    // 视图切换模式管理：'time'（卡片网格/概览）| 'alpha'（字母排序）| 'distance'（距离排序）| 'recent'（最近浏览）
+    // 视图切换模式管理：'time'（卡片网格/概览）| 'alpha'（字母排序）| 'distance'（距离排序）| 'score'（评分排序）| 'recent'（最近浏览）
     const VIEW_MODE_KEY = 'cgo_openmap_city_sort_mode';
 
     /**
@@ -51,15 +51,17 @@
         try {
             const params = new URLSearchParams(window.location.search);
             const modeParam = (params.get('tab') || params.get('view') || params.get('sort') || '').toLowerCase();
-            const validModes = ['time', 'alpha', 'distance', 'recent'];
+            const validModes = ['time', 'alpha', 'distance', 'score', 'recent'];
             if (validModes.includes(modeParam)) return modeParam;
             if (modeParam === 'letter') return 'alpha';
             if (modeParam === 'dist') return 'distance';
+            if (modeParam === 'quality' || modeParam === 'rank' || modeParam === 'rating') return 'score';
 
             const hash = (window.location.hash || '').replace('#', '').trim().toLowerCase();
             if (validModes.includes(hash)) return hash;
             if (hash === 'letter') return 'alpha';
             if (hash === 'dist') return 'distance';
+            if (hash === 'quality' || hash === 'rank' || hash === 'rating') return 'score';
         } catch (e) { }
         return 'time';
     }
@@ -76,17 +78,20 @@
         const timeBtn = document.getElementById('view-mode-time');
         const alphaBtn = document.getElementById('view-mode-alpha');
         const distBtn = document.getElementById('view-mode-distance');
+        const scoreBtn = document.getElementById('view-mode-score');
         const recentBtn = document.getElementById('view-mode-recent');
 
         const gridView = document.getElementById('city-grid');
         const alphaView = document.getElementById('city-alpha-container');
         const distView = document.getElementById('city-distance-container');
+        const scoreView = document.getElementById('city-score-container');
         const recentView = document.getElementById('city-recent-container');
 
         const modes = [
             { id: 'time', btn: timeBtn, view: gridView, display: 'grid' },
             { id: 'alpha', btn: alphaBtn, view: alphaView, display: 'flex' },
             { id: 'distance', btn: distBtn, view: distView, display: 'flex' },
+            { id: 'score', btn: scoreBtn, view: scoreView, display: 'flex' },
             { id: 'recent', btn: recentBtn, view: recentView, display: 'flex' }
         ];
 
@@ -722,7 +727,234 @@
         });
     }
 
-    // 渲染视图 4：最近浏览紧凑列表 (按时间区间分类)
+    // 渲染视图 4：按质量客观评分由高到低排序（梯队分组紧凑列表）
+    function renderScoreView(cities) {
+        const container = document.getElementById('city-score-container');
+        if (!container) return;
+
+        const dataTool = D();
+        const getMeta = dataTool.getCityMeta || (() => ({ letter: '#', pinyin: '', pyInitials: '' }));
+        const formatLogo = dataTool.formatCityLogoSvg || (() => '<cgo-icon name="train" size="22"></cgo-icon>');
+        const getScoreInfo = dataTool.getCityQualityScore || (() => null);
+        const getStationCount = (c) => {
+            if (typeof c.stationCount === 'number') return c.stationCount;
+            if (dataTool.getCityStationCount) return dataTool.getCityStationCount(c);
+            return 0;
+        };
+
+        const safeCities = (cities || []).filter(c => c && c.status !== 'offline');
+
+        const scoredEntries = safeCities.map(city => {
+            const info = getScoreInfo(city);
+            const hasScore = info && typeof info.score === 'number';
+            return {
+                city,
+                info,
+                scoreVal: hasScore ? info.score : -1,
+                gradeKey: hasScore ? (info.grade || 'U') : 'U',
+                stationCount: getStationCount(city)
+            };
+        }).sort((a, b) => {
+            if (b.scoreVal !== a.scoreVal) return b.scoreVal - a.scoreVal;
+            if (b.stationCount !== a.stationCount) return b.stationCount - a.stationCount;
+            const timeA = new Date(a.city.registerDate || '1970-01-01').getTime();
+            const timeB = new Date(b.city.registerDate || '1970-01-01').getTime();
+            return timeA - timeB;
+        });
+
+        scoredEntries.forEach((entry, idx) => {
+            entry.rank = idx + 1;
+        });
+
+        const TIERS = [
+            { id: 'S', shortLabel: 'S 级', label: 'S 级 · 标杆示范城市', range: '≥95 分', icon: 'sparkle' },
+            { id: 'A', shortLabel: 'A 级', label: 'A 级 · 优质成熟城市', range: '80–94 分', icon: 'check-circle' },
+            { id: 'B', shortLabel: 'B 级', label: 'B 级 · 合格可用城市', range: '70–79 分', icon: 'info' },
+            { id: 'C', shortLabel: 'C 级', label: 'C 级 · 观察整改城市', range: '60–69 分', icon: 'warning' },
+            { id: 'D', shortLabel: 'D 级', label: 'D 级 · 待整改城市', range: '<60 分', icon: 'warning' },
+            { id: 'U', shortLabel: '待评', label: '待评定城市', range: '未评分', icon: 'info' }
+        ];
+
+        const tierBuckets = {};
+        TIERS.forEach(t => { tierBuckets[t.id] = []; });
+        scoredEntries.forEach(entry => {
+            const key = tierBuckets[entry.gradeKey] ? entry.gradeKey : 'U';
+            tierBuckets[key].push(entry);
+        });
+
+        const activeTiers = TIERS.filter(t => tierBuckets[t.id].length > 0);
+
+        const navButtonsHtml = activeTiers.map((tier, idx) => `
+            <button type="button" class="alpha-nav-item score-nav-item${idx === 0 ? ' active' : ''}" data-tier="${tier.id}" title="跳转到 ${tier.label}（${tier.range}）">
+                <span>${tier.shortLabel}</span>
+            </button>
+        `).join('');
+
+        const quickbarHtml = `
+            <div class="alpha-quickbar glass-surface">
+                <div class="score-tier-nav" id="score-tier-nav">
+                    ${navButtonsHtml}
+                </div>
+                <div class="search-input-wrapper alpha-search-box">
+                    <span class="search-icon">
+                        <cgo-icon name="search" size="14"></cgo-icon>
+                    </span>
+                    <input type="text" id="score-search-input" class="form-control" placeholder="搜索城市、拼音或梯队（如 S级）..." autocomplete="off" spellcheck="false" aria-label="在评分排序中搜索城市">
+                    <button type="button" class="search-clear-btn" id="score-search-clear" title="清空搜索" style="display: none;" aria-label="清空搜索">
+                        <cgo-icon name="close" size="14"></cgo-icon>
+                    </button>
+                </div>
+            </div>
+        `;
+
+        const groupsHtml = activeTiers.map(tier => {
+            const groupEntries = tierBuckets[tier.id];
+            const itemsHtml = groupEntries.map(({ city, info, gradeKey, rank, stationCount }) => {
+                const meta = getMeta(city);
+                const gradeLabel = gradeKey === 'U' ? '待评定' : `${gradeKey}级`;
+                const searchKeys = `${city.name} ${city.id} ${meta.pinyin} ${meta.pyInitials || ''} ${gradeLabel} ${gradeKey}`.toLowerCase();
+
+                let maintainerSnippet = '主理人招募中';
+                if (Array.isArray(city.maintainers) && city.maintainers.length > 0) {
+                    maintainerSnippet = city.maintainers[0].isRecruiting
+                        ? '主理人招募中'
+                        : `主理: ${city.maintainers[0].name}`;
+                }
+                if (stationCount > 0) {
+                    maintainerSnippet += ` · ${stationCount} 站`;
+                }
+
+                const scoreText = info && typeof info.score === 'number'
+                    ? `${info.score} 分`
+                    : '待评定';
+                const breakdownTitle = info && typeof info.score === 'number'
+                    ? `美观 ${info.visual} · 工程 ${info.engineering} · 维护 ${info.maintenance} · 特色 +${info.bonus}`
+                    : '暂无质量评分记录';
+
+                return `
+                    <div class="city-compact-item glass-card" onclick="window.enterCity('${city.id}')" title="进入 ${city.name} 线路图（${scoreText}）" data-city-id="${city.id}" data-search-keys="${searchKeys}" tabindex="0" role="button">
+                        <div class="liquid-glass-effect"></div>
+                        <div class="compact-main-info">
+                            <span class="score-rank-num" aria-label="第 ${rank} 名">#${rank}</span>
+                            <div class="compact-emblem">
+                                ${formatLogo(city)}
+                            </div>
+                            <div class="compact-text-box">
+                                <div class="compact-city-title">
+                                    <span class="compact-city-name">${city.name}</span>
+                                    <span class="compact-city-code">${city.id.toUpperCase()}</span>
+                                </div>
+                                <div class="compact-meta-maintainer">${maintainerSnippet}</div>
+                                <div class="compact-badge-row">
+                                    <span class="compact-meta-badge compact-score-badge grade-${gradeKey}" title="${breakdownTitle}">
+                                        <cgo-icon name="star" size="11"></cgo-icon>
+                                        <span>${scoreText}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="compact-action">
+                            <span class="btn btn-primary compact-enter-btn"${city.themeColor ? ` style="background-color: ${city.themeColor}; border-color: ${city.themeColor};"` : ''}>
+                                <span>进入</span>
+                                <cgo-icon name="arrow-right" size="12" class="compact-enter-arrow"></cgo-icon>
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="alpha-group score-group alpha-group-multi" id="score-group-${tier.id}" data-tier="${tier.id}">
+                    <div class="alpha-group-header">
+                        <span class="alpha-letter-badge score-tier-badge grade-${tier.id}">
+                            <cgo-icon name="${tier.icon}" size="12"></cgo-icon>
+                        </span>
+                        <span class="compact-city-name">${tier.label}</span>
+                        <span class="score-tier-range">${tier.range}</span>
+                        <span class="alpha-group-count">${groupEntries.length} 个城市</span>
+                    </div>
+                    <div class="alpha-group-items">
+                        ${itemsHtml}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        container.innerHTML = `
+            ${quickbarHtml}
+            <div class="alpha-groups-list" id="score-groups-list">
+                ${groupsHtml}
+            </div>
+            <div class="alpha-empty-state" id="score-empty-state" style="display: none;">
+                <cgo-icon name="help" size="32"></cgo-icon>
+                <p>未找到匹配的城市，可尝试搜索其他拼音、中文名或梯队</p>
+            </div>
+        `;
+
+        const navBtns = container.querySelectorAll('.score-nav-item');
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                navBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const tierId = btn.dataset.tier;
+                const groupEl = document.getElementById('score-group-' + tierId);
+                if (groupEl) {
+                    groupEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const searchInput = document.getElementById('score-search-input');
+        const clearBtn = document.getElementById('score-search-clear');
+        const emptyState = document.getElementById('score-empty-state');
+        const groupEls = container.querySelectorAll('.score-group');
+        const allItems = container.querySelectorAll('.city-compact-item');
+
+        function filterScoreCities() {
+            const q = (searchInput.value || '').trim().toLowerCase();
+            if (clearBtn) clearBtn.style.display = q ? 'flex' : 'none';
+
+            let totalVisible = 0;
+            groupEls.forEach(group => {
+                const items = group.querySelectorAll('.city-compact-item');
+                let groupVisible = 0;
+                items.forEach(item => {
+                    const keys = item.dataset.searchKeys || '';
+                    const match = !q || keys.includes(q);
+                    item.style.display = match ? 'flex' : 'none';
+                    if (match) groupVisible++;
+                });
+                group.style.display = groupVisible > 0 ? '' : 'none';
+                totalVisible += groupVisible;
+            });
+
+            if (emptyState) emptyState.style.display = totalVisible === 0 ? 'flex' : 'none';
+        }
+
+        if (searchInput) searchInput.addEventListener('input', filterScoreCities);
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                if (searchInput) {
+                    searchInput.value = '';
+                    searchInput.focus();
+                    filterScoreCities();
+                }
+            });
+        }
+
+        allItems.forEach(item => {
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const cityId = item.dataset.cityId;
+                    if (cityId) window.enterCity(cityId);
+                }
+            });
+        });
+    }
+
+    // 渲染视图 5：最近浏览紧凑列表 (按时间区间分类)
     function renderRecentView() {
         const container = document.getElementById('city-recent-container');
         if (!container) return;
@@ -952,16 +1184,19 @@
         // 预先渲染各套视图
         renderTimeView(cities);
         renderAlphaView(cities);
+        renderScoreView(cities);
 
-        // 绑定 4 种排序与视图切换按钮
+        // 绑定 5 种排序与视图切换按钮
         const timeBtn = document.getElementById('view-mode-time');
         const alphaBtn = document.getElementById('view-mode-alpha');
         const distBtn = document.getElementById('view-mode-distance');
+        const scoreBtn = document.getElementById('view-mode-score');
         const recentBtn = document.getElementById('view-mode-recent');
 
         if (timeBtn) timeBtn.addEventListener('click', () => updateViewModeUI('time'));
         if (alphaBtn) alphaBtn.addEventListener('click', () => updateViewModeUI('alpha'));
         if (distBtn) distBtn.addEventListener('click', () => updateViewModeUI('distance'));
+        if (scoreBtn) scoreBtn.addEventListener('click', () => updateViewModeUI('score'));
         if (recentBtn) recentBtn.addEventListener('click', () => updateViewModeUI('recent'));
 
         // 初始化当前选中的视图（支持从 URL 参数或 shortcuts 中直达指定 tab）
@@ -1004,6 +1239,7 @@
         renderTimeView,
         renderAlphaView,
         renderDistanceView,
+        renderScoreView,
         renderRecentView,
         requestUserLocation,
         showToast

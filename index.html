@@ -47,14 +47,14 @@
     <title>CGo OpenMap - 城市轨道交通线路图开放平台</title>
 
     <!-- CGoUI 核心 Web Components 脚本预加载 -->
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261210.000549">
-    <script type="module" src="core/cgo-ui.js?v=261210.000549"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261210.001424">
+    <script type="module" src="core/cgo-ui.js?v=261210.001424"></script>
 
     <!-- 仅引用本地 css/ 样式表以保证项目完全独立性 -->
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261210.000549">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261210.000549">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261210.000549">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261210.000549">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261210.001424">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261210.001424">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261210.001424">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261210.001424">
 
     <style>
         html {
@@ -136,14 +136,127 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
 
-        /* 字母、距离与最近浏览紧凑列表容器 */
+        /* 字母、距离、评分与最近浏览紧凑列表容器 */
         .city-alpha-container,
         .city-distance-container,
+        .city-score-container,
         .city-recent-container {
             display: flex;
             flex-direction: column;
             gap: 20px;
             margin-bottom: 40px;
+        }
+
+        /* 评分梯队导航与徽章样式 */
+        .score-tier-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .score-nav-item {
+            width: auto;
+            min-width: 0;
+            padding: 0 9px;
+            gap: 4px;
+            font-family: inherit;
+        }
+
+        .score-tier-range {
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .score-rank-num {
+            min-width: 24px;
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .score-tier-badge.grade-S,
+        .compact-score-badge.grade-S {
+            color: #b45309;
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .score-tier-badge.grade-A,
+        .compact-score-badge.grade-A {
+            color: #047857;
+            background: rgba(16, 185, 129, 0.13);
+            border-color: rgba(16, 185, 129, 0.32);
+        }
+
+        .score-tier-badge.grade-B,
+        .compact-score-badge.grade-B {
+            color: #1d4ed8;
+            background: rgba(59, 130, 246, 0.12);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .score-tier-badge.grade-C,
+        .compact-score-badge.grade-C {
+            color: #c2410c;
+            background: rgba(249, 115, 22, 0.13);
+            border-color: rgba(249, 115, 22, 0.32);
+        }
+
+        .score-tier-badge.grade-D,
+        .compact-score-badge.grade-D {
+            color: #b91c1c;
+            background: rgba(239, 68, 68, 0.13);
+            border-color: rgba(239, 68, 68, 0.32);
+        }
+
+        .score-tier-badge.grade-U,
+        .compact-score-badge.grade-U {
+            color: var(--text-light);
+            background: var(--btn-info-bg);
+            border-color: var(--border-color);
+        }
+
+        [data-theme="dark"] .score-tier-badge.grade-S,
+        [data-theme="dark"] .compact-score-badge.grade-S {
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.18);
+        }
+
+        [data-theme="dark"] .score-tier-badge.grade-A,
+        [data-theme="dark"] .compact-score-badge.grade-A {
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.18);
+        }
+
+        [data-theme="dark"] .score-tier-badge.grade-B,
+        [data-theme="dark"] .compact-score-badge.grade-B {
+            color: #60a5fa;
+            background: rgba(59, 130, 246, 0.18);
+        }
+
+        [data-theme="dark"] .score-tier-badge.grade-C,
+        [data-theme="dark"] .compact-score-badge.grade-C {
+            color: #fb923c;
+            background: rgba(249, 115, 22, 0.18);
+        }
+
+        [data-theme="dark"] .score-tier-badge.grade-D,
+        [data-theme="dark"] .compact-score-badge.grade-D {
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.18);
+        }
+
+        [data-theme="dark"] .score-tier-badge.grade-U,
+        [data-theme="dark"] .compact-score-badge.grade-U {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.08);
         }
 
         /* 字母列表顶部快速检索条 */
@@ -598,6 +711,10 @@
 
             .view-switch-box .tab-btn {
                 justify-content: center;
+            }
+
+            #view-mode-recent {
+                grid-column: 1 / -1;
             }
         }
 
@@ -1191,8 +1308,13 @@
                         <cgo-icon name="location" size="14"></cgo-icon>
                         <span>距离排序</span>
                     </button>
+                    <button class="tab-btn" id="view-mode-score" role="tab" aria-selected="false"
+                        title="按质量评分由高到低排序（梯队分组）">
+                        <cgo-icon name="star" size="14"></cgo-icon>
+                        <span>评分排序</span>
+                    </button>
                     <button class="tab-btn" id="view-mode-recent" role="tab" aria-selected="false"
-                        title="最近浏览过的城市（按时间区间分类）">
+                        title="最近浏览过的城市（按时间区间分类）" aria-label="最近浏览">
                         <cgo-icon name="time" size="14"></cgo-icon>
                     </button>
                 </div>
@@ -1203,6 +1325,7 @@
         <div class="city-grid" id="city-grid"></div>
         <div class="city-alpha-container" id="city-alpha-container" style="display: none;"></div>
         <div class="city-distance-container" id="city-distance-container" style="display: none;"></div>
+        <div class="city-score-container" id="city-score-container" style="display: none;"></div>
         <div class="city-recent-container" id="city-recent-container" style="display: none;"></div>
 
         <!-- 移植与贡献横幅 (Tier B 不可交互底板) -->
@@ -1270,10 +1393,10 @@
     </footer>
 
     <!-- 脚本加载 -->
-    <script src="city/data.js?v=261210.000549"></script>
-    <script src="core/tool-theme.js?v=261210.000549"></script>
-    <script src="core/portal-data.js?v=261210.000549"></script>
-    <script src="core/portal-view.js?v=261210.000549"></script>
+    <script src="city/data.js?v=261210.001424"></script>
+    <script src="core/tool-theme.js?v=261210.001424"></script>
+    <script src="core/portal-data.js?v=261210.001424"></script>
+    <script src="core/portal-view.js?v=261210.001424"></script>
 
     <!-- 离线 Service Worker 注册 -->
     <script>
