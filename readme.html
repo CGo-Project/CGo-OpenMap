@@ -3,8 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
     <meta name="description" content="CGo OpenMap 城市轨道交通线路图开放平台 - 平台架构、核心特性、交互说明与开源协议说明。">
     <link rel="shortcut icon" href="./assets/icons/favicon.ico">
@@ -26,7 +25,7 @@
                 localStorage.removeItem('cgo_header_mode');
                 localStorage.removeItem('root_cgo_header_mode');
                 localStorage.removeItem('main_cgo_header_mode');
-            } catch (e) {}
+            } catch (e) { }
 
             // 3. 页面特性严格由页面自身决定：readme.html 专属双岛浮动标题栏
             var pageKey = 'openmap_readme_header_mode';
@@ -587,11 +586,13 @@
 
         /* ---- 无障碍：本页不加载 css/style.css，以下与其「20. 无障碍」一节保持一致 ---- */
         :root {
-            --focus-ring: #1a73e8; /* 对 #fff 4.51 / #f8f9fa 4.27 */
+            --focus-ring: #1a73e8;
+            /* 对 #fff 4.51 / #f8f9fa 4.27 */
         }
 
         [data-theme="dark"] {
-            --focus-ring: #8ab4f8; /* 对 #1a1a1a 8.26 / #1f2020 7.75 */
+            --focus-ring: #8ab4f8;
+            /* 对 #1a1a1a 8.26 / #1f2020 7.75 */
         }
 
         :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="tab"], [role="option"]):focus-visible {
@@ -646,8 +647,8 @@
 
         <div class="header-island header-island-right glass-surface">
             <div class="header-right">
-                <a href="https://github.com/NokiaimuL/CGo-OpenMap" target="_blank" rel="noopener noreferrer" class="btn btn-info btn-icon-only"
-                    title="GitHub 开源仓库" aria-label="GitHub 开源仓库">
+                <a href="https://github.com/NokiaimuL/CGo-OpenMap" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-info btn-icon-only" title="GitHub 开源仓库" aria-label="GitHub 开源仓库">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                         <path
                             d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -670,7 +671,10 @@
                     </div>
                     <span class="badge badge-info">开源基础版</span>
                 </div>
-                <p class="section-subtitle">轻量、现代化的开源城市轨道交通交互线路图引擎，内置北京、沈阳、上海等 S 级标杆城市范例（全网城市收录严格遵循 <a href="./docs/QUALITY_STANDARDS.md" target="_blank" rel="noopener noreferrer" style="color:var(--primary-color, #0080bc);text-decoration:underline;">《线路图质量评定规范》</a>，合肥线网当前处于排版几何规整与数据核对维护阶段，暂缓在门户主页展示），支持快速移植任意城市。</p>
+                <p class="section-subtitle">轻量、现代化的开源城市轨道交通交互线路图引擎，内置北京、沈阳、上海等 S 级标杆城市范例（全网城市收录严格遵循 <a
+                        href="./docs/QUALITY_STANDARDS.md" target="_blank" rel="noopener noreferrer"
+                        style="color:var(--primary-color, #0080bc);text-decoration:underline;">《线路图质量评定规范》</a>，合肥线网当前处于排版几何规整与数据核对维护阶段，暂缓在门户主页展示），支持快速移植任意城市。
+                </p>
             </div>
 
             <!-- 八大核心特性卡片网格 -->
@@ -742,7 +746,8 @@
                     <ul class="feature-list">
                         <li><strong>引擎与数据分离</strong>：核心渲染引擎与城市业务数据完全解耦</li>
                         <li><strong>标准化数据目录</strong>：城市数据采用独立配置清单，极简清晰</li>
-                        <li><strong>城市专属双模主题色</strong>：支持配置专属 `themeColor` 与暗色 `themeColorDark` 衍生全套深浅配色，亮暗模式针对性微调对比度，城市间色彩彻底隔离</li>
+                        <li><strong>城市专属双模主题色</strong>：支持配置专属 `themeColor` 与暗色 `themeColorDark`
+                            衍生全套深浅配色，亮暗模式针对性微调对比度，城市间色彩彻底隔离</li>
                         <li><strong>多城市一键接入</strong>：在城市注册中心注册即可扩展全国各大城市</li>
                     </ul>
                 </div>
@@ -807,7 +812,8 @@
                         <li><strong>知识库动态对齐</strong>：联网维基百科动态校对站名并补齐中英双语</li>
                         <li><strong>可视化排版微调</strong>：8 方向文字轮盘避让、幽灵底图比对与 45°/90° 正交吸附</li>
                         <li><strong>条目级无损源码回写</strong>：外科手术式精准回写，完整保留注释、缩进与字段顺序</li>
-                        <li><strong>高效制图与共建维护</strong>：<strong>集成了矢量直通、大模型识图、CAD规划与条目级无损回写，欢迎广大开发者与交通爱好者共同体验与共建！</strong></li>
+                        <li><strong>高效制图与共建维护</strong>：<strong>集成了矢量直通、大模型识图、CAD规划与条目级无损回写，欢迎广大开发者与交通爱好者共同体验与共建！</strong>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -824,8 +830,8 @@
                     </div>
                 </div>
                 <div class="port-banner-actions">
-                    <a href="./editor/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="进入 OpenMap Editor 开放地图编辑器"
-                        style="display: inline-flex; align-items: center; gap: 6px;">
+                    <a href="./editor/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+                        title="进入 OpenMap Editor 开放地图编辑器" style="display: inline-flex; align-items: center; gap: 6px;">
                         <cgo-icon name="drunk" size="14"></cgo-icon>
                         <span>开放地图编辑器</span>
                         <cgo-icon name="chevron-right" size="13"></cgo-icon>
@@ -845,7 +851,8 @@
                         <span>新手实战手册</span>
                         <cgo-icon name="chevron-right" size="13"></cgo-icon>
                     </a>
-                    <a href="https://qm.qq.com/q/nHfgBDS68o" target="_blank" rel="noopener noreferrer" class="btn btn-info"
+                    <a href="https://qm.qq.com/q/nHfgBDS68o" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-info"
                         style="background: rgba(18, 183, 245, 0.1); border-color: #12b7f5; color: #12b7f5;"
                         title="加入官方 QQ 交流群 (619357751)">
                         <cgo-icon name="chat" size="15"></cgo-icon>
@@ -878,7 +885,8 @@
                     </div>
                 </div>
                 <div>
-                    <a href="https://qm.qq.com/q/nHfgBDS68o" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+                    <a href="https://qm.qq.com/q/nHfgBDS68o" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-primary"
                         style="background: #12b7f5; border-color: #12b7f5; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 500;">
                         <span>一键加入官方群</span>
                         <cgo-icon name="chevron-right" size="13"></cgo-icon>
@@ -891,7 +899,9 @@
                 <div class="meta-info-text">
                     <p><strong>CGo OpenMap - 城市轨道交通线路图开放平台</strong></p>
                     <p>由 Central Go 及其贡献者开源维护 · 涵盖北京、沈阳、青岛、上海、深圳、香港等多城线网</p>
-                    <p>新加坡 MRT/LRT 与圣淘沙捷运：Deming ZHOU（<a href="https://github.com/betaxiaozhou/" target="_blank" rel="noopener noreferrer">betaxiaozhou</a>）整理，主理人申请待审；<a href="./city/singapore/README.md">范围与来源说明</a>。</p>
+                    <p>新加坡 MRT/LRT 与圣淘沙捷运：Deming ZHOU（<a href="https://github.com/betaxiaozhou/" target="_blank"
+                            rel="noopener noreferrer">betaxiaozhou</a>）整理，主理人申请待审；<a
+                            href="./city/singapore/README.md">范围与来源说明</a>。</p>
                 </div>
                 <div class="meta-badges">
                     <span class="badge badge-info">GNU AGPLv3 / ODbL</span>
@@ -922,7 +932,7 @@
             <a href="https://github.com/NokiaimuL/CGo-OpenMap" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
         <div class="footer-copy">
-            &copy; 2026 CGo OpenMap Community · 城市轨道交通爱好者共建
+            &copy; 2023-<span class="js-copyright-year">2026</span> CGo OpenMap Community · 城市轨道交通爱好者共建
         </div>
     </footer>
 
