@@ -1127,7 +1127,9 @@
    ===================================================== */
 .station {
     position: absolute;
-    transform: translate(-50%, -50%);
+    /* 居中走各类型负 margin（见下方尺寸规则），不用 transform: translate(-50%,-50%)：
+       分数 DPR 下 transform 盒会与 SVG 线路层分别取整设备像素，站圈会偏出线心；
+       与 css/style.css 的 .station 规则保持一致 */
     pointer-events: auto;
     cursor: pointer;
     display: flex;
@@ -1139,9 +1141,11 @@
     width: 100%;
     height: 100%;
     display: block;
+    /* 图元外圈贴着 svg 视口边缘，放开默认的 overflow:hidden 防止分数 DPR 下边缘被裁 */
+    overflow: visible;
 }
 .station.active {
-    transform: translate(-50%, -50%) scale(1.5);
+    transform: scale(1.5);
     z-index: 100 !important;
     filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
 }
@@ -1152,16 +1156,19 @@
     width: 10px;
     height: 10px;
     z-index: 15;
+    margin: -5px 0 0 -5px;
 }
 .tsf {
     width: 17.5px;
     height: 17.5px;
     z-index: 20;
+    margin: -8.75px 0 0 -8.75px;
 }
 .no {
     width: 10px;
     height: 10px;
     z-index: 5;
+    margin: -5px 0 0 -5px;
 }
 .diy {
     position: absolute;

@@ -608,8 +608,9 @@
                 xferMinutes: Number(config.xferMinutes) || DEFAULTS.xferMinutes,
                 fare: config.fare || null,
         /**
-         * 票价候选穷举（城市可选）：fareBest(from, to, plan) -> route|null
-         * 票价矩阵不可按边分解时，用「枚举候选 + 查表比价」替代近似寻路。
+         * 票价候选穷举（城市可选）：fareBest(from, to, plan, options) -> route|null
+         * options 为本次查询约束（至少含 noPaidWalk / banLines），城市在自行拼接步骤时
+         * 必须遵守；共享层还会对返回的候选再校验一次。
          */
         fareBest: config.fareBest || null
             },

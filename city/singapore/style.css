@@ -59,7 +59,7 @@
 @media (max-width: 380px) {
     .map-singapore .sg-line-badges .sg-sentosa-brand { height: 20px; width: 112.5px; }
 }
-.map-singapore .station.sg-station-sign.active { transform: translate(-50%, -50%) scale(1.12); }
+.map-singapore .station.sg-station-sign.active { transform: scale(1.12); }
 .map-singapore #scattered-layer { pointer-events: none; }
 .map-singapore #scattered-layer .scattered-item:has(img[src*="water-dark.svg"]) { display: none; }
 .map-singapore[data-theme="dark"] #scattered-layer .scattered-item:has(img[src*="water-light.svg"]) { display: none; }
@@ -113,7 +113,8 @@
 .map-singapore .sg-tap-out-pair { position: absolute; width: 0; height: 0; pointer-events: none; transform-origin: 0 0; transition: transform .2s; z-index: 22; }
 .map-singapore .sg-tap-out-pair > svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
 .map-singapore .sg-tap-out-pair:has(.station.active) { transform: scale(1.12); filter: drop-shadow(0 0 5px rgba(0,0,0,.5)); z-index: 100; }
-.map-singapore .sg-tap-out-pair .station.active { transform: translate(-50%, -50%); filter: none; }
+/* 居中已由 .station 负 margin 承担；此处只阻止核心 .station.active 再放大一次，由外层 .sg-tap-out-pair 统一缩放 */
+.map-singapore .sg-tap-out-pair .station.active { transform: none; filter: none; }
 
 /* Fallback widths before the city geometry finishes loading. */
 .map-singapore :is(#lines-layer, #highlight-layer) .line-visual-group { --sg-line-width: 9.52445px; --sg-casing-extra: 8.272px; }

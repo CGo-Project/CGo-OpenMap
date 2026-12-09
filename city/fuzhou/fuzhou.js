@@ -342,10 +342,32 @@
          * 取官方表结算后票价最低的那条（同价取用时短的）。
          * 共享层只负责把它并入结果列表，不参与任何城市判断。
          */
-        fareBest(from, to, plan) {
+        fareBest(from, to, plan, options) {
             if (window.CGO_ROUTE_DEBUG) console.log("[fz-fareBest] 开始穷举", from, "→", to);
             const stations = typeof stationsData !== "undefined" ? stationsData : null;
             if (!stations || !from || !to) return null;
+
+            /**
+             * 票价辅助函数住在 modules/fuzhou_route_schemes.js 的 IIFE 里，
+             * 只能从 window.CGO_FuzhouRouteSchemes 取；不能再当自由变量直接调用，
+             * 否则执行到相应分支就是 ReferenceError（会被共享层的 try/catch 静默吞掉）。
+             * 模块缺失时仍保留「直达 + 换乘站枚举」，只是跳过需要查表的付费出站换乘组合。
+             */
+            const schemes = window.CGO_FuzhouRouteSchemes || null;
+            const priceOf = schemes && typeof schemes.priceOf === "function" ? schemes.priceOf : null;
+            const viaBE03 = schemes && typeof schemes.viaBE03 === "function" ? schemes.viaBE03 : null;
+            const lineSeqOf = (steps) => {
+                if (schemes && typeof schemes.lineSeq === "function") return schemes.lineSeq(steps);
+                // 与模块同口径的兜底：连续去重，避免模块缺失时整个 fareBest 失效
+                const seq = [];
+                (steps || []).forEach((s) => {
+                    if (s.t !== "ride") return;
+                    const id = String(s.line || "").split("#")[0];
+                    if (id && seq[seq.length - 1] !== id) seq.push(id);
+                });
+                return seq;
+            };
+            const noPaidWalk = options?.noPaidWalk === true;
 
             const hubs = new Set();
             Object.entries(stations).forEach(([id, st]) => {
@@ -375,30 +397,38 @@
                 ["M216", "BE11", 10], ["BE11", "M216", 10],   // 水部 ⇄ 闽都
                 ["M113", "BE09", 6], ["BE09", "M113", 6]      // 三叉街 ⇄ 三叉街(滨海快线)
             ];
-            walkPairs.forEach(([a, b, minutes]) => {
-                if (!a || !b) return;
-                const legA = plan(from, a);
-                const legB = plan(b, to);
-                if (!legA || !legB || !legA.steps || !legB.steps) return;
-                const steps = [...legA.steps,
-                    { t: "walk", a, b, minutes, free: false, kind: "transfer" },
-                    ...legB.steps];
-                const ridesA = legA.steps.filter((x) => x.t === "ride");
-                const ridesB = legB.steps.filter((x) => x.t === "ride");
-                if (!ridesA.length || !ridesB.length) return;
-                const p1 = priceOf(ridesA[0].stops[0], ridesA[ridesA.length - 1].stops.slice(-1)[0],
-                    viaBE03(legA.steps));
-                const p2 = priceOf(ridesB[0].stops[0], ridesB[ridesB.length - 1].stops.slice(-1)[0],
-                    viaBE03(legB.steps));
-                if (p1 === null || p2 === null) return;
-                cands.push({
-                    steps,
-                    fare: p1 + p2,
-                    minutes: (legA.minutes || 0) + minutes + (legB.minutes || 0),
-                    stops: (legA.stops || 0) + (legB.stops || 0),
-                    transfers: (legA.transfers || 0) + 1 + (legB.transfers || 0)
+            // 「仅站内换乘」时不能把人工拼接的付费出站换乘边放进候选；
+            // 模块缺失（拿不到 priceOf / viaBE03）时也跳过这一组查表组合。
+            const canUsePaidWalk = !noPaidWalk
+                && typeof priceOf === "function" && typeof viaBE03 === "function";
+            if (canUsePaidWalk) {
+                walkPairs.forEach(([a, b, minutes]) => {
+                    if (!a || !b) return;
+                    const legA = plan(from, a);
+                    const legB = plan(b, to);
+                    if (!legA || !legB || !legA.steps || !legB.steps) return;
+                    const steps = [...legA.steps,
+                        { t: "walk", a, b, minutes, free: false, kind: "transfer" },
+                        ...legB.steps];
+                    const ridesA = legA.steps.filter((x) => x.t === "ride");
+                    const ridesB = legB.steps.filter((x) => x.t === "ride");
+                    if (!ridesA.length || !ridesB.length) return;
+                    const p1 = priceOf(ridesA[0].stops[0], ridesA[ridesA.length - 1].stops.slice(-1)[0],
+                        viaBE03(legA.steps));
+                    const p2 = priceOf(ridesB[0].stops[0], ridesB[ridesB.length - 1].stops.slice(-1)[0],
+                        viaBE03(legB.steps));
+                    if (p1 === null || p2 === null) return;
+                    cands.push({
+                        steps,
+                        fare: p1 + p2,
+                        minutes: (legA.minutes || 0) + minutes + (legB.minutes || 0),
+                        stops: (legA.stops || 0) + (legB.stops || 0),
+                        transfers: (legA.transfers || 0) + 1 + (legB.transfers || 0)
+                    });
                 });
-            });
+            } else if (window.CGO_ROUTE_DEBUG && !noPaidWalk) {
+                console.warn("[fz-fareBest] 缺少 CGO_FuzhouRouteSchemes，跳过付费出站换乘候选");
+            }
 
             const dbg = Boolean(window.CGO_ROUTE_DEBUG);
             const seqOf = (route) => (route.steps || []).filter((x) => x.t === "ride")
@@ -469,7 +499,7 @@
              * 对乘客毫无意义（同一趟车下车上车），必须剔除。
              */
             const reboardSameLine = (route) => {
-                const seq = lineSeq(route) || [];
+                const seq = lineSeqOf(route.steps) || [];
                 const seen = new Set();
                 for (let i = 0; i < seq.length; i += 1) {
                     const id = String(seq[i]).split("#")[0];
@@ -785,8 +815,8 @@
             .join("");
 
         return '<svg viewBox="0 0 40 40" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-            // 白芯（贴色环内缘）；不再额外加白晕，否则会在图标外留一圈白边
-            + '<circle cx="20" cy="20" r="' + (RING_R - RING_W / 2).toFixed(2) + '" fill="#fff"/>'
+            // 底图色内芯（贴色环内缘，亮暗主题随 --map-bg 自适应）；不再额外加晕，否则会在图标外留一圈亮边
+            + '<circle cx="20" cy="20" r="' + (RING_R - RING_W / 2).toFixed(2) + '" fill="var(--map-bg)"/>'
             + ring + arrows + '</svg>';
     }
 

@@ -284,7 +284,9 @@ html.nb-fadein #map-content {
 */
 .station {
     position: absolute;
-    transform: translate(-50%, -50%);
+    /* 居中使用各类型的负 margin（见下方尺寸规则），不用 transform: translate(-50%,-50%)：
+       分数 DPR（如 Windows 125% 缩放）下 transform 盒会与 SVG 线路层各自做设备像素取整，
+       站圈会偏出线心约 1 设备像素；负 margin 走盒模型定位，与线路层同相栅格化 */
     pointer-events: auto;
     cursor: pointer;
     display: flex;
@@ -297,10 +299,13 @@ html.nb-fadein #map-content {
     width: 100%;
     height: 100%;
     display: block;
+    /* 图元外圈与 svg 视口边缘相切，内嵌 svg 默认 overflow:hidden 会在分数 DPR 下
+       把边缘抗锯齿硬裁掉一条；内容本身不越界，放开裁剪无视觉外溢 */
+    overflow: visible;
 }
 
 .station.active {
-    transform: translate(-50%, -50%) scale(1.5);
+    transform: scale(1.5);
     z-index: 100 !important;
     filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
 }
@@ -311,30 +316,35 @@ html.nb-fadein #map-content {
     width: 10px;
     height: 10px;
     z-index: 15;
+    margin: -5px 0 0 -5px;
 }
 
 .tsf {
     width: 17.5px;
     height: 17.5px;
     z-index: 20;
+    margin: -8.75px 0 0 -8.75px;
 }
 
 .no {
     width: 10px;
     height: 10px;
     z-index: 5;
+    margin: -5px 0 0 -5px;
 }
 
 .tsf_pill_h {
     width: 26px;
     height: 14px;
     z-index: 20;
+    margin: -7px 0 0 -13px;
 }
 
 .tsf_pill_v {
     width: 14px;
     height: 26px;
     z-index: 20;
+    margin: -13px 0 0 -7px;
 }
 
 .tsf_pill_d45,
@@ -342,12 +352,14 @@ html.nb-fadein #map-content {
     width: 24px;
     height: 24px;
     z-index: 20;
+    margin: -12px 0 0 -12px;
 }
 
 .tsf_dumbbell {
     width: 32px;
     height: 14px;
     z-index: 20;
+    margin: -7px 0 0 -16px;
 }
 
 /* 车站编号胶囊与综合交通设施徽标 */

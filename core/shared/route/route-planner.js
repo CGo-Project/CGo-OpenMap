@@ -313,13 +313,20 @@
                     return id && id !== from && id !== to;
                 }), to].map(asNode);
                 const chain = nodes.map((n) => n.id);
+                // 调用方传入的全局禁线必须保留：下面只叠加本段两端节点的 banOut / banIn，
+                // 不能直接覆盖，否则 { vias, banLines } 同时出现时全局禁线会静默失效。
+                const inheritedBan = [].concat(options?.banLines || []).filter(Boolean);
                 const legs = [];
                 for (let i = 1; i < nodes.length; i += 1) {
+                    const legBan = [].concat(
+                        inheritedBan,
+                        nodes[i - 1].banOut || [],
+                        nodes[i].banIn || []
+                    ).filter(Boolean).map((x) => String(x).split("#")[0]);
                     const leg = plan(nodes[i - 1].id, nodes[i].id, objectiveKey, {
-                        // 本段禁线 = 出发站的 banOut ∪ 到达站的 banIn
                         ...options,
                         vias: null,
-                        banLines: [].concat(nodes[i - 1].banOut || [], nodes[i].banIn || [])
+                        banLines: [...new Set(legBan)]
                     });
                     if (!leg) return null;
                     legs.push(leg);
@@ -777,6 +784,20 @@
             return Number.isFinite(fare) ? fare : null;
         }
 
+        /** 路线里是否含「付费出站再乘车」换乘（不是出站步行到终点） */
+        function hasPaidTransferWalk(steps) {
+            return (steps || []).some((s) => s && s.t === "walk"
+                && s.free === false && s.kind === "transfer");
+        }
+
+        /** 路线是否乘坐了本次查询禁乘的线路 */
+        function usesBannedLine(steps, banLines) {
+            const banned = new Set((banLines || []).map((x) => String(x).split("#")[0]));
+            if (!banned.size) return false;
+            return (steps || []).some((s) => s && s.t === "ride"
+                && banned.has(String(s.line || "").split("#")[0]));
+        }
+
         /**
          * 按多种优先级分别寻路，再合并完全相同的路线（labels 记录它赢得的优先级）；
          * 结果按时间升序，第一条即最推荐。
@@ -812,12 +833,23 @@
                     delete constraintOpts.viaTransfer;
                     delete constraintOpts.fallback;
                     const best = network.fareBest(from, to,
-                        (a, b, opts) => plan(a, b, "time", { ...constraintOpts, ...(opts || {}) }));
+                        (a, b, opts) => plan(a, b, "time", { ...constraintOpts, ...(opts || {}) }),
+                        constraintOpts);
                     if (window.CGO_ROUTE_DEBUG) {
                         console.log("[planAll] fareBest 结果：",
                             best ? `${best.fare} 元 / ${Math.round(best.minutes)} 分 / ${best.stops} 站` : "null");
                     }
-                    if (best && Array.isArray(best.steps) && best.steps.length) {
+                    // 城市 fareBest 可以自行拼接步骤（如福州的两段付费出站换乘），
+                    // 这里再统一守一道：候选不得违反本次查询的禁线 / 仅站内换乘约束。
+                    const violatesNoPaidWalk = constraintOpts.noPaidWalk === true
+                        && hasPaidTransferWalk(best?.steps);
+                    const violatesBan = usesBannedLine(best?.steps, constraintOpts.banLines);
+                    if (best && (violatesNoPaidWalk || violatesBan)) {
+                        if (window.CGO_ROUTE_DEBUG) {
+                            console.log("[planAll] fareBest 候选违反查询约束，已丢弃：",
+                                violatesNoPaidWalk ? "含付费出站换乘" : "乘坐了禁乘线路");
+                        }
+                    } else if (best && Array.isArray(best.steps) && best.steps.length) {
                         const sig = best.steps.map((s) => (s.t === "ride"
                             ? `R:${String(s.line).split("#")[0]}:${s.dir}`
                             : s.t === "xfer" ? `X:${s.at}` : `W:${s.a}-${s.b}`)).join(">");

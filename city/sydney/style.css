@@ -185,7 +185,7 @@
 
 /* 选中态不缩放图元（图元中心贴合线路，放大会脱离线路），只换成高亮色 */
 .map-sydney .station.syd-marker.active {
-    transform: translate(-50%, -50%);
+    transform: none;
     filter: none;
 }
 

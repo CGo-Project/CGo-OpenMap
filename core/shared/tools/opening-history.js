@@ -1139,7 +1139,7 @@
             const d = r.step && r.step.date;
             if (date && String(d) !== String(date)) return;
             (r.step && r.step.stations || []).forEach((x) => {
-                if (x.sid === sid) out.push({ date: d, form: x.form, mode: x.mode, colors: x.lineColors || null, t: x.t });
+                if (x.sid === sid) out.push({ date: d, form: x.form, mode: x.mode, colors: x.lineColors || null, laneColor: x.laneColor || null, t: x.t });
             });
         });
         return out;
@@ -2195,8 +2195,9 @@
         if (x.mode === "leave") { leaveStation(x.sid); return; }
         if (x.mode === "pass") {
             // 新线接入既有站：形态不变，但要按新配色重画图元（否则仍显示旧线路数），再给一次涟漪
+            // 涟漪用「画笔的颜色」：合并拍里本站可能属于另一条线（x.laneColor），不能拿 step.color 一刀切
             setTsfIcon(document.getElementById("node_" + x.sid), x, "tsf");
-            ripple(x, step.color);
+            ripple(x, x.laneColor || step.color);
             return;
         }
         state.shown.set(x.sid, x.form);
@@ -2216,8 +2217,9 @@
         // 让位期这座站由幽灵点呈现（主点图元已隐去）：涟漪是按**图元**位置扩散的，画在那个
         // 已隐藏的主点坐标上会像「有个看不见的站冒出来」（用户验收反馈）。幽灵点自己的涟漪照旧。
         if (!ghostPointAt(x.sid, stepIdx)) {
-            // 未开通形态的涟漪用「未开通色」，别拿线路色误导人
-            ripple(x, x.form === "no" ? (themeVar("--not-open-color") || step.color) : step.color);
+            // 未开通形态的涟漪用「未开通色」，别拿线路色误导人；
+            // 合并拍里普通形态按本线画笔色（x.laneColor）上色，不然另一条线的站会冒异色涟漪
+            ripple(x, x.form === "no" ? (themeVar("--not-open-color") || x.laneColor || step.color) : (x.laneColor || step.color));
         }
         syncVirtualConnectors();   // 站到齐了，站外连通那条虚线可以画了
         // 站点刚显示出来的这一帧就补一次「主点让位」判定：
