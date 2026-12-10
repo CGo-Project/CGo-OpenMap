@@ -254,6 +254,7 @@ For detailed conventions, see [PORTING.md](./PORTING.md).
 CGo OpenMap follows an **open collaboration + city stewardship** model. Contributors who complete or continuously maintain a city's data can be recognized as official city maintainers. Their names and profile links may appear in the application, documentation, and city registry.
 
 - **Beijing:** [NaL](https://github.com/NokiaimuL/) — City Maintainer; SierraQin — operations-data support; Freedom Space — suburban railway review
+- **Jinan:** [小董_ag](https://github.com/xdgzsag) — City Maintainer
 - **Shenyang:** [jrzhang](https://github.com/beepingflijo) — City Maintainer; 从恒隆到细河 — operations-data support
 - **Qingdao:** [YoTra青通](https://github.com/YoTraYoungTraffic) — City Maintainer
 - **Hefei:** [Evin](https://github.com/walternie) — City Maintainer (*Maintenance Note: Currently undergoing layout refinement and data verification, temporarily not displayed on portal cards; community contributions welcome*)

@@ -47,6 +47,29 @@
      * 漏配时带时间字段的公告不会展示并告警，`editor/tests/selfcheck.js` 会直接报错。
      */
     const CITY_REGISTRY = {
+        "jinan": {
+            id: "jinan",
+            name: "济南",
+            timezone: "Asia/Shanghai",
+            themeColor: "#005BAC",
+            themeColorDark: "#6FB3E8",
+            svglogo: null,
+            folder: "./city/jinan",
+            mainLogic: "./city/jinan/jinan.js",
+            center: { x: 1260, y: 1130 },
+            defaultScale: 0.6,
+            mapSize: { width: 2500, height: 2000 },
+            searchCity: "济南",
+            title: "CGo OpenMap - 济南轨道交通线路图",
+            keywords: "CGo OpenMap, 济南, 轨道交通, 地铁, 线路图",
+            description: "济南轨道交通 8 条运营线路（1、2、3、4、6、8 号线及济阳线、云巴1号线），共 145 座车站。",
+            officialMapUrl: "https://www.jngdjt.cn/",
+            maintainers: [{ name: "小董_ag", role: "城市主理人", github: "https://github.com/xdgzsag" }],
+            stationCount: 145,
+            status: "active",
+            registerDate: "2026-12-06",
+            isDefault: false
+        },
         "singapore": {
     "id": "singapore",
     "name": "新加坡",
@@ -73,7 +96,7 @@
     "maintainers": [
         {
             "name": "Deming ZHOU",
-            "role": "城市主理人",
+            "role": "城市主理人（申请中）",
             "github": "https://github.com/betaxiaozhou/"
         }
     ],
@@ -84,7 +107,7 @@
     "plannedStationCount": 3,
     "totalNodeCount": 194,
     "outOfPaidAreaTransferCount": 3,
-    "status": "active",
+    "status": "updating",
     "registerDate": "2026-11-23",
     "isDefault": false,
     "lang": "zh-Hans-SG"

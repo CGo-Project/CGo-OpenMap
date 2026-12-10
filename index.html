@@ -47,14 +47,14 @@
     <title>CGo OpenMap - 城市轨道交通线路图开放平台</title>
 
     <!-- CGoUI 核心 Web Components 脚本预加载 -->
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261210.002155">
-    <script type="module" src="core/cgo-ui.js?v=261210.002155"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261210.173500">
+    <script type="module" src="core/cgo-ui.js?v=261210.173500"></script>
 
     <!-- 仅引用本地 css/ 样式表以保证项目完全独立性 -->
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261210.002155">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261210.002155">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261210.002155">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261210.002155">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261210.173500">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261210.173500">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261210.173500">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261210.173500">
 
     <style>
         html {
@@ -136,135 +136,14 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
 
-        /* 字母、距离、评分与最近浏览紧凑列表容器 */
+        /* 字母、距离与最近浏览紧凑列表容器 */
         .city-alpha-container,
         .city-distance-container,
-        .city-score-container,
         .city-recent-container {
             display: flex;
             flex-direction: column;
             gap: 20px;
             margin-bottom: 40px;
-        }
-
-        /* 评分梯队导航与徽章样式 */
-        .score-tier-nav {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .score-nav-item {
-            width: auto;
-            min-width: 0;
-            padding: 0 9px;
-            gap: 4px;
-            font-family: inherit;
-        }
-
-        .score-tier-range {
-            font-size: 12px;
-            font-family: var(--font-mono);
-            color: var(--text-light);
-            font-weight: 600;
-        }
-
-        .score-rank-num {
-            min-width: 24px;
-            font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-light);
-            text-align: right;
-            flex-shrink: 0;
-        }
-
-        .compact-score-badge {
-            border: 1px solid transparent;
-        }
-
-        .recent-tab-label {
-            display: none;
-        }
-
-        .score-tier-badge.grade-S,
-        .compact-score-badge.grade-S {
-            color: #b45309;
-            background: rgba(245, 158, 11, 0.14);
-            border-color: rgba(245, 158, 11, 0.35);
-        }
-
-        .score-tier-badge.grade-A,
-        .compact-score-badge.grade-A {
-            color: #047857;
-            background: rgba(16, 185, 129, 0.13);
-            border-color: rgba(16, 185, 129, 0.32);
-        }
-
-        .score-tier-badge.grade-B,
-        .compact-score-badge.grade-B {
-            color: #1d4ed8;
-            background: rgba(59, 130, 246, 0.12);
-            border-color: rgba(59, 130, 246, 0.3);
-        }
-
-        .score-tier-badge.grade-C,
-        .compact-score-badge.grade-C {
-            color: #c2410c;
-            background: rgba(249, 115, 22, 0.13);
-            border-color: rgba(249, 115, 22, 0.32);
-        }
-
-        .score-tier-badge.grade-D,
-        .compact-score-badge.grade-D {
-            color: #b91c1c;
-            background: rgba(239, 68, 68, 0.13);
-            border-color: rgba(239, 68, 68, 0.32);
-        }
-
-        .score-tier-badge.grade-U,
-        .compact-score-badge.grade-U {
-            color: var(--text-light);
-            background: var(--btn-info-bg);
-            border-color: var(--border-color);
-        }
-
-        [data-theme="dark"] .score-tier-badge.grade-S,
-        [data-theme="dark"] .compact-score-badge.grade-S {
-            color: #fbbf24;
-            background: rgba(245, 158, 11, 0.18);
-        }
-
-        [data-theme="dark"] .score-tier-badge.grade-A,
-        [data-theme="dark"] .compact-score-badge.grade-A {
-            color: #34d399;
-            background: rgba(16, 185, 129, 0.18);
-        }
-
-        [data-theme="dark"] .score-tier-badge.grade-B,
-        [data-theme="dark"] .compact-score-badge.grade-B {
-            color: #60a5fa;
-            background: rgba(59, 130, 246, 0.18);
-        }
-
-        [data-theme="dark"] .score-tier-badge.grade-C,
-        [data-theme="dark"] .compact-score-badge.grade-C {
-            color: #fb923c;
-            background: rgba(249, 115, 22, 0.18);
-        }
-
-        [data-theme="dark"] .score-tier-badge.grade-D,
-        [data-theme="dark"] .compact-score-badge.grade-D {
-            color: #f87171;
-            background: rgba(239, 68, 68, 0.18);
-        }
-
-        [data-theme="dark"] .score-tier-badge.grade-U,
-        [data-theme="dark"] .compact-score-badge.grade-U {
-            color: var(--text-light);
-            background: rgba(255, 255, 255, 0.08);
         }
 
         /* 字母列表顶部快速检索条 */
@@ -719,14 +598,6 @@
 
             .view-switch-box .tab-btn {
                 justify-content: center;
-            }
-
-            #view-mode-recent {
-                grid-column: 1 / -1;
-            }
-
-            #view-mode-recent .recent-tab-label {
-                display: inline;
             }
         }
 
@@ -1281,8 +1152,8 @@
                     <cgo-icon name="help"></cgo-icon>
                     <span>关于平台</span>
                 </a>
-                <a href="https://github.com/NokiaimuL/CGo-OpenMap" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-info btn-icon-only" title="GitHub 开源仓库" aria-label="GitHub 开源仓库">
+                <a href="https://github.com/NokiaimuL/CGo-OpenMap" target="_blank" rel="noopener noreferrer" class="btn btn-info btn-icon-only"
+                    title="GitHub 开源仓库" aria-label="GitHub 开源仓库">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                         <path
                             d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -1320,15 +1191,9 @@
                         <cgo-icon name="location" size="14"></cgo-icon>
                         <span>距离排序</span>
                     </button>
-                    <button class="tab-btn" id="view-mode-score" role="tab" aria-selected="false"
-                        title="按质量评分由高到低排序（梯队分组）">
-                        <cgo-icon name="star" size="14"></cgo-icon>
-                        <span>评分排序</span>
-                    </button>
                     <button class="tab-btn" id="view-mode-recent" role="tab" aria-selected="false"
-                        title="最近浏览过的城市（按时间区间分类）" aria-label="最近浏览">
+                        title="最近浏览过的城市（按时间区间分类）">
                         <cgo-icon name="time" size="14"></cgo-icon>
-                        <span class="recent-tab-label">最近浏览</span>
                     </button>
                 </div>
             </div>
@@ -1338,7 +1203,6 @@
         <div class="city-grid" id="city-grid"></div>
         <div class="city-alpha-container" id="city-alpha-container" style="display: none;"></div>
         <div class="city-distance-container" id="city-distance-container" style="display: none;"></div>
-        <div class="city-score-container" id="city-score-container" style="display: none;"></div>
         <div class="city-recent-container" id="city-recent-container" style="display: none;"></div>
 
         <!-- 移植与贡献横幅 (Tier B 不可交互底板) -->
@@ -1354,8 +1218,7 @@
                 </div>
             </div>
             <div class="port-banner-actions">
-                <a href="./editor/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
-                    title="进入 OpenMap Editor 开放地图编辑器">
+                <a href="./editor/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="进入 OpenMap Editor 开放地图编辑器">
                     <cgo-icon name="drunk" size="16"></cgo-icon>
                     <span>开放地图编辑器</span>
                     <cgo-icon name="chevron-right" size="13"></cgo-icon>
@@ -1401,15 +1264,15 @@
             <a href="https://github.com/NokiaimuL/CGo-OpenMap" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
         <div class="footer-copy">
-            &copy; 2023-<span class="js-copyright-year">2026</span> CGo OpenMap Community · 城市轨道交通爱好者共建
+            &copy; 2026 CGo OpenMap Community · 城市轨道交通爱好者共建
         </div>
     </footer>
 
     <!-- 脚本加载 -->
-    <script src="city/data.js?v=261210.002155"></script>
-    <script src="core/tool-theme.js?v=261210.002155"></script>
-    <script src="core/portal-data.js?v=261210.002155"></script>
-    <script src="core/portal-view.js?v=261210.002155"></script>
+    <script src="city/data.js?v=261210.173500"></script>
+    <script src="core/tool-theme.js?v=261210.173500"></script>
+    <script src="core/portal-data.js?v=261210.173500"></script>
+    <script src="core/portal-view.js?v=261210.173500"></script>
 
     <!-- 离线 Service Worker 注册 -->
     <script>
