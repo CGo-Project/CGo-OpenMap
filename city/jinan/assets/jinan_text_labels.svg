@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="2000" viewBox="0 0 2500 2000">
+  <style>
+    .txt { fill: #1e293b; }
+    @media (prefers-color-scheme: dark) {
+      .txt { fill: #e2e8f0; }
+    }
+    text { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+  <text x="424" y="965" font-size="32" text-anchor="start" fill="#6f7276"><tspan x="424">黄</tspan></text>
+  <text x="520" y="965" font-size="32" text-anchor="start" fill="#6f7276"><tspan x="520">河</tspan></text>
+  <text x="392" y="992" font-size="17" text-anchor="start" fill="#6f7276"><tspan x="392">The</tspan></text>
+  <text x="454" y="991" font-size="17" text-anchor="start" fill="#6f7276"><tspan x="454">Yellow</tspan></text>
+  <text x="534" y="991" font-size="17" text-anchor="start" fill="#6f7276"><tspan x="534">River</tspan></text>
+</svg>
