@@ -643,6 +643,16 @@ section('车站图元 (core/station-icons.js)');
     check(Icons.iconHtmlFor({ type: 'tsf' }).includes('17.5'), 'tsf 图元为 17.5 viewBox 的双圈');
     check(Icons.iconHtmlFor({ type: '不存在的类型' }).includes('svg'), '未知类型回落到 dot 而非报错');
 
+    // 编辑器底板不能再给 .station 加 translate(-50%,-50%)：cgo_components.css 的
+    // dot / tsf 负 margin 已经负责居中，两者叠加会把站圈推离线心（站不在线上）。
+    const replicaCss = fs.readFileSync(path.join(ROOT, 'editor/css/editor-map-replica.css'), 'utf8');
+    check(!/\.cgo-map-replica\s+\.station\s*\{[^}]*transform:\s*translate\(-50%/.test(replicaCss),
+        '编辑器车站底板不使用 translate(-50%,-50%) 居中（避免与负 margin 叠加偏移）');
+    check(/m\.width && m\.height/.test(editorStationSrc) && /margin:/.test(editorStationSrc),
+        '编辑器自定义图元按宽高写负 margin 居中（与 core/script.js 同源）');
+    check(/\.cgo-map-replica \.tsf_pill_h[\s\S]*?margin:\s*-7px 0 0 -13px/.test(replicaCss),
+        '编辑器胶囊/哑铃图元自带负 margin 居中（cgo_components.css 未覆盖这些类型）');
+
     // computeLineColors 写入自定义字段，供编辑器存成运行期私有字段
     const st = { a: { type: 'dot' }, b: { type: 'tsf' } };
     Icons.computeLineColors(st, [{ color: '#111111', stationIds: ['a', 'b'] },

@@ -26,7 +26,8 @@
         MERGE_STATIONS: [],
         CROSS_PLATFORM_STATIONS: [],
         dataFiles: {
-            stanameCsvUrl: "./city/xiamen/staname.csv"
+            stanameCsvUrl: "./city/xiamen/staname.csv",
+            amapDataUrl: "./city/xiamen/amap_data.json"
         },
         getNavigationUrl(stationName) {
             return `https://uri.amap.com/search?keyword=${encodeURIComponent(`${stationName}(地铁站)`)}&city=${encodeURIComponent("厦门")}`;
@@ -40,11 +41,16 @@
         },
         stacard: {
             script: "./city/xiamen/stacard/script.js",
+            geoDataUrl: "./city/xiamen/amap_data.json",
             basePath: "./city/xiamen/stacard/",
             getRenderer: () => window.XiamenStaCard || window.StaCard || null
         },
         async initStaCard(options = {}) {
-            return await this.stacard.getRenderer()?.init?.({ basePath: this.stacard.basePath, ...options });
+            return await this.stacard.getRenderer()?.init?.({
+                basePath: this.stacard.basePath,
+                geoDataUrl: this.stacard.geoDataUrl,
+                ...options
+            });
         },
         hasStaCard(stationId, lineId, stationInfo) {
             return Boolean(this.stacard.getRenderer()?.hasCard?.(stationId, lineId, stationInfo));
@@ -57,10 +63,12 @@
         },
         stationBoard: {
             scripts: [
-                "./city/xiamen/modules/xiamen_brt_routes.js"
+                "./city/xiamen/modules/xiamen_brt_routes.js",
+                "./city/xiamen/modules/xiamen_timetable.js"
             ],
             modules: {
                 "xiamen-brt-routes": { enabled: true, order: 14, targetTab: "station-info" },
+                "xiamen-line-timetable": { enabled: true, order: 22, targetTab: "line-tab" },
                 "stacard": { enabled: true, order: 10, targetTab: "line-tab" }
             }
         }
@@ -74,6 +82,7 @@
         const suffix = window.CGO_ASSET_VERSION ? "?v=" + window.CGO_ASSET_VERSION : "";
         document.write('<link rel="stylesheet" href="./city/xiamen/style.css' + suffix + '">');
         document.write('<scr' + 'ipt src="./city/xiamen/modules/xiamen_brt_routes.js' + suffix + '"><\/scr' + 'ipt>');
+        document.write('<scr' + 'ipt src="./city/xiamen/modules/xiamen_timetable.js' + suffix + '"><\/scr' + 'ipt>');
     }
 
     window.XIAMEN_CITY = XiamenCity;

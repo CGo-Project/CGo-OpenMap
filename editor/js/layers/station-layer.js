@@ -361,6 +361,12 @@ window.OpenMapEditor.StationLayer = (function () {
             var style = 'left:' + s.x + 'px;top:' + s.y + 'px;';
             if (m.width) style += 'width:' + m.width + 'px;';
             if (m.height) style += 'height:' + m.height + 'px;';
+            /* 与 core/script.js 一致：城市自定义图元按宽高写负 margin 居中；
+               标准图元（dot/tsf/no/胶囊）由 css/cgo_components.css 的类规则居中，
+               这里不再写 margin，避免和类规则叠加。 */
+            if (m.width && m.height) {
+                style += 'margin:' + (-m.height / 2) + 'px 0 0 ' + (-m.width / 2) + 'px;';
+            }
             if (m.zIndex !== undefined) style += 'z-index:' + m.zIndex + ';';
             parts.push('<div class="station ' + escapeHtml(s.type) + (m.className ? ' ' + escapeHtml(m.className) : '') +
                 (selectedSet.has(id) ? ' is-selected' : '') + '" data-sid="' + escapeHtml(id) + '" data-node-id="' + escapeHtml(id) +
