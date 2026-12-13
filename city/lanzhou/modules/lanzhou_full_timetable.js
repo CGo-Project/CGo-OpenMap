@@ -321,8 +321,8 @@
         }
 
         return `
-            <div class="lz-timetable-scroll-area">
-                <div class="lz-tt-grid">
+            <div class="lz-timetable-scroll-area" data-panel-swipe-ignore="true">
+                <div class="lz-tt-grid" style="--lz-tt-cols:${hours.length};">
                     ${rowsHtml}
                 </div>
             </div>
@@ -416,14 +416,29 @@
     }
 
     // ------------------------------------------------------------------
-    // 滚动居中当前小时列 + 方向竖排标题垂直居中
+    // 滚动居中当前小时列 + 小时行垂直居中 + 方向竖排标题垂直居中
     // ------------------------------------------------------------------
     function centerCurrentHourColumn(scrollArea) {
         if (!scrollArea) return;
         const nowCell = scrollArea.querySelector(".lz-tt-hour-row .lz-tt-col-now");
-        if (!nowCell) return;
-        const targetLeft = nowCell.offsetLeft - scrollArea.clientWidth / 2 + nowCell.offsetWidth / 2;
-        scrollArea.scrollLeft = Math.max(0, targetLeft);
+        if (nowCell) {
+            const dirHeader = scrollArea.querySelector(".lz-tt-dir-header");
+            const dirW = dirHeader ? dirHeader.offsetWidth : 32;
+            const visibleW = Math.max(0, scrollArea.clientWidth - dirW);
+            const targetLeft = nowCell.offsetLeft - dirW - visibleW / 2 + nowCell.offsetWidth / 2;
+            const maxLeft = Math.max(0, scrollArea.scrollWidth - scrollArea.clientWidth);
+            scrollArea.scrollLeft = Math.max(0, Math.min(maxLeft, targetLeft));
+        }
+
+        // 垂直方向：若时刻表总高超过可视区，默认将小时行居中，便于上下拖动查看两侧全部班次
+        const maxTop = Math.max(0, scrollArea.scrollHeight - scrollArea.clientHeight);
+        if (maxTop > 0) {
+            const hourCell = scrollArea.querySelector(".lz-tt-hour-row .lz-tt-cell");
+            if (hourCell) {
+                const targetTop = hourCell.offsetTop - scrollArea.clientHeight / 2 + hourCell.offsetHeight / 2;
+                scrollArea.scrollTop = Math.max(0, Math.min(maxTop, targetTop));
+            }
+        }
     }
 
     function bindDirectionLabelCentering(scrollArea) {
@@ -446,6 +461,150 @@
         };
         scrollArea.addEventListener("scroll", sync, { passive: true });
         requestAnimationFrame(sync);
+    }
+
+    // 根据外层 .panel-body 可视高度动态约束时刻表滚动区高度，避免底部被外层卡片截断
+    function syncTimetableViewport(infoPanel, modEl) {
+        if (!infoPanel || !modEl) return;
+        const scrollArea = modEl.querySelector(".lz-timetable-scroll-area");
+        if (!scrollArea) return;
+        const panelBody = infoPanel.querySelector(".panel-body");
+        if (!panelBody) return;
+
+        const bodyH = panelBody.clientHeight;
+        if (!bodyH || bodyH < 120) return;
+
+        const splitHeader = modEl.querySelector(".lz-tt-header-row-split");
+        const dateHeader = modEl.querySelector(".lz-tt-header-row");
+        const chromeH = (splitHeader ? splitHeader.offsetHeight : 34)
+            + (dateHeader ? dateHeader.offsetHeight : 34)
+            + 20;
+
+        const isMobile = window.innerWidth <= 640;
+        const winEl = infoPanel.closest && infoPanel.closest(".cgowm-window.openmap-station-window");
+        const isSidebar = Boolean(winEl && winEl.getAttribute("data-mode") === "sidebar");
+
+        let maxAllowed = Math.max(160, Math.floor(bodyH - chromeH));
+        if (isSidebar && !isMobile) {
+            maxAllowed = Math.min(maxAllowed, 280);
+        } else if (!isMobile) {
+            maxAllowed = Math.min(maxAllowed, Math.floor((window.innerHeight || 800) * 0.62));
+        }
+
+        scrollArea.style.maxHeight = `${maxAllowed}px`;
+    }
+
+    // 展开时刻表时将模块平滑滚入 .panel-body 可视区域，确保整个滚动盒完整可见
+    function scrollTimetableIntoView(infoPanel, modEl) {
+        if (!infoPanel || !modEl) return;
+        const panelBody = infoPanel.querySelector(".panel-body");
+        if (!panelBody) return;
+
+        const align = () => {
+            if (!document.contains(modEl)) return;
+            syncTimetableViewport(infoPanel, modEl);
+            const bodyRect = panelBody.getBoundingClientRect();
+            const modRect = modEl.getBoundingClientRect();
+            if (modRect.bottom > bodyRect.bottom) {
+                const delta = modRect.bottom - bodyRect.bottom + 8;
+                const maxTopShift = Math.max(0, modRect.top - bodyRect.top - 6);
+                panelBody.scrollTop += Math.min(delta, maxTopShift);
+            }
+        };
+
+        requestAnimationFrame(align);
+        window.setTimeout(align, 250);
+    }
+
+    // 按住鼠标左键上下左右拖动时刻表（垂直触顶/触底时无缝联动外层 .panel-body，避免边缘数据被截断）
+    function bindDragToScroll(scrollArea, infoPanel) {
+        if (!scrollArea || scrollArea.dataset.lzDragBound === "1") return;
+        scrollArea.dataset.lzDragBound = "1";
+
+        let suppressNextClick = false;
+
+        scrollArea.addEventListener("mousedown", (e) => {
+            if (e.button !== 0) return;
+            e.stopPropagation();
+
+            const panelBody = infoPanel ? infoPanel.querySelector(".panel-body") : null;
+            const startX = e.clientX;
+            const startY = e.clientY;
+            let lastX = e.clientX;
+            let lastY = e.clientY;
+            let moved = false;
+
+            const onMouseMove = (ev) => {
+                const totalDx = ev.clientX - startX;
+                const totalDy = ev.clientY - startY;
+                const stepX = ev.clientX - lastX;
+                const stepY = ev.clientY - lastY;
+                lastX = ev.clientX;
+                lastY = ev.clientY;
+
+                if (!moved && (Math.abs(totalDx) > 2 || Math.abs(totalDy) > 2)) {
+                    moved = true;
+                    scrollArea.classList.add("is-dragging");
+                    hideTooltip();
+                }
+                if (moved) {
+                    scrollArea.scrollLeft -= stepX;
+
+                    const prevTop = scrollArea.scrollTop;
+                    scrollArea.scrollTop -= stepY;
+                    const actualDy = scrollArea.scrollTop - prevTop;
+                    const remY = (-stepY) - actualDy;
+                    if (panelBody && Math.abs(remY) > 0.5) {
+                        panelBody.scrollTop += remY;
+                    }
+                    ev.preventDefault();
+                }
+            };
+
+            const onMouseUp = () => {
+                window.removeEventListener("mousemove", onMouseMove);
+                window.removeEventListener("mouseup", onMouseUp);
+                window.removeEventListener("blur", onMouseUp);
+                scrollArea.classList.remove("is-dragging");
+                if (moved) {
+                    suppressNextClick = true;
+                    window.setTimeout(() => { suppressNextClick = false; }, 0);
+                }
+            };
+
+            window.addEventListener("mousemove", onMouseMove);
+            window.addEventListener("mouseup", onMouseUp);
+            window.addEventListener("blur", onMouseUp);
+        });
+
+        scrollArea.addEventListener("click", (e) => {
+            if (suppressNextClick) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+    }
+
+    // 桌面浮窗展开/收起时自动钳制垂直位置，防止底部溢出视口
+    function syncFloatWindowBounds(infoPanel) {
+        if (!infoPanel || window.innerWidth <= 640) return;
+        const winEl = infoPanel.closest && infoPanel.closest('.cgowm-window.openmap-station-window[data-mode="float"]');
+        if (!winEl) return;
+
+        const adjust = () => {
+            if (!document.contains(winEl)) return;
+            const rect = winEl.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            const marginBottom = 16;
+            const minTop = 68;
+            if (rect.bottom > vh - marginBottom) {
+                const nextTop = Math.max(minTop, Math.round(vh - marginBottom - rect.height));
+                winEl.style.top = `${nextTop}px`;
+            }
+        };
+
+        requestAnimationFrame(adjust);
+        window.setTimeout(adjust, 240);
     }
 
     // ------------------------------------------------------------------
@@ -668,8 +827,8 @@
 
             const nowInfo = getLanzhouNow();
             const dayType = nowInfo.todayDayType;
-            const hasAnyData = hasScheduleData(entry, "weekday") || hasScheduleData(entry, "holiday");
-            const isOpenByDefault = hasAnyData;
+            // 默认收起时刻表：卡片默认高度可完整展示收起状态下的全部信息，展开后卡片高度随之增长
+            const isOpenByDefault = false;
 
             const lineColor = lineInfo.lineColor || lineInfo.svgclr || "var(--primary-color)";
             const lineText = lineInfo.svgtext || "#ffffff";
@@ -757,7 +916,9 @@
                     gridHost.innerHTML = buildTimetableGridHtml(entry, currentDayType, nowInfo);
                     const scrollArea = gridHost.querySelector(".lz-timetable-scroll-area");
                     if (scrollArea) {
+                        syncTimetableViewport(infoPanel, modEl);
                         bindDirectionLabelCentering(scrollArea);
+                        bindDragToScroll(scrollArea, infoPanel);
                         if (shouldAutoScroll) {
                             requestAnimationFrame(() => centerCurrentHourColumn(scrollArea));
                         }
@@ -765,18 +926,26 @@
                 }
             };
 
-            // 折叠 / 展开
+            // 折叠 / 展开（展开时卡片高度自动增长，同步滚动区最大高度并滚入可视区）
             if (toggleBtn) {
                 toggleBtn.addEventListener("click", () => {
                     const isOpen = modEl.classList.toggle("active");
                     toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
                     hideTooltip();
+                    syncFloatWindowBounds(infoPanel);
                     if (isOpen) {
                         const scrollArea = modEl.querySelector(".lz-timetable-scroll-area");
+                        syncTimetableViewport(infoPanel, modEl);
+                        scrollTimetableIntoView(infoPanel, modEl);
                         requestAnimationFrame(() => {
-                            centerCurrentHourColumn(scrollArea);
                             bindDirectionLabelCentering(scrollArea);
+                            bindDragToScroll(scrollArea, infoPanel);
+                            centerCurrentHourColumn(scrollArea);
                         });
+                        window.setTimeout(() => {
+                            syncTimetableViewport(infoPanel, modEl);
+                            centerCurrentHourColumn(scrollArea);
+                        }, 250);
                     }
                 });
             }
@@ -790,17 +959,46 @@
                     const nowInfo = getLanzhouNow();
                     refreshGrid(nowInfo, true);
                     refreshNextTrains(nowInfo);
+                    syncFloatWindowBounds(infoPanel);
+                    scrollTimetableIntoView(infoPanel, modEl);
                 });
             }
 
-            // 首次挂载：绑定滚动居中与自动定位当前小时列
+            // 首次挂载：绑定拖动平移、滚动居中与视口高度自适应
             const initScrollArea = modEl.querySelector(".lz-timetable-scroll-area");
             if (initScrollArea) {
+                syncTimetableViewport(infoPanel, modEl);
                 bindDirectionLabelCentering(initScrollArea);
+                bindDragToScroll(initScrollArea, infoPanel);
                 if (modEl.classList.contains("active")) {
                     requestAnimationFrame(() => centerCurrentHourColumn(initScrollArea));
                 }
             }
+            syncFloatWindowBounds(infoPanel);
+
+            // 监听 .panel-body 尺寸变化（桌面缩放/侧栏切换/手机端半屏与全屏抽屉拖拽），动态刷新时刻表可视高度
+            const panelBody = infoPanel.querySelector(".panel-body");
+            let resizeObserver = null;
+            if (panelBody && typeof ResizeObserver === "function") {
+                resizeObserver = new ResizeObserver(() => {
+                    if (!document.contains(modEl)) {
+                        resizeObserver.disconnect();
+                        return;
+                    }
+                    syncTimetableViewport(infoPanel, modEl);
+                });
+                resizeObserver.observe(panelBody);
+            }
+
+            const onWindowResize = () => {
+                if (!document.contains(modEl)) {
+                    window.removeEventListener("resize", onWindowResize);
+                    return;
+                }
+                syncTimetableViewport(infoPanel, modEl);
+                syncFloatWindowBounds(infoPanel);
+            };
+            window.addEventListener("resize", onWindowResize, { passive: true });
 
             // 1 秒定时器：实时刷新下两班车倒计时；跨分钟时同步刷新时刻表当前高亮
             const initNow = getLanzhouNow();
@@ -809,6 +1007,8 @@
             const timerId = window.setInterval(() => {
                 if (!document.contains(modEl)) {
                     window.clearInterval(timerId);
+                    if (resizeObserver) resizeObserver.disconnect();
+                    window.removeEventListener("resize", onWindowResize);
                     return;
                 }
                 const nowInfo = getLanzhouNow();

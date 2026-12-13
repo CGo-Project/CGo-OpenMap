@@ -305,6 +305,56 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
  * ==============================================================================
  */
 
+/* ── 站点详情卡片高度、无滚动条与桌面浮窗自适应（仿照 centralgo.site/map） ── */
+
+#info-panel .panel-body,
+#info-panel .panel-tabs-nav {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+#info-panel .panel-body::-webkit-scrollbar,
+#info-panel .panel-tabs-nav::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+@media (min-width: 641px) {
+    /* 桌面浮窗：取消 540px 固定高度上限，按内容自然撑开（收起时刻表可完整显示全部信息），展开时刻表时平滑增高至 90dvh */
+    .cgowm-window.openmap-station-window[data-mode="float"] {
+        width: 360px;
+        height: auto !important;
+        max-height: 90dvh !important;
+        transition: height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                    max-height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                    top 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cgowm-window.openmap-station-window[data-mode="float"] > .cgowm-content {
+        flex: 0 1 auto !important;
+        min-height: 0 !important;
+        max-height: 90dvh !important;
+        overflow: hidden !important;
+    }
+
+    .cgowm-window.openmap-station-window[data-mode="float"] #info-panel {
+        height: auto !important;
+        max-height: 90dvh !important;
+        min-height: 0 !important;
+    }
+
+    /* 非 CGoWM 托管的独立桌面卡片兜底 */
+    #info-panel {
+        max-height: 90dvh;
+    }
+
+    /* 侧栏停靠模式下的时刻表最大高度，避免挤压同栏其他面板 */
+    .cgowm-window.openmap-station-window[data-mode="sidebar"] .lz-timetable-scroll-area {
+        max-height: 280px;
+    }
+}
+
 /* ── 方向与下两班车 ──────────────────────────────────────────────────────── */
 
 .lz-directions-container {
@@ -528,6 +578,7 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
 
 .lz-tt-module-body {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 0fr;
     transition: grid-template-rows 0.22s ease;
 }
@@ -538,6 +589,13 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
 
 .lz-tt-module-body-inner {
     overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+}
+
+.lz-tt-grid-host {
+    min-width: 0;
+    min-height: 0;
 }
 
 .lz-tt-header-row {
@@ -593,29 +651,52 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
 
 .lz-timetable-scroll-area {
     width: 100%;
-    max-height: 360px;
+    box-sizing: border-box;
+    max-height: min(460px, 48vh);
     overflow: auto;
     border: 1px solid var(--border-color);
     border-radius: 6px;
     background: var(--card-bg, var(--map-bg));
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+}
+
+.lz-timetable-scroll-area::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.lz-timetable-scroll-area.is-dragging,
+.lz-timetable-scroll-area:active {
+    cursor: grabbing;
 }
 
 .lz-tt-grid {
-    display: table;
+    display: grid;
+    grid-template-columns: 32px repeat(var(--lz-tt-cols, 1), minmax(24px, 1fr));
+    width: max-content;
     min-width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+    box-sizing: border-box;
     background: var(--card-bg, var(--map-bg));
 }
 
 .lz-tt-row {
-    display: table-row;
+    display: contents;
 }
 
 .lz-tt-cell {
-    display: table-cell;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     padding: 3px 2px;
     text-align: center;
     font-size: 11.5px;
@@ -628,6 +709,7 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
 
 .lz-tt-cell:last-child {
     border-right: none;
+    padding-right: 4px;
 }
 
 .lz-tt-cell.lz-tt-col-even {
@@ -639,32 +721,37 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
 }
 
 .lz-tt-row-up .lz-tt-cell {
-    vertical-align: bottom;
-    padding-top: 6px;
+    justify-content: flex-end;
+    padding-top: 8px;
     padding-bottom: 4px;
 }
 
 .lz-tt-row-down .lz-tt-cell {
-    vertical-align: top;
+    justify-content: flex-start;
     padding-top: 4px;
-    padding-bottom: 6px;
+    padding-bottom: 8px;
 }
 
 .lz-tt-dir-header {
-    display: table-cell;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 32px;
     min-width: 32px;
     max-width: 32px;
     position: sticky;
     left: 0;
     z-index: 15;
-    background: var(--bg-color, var(--ctrl-btn-bg));
+    background: var(--ctrl-btn-bg, #f0f2f5);
     color: var(--text-main);
     border-right: 1px solid var(--divider);
-    vertical-align: middle;
     text-align: center;
-    padding: 4px 2px;
+    padding: 6px 2px;
     box-sizing: border-box;
+}
+
+[data-theme="dark"] .lz-tt-dir-header {
+    background: var(--ctrl-btn-bg, #373838);
 }
 
 .lz-tt-dir-inner {
@@ -685,13 +772,11 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
 }
 
 /* 小时行：背景色严格采用当前线路颜色（而非固定蓝色） */
-.lz-tt-hour-row {
-    background: var(--lz-tt-line-color, var(--primary-color));
-    color: var(--lz-tt-line-text, #ffffff);
-}
-
 .lz-tt-hour-row .lz-tt-cell,
 .lz-tt-hour-row .lz-tt-dir-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: var(--lz-tt-line-color, var(--primary-color));
     color: var(--lz-tt-line-text, #ffffff);
     font-weight: 700;
@@ -707,6 +792,7 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
 }
 
 .lz-tt-hour-row .lz-tt-dir-placeholder {
+    left: 0;
     z-index: 30;
     border-right: 1px solid rgba(255, 255, 255, 0.28);
 }
@@ -801,4 +887,123 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
 [data-theme="dark"] #lz-tt-special-tooltip {
     background: rgba(48, 52, 58, 0.96);
     border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ── 手机端适配（与 centralgo.site/map @media (max-width: 640px) 保持一致） ── */
+@media (max-width: 640px) {
+    #info-panel .panel-body {
+        padding: 10px 14px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+        overscroll-behavior-y: contain !important;
+    }
+
+    .lz-nt-wrapper {
+        margin: 3px 0 5px;
+    }
+
+    .lz-nt-item {
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12.5px;
+        min-height: 26px;
+        height: auto;
+        flex-wrap: wrap;
+        row-gap: 2px;
+    }
+
+    .lz-nt-label {
+        font-size: 12.5px;
+        font-weight: 700;
+    }
+
+    .lz-nt-time-val {
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .lz-nt-right {
+        font-size: 12px;
+        padding: 1px 6px;
+    }
+
+    .lz-timetable-module {
+        touch-action: pan-x pan-y;
+        overscroll-behavior-x: contain;
+        overscroll-behavior-y: auto;
+        margin-bottom: 14px;
+    }
+
+    .lz-tt-header-row-split {
+        height: 34px;
+        gap: 6px;
+        margin: 6px 0;
+    }
+
+    .lz-tt-split-toggle {
+        height: 34px;
+        font-size: 13.5px;
+        padding: 0 12px;
+        border-radius: 6px;
+    }
+
+    .lz-tt-ext-btn {
+        height: 34px;
+        width: 34px;
+        border-radius: 6px;
+    }
+
+    .lz-tt-header-row {
+        padding: 4px 4px 6px;
+    }
+
+    .lz-tt-current-date {
+        font-size: 11.5px;
+    }
+
+    .lz-tt-day-type-select {
+        padding: 2px 6px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .lz-timetable-scroll-area {
+        max-height: min(360px, 42vh);
+        touch-action: pan-x pan-y;
+        cursor: auto;
+    }
+
+    body.mobile-panel-expanded .lz-timetable-scroll-area,
+    body.mobile-split-active .lz-timetable-scroll-area {
+        min-height: 220px;
+        max-height: min(580px, 62vh);
+    }
+
+    .lz-tt-grid {
+        grid-template-columns: 30px repeat(var(--lz-tt-cols, 1), minmax(22px, 1fr));
+    }
+
+    .lz-tt-cell {
+        min-width: 22px;
+        font-size: 11px;
+        padding: 2px 1px;
+    }
+
+    .lz-tt-hour-row .lz-tt-cell,
+    .lz-tt-hour-row .lz-tt-dir-placeholder {
+        height: 22px;
+        line-height: 22px;
+        padding: 0 1px;
+    }
+
+    .lz-tt-dir-header {
+        width: 30px;
+        min-width: 30px;
+        max-width: 30px;
+    }
+
+    .lz-tt-min {
+        width: 16px;
+        height: 16px;
+        line-height: 16px;
+        font-size: 9.5px;
+    }
 }

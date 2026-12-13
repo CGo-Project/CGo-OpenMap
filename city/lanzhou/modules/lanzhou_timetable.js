@@ -262,21 +262,12 @@
                     overflow:hidden;
                 ">
                     <div style="
-                        padding:10px 14px 9px;
-                        font-size:13.5px;
-                        font-weight:700;
-                        color:var(--text-main);
-                        text-align:center;
-                    ">首末班车时刻</div>
-
-                    <div style="
                         display:grid;
                         grid-template-columns:${columnTemplate};
                         width:100%;
                         box-sizing:border-box;
                         align-items:center;
                         min-height:32px;
-                        border-top:1px solid var(--border-color);
                         border-bottom:1px solid var(--border-color);
                         background:rgba(127,127,127,.055);
                     ">
