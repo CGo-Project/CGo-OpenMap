@@ -302,6 +302,7 @@ openmap/
 本项目倡导**开放共建、各城自主主理**的运作模式。完整移植或长期维护特定城市数据的贡献者将作为该城市的官方主理人，其署名与个人主页链接将展示在应用界面（「关于与帮助」弹窗）、项目文档及数据注册表中。城市主理人需承担所负责城市线路图的长期维护与数据质量保障职责；若出现长期弃管、数据质量堪忧或无法有效更新，将依据社区规则执行下架整改或主理人流转交接（详见 **[社区贡献与城市主理人指南 (CONTRIBUTING.md)](./CONTRIBUTING.md)**）。
 
 - **北京线网**：[NaL](https://github.com/NokiaimuL/)（城市主理人） · SierraQin（运营数据支持） · Freedom Space（市郊铁路校对）
+- **济南线网**：[小董_ag](https://github.com/xdgzsag)（城市主理人）
 - **沈阳线网**：[jrzhang](https://github.com/beepingflijo)（城市主理人） · 从恒隆到细河（运营数据支持）
 - **青岛线网**：[YoTra青通](https://github.com/YoTraYoungTraffic)（城市主理人）
 - [ ] **合肥线网**：[Evin](https://github.com/walternie)（城市主理人；*维护说明：当前正在进行排版规整与数据核实维护，暂缓在门户主页展示，欢迎共同完善*）

@@ -880,7 +880,26 @@ const ASSETS_TO_CACHE = [
     "./city/wuhu/data_scattered.js",
     "./city/wuhu/data_timetable.js",
     "./city/wuhu/data_virtual_transfers.js",
-    "./city/wuhu/stacard/script.js",];
+    "./city/wuhu/stacard/script.js",
+    "./city/jinan/assets/jinan_water_water_873.svg",
+    "./city/jinan/assets/jinan_text_labels.svg",
+    "./city/jinan/assets/icon@jy.svg",
+    "./city/jinan/assets/icon@yb.svg",
+    "./city/jinan/data_legend.js",
+    "./city/jinan/data_lines.js",
+    "./city/jinan/data_notopen.js",
+    "./city/jinan/data_scattered.js",
+    "./city/jinan/data_stations.js",
+    "./city/jinan/data_timetable.js",
+    "./city/jinan/data_virtual_transfers.js",
+    "./city/jinan/data_station_board.js",
+    "./city/jinan/data_station_details.js",
+    "./city/jinan/data_station_full.js",
+    "./city/jinan/data_station_globals.js",
+    "./city/jinan/modules/jinan_station_board.js",
+    "./city/jinan/jinan.js",
+    "./city/jinan/stacard/script.js"
+];
 
 /**
  * 预缓存架构策略：
