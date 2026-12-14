@@ -84,30 +84,65 @@
         }
     };
 
+    let fullLoadPromise = null;
+
+    function getAssetVersion() {
+        return (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261210.173500";
+    }
+
     /**
-     * 通过 document.write 同步加载城市专属数据与车站信息板模块。
-     *
-     * 顺序要求：
-     *   1. 先加载 data_station_board.js（模块渲染时读取全局数据）；
-     *   2. 再按 stationBoard.scripts 顺序加载模块脚本（注册到 StationBoard）；
-     *   3. 版本号取 main.html 注入的 window.CGO_ASSET_VERSION，保证与 sw.js 一致。
-     *
-     * 注意：document.write 只能在本脚本解析期调用。本文件由 main.html 在解析阶段
-     * 通过 document.write 引入，因此这里的同步写入是安全的；请勿改为 DOMContentLoaded
-     * 之后再调用。
+     * 按需异步加载 500KB+ 站级全量时刻与设施数据（data_station_full.js），
+     * 避免首屏解析期阻塞渲染；并发调用复用同一个 Promise。
+     */
+    function ensureJinanStationFull() {
+        if (typeof window !== "undefined" && window.JINAN_STATION_FULL && window.JINAN_STATION_FULL.stations) {
+            return Promise.resolve(window.JINAN_STATION_FULL);
+        }
+        if (fullLoadPromise) return fullLoadPromise;
+        if (typeof document === "undefined" || typeof document.createElement !== "function") {
+            return Promise.resolve(null);
+        }
+        const version = getAssetVersion();
+        fullLoadPromise = new Promise((resolve) => {
+            const existing = document.querySelector('script[data-jinan-station-full="1"]');
+            if (existing) {
+                existing.addEventListener("load", () => resolve((window && window.JINAN_STATION_FULL) || null), { once: true });
+                existing.addEventListener("error", () => { fullLoadPromise = null; resolve(null); }, { once: true });
+                return;
+            }
+            const script = document.createElement("script");
+            script.src = `./city/jinan/data_station_full.js?v=${version}`;
+            script.async = true;
+            script.dataset.jinanStationFull = "1";
+            script.onload = () => resolve((typeof window !== "undefined" && window.JINAN_STATION_FULL) || null);
+            script.onerror = () => {
+                fullLoadPromise = null;
+                resolve(null);
+            };
+            (document.head || document.body || document.documentElement).appendChild(script);
+        });
+        return fullLoadPromise;
+    }
+
+    City.ensureStationFull = ensureJinanStationFull;
+    if (typeof window !== "undefined") {
+        window.ensureJinanStationFull = ensureJinanStationFull;
+    }
+
+    /**
+     * 通过 document.write 同步加载城市专属轻量数据与车站信息板模块；
+     * 体积较大的 data_station_full.js 改为打开车站面板时按需异步加载。
      */
     function loadStationBoardModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
         document.documentElement?.classList?.add("map-jinan");
 
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261210.173500";
+        const version = getAssetVersion();
 
         // 城市专属数据（须早于模块脚本）
         document.write(`<script src="./city/jinan/data_station_board.js?v=${version}"><\/script>`);
         // 车站出入口、简介与位置（济南市公共数据开放网，2026-07 整理）
         document.write(`<script src="./city/jinan/data_station_details.js?v=${version}"><\/script>`);
-        // 站级完整时刻表、出入口与设施图（济南地铁 APP 接口，2026-12 抓取）
-        document.write(`<script src="./city/jinan/data_station_full.js?v=${version}"><\/script>`);
         // 将 data_stations.js / data_lines.js 的经典脚本变量桥接到 window
         document.write(`<script src="./city/jinan/data_station_globals.js?v=${version}"><\/script>`);
 

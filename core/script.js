@@ -3607,8 +3607,8 @@ function getLineSvgMeta(identifier) {
     const currentLinesData = (typeof linesData !== 'undefined' && Array.isArray(linesData)) ? linesData : (city.linesData || []);
     const currentLineMeta = (typeof window !== 'undefined' && window.LINE_META) ? window.LINE_META : (city.LINE_META || {});
 
-    // 1. 根据 svg 文件名查找
-    let lineInfo = currentLinesData.find(l => l.svg === cleanName);
+    // 1. 根据 svg 文件名或路径查找
+    let lineInfo = currentLinesData.find(l => l.svg === identifier || l.svg === cleanName || (typeof l.svg === 'string' && l.svg.split('/').pop() === cleanName));
 
     // 2. 根据 line.id 查找
     if (!lineInfo) {

@@ -32,6 +32,7 @@
         'huaian': { letter: 'H', pinyin: 'Huai\'an', zh: '淮安', pyInitials: 'ha' },
         'huangshi': { letter: 'H', pinyin: 'Huangshi', zh: '黄石', pyInitials: 'hs' },
         'jiaxing': { letter: 'J', pinyin: 'Jiaxing', zh: '嘉兴', pyInitials: 'jx' },
+        'jinan': { letter: 'J', pinyin: 'Jinan', zh: '济南', pyInitials: 'jn' },
         'jinhua': { letter: 'J', pinyin: 'Jinhua', zh: '金华', pyInitials: 'jh' },
         'lanzhou': { letter: 'L', pinyin: 'Lanzhou', zh: '兰州', pyInitials: 'lz' },
         'liaoyuan': { letter: 'L', pinyin: 'Liaoyuan', zh: '辽源', pyInitials: 'ly' },
@@ -169,7 +170,8 @@
         'saigon': { lat: 10.8231, lng: 106.6297 },
         'chuanxi': { lat: 30.9882, lng: 103.6194 },
         'xiamen': { lat: 24.4798, lng: 118.0894 },
-        'singapore': { lat: 1.3521, lng: 103.8198 }
+        'singapore': { lat: 1.3521, lng: 103.8198 },
+        'jinan': { lat: 36.6512, lng: 117.1201 }
     };
 
     /**
@@ -286,6 +288,7 @@
         'singapore': 188,
         'xiamen': 169,
         'dalian': 156,
+        'jinan': 145,
         'lanzhou': 140,
         'fuzhou': 106,
         'hongkong': 99,
@@ -350,6 +353,7 @@
         'yibin': { score: 86, grade: 'A', visual: 30, engineering: 30, maintenance: 23, bonus: 3 },
         'hanoi': { score: 85, grade: 'A', visual: 30, engineering: 30, maintenance: 24, bonus: 1 },
         'macau': { score: 85, grade: 'A', visual: 30, engineering: 30, maintenance: 24, bonus: 1 },
+        'jinan': { score: 85, grade: 'A', visual: 28, engineering: 28, maintenance: 25, bonus: 4 },
         'jinhua': { score: 84, grade: 'A', visual: 30, engineering: 30, maintenance: 23, bonus: 1 },
         'wuhu': { score: 83, grade: 'A', visual: 29, engineering: 29, maintenance: 23, bonus: 2 },
         'saigon': { score: 82, grade: 'A', visual: 29, engineering: 29, maintenance: 23, bonus: 1 },

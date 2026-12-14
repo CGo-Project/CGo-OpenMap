@@ -29,6 +29,49 @@
     const DATA_KEY = "JINAN_STATION_BOARD_DATA";
     const DETAILS_KEY = "JINAN_STATION_DETAILS";
     const FULL_KEY = "JINAN_STATION_FULL";
+    const API_TIME_URL = "https://app.jngdjt.cn:8080/v1/station/getStationTime?stationName=";
+    const API_CACHE_TTL_MS = 15000;
+
+    function ensureFullData() {
+        if (typeof window !== "undefined" && typeof window.ensureJinanStationFull === "function") {
+            return window.ensureJinanStationFull();
+        }
+        return Promise.resolve((typeof window !== "undefined" && window[FULL_KEY]) || null);
+    }
+
+    function fetchJinanStationTime(station) {
+        if (!station || typeof fetch !== "function") return Promise.resolve(null);
+        const store = typeof window !== "undefined"
+            ? (window.__JINAN_STATION_TIME_CACHE__ || (window.__JINAN_STATION_TIME_CACHE__ = new Map()))
+            : new Map();
+        const now = Date.now();
+        const cached = store.get(station);
+        if (cached) {
+            if (cached.promise) return cached.promise;
+            if (now - cached.ts < API_CACHE_TTL_MS) return Promise.resolve(cached.data);
+        }
+        const promise = fetch(`${API_TIME_URL}${encodeURIComponent(station)}`, { cache: "no-store" })
+            .then((response) => (response && response.ok ? response.json() : null))
+            .then((payload) => {
+                const valid = payload && payload.code === 200 && payload.data ? payload : null;
+                if (valid) {
+                    store.set(station, { ts: Date.now(), data: valid, promise: null });
+                } else {
+                    store.delete(station);
+                }
+                return valid;
+            })
+            .catch(() => {
+                store.delete(station);
+                return null;
+            });
+        store.set(station, { ts: now, data: cached ? cached.data : null, promise });
+        return promise;
+    }
+
+    if (typeof window !== "undefined") {
+        window.__JINAN_BOARD_SHARED__ = { ensureFullData, fetchJinanStationTime };
+    }
 
     /**
      * 数据里允许出现的 CGoUI 图标白名单。写错名字时回退到 info，
@@ -545,6 +588,34 @@
         return /^云巴/i.test(name) ? "云巴线" : name;
     }
 
+    function lineAccent(lineName) {
+        const target = normalizeLineName(lineName);
+        const matched = getLines().find((item) => item && normalizeLineName(item.name) === target);
+        return (matched && safeColor(matched.color)) || "var(--primary-color, #006098)";
+    }
+
+    function allowedLineNamesOf(station, activeLine) {
+        if (!station) return [];
+        const id = String(station.id || "");
+        const normalizedActive = normalizeLineName(activeLine);
+        if (station.type !== "tsf" && normalizedActive) return [normalizedActive];
+        if (station.type === "tsf") {
+            const members = linesOfStation(station)
+                .map((line) => normalizeLineName(line.name))
+                .filter(Boolean);
+            if (members.length) return members;
+        }
+        if (/^JYB/i.test(id)) return ["云巴线"];
+        if (/^JN7/i.test(id)) return ["济阳线"];
+        if (id === "JN304") return ["3号线", "6号线"];
+        if (id === "JN804" || id === "JN805") return ["8号线"];
+        if (station.type !== "tsf") {
+            const primary = primaryLineName(station);
+            return primary ? [primary] : [];
+        }
+        return [];
+    }
+
     function fullRecordsOf(station, activeLine) {
         const all = typeof window !== "undefined" ? window[FULL_KEY] : null;
         const stations = all && all.stations;
@@ -553,22 +624,8 @@
         const variants = [name, name.replace(/站$/, "")]
             .map(normalizeStationLabel)
             .filter(Boolean);
-        const id = String(station.id || "");
-        const normalizedActive = normalizeLineName(activeLine);
-        let allowedLines = (station.type !== "tsf" && normalizedActive) ? [normalizedActive] : null;
-        if (!allowedLines && station.type === "tsf") {
-            const members = linesOfStation(station)
-                .map((line) => normalizeLineName(line.name))
-                .filter(Boolean);
-            if (members.length) allowedLines = members;
-        }
-        if (!allowedLines) {
-            if (/^JYB/i.test(id)) allowedLines = ["云巴线"];
-            else if (/^JN7/i.test(id)) allowedLines = ["济阳线"];
-            else if (id === "JN304") allowedLines = ["3号线", "6号线"];
-            else if (id === "JN804" || id === "JN805") allowedLines = ["8号线"];
-            else if (station.type !== "tsf") allowedLines = [primaryLineName(station)].filter(Boolean);
-        }
+        const allowed = allowedLineNamesOf(station, activeLine);
+        const allowedLines = allowed.length ? allowed : null;
         return Object.values(stations).filter((record) => {
             if (!record || !Array.isArray(record.directions) || !record.directions.length) return false;
             if (allowedLines && !allowedLines.includes(record.line)) return false;
@@ -1356,7 +1413,7 @@
 
     function firstLastRows(records) {
         return records.map((record) => {
-            const accent = safeColor(record.lineColor || "#00263b");
+            const accent = safeColor(record.lineColor || lineAccent(record.line));
             const label = records.length > 1
                 ? `<div style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:${accent};margin:2px 0 0"><span style="width:6px;height:6px;border-radius:50%;background:${accent}"></span>${esc(record.line)}</div>`
                 : "";
@@ -1370,17 +1427,15 @@
     }
 
     function renderFirstLast(station, context) {
-        const records = fullRecordsOf(station, (context && context.lineInfo && context.lineInfo.name) || "");
+        const activeLine = (context && context.lineInfo && context.lineInfo.name) || "";
+        const records = fullRecordsOf(station, activeLine);
+        const allowedLines = records.length
+            ? records.map((record) => record.line)
+            : allowedLineNamesOf(station, activeLine);
         const name = apiStationName(stationName(station.id));
         const fallback = records.length ? firstLastRows(records) : `<div style="font-size:11px;color:var(--text-light)">正在获取首末班时间…</div>`;
-        window.setTimeout(() => {
-            document.querySelectorAll("[data-jn-firstlast-root]").forEach((root) => {
-                if (!root.isConnected || root.dataset.jnFirstLastBound === "1") return;
-                hydrateFirstLast(root);
-            });
-        }, 30);
         return section(cardHead("time", "站点首末班车时间", `<span class="jn-card__hint">济南地铁 APP 实时</span>`)
-            + `<div data-jn-firstlast-root data-jn-firstlast-station="${esc(name)}" data-jn-firstlast-lines="${esc(records.map((record) => record.line).join("|"))}" style="margin-top:2px">${fallback}</div>`);
+            + `<div data-jn-firstlast-root data-jn-firstlast-station="${esc(name)}" data-jn-firstlast-lines="${esc(allowedLines.join("|"))}" style="margin-top:2px">${fallback}</div>`);
     }
 
     function renderHero(station, context) {
@@ -1412,7 +1467,7 @@
         return section(cardHead("info", "车站简介", `<span class="jn-card__hint">市开放数据</span>`) + introHtml + locationHtml);
     }
 
-    function renderExits(station) {
+    function renderExitsInner(station) {
         const details = detailsOf(station);
         const full = fullOf(station);
         let exits = Array.isArray(details.exits) ? details.exits.filter((item) => item && (item.code || item.desc)) : [];
@@ -1450,6 +1505,10 @@
         if (!list) return "";
         const hint = `<div class="jn-hint">${icon("info", 11)}<span>出入口编号与位置来自济南地铁 APP，具体以车站现场导向标识为准。</span></div>`;
         return section(cardHead("gate", "出入口信息", `<span class="jn-card__hint">${exits.length} 个</span>`) + `<div class="jn-exits">${list}</div>` + hint);
+    }
+
+    function renderExits(station) {
+        return `<div data-jn-exits-root>${renderExitsInner(station)}</div>`;
     }
 
     function renderHeritage(station) {
@@ -1882,7 +1941,7 @@
 
     function apiFirstLastRows(lines) {
         return lines.map((line) => {
-            const accent = "#00263b";
+            const accent = lineAccent(line.lineName);
             const dirs = (line.lineDirectionDetailList || []).map((direction) => {
                 const times = [];
                 (direction.timeDetails || []).forEach((sectionItem) => {
@@ -1908,19 +1967,21 @@
     }
 
     async function hydrateFirstLast(root) {
-        if (!root || root.dataset.jnFirstLastBound === "1" || typeof fetch !== "function") return;
+        if (!root || root.dataset.jnFirstLastBound === "1") return;
         root.dataset.jnFirstLastBound = "1";
         const name = root.getAttribute("data-jn-firstlast-station");
         if (!name) return;
         try {
-            const response = await fetch(`https://app.jngdjt.cn:8080/v1/station/getStationTime?stationName=${encodeURIComponent(name)}`, { cache: "no-store" });
-            const payload = await response.json();
+            const payload = await fetchJinanStationTime(name);
             if (!root.isConnected || !payload || payload.code !== 200 || !payload.data) return;
             const allowed = (root.getAttribute("data-jn-firstlast-lines") || "").split("|").filter(Boolean);
             const lines = (payload.data.stationTimeLines || []).filter((line) => allowed.includes(normalizeLineName(line.lineName)));
             if (!lines.length) return;
             const rows = apiFirstLastRows(lines);
-            if (rows) root.innerHTML = rows;
+            if (rows) {
+                root.innerHTML = rows;
+                root.dataset.jnApi = "1";
+            }
         } catch (err) {
             // 保留静态首末班兜底
         }
@@ -1935,6 +1996,26 @@
         host.dataset.jnBound = "1";
         updateAll(host);
         host.querySelectorAll("[data-jn-firstlast-root]").forEach((root) => hydrateFirstLast(root));
+
+        if (!(typeof window !== "undefined" && window[FULL_KEY] && window[FULL_KEY].stations)) {
+            ensureFullData().then(() => {
+                if (!host.isConnected) return;
+                const station = context && context.station;
+                if (!station) return;
+                const flRoot = host.querySelector("[data-jn-firstlast-root]");
+                if (flRoot && flRoot.dataset.jnApi !== "1") {
+                    const records = fullRecordsOf(station, (context.lineInfo && context.lineInfo.name) || "");
+                    if (records.length) {
+                        flRoot.innerHTML = firstLastRows(records);
+                    }
+                }
+                const exitsRoot = host.querySelector("[data-jn-exits-root]");
+                if (exitsRoot) {
+                    const nextExitsHtml = renderExitsInner(station);
+                    if (nextExitsHtml) exitsRoot.innerHTML = nextExitsHtml;
+                }
+            });
+        }
 
         host.querySelectorAll("[data-jn-refresh]").forEach((button) => {
             button.addEventListener("click", (event) => {
@@ -2072,6 +2153,29 @@
         return String(value || "").replace(/[（(][^）)]*[）)]/g, "").trim();
     }
 
+    function allowedLinesOf(context) {
+        const station = (context && context.station) || {};
+        const active = normalizeLineName((context && context.lineInfo && context.lineInfo.name) || "");
+        const id = String(station.id || "");
+        if (station.type !== "tsf" && active) return [active];
+        if (station.type === "tsf") {
+            const members = (window.linesData || [])
+                .filter((line) => Array.isArray(line.stationIds) && line.stationIds.includes(id))
+                .map((line) => normalizeLineName(line.name))
+                .filter(Boolean);
+            if (members.length) return members;
+        }
+        if (/^JYB/i.test(id)) return ["云巴线"];
+        if (/^JN7/i.test(id)) return ["济阳线"];
+        if (id === "JN304") return ["3号线", "6号线"];
+        if (id === "JN804" || id === "JN805") return ["8号线"];
+        if (station.type !== "tsf") {
+            const match = /^JN(\d)/i.exec(id);
+            if (match) return [`${Number(match[1])}号线`];
+        }
+        return active ? [active] : [];
+    }
+
     function fullListOf(context) {
         const all = window.JINAN_STATION_FULL && window.JINAN_STATION_FULL.stations;
         if (!all) return [];
@@ -2079,27 +2183,9 @@
         const variants = [name, name.replace(/站$/, "")]
             .map(normalizeLabel)
             .filter(Boolean);
-        const station = context.station || {};
-        const active = normalizeLineName((context.lineInfo && context.lineInfo.name) || "");
-        const id = String(station.id || "");
-        let allowedLines = (station.type !== "tsf" && active) ? [active] : null;
-        if (!allowedLines && station.type === "tsf") {
-            const members = (window.linesData || [])
-                .filter((line) => Array.isArray(line.stationIds) && line.stationIds.includes(id))
-                .map((line) => normalizeLineName(line.name))
-                .filter(Boolean);
-            if (members.length) allowedLines = members;
-        }
-        if (!allowedLines) {
-            if (/^JYB/i.test(id)) allowedLines = ["云巴线"];
-            else if (/^JN7/i.test(id)) allowedLines = ["济阳线"];
-            else if (id === "JN304") allowedLines = ["3号线", "6号线"];
-            else if (id === "JN804" || id === "JN805") allowedLines = ["8号线"];
-            else if (station.type !== "tsf") {
-                const match = /^JN(\d)/i.exec(id);
-                allowedLines = match ? [`${Number(match[1])}号线`] : null;
-            }
-        }
+        const active = normalizeLineName((context && context.lineInfo && context.lineInfo.name) || "");
+        const allowed = allowedLinesOf(context);
+        const allowedLines = allowed.length ? allowed : null;
         const records = [];
         for (const [key, value] of Object.entries(all)) {
             const normalized = normalizeLabel(key.split("|")[1] || "");
@@ -2117,8 +2203,9 @@
     }
 
     function lineColor(lineName) {
+        const target = normalizeLineName(lineName);
         const lines = window.linesData || [];
-        const line = lines.find((item) => item && item.name === lineName);
+        const line = lines.find((item) => item && normalizeLineName(item.name) === target);
         return (line && line.color) || "var(--primary-color)";
     }
 
@@ -2140,9 +2227,6 @@
             </div>`;
         }).join("");
     }
-
-    const API_BASE = "https://app.jngdjt.cn:8080";
-    const API_TIME = `${API_BASE}/v1/station/getStationTime?stationName=`;
 
     function waitText(value) {
         const minutes = parseHM(value);
@@ -2204,18 +2288,24 @@
         </div>`;
     }
 
+    function sharedApi() {
+        return (typeof window !== "undefined" && window.__JINAN_BOARD_SHARED__) || {};
+    }
+
     async function hydrateNextTrain(root, name, active) {
-        if (!root || !name || typeof fetch !== "function") return;
+        if (!root || !name) return;
+        const fetcher = sharedApi().fetchJinanStationTime;
+        if (typeof fetcher !== "function") return;
         root.dataset.jnHydrated = "1";
         try {
-            const response = await fetch(`${API_TIME}${encodeURIComponent(name)}`, { cache: "no-store" });
-            const payload = await response.json();
+            const payload = await fetcher(name);
             if (!root.isConnected || !payload || payload.code !== 200 || !payload.data) return;
             const allowed = (root.getAttribute("data-jn-next-lines") || "").split("|").filter(Boolean);
             const lines = (payload.data.stationTimeLines || []).filter((line) => allowed.includes(normalizeLineName(line.lineName)));
             if (!lines.length) return;
             const html = apiCardHtml(lines, active);
             if (html) {
+                root.style.display = "";
                 root.innerHTML = html;
                 root.dataset.jnApi = "1";
             }
@@ -2224,10 +2314,8 @@
         }
     }
 
-    function render(context) {
-        const records = fullListOf(context);
+    function staticCardHtml(records, active) {
         if (!records.length) return "";
-        const active = (context.lineInfo && context.lineInfo.name) || "";
         const groups = records.map((full, index) => {
             const directions = (full.directions || []).filter((item) => item && Array.isArray(item.sections) && item.sections.length);
             if (!directions.length) return "";
@@ -2239,24 +2327,43 @@
         }).filter(Boolean).join("");
         if (!groups) return "";
         const accent = lineColor(active) || "var(--primary-color)";
-        const card = `<div style="margin:8px 0;padding:10px 12px;border:1px solid var(--border-color);border-left:3px solid ${esc(accent)};border-radius:9px;background:var(--card-sub-bg,var(--control-bg,transparent))">
+        return `<div style="margin:8px 0;padding:10px 12px;border:1px solid var(--border-color);border-left:3px solid ${esc(accent)};border-radius:9px;background:var(--card-sub-bg,var(--control-bg,transparent))">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
                 <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--text-main)"><cgo-icon name="time" size="14"></cgo-icon><span>下一班车</span></span>
                 <span style="font-size:10px;color:var(--text-light)">${records.length > 1 ? `${records.length} 条线路` : esc(records[0].line)}</span>
             </div>
             ${groups}
         </div>`;
-        window.setTimeout(() => {
-            document.querySelectorAll("[data-jn-next-root]").forEach((root) => {
-                if (!root.isConnected || root.dataset.jnHydrated === "1") return;
-                hydrateNextTrain(
-                    root,
-                    root.getAttribute("data-jn-next-station"),
-                    root.getAttribute("data-jn-next-active")
-                );
-            });
-        }, 30);
-        return `<div data-jn-next-root data-jn-next-station="${esc(apiStationName(stationName(context)))}" data-jn-next-active="${esc(active)}" data-jn-next-lines="${esc(records.map((record) => record.line).join("|"))}">${card}</div>`;
+    }
+
+    function render(context) {
+        const records = fullListOf(context);
+        const fullLoaded = Boolean(window.JINAN_STATION_FULL && window.JINAN_STATION_FULL.stations);
+        if (fullLoaded && !records.length) return "";
+        const active = (context.lineInfo && context.lineInfo.name) || "";
+        const allowed = records.length ? records.map((record) => record.line) : allowedLinesOf(context);
+        if (!allowed.length) return "";
+        let card = staticCardHtml(records, active);
+        if (!card) {
+            if (fullLoaded) return "";
+            const accent = lineColor(active) || "var(--primary-color)";
+            card = `<div style="margin:8px 0;padding:10px 12px;border:1px solid var(--border-color);border-left:3px solid ${esc(accent)};border-radius:9px;background:var(--card-sub-bg,var(--control-bg,transparent))">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                    <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--text-main)"><cgo-icon name="time" size="14"></cgo-icon><span>下一班车</span></span>
+                    <span style="font-size:10px;color:var(--text-light)">${esc(active || allowed[0])}</span>
+                </div>
+                <div style="font-size:11px;color:var(--text-light);padding:4px 0">正在加载时刻信息…</div>
+            </div>`;
+        }
+        return `<div data-jn-next-root data-jn-next-station="${esc(apiStationName(stationName(context)))}" data-jn-next-active="${esc(active)}" data-jn-next-lines="${esc(allowed.join("|"))}">${card}</div>`;
+    }
+
+    function findTargetPane(infoPanel, context) {
+        const index = context && context.tabIndex;
+        if (index === undefined || index === null || !infoPanel || typeof infoPanel.querySelector !== "function") {
+            return infoPanel;
+        }
+        return infoPanel.querySelector(`.tab-pane[data-tab-index="${String(index).replace(/"/g, '\\"')}"]`) || infoPanel;
     }
 
     function register() {
@@ -2273,25 +2380,47 @@
             order: 25,
             enabled: true,
             shouldRender(context) {
-                return Boolean(context && context.station && fullListOf(context).length);
+                if (!context || !context.station) return false;
+                if (window.JINAN_STATION_FULL && window.JINAN_STATION_FULL.stations) {
+                    return fullListOf(context).length > 0;
+                }
+                return allowedLinesOf(context).length > 0;
             },
             render,
-            onMounted(infoPanel) {
-                const root = infoPanel && infoPanel.querySelector
-                    ? infoPanel.querySelector("[data-jn-next-root]")
-                    : null;
-                if (!root || root.dataset.jnApiBound === "1") return;
-                root.dataset.jnApiBound = "1";
-                const name = root.getAttribute("data-jn-next-station");
-                const active = root.getAttribute("data-jn-next-active") || "";
-                hydrateNextTrain(root, name, active);
-                const timer = window.setInterval(() => {
-                    if (!root.isConnected) {
-                        window.clearInterval(timer);
-                        return;
+            onMounted(infoPanel, context) {
+                const pane = findTargetPane(infoPanel, context);
+                const roots = pane && typeof pane.querySelectorAll === "function"
+                    ? Array.from(pane.querySelectorAll("[data-jn-next-root]"))
+                    : [];
+                roots.forEach((root) => {
+                    if (!root || root.dataset.jnApiBound === "1") return;
+                    root.dataset.jnApiBound = "1";
+                    const name = root.getAttribute("data-jn-next-station");
+                    const active = root.getAttribute("data-jn-next-active") || "";
+
+                    if (!(window.JINAN_STATION_FULL && window.JINAN_STATION_FULL.stations) && typeof sharedApi().ensureFullData === "function") {
+                        sharedApi().ensureFullData().then(() => {
+                            if (!root.isConnected || root.dataset.jnApi === "1") return;
+                            const html = staticCardHtml(fullListOf(context), active);
+                            if (html) {
+                                root.innerHTML = html;
+                            } else {
+                                root.innerHTML = "";
+                                root.style.display = "none";
+                            }
+                        });
                     }
+
                     hydrateNextTrain(root, name, active);
-                }, 60000);
+                    const timer = window.setInterval(() => {
+                        if (!root.isConnected) {
+                            window.clearInterval(timer);
+                            return;
+                        }
+                        if (typeof document !== "undefined" && document.hidden) return;
+                        hydrateNextTrain(root, name, active);
+                    }, 60000);
+                });
             }
         });
     }

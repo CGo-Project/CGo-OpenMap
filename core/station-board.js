@@ -745,8 +745,11 @@
             // 支线独有车站则只列它所在的那一条。
             const ways = Array.isArray(lineInfo.ways) ? lineInfo.ways : [];
             if (ways.length > 0) {
+                const escLabel = (window.CGoA11y && typeof window.CGoA11y.escapeHtml === 'function')
+                    ? window.CGoA11y.escapeHtml
+                    : (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
                 // 行标题默认「交路」；城市可在 line 数据里用 waySectionLabel 改（如厦门 BRT 用「本站线路」）
-                stopsHtml += createRow(`<cgo-icon name="route" size="14"></cgo-icon> ${lineInfo.waySectionLabel || "交路"}`, ways.join(' / '));
+                stopsHtml += createRow(`<cgo-icon name="route" size="14"></cgo-icon> ${escLabel(lineInfo.waySectionLabel || "交路")}`, ways.join(' / '));
             }
             if (lineInfo.prev) {
                 if (!(shouldHideNone && lineInfo.prev === "无")) {
