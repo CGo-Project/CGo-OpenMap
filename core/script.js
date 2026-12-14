@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261210.002155";
+const APP_VERSION = "261213.054000";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -2525,7 +2525,9 @@ function renderUserModePanel(station, initialTabIndex = 0) {
                 // 该站经过的交路（branch 线路才有意义；单交路时为空，面板不渲染该行）
                 ways: routeWays.length > 1
                     ? Array.from(new Set(stationWays.map(w => lineWayLabel(line, w)).filter(Boolean)))
-                    : []
+                    : [],
+                // 交路行的标题文案（缺省「交路」；城市可在 data_lines.js 里用 waySectionLabel 覆盖）
+                waySectionLabel: line.waySectionLabel || null
             });
         }
     });

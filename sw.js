@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261210.002155';
+const CACHE_NAME = 'cgo-openmap-v261213.054000';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -750,6 +750,7 @@ const ASSETS_TO_CACHE = [
     './city/xiamen/xiamen.js',
     './city/xiamen/style.css',
     './city/xiamen/modules/xiamen_brt_routes.js',
+    './city/xiamen/modules/xiamen_timetable.js',
     './city/xiamen/stacard/script.js',
     './city/xiamen/data_stations.js',
     './city/xiamen/data_lines.js',
@@ -759,6 +760,7 @@ const ASSETS_TO_CACHE = [
     './city/xiamen/data_timetable.js',
     './city/xiamen/data_notopen.js',
     './city/xiamen/staname.csv',
+    './city/xiamen/amap_data.json',
     './city/xiamen/assets/xiamen_sea.svg',
 
     // 图标与清单素材

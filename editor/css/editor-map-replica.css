@@ -29,18 +29,30 @@
 /* ── 车站图元（css/style.css §车站） ── */
 .cgo-map-replica .station {
     position: absolute;
-    transform: translate(-50%, -50%);
+    /* 居中用「负 margin」而不是 translate(-50%,-50%)：与 core 引擎保持一致。
+       分数 DPR（如 Windows 125%/150%）下 transform 盒与 SVG 线路层各自做设备像素取整，
+       站圈会偏出线心约 1 设备像素；负 margin 走盒模型定位，与线路层同相栅格化。
+       dot / tsf / no / 胶囊等已知图元的负 margin 由 css/cgo_components.css §11 提供，
+       编辑器与线路图共用同一份尺寸规则，不要再在这里加 transform。 */
     pointer-events: auto;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.2s;
 }
+
+/* 注意：这里不能给 .station 再加 translate(-50%,-50%)。
+   dot / tsf / no / 胶囊由 css/cgo_components.css §11 的负 margin 居中；
+   城市自定义图元由 station-layer.js 按图元宽高写行内负 margin（与 core/script.js 同源）。
+   两者都用盒模型定位，和 SVG 线路层同相栅格化，分数 DPR 下也不会偏出线心。 */
 
 .cgo-map-replica .station svg {
     width: 100%;
     height: 100%;
     display: block;
+    /* 与引擎一致：图元外圈与视口边缘相切，避免分数 DPR 下裁掉抗锯齿边 */
+    overflow: visible;
 }
 
 .cgo-map-replica .dot,
@@ -67,12 +79,14 @@
     width: 26px;
     height: 14px;
     z-index: 20;
+    margin: -7px 0 0 -13px;
 }
 
 .cgo-map-replica .tsf_pill_v {
     width: 14px;
     height: 26px;
     z-index: 20;
+    margin: -13px 0 0 -7px;
 }
 
 .cgo-map-replica .tsf_pill_d45,
@@ -80,12 +94,14 @@
     width: 24px;
     height: 24px;
     z-index: 20;
+    margin: -12px 0 0 -12px;
 }
 
 .cgo-map-replica .tsf_dumbbell {
     width: 32px;
     height: 14px;
     z-index: 20;
+    margin: -7px 0 0 -16px;
 }
 
 /* 城市自定义类型（如石家庄 terminus / scenery）没有尺寸类时的兜底 */
