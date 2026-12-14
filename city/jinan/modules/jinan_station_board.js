@@ -1508,7 +1508,8 @@
     }
 
     function renderExits(station) {
-        return `<div data-jn-exits-root>${renderExitsInner(station)}</div>`;
+        const hasFull = Boolean(typeof window !== "undefined" && window[FULL_KEY] && window[FULL_KEY].stations);
+        return `<div data-jn-exits-root${hasFull ? ' data-jn-full="1"' : ""}>${renderExitsInner(station)}</div>`;
     }
 
     function renderHeritage(station) {
@@ -1997,7 +1998,8 @@
         updateAll(host);
         host.querySelectorAll("[data-jn-firstlast-root]").forEach((root) => hydrateFirstLast(root));
 
-        if (!(typeof window !== "undefined" && window[FULL_KEY] && window[FULL_KEY].stations)) {
+        const exitsRoot = host.querySelector("[data-jn-exits-root]");
+        if (!(exitsRoot && exitsRoot.dataset.jnFull === "1")) {
             ensureFullData().then(() => {
                 if (!host.isConnected) return;
                 const station = context && context.station;
@@ -2009,10 +2011,10 @@
                         flRoot.innerHTML = firstLastRows(records);
                     }
                 }
-                const exitsRoot = host.querySelector("[data-jn-exits-root]");
                 if (exitsRoot) {
                     const nextExitsHtml = renderExitsInner(station);
                     if (nextExitsHtml) exitsRoot.innerHTML = nextExitsHtml;
+                    exitsRoot.dataset.jnFull = "1";
                 }
             });
         }
@@ -2355,7 +2357,7 @@
                 <div style="font-size:11px;color:var(--text-light);padding:4px 0">正在加载时刻信息…</div>
             </div>`;
         }
-        return `<div data-jn-next-root data-jn-next-station="${esc(apiStationName(stationName(context)))}" data-jn-next-active="${esc(active)}" data-jn-next-lines="${esc(allowed.join("|"))}">${card}</div>`;
+        return `<div data-jn-next-root${fullLoaded ? ' data-jn-full="1"' : ""} data-jn-next-station="${esc(apiStationName(stationName(context)))}" data-jn-next-active="${esc(active)}" data-jn-next-lines="${esc(allowed.join("|"))}">${card}</div>`;
     }
 
     function findTargetPane(infoPanel, context) {
@@ -2398,7 +2400,7 @@
                     const name = root.getAttribute("data-jn-next-station");
                     const active = root.getAttribute("data-jn-next-active") || "";
 
-                    if (!(window.JINAN_STATION_FULL && window.JINAN_STATION_FULL.stations) && typeof sharedApi().ensureFullData === "function") {
+                    if (root.dataset.jnFull !== "1" && typeof sharedApi().ensureFullData === "function") {
                         sharedApi().ensureFullData().then(() => {
                             if (!root.isConnected || root.dataset.jnApi === "1") return;
                             const html = staticCardHtml(fullListOf(context), active);
@@ -2408,6 +2410,7 @@
                                 root.innerHTML = "";
                                 root.style.display = "none";
                             }
+                            root.dataset.jnFull = "1";
                         });
                     }
 
