@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261214.132500';
+const CACHE_NAME = 'cgo-openmap-v261216.004818';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -56,6 +56,9 @@ const ASSETS_TO_CACHE = [
     './main.html',
     './core/portal-data.js',
     './core/portal-view.js',
+    './core/portal-map-data.js',
+    './core/portal-map.js',
+    './core/portal-map-admin1-data.js',
     './core/mobile-sheet.js',
     './core/panel-tab-swipe.js',
     './readme.html',
@@ -880,26 +883,7 @@ const ASSETS_TO_CACHE = [
     "./city/wuhu/data_scattered.js",
     "./city/wuhu/data_timetable.js",
     "./city/wuhu/data_virtual_transfers.js",
-    "./city/wuhu/stacard/script.js",
-    "./city/jinan/assets/jinan_water_water_873.svg",
-    "./city/jinan/assets/jinan_text_labels.svg",
-    "./city/jinan/assets/icon@jy.svg",
-    "./city/jinan/assets/icon@yb.svg",
-    "./city/jinan/data_legend.js",
-    "./city/jinan/data_lines.js",
-    "./city/jinan/data_notopen.js",
-    "./city/jinan/data_scattered.js",
-    "./city/jinan/data_stations.js",
-    "./city/jinan/data_timetable.js",
-    "./city/jinan/data_virtual_transfers.js",
-    "./city/jinan/data_station_board.js",
-    "./city/jinan/data_station_details.js",
-    "./city/jinan/data_station_full.js",
-    "./city/jinan/data_station_globals.js",
-    "./city/jinan/modules/jinan_station_board.js",
-    "./city/jinan/jinan.js",
-    "./city/jinan/stacard/script.js"
-];
+    "./city/wuhu/stacard/script.js",];
 
 /**
  * 预缓存架构策略：
@@ -913,7 +897,7 @@ const CORE_SHELL_PATTERNS = [
     /^\.\/(?:index\.html|main\.html|offline\.html)?$/,
     /^\.\/manifest\.json$/,
     /^\.\/css\//,
-    /^\.\/core\/(?:cgo-ui|tool-theme|portal-data|portal-view|a11y|script|station-board|station-icons|line-routing|path-geometry|mobile-sheet|panel-tab-swipe)\.js$/,
+    /^\.\/core\/(?:cgo-ui|tool-theme|portal-data|portal-view|portal-map-data|portal-map|a11y|script|station-board|station-icons|line-routing|path-geometry|mobile-sheet|panel-tab-swipe)\.js$/,
     /^\.\/city\/data\.js$/,
     /^\.\/assets\/icons\/(?:favicon\.ico|icon-192\.png|mapicon\.png|mapicon2\.png)$/
 ];

@@ -1,6 +1,6 @@
 /**
  * CGo OpenMap - 城市门户视图与交互控制模块 (Portal View)
- * 纯原生 ES6 实现，负责首页 5 套视图（时间总览、字母索引、距离最近、质量评分、最近浏览）的渲染、过滤、定位与交互
+     * 纯原生 ES6 实现，负责首页 6 套视图（世界地图、时间总览、字母索引、距离最近、质量评分、最近浏览）的渲染、过滤、定位与交互
  */
 (function () {
     'use strict';
@@ -71,7 +71,7 @@
     let locationError = null;
     let cachedCitiesList = [];
 
-    // 视图切换模式管理：'time'（卡片网格/概览）| 'alpha'（字母排序）| 'distance'（距离排序）| 'score'（评分排序）| 'recent'（最近浏览）
+    // 视图切换模式管理：'map'（墨卡托世界地图）| 'time'（卡片网格/概览）| 'alpha'（字母排序）| 'distance'（距离排序）| 'score'（评分排序）| 'recent'（最近浏览）
     const VIEW_MODE_KEY = 'cgo_openmap_city_sort_mode';
 
     /**
@@ -83,19 +83,21 @@
         try {
             const params = new URLSearchParams(window.location.search);
             const modeParam = (params.get('tab') || params.get('view') || params.get('sort') || '').toLowerCase();
-            const validModes = ['time', 'alpha', 'distance', 'score', 'recent'];
+            const validModes = ['map', 'time', 'alpha', 'distance', 'score', 'recent'];
             if (validModes.includes(modeParam)) return modeParam;
+            if (modeParam === 'world' || modeParam === 'geo') return 'map';
             if (modeParam === 'letter') return 'alpha';
             if (modeParam === 'dist') return 'distance';
             if (modeParam === 'quality' || modeParam === 'rank' || modeParam === 'rating') return 'score';
 
             const hash = (window.location.hash || '').replace('#', '').trim().toLowerCase();
             if (validModes.includes(hash)) return hash;
+            if (hash === 'world' || hash === 'geo') return 'map';
             if (hash === 'letter') return 'alpha';
             if (hash === 'dist') return 'distance';
             if (hash === 'quality' || hash === 'rank' || hash === 'rating') return 'score';
         } catch (e) { }
-        return 'time';
+        return 'map';
     }
 
     let currentViewMode = resolveInitialViewMode();
@@ -108,18 +110,21 @@
         try { localStorage.setItem(VIEW_MODE_KEY, mode); } catch (e) { }
 
         const timeBtn = document.getElementById('view-mode-time');
+        const mapBtn = document.getElementById('view-mode-map');
         const alphaBtn = document.getElementById('view-mode-alpha');
         const distBtn = document.getElementById('view-mode-distance');
         const scoreBtn = document.getElementById('view-mode-score');
         const recentBtn = document.getElementById('view-mode-recent');
 
         const gridView = document.getElementById('city-grid');
+        const mapView = document.getElementById('city-map-container');
         const alphaView = document.getElementById('city-alpha-container');
         const distView = document.getElementById('city-distance-container');
         const scoreView = document.getElementById('city-score-container');
         const recentView = document.getElementById('city-recent-container');
 
         const modes = [
+            { id: 'map', btn: mapBtn, view: mapView, display: 'block' },
             { id: 'time', btn: timeBtn, view: gridView, display: 'grid' },
             { id: 'alpha', btn: alphaBtn, view: alphaView, display: 'flex' },
             { id: 'distance', btn: distBtn, view: distView, display: 'flex' },
@@ -139,6 +144,12 @@
                 if (isActive) activeViewEl = item.view;
             }
         });
+
+        if (mode === 'map') {
+            if (window.PortalMapView) window.PortalMapView.show(cachedCitiesList);
+        } else if (window.PortalMapView) {
+            window.PortalMapView.hide();
+        }
 
         if (mode === 'distance') {
             if (!userLocation && !locationLoading && !locationError) {
@@ -1255,13 +1266,15 @@
         renderAlphaView(cities);
         renderScoreView(cities);
 
-        // 绑定 5 种排序与视图切换按钮
+        // 绑定 6 种视图切换按钮（地图 / 总览 / 字母排序 / 距离排序 / 评分排序 / 最近浏览）
+        const mapBtn = document.getElementById('view-mode-map');
         const timeBtn = document.getElementById('view-mode-time');
         const alphaBtn = document.getElementById('view-mode-alpha');
         const distBtn = document.getElementById('view-mode-distance');
         const scoreBtn = document.getElementById('view-mode-score');
         const recentBtn = document.getElementById('view-mode-recent');
 
+        if (mapBtn) mapBtn.addEventListener('click', () => updateViewModeUI('map'));
         if (timeBtn) timeBtn.addEventListener('click', () => updateViewModeUI('time'));
         if (alphaBtn) alphaBtn.addEventListener('click', () => updateViewModeUI('alpha'));
         if (distBtn) distBtn.addEventListener('click', () => updateViewModeUI('distance'));
