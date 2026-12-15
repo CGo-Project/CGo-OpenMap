@@ -492,10 +492,9 @@
 
             Object.keys(segsByTarget).forEach(function (pathKey) {
                 var branchSegs = segsByTarget[pathKey];
-                // 优先取在运营段（在建 notOpen 线段不写入已运营 pathPoints）
-                var operationalSegs = branchSegs.filter(function (s) { return !s.notOpen; });
-                if (!operationalSegs.length) operationalSegs = branchSegs;
-                var cleanPts = stitchSegmentsToPath(operationalSegs);
+                // 空心段仍保留在线路的彩色底线上，白芯由 data_notopen.js 叠加（同都四线）；
+                // 因此这里必须把 notOpen 段也缝进 pathPoints，不能再把它从走向里剔除。
+                var cleanPts = stitchSegmentsToPath(branchSegs);
 
                 writePathPoints(line, pathKey, cleanPts);
                 // 同一段点阵被多个键各写一遍时已按点阵签名合并成一段：别名键必须一起同步，

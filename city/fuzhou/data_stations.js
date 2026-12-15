@@ -113,7 +113,7 @@ const stationsData = {
     "BE05": { type: "no", x: 1651.6, y: 1211.3, cn: "滨海西", en: "Binhaixi", align: "top", offset: { x: 0, y: 0 } },
     "BE04": { type: "dot", x: 1757.8, y: 1211.3, cn: "大数据", en: "Dashuju", align: "bottom", offset: { x: 0, y: 0 } },
     "BE03": { type: "tsf", x: 1840.3, y: 1211.3, cn: "滨海中央商务区", en: "Binhai CBD", align: "bottom-right", offset: { x: 0, y: 0 } },
-    "BE02": { type: "dot", x: 1887, y: 1113.5, cn: "机场", en: "Airport", align: "right", offset: { x: 0, y: 0 } },
+    "BE02": { "amenities": ["airport"], type: "dot", x: 1887, y: 1113.5, cn: "机场", en: "Airport", align: "right", offset: { x: 0, y: 0 } },
     "BE01": { type: "dot", x: 1887, y: 1014.1, cn: "文岭", en: "Wenling", align: "right", offset: { x: 0, y: 0 } },
     "M223": {"x":1154.85,"y":700.15,"cn":"魁岐","en":"Kuiqi","align":"top-right","type":"no"},
     "M224": {"x":1195.35,"y":740.65,"cn":"葆桢路","en":"Baozhenlu","align":"top-right","type":"no"},

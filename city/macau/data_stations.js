@@ -8,7 +8,7 @@ const stationsData = {
     "MC02": { type: "dot", x: 96.5, y: 176.5, cn: "海洋", en: "Oceano<br>Ocean", align: "left", offset: { x: -2, y: 0 } },
     "MC03": { type: "dot", x: 272.6, y: 176.5, cn: "氹仔碼頭", en: "Terminal Marítimo da Taipa<br>Taipa Ferry Terminal", align: "top", offset: { x: 0, y: -2 } },
     "MC04": { type: "dot", x: 135.1, y: 210.6, cn: "馬會", en: "Jockey Clube<br>Jockey Club", align: "top", offset: { x: 0, y: -2 } },
-    "MC05": { type: "dot", x: 272.6, y: 208.2, cn: "機場", en: "Aeroporto<br>Airport", align: "right", offset: { x: 2, y: 0 } },
+    "MC05": { "amenities": ["airport"], type: "dot", x: 272.6, y: 208.2, cn: "機場", en: "Aeroporto<br>Airport", align: "right", offset: { x: 2, y: 0 } },
     "MC06": { type: "dot", x: 171.0, y: 239.8, cn: "運動場", en: "Estádio<br>Stadium", align: "left", offset: { x: -2, y: 0 } },
     "MC07": { type: "dot", x: 272.6, y: 239.8, cn: "科大", en: "UCTM<br>MUST", align: "right", offset: { x: 2, y: 0 } },
     "MC08": { type: "dot", x: 171.0, y: 271.5, cn: "排角", en: "Pai Kok<br>Pai Kok", align: "left", offset: { x: -2, y: 0 } },

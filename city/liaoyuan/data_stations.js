@@ -8,7 +8,7 @@ const stationsData = {
     "LY03": {"x":361.4,"y":264.1,"cn":"泰信","en":"TaiXin","align":"right","type":"no"},
     "LY04": {"x":361.4,"y":316,"cn":"体育中心","en":"TiYuZhongXin","align":"right","type":"no"},
     "LY05": {"type":"dot","x":270.5,"y":396.3,"cn":"山语城","en":"ShanYuCheng","align":"bottom"},
-    "LY06": { type: "no", x: 272.9, y: 233.4, cn: "花海", en: "HuaHai", align: "top", offset: { x: 0, y: -2 } },
-    "LY07": {"x":218.3,"y":233.4,"cn":"黑金小镇","en":"HeiJinXiaoZhen","align":"bottom","type":"no"},
+    "LY06": { type: "dot", x: 272.9, y: 233.4, cn: "花海", en: "HuaHai", align: "top", offset: { x: 0, y: -2 } },
+    "LY07": {"x":218.3,"y":233.4,"cn":"黑金小镇","en":"HeiJinXiaoZhen","align":"bottom","type":"dot"},
     "LY08": { type: "dot", x: 163.7, y: 233.4, cn: "动植物园", en: "DongZhiWuYuan", align: "top", offset: { x: 0, y: -2 } },
 };

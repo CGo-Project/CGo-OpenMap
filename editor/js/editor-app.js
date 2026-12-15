@@ -1973,7 +1973,7 @@
 
             var segsOfLine = (project.segments || []).filter(function (s) { return s && s.lineId === line.id; });
             if (orderApi && segsOfLine.length) {
-                var path = orderApi.buildPathPoints(segsOfLine);
+                var path = orderApi.buildPathPoints(segsOfLine, { includeNotOpen: true });
                 if (path && path.points && path.points.length >= 2) {
                     lCopy.pathPoints = path.points;
                 }
@@ -2331,6 +2331,59 @@
     /** 异步确认通过后重入 handlePropertyChange 时携带的标记 */
     var CONFIRMED = { confirmed: true };
 
+    /** 站名/走向坐标比较用的统一小数精度 */
+    function hollowPointList(points) {
+        return (points || []).map(function (p) {
+            var q = { x: Math.round(Number(p.x) * 100) / 100, y: Math.round(Number(p.y) * 100) / 100 };
+            if (p.r !== undefined && p.r !== null) q.r = p.r;
+            return q;
+        });
+    }
+
+    /** 是否是「白芯遮罩」型空心线路（没有虚线样式；都四线那种 data_notopen 白线） */
+    function isHollowOverlayEntry(item) {
+        if (!item || !Array.isArray(item.points)) return false;
+        var st = item.style;
+        if (!st) return true;
+        var dash = st.dashArray;
+        return !dash || dash === 'none' || dash === '0,0';
+    }
+
+    function sameHollowPoints(a, b) {
+        if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+        for (var i = 0; i < a.length; i++) {
+            if (Math.abs(Number(a[i].x) - Number(b[i].x)) > 0.011 ||
+                Math.abs(Number(a[i].y) - Number(b[i].y)) > 0.011) return false;
+        }
+        return true;
+    }
+
+    /** 选中线段标记为空心时，同步在 NOT_OPEN_LINES 里补一条白芯遮罩（不写 style，默认引擎白线） */
+    function ensureHollowOverlayForSegment(seg) {
+        if (!app.project || !seg || !Array.isArray(seg.points) || seg.points.length < 2) return false;
+        var pts = hollowPointList(seg.points);
+        app.project.notOpenLines = app.project.notOpenLines || [];
+        for (var i = 0; i < app.project.notOpenLines.length; i++) {
+            var it = app.project.notOpenLines[i];
+            if (isHollowOverlayEntry(it) && sameHollowPoints(it.points, pts)) return false;
+        }
+        app.project.notOpenLines.push({ points: pts });
+        return true;
+    }
+
+    /** 取消空心标记时移除对应白芯遮罩（只动与此线段端点序列一致的空心项） */
+    function removeHollowOverlayForSegment(seg) {
+        if (!app.project || !seg || !Array.isArray(seg.points)) return false;
+        var pts = hollowPointList(seg.points);
+        var list = app.project.notOpenLines || [];
+        var kept = list.filter(function (it) {
+            return !(isHollowOverlayEntry(it) && sameHollowPoints(it.points, pts));
+        });
+        var changed = kept.length !== list.length;
+        app.project.notOpenLines = kept;
+        return changed;
+    }
+
     function handlePropertyChange(targetType, targetId, prop, value) {
         if (!app.project) return;
 
@@ -2561,6 +2614,8 @@
                 seg.points = newPts;
             } else if (prop === 'notOpen') {
                 seg.notOpen = !!value;
+                if (seg.notOpen) ensureHollowOverlayForSegment(seg);
+                else removeHollowOverlayForSegment(seg);
             } else if (prop === 'flipCorner') {
                 window.OpenMapEditor.SegmentRouter.flipSegmentCorner(seg, app.project.slope);
             } else if (prop === 'point_radius') {

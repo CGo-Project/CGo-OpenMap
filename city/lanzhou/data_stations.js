@@ -143,8 +143,8 @@ const stationsData = {
     "M512": { type: "no", x: 460, y: 400, cn: "终南山路", en: "Zhongnanshan Road", align: "bottom", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
     "M513": { type: "no", x: 380, y: 400, cn: "贵清山路", en: "Guiqingshan Road", align: "bottom", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
     "M514": { type: "no", x: 300, y: 400, cn: "鸣沙山路", en: "Mingshashan Road", align: "bottom", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
-    "M515": { type: "no", x: 250, y: 340, cn: "中川机场4号航站楼", en: "Terminal 4 of Zhongchuan International Airport", align: "right", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
-    "M516": { type: "no", x: 250, y: 280, cn: "中川机场3号航站楼", en: "Terminal 3 of Zhongchuan International Airport", align: "right", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
+    "M515": { "amenities": ["airport"], type: "no", x: 250, y: 340, cn: "中川机场4号航站楼", en: "Terminal 4 of Zhongchuan International Airport", align: "right", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
+    "M516": { "amenities": ["airport"], type: "no", x: 250, y: 280, cn: "中川机场3号航站楼", en: "Terminal 3 of Zhongchuan International Airport", align: "right", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
 
     "M517": { type: "no", x: 630, y: 350, cn: "纬八路", en: "Latitudinal 8th Rd.", align: "right", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
     "M518": { type: "no", x: 630, y: 310, cn: "纬十四路", en: "Latitudinal 14th Rd.", align: "right", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
@@ -158,7 +158,7 @@ const stationsData = {
     "S104": { type: "rdot", x: 355, y: 1315, cn: "福利区", en: "Fuliqu", align: "bottom", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
     "S105": { type: "rdot", x: 230, y: 1315, cn: "西固", en: "Xigu", align: "bottom", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
     "S106": { type: "rdot", x: 140, y: 440, cn: "兰州新区", en: "Lanzhouxinqu", align: "left", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
-    "S107": { type: "rdot", x: 235, y: 280, cn: "中川机场东", en: "Zhongchuanjichangdong", align: "left", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
+    "S107": { "amenities": ["airport"], type: "rdot", x: 235, y: 280, cn: "中川机场东", en: "Zhongchuanjichangdong", align: "left", offset: { x: 0, y: 0 }, textScale: { cn: 1.0, en: 1.0 } },
 
 };
 

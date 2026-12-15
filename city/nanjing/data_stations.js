@@ -192,7 +192,7 @@ const stationsData = {
     "S_186": { type: "dot", x: 1170.9, y: 2940, cn: "正方中路", en: "ZHENGFANGZHONGLU", align: "left", offset: { x: 0, y: 0 } },
     "S_187": { type: "dot", x: 1170.9, y: 3080, cn: "翔宇路北", en: "XIANGYULUBEI", align: "left", offset: { x: 0, y: 0 } },
     "S_188": { type: "tsf", x: 1170.9, y: 3230, cn: "翔宇路南", en: "XIANGYULUNAN", align: "left", offset: { x: -5, y: 0 } },
-    "S_189": { type: "dot", x: 1390, y: 3300, cn: "禄口机场", en: "LUKOU INTERNATIONAL AIRPORT", align: "bottom", offset: { x: 0, y: 0 } },
+    "S_189": { "amenities": ["airport"], type: "dot", x: 1390, y: 3300, cn: "禄口机场", en: "LUKOU INTERNATIONAL AIRPORT", align: "bottom", offset: { x: 0, y: 0 } },
     "S_190": { type: "dot", x: 620, y: 2440, cn: "天保", en: "TIANBAO", align: "left", offset: { x: 0, y: 0 } },
     "S_191": { type: "dot", x: 620, y: 2510, cn: "刘村", en: "LIUCUN", align: "left", offset: { x: 0, y: 0 } },
     "S_192": { type: "dot", x: 1160.9, y: 3330, cn: "铜山", en: "TONGSHAN", align: "left", offset: { x: 0, y: 0 } },

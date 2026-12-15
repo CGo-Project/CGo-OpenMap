@@ -265,8 +265,8 @@ window.OpenMapEditor.BundleExporter = (function () {
             });
             if (!segs.length) return copy;
 
-            // 1) 真实走向
-            var path = SO.buildPathPoints(segs);
+            // 1) 真实走向（空心段的彩色底线也必须留在 pathPoints，白芯由 data_notopen 叠加）
+            var path = SO.buildPathPoints(segs, { includeNotOpen: true });
             if (path && path.points && path.points.length >= 2) {
                 copy.pathPoints = path.points;
             }
@@ -323,15 +323,30 @@ window.OpenMapEditor.BundleExporter = (function () {
     /**
      * 把"未开通 / 在建 / 规划"的走向整理成 data_notopen.js 的内容。
      *
-     * 编辑器里未开通的线段带 notOpen: true（画布上画成灰虚线），
-     * 它们**必须**单独交付到 NOT_OPEN_LINES，否则导出后会被当成已开通线路画成实线。
-     * 样式沿用编辑器画布的观感（灰虚线），与引擎默认的"白线遮罩"区分开。
+     * 编辑器里标记为空心线路的线段（notOpen）不再导出成灰虚线，而是——
+     * 保留在 data_lines 的彩色 baseline 上，并在 NOT_OPEN_LINES 里叠一条白芯遮罩
+     * （无 style，即引擎默认的 var(--map-bg) 3.4px 白线），与都四线同款。
+     * 线段对应的白芯已在 project.notOpenLines 中时按点阵去重，避免重复叠加。
      */
     function buildNotOpenData(project) {
         var out = [];
-        var NOT_OPEN_STYLE = { color: "#94a3b8", width: "3.4", opacity: 1, dashArray: "6,6" };
+        var seen = {};
+        function keyOf(pts) {
+            return (pts || []).map(function (p) {
+                return Math.round(Number(p.x) * 100) / 100 + ',' + Math.round(Number(p.y) * 100) / 100;
+            }).join('|');
+        }
 
-        // 1) 线段上标记为未开通的走向
+        // 1) 工程里维护的未开通/空心覆盖项（含编辑器按钮新增的白芯）
+        ((project && project.notOpenLines) || []).forEach(function (ln) {
+            if (!ln || !Array.isArray(ln.points) || ln.points.length < 2) return;
+            var k = keyOf(ln.points);
+            if (seen[k]) return;
+            seen[k] = true;
+            out.push(Object.assign({}, ln));
+        });
+
+        // 2) 兜底：某些导入路径（如 RMP）只设置了线段 notOpen，没有对应白芯项
         ((project && project.segments) || []).forEach(function (seg) {
             if (!seg || !seg.notOpen) return;
             var pts = (seg.points || []).filter(function (p) {
@@ -340,13 +355,10 @@ window.OpenMapEditor.BundleExporter = (function () {
                 return { x: Math.round(Number(p.x) * 100) / 100, y: Math.round(Number(p.y) * 100) / 100 };
             });
             if (pts.length < 2) return;
-            out.push({ points: pts, style: Object.assign({}, NOT_OPEN_STYLE) });
-        });
-
-        // 2) 工程里单独维护的在建/规划走向
-        ((project && project.notOpenLines) || []).forEach(function (ln) {
-            if (!ln || !Array.isArray(ln.points) || ln.points.length < 2) return;
-            out.push(Object.assign({}, ln));
+            var key = keyOf(pts);
+            if (seen[key]) return;
+            seen[key] = true;
+            out.push({ points: pts });
         });
 
         return out;

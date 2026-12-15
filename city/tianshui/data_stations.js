@@ -27,7 +27,7 @@ const stationsData = {
     "TI22": { type: "dot", x: 1080.5, y: 84.2, cn: "天水火车站", en: "Tianshui Train Station", align: "bottom", offset: { x: 0, y: 2 } },
     "TI23": { type: "dot", x: 1080.5, y: 141.3, cn: "分路口", en: "Fenlukou", align: "bottom", offset: { x: 0, y: 2 } },
     "TI24": { type: "dot", x: 1037.2, y: 141.3, cn: "花牛", en: "Huaniu", align: "top", offset: { x: 0, y: -2 } },
-    "TI25": { type: "dot", x: 993.8, y: 141.3, cn: "天水机场", en: "Tianshui Jichang", align: "bottom", offset: { x: 0, y: 2 } },
+    "TI25": { "amenities": ["airport"], type: "dot", x: 993.8, y: 141.3, cn: "天水机场", en: "Tianshui Jichang", align: "bottom", offset: { x: 0, y: 2 } },
     "TI26": { type: "no", x: 950.5, y: 141.3, cn: "高铁新城", en: "Gaotie Xincheng", align: "top", offset: { x: 0, y: -2 } },
     "TI27": { type: "dot", x: 907.2, y: 141.3, cn: "天水南站", en: "Tianshui Nanzhan", align: "bottom", offset: { x: 0, y: 2 } },
     "TI28": { type: "dot", x: 863.9, y: 141.3, cn: "白崖村", en: "Baiyacun", align: "top", offset: { x: 0, y: -2 } },

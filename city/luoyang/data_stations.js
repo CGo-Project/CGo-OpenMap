@@ -1,0 +1,40 @@
+/**
+ * CGo OpenMap - 洛阳 车站数据库 (city/luoyang/data_stations.js)
+ * 洛阳轨道交通 1、2 号线
+ */
+
+const stationsData = {
+    "LO01": { type: "dot", x: 180.0, y: 180.0, cn: "红山", en: "Hongshan", align: "top", offset: { x: 0, y: -2 } },
+    "LO02": { type: "dot", x: 222.4, y: 222.4, cn: "谷水", en: "Gushui", align: "top-right", offset: { x: -2, y: 2 } },
+    "LO03": { type: "dot", x: 264.9, y: 264.9, cn: "秦岭路", en: "Qinling Road", align: "top-right", offset: { x: -2, y: 2 } },
+    "LO04": { type: "dot", x: 307.3, y: 307.3, cn: "武汉路", en: "Wuhan Road", align: "top-right", offset: { x: -2, y: 2 } },
+    "LO05": { type: "dot", x: 349.7, y: 349.7, cn: "长安路", en: "Chang'an Road", align: "top-right", offset: { x: -2, y: 2 } },
+    "LO06": { type: "dot", x: 392.1, y: 392.1, cn: "上海市场", en: "Shanghai Market", align: "top-right", offset: { x: -2, y: 2 } },
+    "LO07": { type: "dot", x: 434.6, y: 434.6, cn: "牡丹广场", en: "Mudan Square", align: "bottom-left", offset: { x: 2, y: -2 } },
+    "LO08": { type: "dot", x: 490.9, y: 463.02, cn: "七里河", en: "Qilihe", align: "bottom-right", offset: { x: -2, y: -2 } },
+    "LO09": { type: "dot", x: 519.4, y: 434.6, cn: "王城公园", en: "Wangcheng Park", align: "top-left", offset: { x: 2, y: 2 } },
+    "LO10": { type: "tsf", x: 561.8, y: 392.1, cn: "解放路", en: "Jiefang Road", align: "top-left", offset: { x: -4, y: 4 } },
+    "LO11": { type: "dot", x: 621.8, y: 392.1, cn: "周王城广场", en: "Zhouwangcheng Square", align: "top", offset: { x: 0, y: -2 } },
+    "LO12": { type: "dot", x: 681.8, y: 392.1, cn: "应天门", en: "Yingtianmen", align: "bottom", offset: { x: 0, y: 2 } },
+    "LO13": { type: "dot", x: 741.8, y: 392.1, cn: "丽景门", en: "Lijingmen", align: "top", offset: { x: 0, y: -2 } },
+    "LO14": { type: "dot", x: 801.8, y: 392.1, cn: "洛邑古城", en: "Luoyi Ancient City", align: "bottom", offset: { x: 0, y: 2 } },
+    "LO15": { type: "dot", x: 861.8, y: 392.1, cn: "夹马营", en: "Jiamaying", align: "top", offset: { x: 0, y: -2 } },
+    "LO16": { type: "dot", x: 921.8, y: 392.1, cn: "启明南路", en: "Qiming South Road", align: "bottom", offset: { x: 0, y: 2 } },
+    "LO17": { type: "dot", x: 981.8, y: 392.1, cn: "塔湾", en: "Tawan", align: "top", offset: { x: 0, y: -2 } },
+    "LO18": { type: "dot", x: 1041.8, y: 392.1, cn: "史家湾", en: "Shijiawan", align: "bottom", offset: { x: 0, y: 2 } },
+    "LO19": { type: "dot", x: 1101.8, y: 392.1, cn: "杨湾", en: "Yangwan", align: "top", offset: { x: 0, y: -2 } },
+    "LO20": { type: "dot", x: 443.8, y: 152.1, cn: "二乔路", en: "Erqiao Road", align: "top", offset: { x: 0, y: -2 } },
+    "LO21": { type: "dot", x: 513.05, y: 152.1, cn: "邙岭", en: "Mangling", align: "top", offset: { x: 0, y: -2 } },
+    "LO22": { type: "dot", x: 561.8, y: 190.47, cn: "国花路", en: "Guohua Road", align: "right", offset: { x: 1, y: -2 } },
+    "LO23": { type: "dot", x: 561.8, y: 248.89, cn: "洛阳火车站", en: "Luoyang Railway Station", align: "left", offset: { x: -1, y: -2 } },
+    "LO24": { type: "dot", x: 561.8, y: 307.3, cn: "纱厂路", en: "Shachang Road", align: "right", offset: { x: 1, y: -2 } },
+    "LO25": { type: "dot", x: 611.2, y: 441.48, cn: "牡丹桥", en: "Mudan Bridge", align: "bottom-left", offset: { x: 2, y: -2 } },
+    "LO26": { type: "dot", x: 655.57, y: 485.8, cn: "文博园", en: "Wenbo Park", align: "bottom-left", offset: { x: 2, y: -2 } },
+    "LO27": { type: "dot", x: 672.13, y: 537, cn: "隋唐园", en: "Sui-Tang Botanical Garden", align: "bottom-right", offset: { x: -2, y: -2 } },
+    "LO28": { type: "dot", x: 646.7, y: 561.8, cn: "体育中心", en: "Sports Center", align: "top-left", offset: { x: 2, y: 2 } },
+    "LO29": { type: "dot", x: 660.6, y: 618.98, cn: "市民之家", en: "Citizens' Home", align: "top-right", offset: { x: -2, y: 2 } },
+    "LO30": { type: "dot", x: 689.1, y: 664.3, cn: "开元湖", en: "Kaiyuan Lake", align: "left", offset: { x: -1, y: -2 } },
+    "LO31": { type: "dot", x: 689.1, y: 724.3, cn: "兴洛湖", en: "Xingluo Lake", align: "right", offset: { x: 1, y: -2 } },
+    "LO32": { type: "dot", x: 712.92, y: 784.3, cn: "龙门高铁站", en: "Longmen High-Speed Railway Station", align: "bottom", offset: { x: 0, y: 2 } },
+    "LO33": { type: "dot", x: 749.1, y: 784.3, cn: "八里堂", en: "Balitang", align: "top", offset: { x: 0, y: -2 } },
+};

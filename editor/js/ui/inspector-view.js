@@ -715,8 +715,9 @@ window.OpenMapEditor.InspectorView = (function () {
             '</select></div>' +
             '<div class="form-row">' +
             '<span class="form-label">在建/规划:</span>' +
-            '<label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer;">' +
-            '<input type="checkbox" id="propSegNotOpen"' + (segment.notOpen ? ' checked' : '') + '> 标记为未开通虚线' +
+            '<label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer;"' +
+            ' title="保留线路色，并在中央叠加白芯，呈现空心线路（同都四线）；取消勾选恢复实线">' +
+            '<input type="checkbox" id="propSegNotOpen"' + (segment.notOpen ? ' checked' : '') + '> 标记为空心线路' +
             '</label></div>' +
             '<div class="form-row" style="margin-top:6px;">' +
             '<button type="button" class="ribbon-btn-sm" id="btnInspectorFlipCorner" style="flex:1;">' +

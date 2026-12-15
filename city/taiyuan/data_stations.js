@@ -1,0 +1,55 @@
+/**
+ * CGo OpenMap - 太原车站数据 (city/taiyuan/data_stations.js)
+ *
+ * 站位几何取自用户提供的《太原.ai》（等比 1:1，整体平移 x+200 / y+120）；
+ * 线路色与站名依用户提供的参考图：1号线蓝 #1C5DAB、2号线红 #B51E23。
+ */
+
+const stationsData = {
+    "TY101": { type: "dot", x: 332.01, y: 628.55, cn: "河龙湾", en: "HELONGWAN", align: "bottom-left" },
+    "TY102": { type: "dot", x: 363.95, y: 596.61, cn: "西铭路", en: "XIMINGLU", align: "top-left" },
+    "TY103": { type: "dot", x: 393.98, y: 566.57, cn: "西客站", en: "XIKEZHAN", align: "top-left" },
+    "TY104": { type: "dot", x: 434.22, y: 551.86, cn: "金阳路", en: "JINYANGLU", align: "top" },
+    "TY105": { type: "dot", x: 483.8, y: 551.86, cn: "闫家沟 (小井峪路)", en: "YANJIAGOU (XIAOJINGYULU)", align: "bottom" },
+    "TY106": { type: "dot", x: 533.38, y: 551.86, cn: "下元", en: "XIAYUAN", align: "top" },
+    "TY107": { type: "dot", x: 582.96, y: 551.86, cn: "太原理工大学", en: "TAIYUANLIGONGDAXUE", align: "bottom" },
+    "TY108": { type: "dot", x: 632.54, y: 551.86, cn: "桃园路", en: "TAOYUANLU", align: "top" },
+    "TY109": { type: "tsf", x: 683.06, y: 551.86, cn: "大南门", en: "DANANMEN", align: "bottom-left", offset: { x: -1, y: 1 } },
+    "TY110": { type: "dot", x: 733.58, y: 551.86, cn: "柳南", en: "LIUNAN", align: "bottom" },
+    "TY111": { type: "dot", x: 784.1, y: 551.86, cn: "五一广场", en: "WUYIGUANGCHANG", align: "top" },
+    "TY112": { type: "dot", x: 834.62, y: 551.86, cn: "太原站西广场", en: "TAIYUANZHAN XIGUANGCHANG", align: "bottom" },
+    "TY113": { type: "dot", x: 885.14, y: 551.86, cn: "太原站东广场", en: "TAIYUANZHAN DONGGUANGCHANG", align: "top" },
+    "TY114": { type: "dot", x: 935.66, y: 551.86, cn: "郝家沟", en: "HAOJIAGOU", align: "bottom" },
+    "TY115": { type: "dot", x: 977.43, y: 579.77, cn: "朝阳街", en: "CHAOYANGJIE", align: "right" },
+    "TY116": { type: "dot", x: 977.43, y: 626.7, cn: "双塔", en: "SHUANGTA", align: "right" },
+    "TY117": { type: "dot", x: 977.43, y: 673.62, cn: "南十方街", en: "NANSHIFANGJIE", align: "right" },
+    "TY118": { type: "dot", x: 977.43, y: 720.54, cn: "长风东街", en: "CHANGFENGDONGJIE", align: "right" },
+    "TY119": { type: "dot", x: 977.43, y: 767.46, cn: "学府东街", en: "XUEFUDONGJIE", align: "right" },
+    "TY120": { type: "dot", x: 977.43, y: 814.38, cn: "许坦东街", en: "XUTANDONGJIE", align: "right" },
+    "TY121": { type: "dot", x: 989.14, y: 856.15, cn: "太原南站", en: "TAIYUANNANZHAN", align: "bottom-left" },
+    "TY122": { type: "dot", x: 1017.61, y: 884.62, cn: "北营", en: "BEIYING", align: "bottom-left" },
+    "TY123": { type: "dot", x: 1046.08, y: 913.09, cn: "黄陵", en: "HUANGLING", align: "bottom-left" },
+    "TY124": {"type":"dot","x":1097.43,"y":928.18,"cn":"武宿1号2号航站楼","en":"WUSU 1HAO2HAO HANGZHANLOU","align":"right","amenities":["airport"]},
+    "TY201": { type: "dot", x: 683.06, y: 227.23, cn: "尖草坪", en: "JIANCAOPING", align: "top" },
+    "TY202": { type: "dot", x: 683.06, y: 273.6, cn: "涧河", en: "JIANHE", align: "right" },
+    "TY203": { type: "dot", x: 683.06, y: 319.98, cn: "胜利街", en: "SHENGLIJIE", align: "right" },
+    "TY204": { type: "dot", x: 683.06, y: 366.35, cn: "大北门", en: "DABEIMEN", align: "right" },
+    "TY205": { type: "dot", x: 683.06, y: 412.73, cn: "缉虎营", en: "JIHUYING", align: "right" },
+    "TY206": { type: "dot", x: 683.06, y: 459.11, cn: "府西街", en: "FUXIJIE", align: "right" },
+    "TY207": { type: "dot", x: 683.06, y: 505.48, cn: "开化寺街", en: "KAIHUASIJIE", align: "right" },
+    "TY208": { type: "dot", x: 683.06, y: 596.61, cn: "体育馆", en: "TIYUGUAN", align: "right" },
+    "TY209": { type: "dot", x: 683.06, y: 641.36, cn: "南内环", en: "NANNEIHUAN", align: "right" },
+    "TY210": { type: "dot", x: 683.06, y: 686.12, cn: "王村南街", en: "WANGCUNNANJIE", align: "right" },
+    "TY211": { type: "dot", x: 683.06, y: 730.87, cn: "长风街", en: "CHANGFENGJIE", align: "right" },
+    "TY212": { type: "dot", x: 683.06, y: 775.62, cn: "学府街", en: "XUEFUJIE", align: "right" },
+    "TY213": { type: "dot", x: 683.06, y: 820.38, cn: "南中环", en: "NANZHONGHUAN", align: "right" },
+    "TY214": { type: "dot", x: 683.06, y: 865.13, cn: "晋阳街", en: "JINYANGJIE", align: "right" },
+    "TY215": { type: "dot", x: 683.06, y: 909.88, cn: "龙兴街", en: "LONGXINGJIE", align: "right" },
+    "TY216": { type: "dot", x: 683.06, y: 954.64, cn: "龙城公园", en: "LONGCHENGGONGYUAN", align: "right" },
+    "TY217": { type: "dot", x: 683.06, y: 999.39, cn: "嘉节", en: "JIAJIE", align: "right" },
+    "TY218": { type: "dot", x: 683.06, y: 1044.14, cn: "电子西街", en: "DIANZIXIJIE", align: "right" },
+    "TY219": { type: "dot", x: 683.06, y: 1088.9, cn: "康宁街", en: "KANGNINGJIE", align: "right" },
+    "TY220": { type: "dot", x: 683.06, y: 1133.65, cn: "通达街", en: "TONGDAJIE", align: "right" },
+    "TY221": { type: "dot", x: 683.06, y: 1178.4, cn: "化章西街", en: "HUAZHANGXIJIE", align: "right" },
+    "TY222": { type: "dot", x: 683.06, y: 1223.16, cn: "西桥", en: "XIQIAO", align: "bottom" }
+};

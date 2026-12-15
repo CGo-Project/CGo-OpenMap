@@ -2232,6 +2232,7 @@ const stationsData = {
     "stationCodes": "CG1 / DT35"
   },
   "CG2": {
+    "amenities": ["airport"],
     "type": "dot",
     "x": 3186.931,
     "y": 1116.142,
