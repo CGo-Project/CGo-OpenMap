@@ -22,6 +22,7 @@
         'beijing': { letter: 'B', pinyin: 'Beijing', zh: '北京', pyInitials: 'bj' },
         'changchun': { letter: 'C', pinyin: 'Changchun', zh: '长春', pyInitials: 'cc' },
         'chuanxi': { letter: 'C', pinyin: 'Chuanxi', zh: '川西', pyInitials: 'cx' },
+        'chuzhou': { letter: 'C', pinyin: 'Chuzhou', zh: '滁州', pyInitials: 'cz' },
         'dalian': { letter: 'D', pinyin: 'Dalian', zh: '大连', pyInitials: 'dl' },
         'fuzhou': { letter: 'F', pinyin: 'Fuzhou', zh: '福州', pyInitials: 'fz' },
         'hanoi': { letter: 'H', pinyin: 'Hanoi', zh: '河内', pyInitials: 'hn' },
@@ -171,7 +172,8 @@
         'chuanxi': { lat: 30.9882, lng: 103.6194 },
         'xiamen': { lat: 24.4798, lng: 118.0894 },
         'singapore': { lat: 1.3521, lng: 103.8198 },
-        'jinan': { lat: 36.6512, lng: 117.1201 }
+        'jinan': { lat: 36.6512, lng: 117.1201 },
+        'chuzhou': { lat: 32.3017, lng: 118.3166 }
     };
 
     /**
@@ -315,7 +317,8 @@
         'wenshan': 10,
         'liaoyuan': 8,
         'xiangxi': 6,
-        'lijiang': 5
+        'lijiang': 5,
+        'chuzhou': 10
     };
 
     /**
@@ -371,6 +374,7 @@
         'nanping': { score: 76, grade: 'B', visual: 26, engineering: 26, maintenance: 23, bonus: 1 },
         'liaoyuan': { score: 75, grade: 'B', visual: 26, engineering: 26, maintenance: 23, bonus: 0 },
         'wenshan': { score: 75, grade: 'B', visual: 26, engineering: 26, maintenance: 23, bonus: 0 },
+        'chuzhou': { score: 72, grade: 'B', visual: 26, engineering: 24, maintenance: 22, bonus: 0 },
         'shijiazhuang': { score: 67, grade: 'C', visual: 25, engineering: 22, maintenance: 20, bonus: 0 }
     };
 

@@ -285,6 +285,7 @@ const CITY_REGISTRY = {
      - 车站数量获取优先级：优先读取 `city/data.js` 中该城市注册项的 `stationCount`（数字）；若未定义，则自动调用 `PortalData.getCityStationCount(city)` 从 `core/portal-data.js` 的 `CITY_STATION_COUNTS` 常量字典匹配；若仍未匹配则兜底按 0 计。
    - **三级保序：按录入入驻时间升序（Register Date Ascending，先来后到）**
      - 若状态等级与车站数完全相同，按 `registerDate`（如 `"2026-10-28"`）升序排序，早期入驻的城市排在前面；若缺省则默认按 `'1970-01-01'` 处理。
+   - **关联城市紧随（可选 `sortAfter`）**：注册项可用 `sortAfter: "锚点城市id"` 让该城市在概览中紧随锚点城市展示（如滁州 `sortAfter: "nanjing"`），用于表达邻城线网关联；锚点不在概览列表时按原排序。
 3. **状态胶囊徽章（Status Badge）视觉映射**：
    - `status: "demo"` → `badge-primary`（主题紫蓝），图标 `<cgo-icon name="sparkle">`，文本「核心范例」；
    - `status: "active"` → `badge-success`（清新绿），图标 `<cgo-icon name="check-circle">`，文本「已上线」；

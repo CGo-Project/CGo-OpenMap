@@ -228,6 +228,44 @@
         registerDate: "2026-10-29",
         isDefault: false
         },
+        "chuzhou": {
+        id: "chuzhou",
+        name: "滁州",
+        timezone: "Asia/Shanghai",
+        themeColor: "#E2541C",
+        themeColorDark: "#FF8A5C",
+        svglogo: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 225"><path d="M167 0 L177 0 L185 6 L194 8 L196 11 L162 18 L160 17 L158 19 L156 18 L154 20 L139 23 L133 26 L128 26 L77 48 L54 62 L40 73 L13 102 L4 121 L5 122 L7 120 L14 106 L22 96 L40 78 L74 54 L116 35 L147 25 L170 21 L172 19 L207 14 L229 13 L240 30 L259 45 L287 55 L298 55 L310 51 L311 57 L304 60 L295 68 L293 72 L217 72 L195 75 L191 74 L187 76 L149 81 L133 86 L131 85 L84 103 L57 120 L44 133 L37 144 L32 160 L32 168 L37 183 L43 187 L59 190 L72 190 L76 188 L81 189 L89 187 L93 188 L136 179 L138 180 L140 178 L149 176 L152 177 L154 175 L187 168 L181 167 L121 180 L92 184 L47 185 L46 183 L85 180 L192 154 L220 149 L248 147 L260 149 L276 155 L288 163 L301 175 L306 184 L306 194 L297 200 L311 211 L310 214 L269 220 L265 219 L236 223 L226 222 L219 224 L136 224 L131 222 L98 220 L62 213 L34 202 L20 193 L6 178 L0 164 L0 137 L5 122 L4 121 L0 126 L0 120 L7 101 L23 77 L52 50 L86 29 L134 9 L166 1 Z"/></svg>',
+        folder: "./city/chuzhou",
+        mainLogic: "./city/chuzhou/chuzhou.js",
+        center: { x: 775, y: 480 },
+        defaultScale: 0.85,
+        mapSize: { width: 1500, height: 820 },
+        searchCity: "滁州",
+        title: "CGo OpenMap - 滁州轨道交通线路图",
+        keywords: "CGo OpenMap, 滁州, 轨道交通, 宁滁线, 滁宁城际铁路, 南京地铁S4号线, 线路图",
+        description: "滁州轨道交通宁滁线已开通段（滁州高铁站—汊河站），共 10 站。",
+        officialMapUrl: "http://czctgs.cn/",
+        maintainers: [
+            { name: "文昌路的轨道", role: "城市主理人" },
+            { name: "ohuihuipu", role: "开发", github: "https://github.com/ohuihuipu" }
+        ],
+        // 概览中紧随南京（线网关联：宁滁线南段接南京）
+        sortAfter: "nanjing",
+        stationCount: 10,
+        status: "active",
+        registerDate: "2026-12-15",
+        // 示意图线宽（线路描边 5.4px，默认值），供南京绘制滁州影子时换算比例
+        lineWidth: 5.4,
+        // 为后续宁滁线通车南京预留跨城衔接：向右滑可见南京线网影子，缩到很小时两城并看
+        minScale: 0.18,
+        neighbors: [{
+            id: "nanjing", edge: "right",
+            // 两图线宽同为默认 5.4px，比例 1；汊河（1300,520）对准南京画布上汊河对应的位置（173,743）
+            scale: 1, offset: { x: 1127, y: -223 },
+            title: ["南京", "Nanjing"]
+        }],
+        isDefault: false
+        },
         "pyongyang": {
         id: "pyongyang",
         name: "平壤",
@@ -1038,7 +1076,7 @@
             searchCity: "南京",
             title: "CGo OpenMap - 南京轨道交通线路图",
             keywords: "CGo OpenMap, 南京地铁, 南京轨道交通, 线路图",
-            description: "包含所有已开通运营并接入南京主线网的线路，在建/规划线路（9/11/12/15 号线/外埠宁滁线等）尚未绘制",
+            description: "包含所有已开通运营并接入南京主线网的线路，在建/规划线路（9/11/12/15 号线/外埠宁滁线等）尚未绘制；宁滁线滁州段已单独成城，可通过邻城衔接查看",
             officialMapUrl: "https://www.njmetro.com.cn/",
             registerDate: "2026-09-30",
             stationCount: 259,
@@ -1047,6 +1085,16 @@
                 { name: "ohuihuipu", role: "城市主理人", github: "https://github.com/ohuihuipu" },
                 { name: "文昌路的轨道", role: "原稿资源支持" }
             ],
+            // 示意图线宽（线路描边 5.4px，默认值），供滁州绘制南京影子时换算比例
+            lineWidth: 5.4,
+            // 与滁州衔接（预留）：向左滑可见滁州线网影子，继续左滑进入滁州；宁滁线未来在南京北站并网
+            minScale: 0.18,
+            neighbors: [{
+                id: "chuzhou", edge: "left",
+                // 与滁州侧互为逆变换：两图线宽同为 5.4px，比例 1；汊河对应南京画布（173,743）
+                scale: 1, offset: { x: -1127, y: 223 },
+                title: ["滁州", "Chuzhou"]
+            }],
             isDefault: false
         },
         "suzhou": {

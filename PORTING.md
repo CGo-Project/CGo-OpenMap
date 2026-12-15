@@ -187,7 +187,8 @@ const CITY_REGISTRY = {
 2. **一级排序（运营状态）**：`status: "demo"`（核心范例，Rank 1 置顶） → `status: "active"`（已上线，Rank 2） → `status: "updating"`（更新中/重大重构，Rank 3 沉底）；
 3. **二级排序（车站规模）**：在相同状态内部，**按全网车站总数从多到少降序排列**（优先读取注册表中的 `stationCount` 数字，缺省则从 `core/portal-data.js` 的内置常量表匹配）；
 4. **三级保序（入驻时间）**：状态与车站数均相同时，按 `registerDate` 升序排序（早期入驻在前）。
-5. **状态胶囊映射**：`demo` 显示「核心范例」、`active` 显示「已上线」、`updating` 显示「更新中」、`recruiting` 显示「招募主理人」。
+5. **关联城市紧随（可选 `sortAfter`）**：注册项可用 `sortAfter: "锚点城市id"` 让该城市紧随锚点城市展示（如滁州 `sortAfter: "nanjing"`），用于表达邻城线网关联；锚点不在概览列表时按原排序。
+6. **状态胶囊映射**：`demo` 显示「核心范例」、`active` 显示「已上线」、`updating` 显示「更新中」、`recruiting` 显示「招募主理人」。
 
 ---
 
