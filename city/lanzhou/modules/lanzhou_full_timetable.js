@@ -280,7 +280,7 @@
                     if (isLast) cls.push("lz-tt-special", "lz-tt-special-status-3");
                     if (isNext) cls.push("lz-tt-min-now");
                     const extraAttrs = isLast
-                        ? ' data-tooltip="全程末班车" tabindex="0" role="button" aria-label="全程末班车"'
+                        ? ' data-lz-tooltip="全程末班车" tabindex="0" role="button" aria-label="全程末班车"'
                         : "";
                     return `<span class="${cls.join(" ")}"${extraAttrs}>${pad2(d.minute)}</span>`;
                 }).join("");
@@ -349,7 +349,7 @@
     }
 
     function showTooltip(target) {
-        const text = target && target.getAttribute("data-tooltip");
+        const text = target && target.getAttribute("data-lz-tooltip");
         if (!text) return;
         const el = getTooltipEl();
         el.innerText = text;
@@ -383,27 +383,27 @@
         tooltipListenersBound = true;
 
         document.addEventListener("mouseover", (e) => {
-            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-tooltip]");
+            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-lz-tooltip]");
             if (target) showTooltip(target);
         });
 
         document.addEventListener("mouseout", (e) => {
-            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-tooltip]");
+            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-lz-tooltip]");
             if (target) hideTooltip();
         });
 
         document.addEventListener("focusin", (e) => {
-            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-tooltip]");
+            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-lz-tooltip]");
             if (target) showTooltip(target);
         });
 
         document.addEventListener("focusout", (e) => {
-            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-tooltip]");
+            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-lz-tooltip]");
             if (target) hideTooltip();
         });
 
         document.addEventListener("click", (e) => {
-            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-tooltip]");
+            const target = e.target && e.target.closest && e.target.closest(".lz-tt-special[data-lz-tooltip]");
             if (target) {
                 e.stopPropagation();
                 showTooltip(target);

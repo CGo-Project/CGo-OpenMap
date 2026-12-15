@@ -838,6 +838,12 @@ html[data-theme="dark"] .lanzhou-fare-viewer {
     transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
+.lz-tt-special::before,
+.lz-tt-special::after {
+    content: none !important;
+    display: none !important;
+}
+
 .lz-tt-special-status-3 {
     background: #fb923c;
 }
