@@ -1299,6 +1299,33 @@
             registerDate: "2026-12-15",
             isDefault: false
         },
+        "nanchang": {
+            id: "nanchang",
+            name: "南昌",
+            timezone: "Asia/Shanghai",
+            themeColor: "#D71832",
+            themeColorDark: "#FF6B7A",
+            svglogo: null,
+            folder: "./city/nanchang",
+            mainLogic: "./city/nanchang/nanchang.js",
+            center: { x: 1210, y: 900 },
+            defaultScale: 0.56,
+            minScale: 0.35,
+            mapSize: { width: 2420, height: 1800 },
+            searchCity: "南昌",
+            title: "CGo OpenMap - 南昌轨道交通线路图",
+            keywords: "CGo OpenMap, 南昌, 南昌地铁, 轨道交通, 1号线, 2号线, 3号线, 4号线, 线路图",
+            description: "南昌轨道交通 1、2、3、4 号线，共 113 座车站，9 座换乘站；含 2025 年开通的 1 号线北延、东延及 2 号线东延。",
+            officialMapUrl: "https://www.ncmtr.com/",
+            maintainers: [{
+                name: "待认领", role: "城市主理人招募中", isRecruiting: true,
+                github: "https://github.com/CGo-Project/CGo-OpenMap/blob/main/CONTRIBUTING.md"
+            }],
+            stationCount: 113,
+            status: "active",
+            registerDate: "2026-12-16",
+            isDefault: false
+        },
     };
 
     // ==========================================================================

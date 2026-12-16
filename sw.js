@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261216.100113';
+const CACHE_NAME = 'cgo-openmap-v261216.133216';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -992,7 +992,20 @@ const ASSETS_TO_CACHE = [
     "./city/guiyang/data_stations.js",
     "./city/guiyang/data_timetable.js",
     "./city/guiyang/data_virtual_transfers.js",
-    "./city/guiyang/stacard/script.js"
+    "./city/guiyang/stacard/script.js",
+    // 南昌（1/2/3/4 号线，含 2025 年延长线）
+    "./city/nanchang/nanchang.js",
+    "./city/nanchang/data_stations.js",
+    "./city/nanchang/data_lines.js",
+    "./city/nanchang/data_legend.js",
+    "./city/nanchang/data_notopen.js",
+    "./city/nanchang/data_scattered.js",
+    "./city/nanchang/data_timetable.js",
+    "./city/nanchang/data_virtual_transfers.js",
+    "./city/nanchang/modules/nanchang_cultural.js",
+    "./city/nanchang/stacard/script.js",
+    "./city/nanchang/staname.csv",
+    "./city/nanchang/README.md"
 ];
 
 /**

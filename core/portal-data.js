@@ -43,6 +43,7 @@
         'lijiang': { letter: 'L', pinyin: 'Lijiang', zh: '丽江', pyInitials: 'lj' },
         'luoyang': { letter: 'L', pinyin: 'Luoyang', zh: '洛阳', pyInitials: 'ly' },
         'macau': { letter: 'M', pinyin: 'Macau (Aomen)', zh: '澳門', pyInitials: 'am,mo,mac' },
+        'nanchang': { letter: 'N', pinyin: 'Nanchang', zh: '南昌', pyInitials: 'nc' },
         'nanjing': { letter: 'N', pinyin: 'Nanjing', zh: '南京', pyInitials: 'nj' },
         'nanping': { letter: 'N', pinyin: 'Nanping', zh: '南平', pyInitials: 'np' },
         'pyongyang': { letter: 'P', pinyin: 'Pyongyang', zh: '平壤', pyInitials: 'pr' },
@@ -162,6 +163,7 @@
         'wenshan': { lat: 23.3692, lng: 104.2440 },
         'macau': { lat: 22.1987, lng: 113.5439 },
         'nanjing': { lat: 32.0603, lng: 118.7969 },
+        'nanchang': { lat: 28.6820, lng: 115.8579 },
         'jiaxing': { lat: 30.7460, lng: 120.7555 },
         'tianshui': { lat: 34.5809, lng: 105.7249 },
         'huaian': { lat: 33.5597, lng: 119.0322 },
@@ -336,7 +338,8 @@
         'urumqi': 32,
         'taiyuan': 46,
         'dubai': 53,
-        'guiyang': 112
+        'guiyang': 112,
+        'nanchang': 113
     };
 
     /**
@@ -399,6 +402,7 @@
         'liaoyuan': { score: 75, grade: 'B', visual: 26, engineering: 26, maintenance: 23, bonus: 0 },
         'wenshan': { score: 75, grade: 'B', visual: 26, engineering: 26, maintenance: 23, bonus: 0 },
         'chuzhou': { score: 72, grade: 'B', visual: 26, engineering: 24, maintenance: 22, bonus: 0 },
+        'nanchang': { score: 79, grade: 'B', visual: 28, engineering: 28, maintenance: 21, bonus: 2 },
         'shijiazhuang': { score: 67, grade: 'C', visual: 25, engineering: 22, maintenance: 20, bonus: 0 }
     };
 
