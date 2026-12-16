@@ -786,6 +786,7 @@ const stationsData = {
         }
     },
     "0219": {
+        "amenities": ["airport"],
         "type": "dot",
         "x": 633,
         "y": 651,

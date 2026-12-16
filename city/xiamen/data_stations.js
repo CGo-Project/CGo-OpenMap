@@ -134,7 +134,7 @@ const stationsData = {
     "M615": { type: "dot", x: 1320, y: 1160, cn: "市行政服务中心", en: "Xiamen Government Service Center", align: "right", offset: { x: 0, y: 0 } },
     "M616": { type: "dot", x: 1320, y: 1065, cn: "双十中学", en: "Shuangshi Middle School", align: "left", offset: { x: 0, y: 0 } },
     "M617": { type: "dot", x: 1320, y: 1020, cn: "县后", en: "Xianhou", align: "left", offset: { x: 0, y: 0 } },
-    "M618": { type: "dot", x: 1290, y: 965, cn: "高崎机场", en: "Gaoqi Airport", align: "bottom-left", offset: { x: 0, y: 0 } },
+    "M618": { "amenities": ["airport"], type: "dot", x: 1290, y: 965, cn: "高崎机场", en: "Gaoqi Airport", align: "bottom-left", offset: { x: 0, y: 0 } },
     "M619": {"type":"dot","x":1245,"y":920,"cn":"T4候机楼","en":"Airport Terminal 4","align":"bottom-left","offset":{"x":0,"y":0},"amenities":["airport"]},
     "M620": { type: "dot", x: 1100, y: 775, cn: "嘉庚体育馆(BRT)", en: "Tan Kah Kee Gymnasium", align: "top-right", offset: { x: -4, y: 0 } },
     "M621": { type: "dot", x: 1055, y: 730, cn: "诚毅学院", en: "Chengyi College", align: "top-right", offset: { x: 0, y: 0 } },

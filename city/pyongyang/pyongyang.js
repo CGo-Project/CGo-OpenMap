@@ -37,7 +37,7 @@
         searchCity: City.searchCity,
         title: "CGo OpenMap - 平壤城市轨道交通线路图",
         keywords: "CGo OpenMap, 平壤, 地铁, 有轨电车, 千里马线, 革新线",
-        description: "平壤地铁与有轨电车线网交互线路图，共 61 站。",
+        description: "平壤地铁与有轨电车线网交互线路图，共 60 站。",
         isDefault: false,
         ...City
     });

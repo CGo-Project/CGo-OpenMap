@@ -1,0 +1,17 @@
+/**
+ * CGo OpenMap - 迪拜 城市样式
+ * 主站名阿拉伯语按 RTL 排列；保留站名原有的对齐与换行逻辑。
+ * 三语站名比双名城市更高，在紧凑对角站距处使用略收紧的行高与字号。
+ */
+.label-group .stacn {
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-family: "Segoe UI", "Noto Sans Arabic", "Tahoma", Arial, sans-serif;
+    font-size: 11px;
+    line-height: 12.4px;
+    margin-bottom: 4px;
+}
+.label-group .staen {
+    font-size: 6.2px;
+    line-height: 5.5px;
+}

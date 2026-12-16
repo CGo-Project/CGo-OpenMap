@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261215.140000';
+const CACHE_NAME = 'cgo-openmap-v261215.220903';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -751,6 +751,10 @@ const ASSETS_TO_CACHE = [
     // 厦门线路徽标（快速公交 BRT 文字徽标）
     './assets/svg/icon@l06.svg',
 
+    // 贵阳线路徽标（复用北京 S1 的国家铁路 S1 标与三乐铁路国铁标）
+    './assets/svg/icon@27.svg',
+    './assets/svg/icon@56.svg',
+
     // 城市配置与业务数据 (厦门)
     './city/xiamen/xiamen.js',
     './city/xiamen/style.css',
@@ -913,7 +917,79 @@ const ASSETS_TO_CACHE = [
     "./city/jinan/data_station_globals.js",
     "./city/jinan/modules/jinan_station_board.js",
     "./city/jinan/jinan.js",
-    "./city/jinan/stacard/script.js"
+    "./city/jinan/stacard/script.js",
+    // 第五批：洛阳
+    "./city/luoyang/luoyang.js",
+    "./city/luoyang/data_legend.js",
+    "./city/luoyang/data_lines.js",
+    "./city/luoyang/data_notopen.js",
+    "./city/luoyang/data_scattered.js",
+    "./city/luoyang/data_stations.js",
+    "./city/luoyang/data_timetable.js",
+    "./city/luoyang/data_virtual_transfers.js",
+    "./city/luoyang/staname.csv",
+    "./city/luoyang/assets/logo.svg",
+    "./city/luoyang/stacard/script.js",
+    // 第五批：乌鲁木齐（中/维/英三语）
+    "./city/urumqi/urumqi.js",
+    "./city/urumqi/data_legend.js",
+    "./city/urumqi/data_lines.js",
+    "./city/urumqi/data_notopen.js",
+    "./city/urumqi/data_scattered.js",
+    "./city/urumqi/data_stations.js",
+    "./city/urumqi/data_timetable.js",
+    "./city/urumqi/data_virtual_transfers.js",
+    "./city/urumqi/assets/logo.svg",
+    "./city/urumqi/assets/airport-mrt.svg",
+    "./city/urumqi/stacard/script.js",
+    // 第五批：红河（开远米轨观光小火车 + 红河有轨电车）
+    "./city/honghe/honghe.js",
+    "./city/honghe/data_legend.js",
+    "./city/honghe/data_lines.js",
+    "./city/honghe/data_notopen.js",
+    "./city/honghe/data_scattered.js",
+    "./city/honghe/data_stations.js",
+    "./city/honghe/data_timetable.js",
+    "./city/honghe/data_virtual_transfers.js",
+    "./city/honghe/modules/honghe_kaiyuan_next_train.js",
+    "./city/honghe/assets/tram.svg",
+    "./city/honghe/assets/kaiyuan-train.svg",
+    "./city/honghe/assets/logo.svg",
+    "./city/honghe/stacard/script.js",
+    // 第五批：太原（1、2 号线，大南门换乘）
+    "./city/taiyuan/taiyuan.js",
+    "./city/taiyuan/data_legend.js",
+    "./city/taiyuan/data_lines.js",
+    "./city/taiyuan/data_notopen.js",
+    "./city/taiyuan/data_scattered.js",
+    "./city/taiyuan/data_stations.js",
+    "./city/taiyuan/data_timetable.js",
+    "./city/taiyuan/data_virtual_transfers.js",
+    "./city/taiyuan/stacard/script.js",
+    // 第五批：迪拜（红线两条交路 + 绿线，阿拉伯语/中文/英文三语站名）
+    "./city/dubai/assets/line-green.svg",
+    "./city/dubai/assets/line-red.svg",
+    "./city/dubai/assets/logo.svg",
+    "./city/dubai/data_legend.js",
+    "./city/dubai/data_lines.js",
+    "./city/dubai/data_notopen.js",
+    "./city/dubai/data_scattered.js",
+    "./city/dubai/data_stations.js",
+    "./city/dubai/data_timetable.js",
+    "./city/dubai/data_virtual_transfers.js",
+    "./city/dubai/dubai.js",
+    "./city/dubai/stacard/script.js",
+    "./city/dubai/style.css",
+    // 第五批：贵阳（1/2/3号线、S1线与贵阳环线）
+    "./city/guiyang/guiyang.js",
+    "./city/guiyang/data_legend.js",
+    "./city/guiyang/data_lines.js",
+    "./city/guiyang/data_notopen.js",
+    "./city/guiyang/data_scattered.js",
+    "./city/guiyang/data_stations.js",
+    "./city/guiyang/data_timetable.js",
+    "./city/guiyang/data_virtual_transfers.js",
+    "./city/guiyang/stacard/script.js"
 ];
 
 /**

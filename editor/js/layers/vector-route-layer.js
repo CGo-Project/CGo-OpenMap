@@ -4,7 +4,7 @@
  * 1. 外描边底色 (line-visual-outer): 7px stroke-width，底色隔离相交线路防粘连与分叉白缝；
  * 2. 实体内描边 (line-visual-inner): 5.4px stroke-width，线路标志色，端点与拐角全圆角；
  * 3. 纹理叠加层 (line-visual-overlay): 支持市郊铁路/国铁 overlayStyle；
- * 4. 未开通虚线 (line-visual-notopen): 3.4px stroke-width，6,6 虚线，圆角端点；
+ * 4. 空心线路：线段仍画实线，由 NotOpenLayer 在 data_notopen 白芯层叠加（同都四线）；
  * 5. 交互判定热区 (line-interaction): 15px 透明热区，提供精准点击拾取与折点手柄。
  */
 
@@ -16,12 +16,6 @@ window.OpenMapEditor.VectorRouteLayer = (function () {
     var dom = {
         lineLayer: null,
         handleLayer: null
-    };
-
-    var NOT_OPEN_STYLE = {
-        color: '#94a3b8',
-        width: 3.4,
-        dashArray: '6,6'
     };
 
     function init(lineLayerEl, handleLayerEl) {
@@ -102,23 +96,12 @@ window.OpenMapEditor.VectorRouteLayer = (function () {
 
             var isSelected = (seg.id === opt.selectedSegmentId || (opt.selectedLineId && seg.lineId === opt.selectedLineId));
 
-            if (seg.notOpen) {
-                // 1. 未开通/在建虚线走向 (严格对齐主地图 renderNotOpenLines)
-                var pathNotOpen = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                pathNotOpen.setAttribute('d', pathD);
-                pathNotOpen.setAttribute('class', 'line-visual-notopen');
-                pathNotOpen.setAttribute('stroke', lineConf.notOpenColor || NOT_OPEN_STYLE.color);
-                pathNotOpen.setAttribute('stroke-width', String(NOT_OPEN_STYLE.width));
-                pathNotOpen.setAttribute('stroke-dasharray', NOT_OPEN_STYLE.dashArray);
-                pathNotOpen.setAttribute('stroke-linecap', 'round');
-                pathNotOpen.setAttribute('stroke-linejoin', 'round');
-                pathNotOpen.setAttribute('fill', 'none');
-                notOpenLayer.appendChild(pathNotOpen);
-            } else {
-                var baseWidth = (lineConf.strokeWidth !== undefined && lineConf.strokeWidth !== null && !isNaN(parseFloat(lineConf.strokeWidth)))
-                    ? parseFloat(lineConf.strokeWidth)
-                    : 5.4;
-                var outerWidth = Math.round((baseWidth + 1.6) * 10) / 10;
+            // 空心线路沿用「实体线 + data_notopen 白芯遮罩」的画法（都四线同款）：
+            // 线段本身始终按常规实线画出，未开通段只是额外叠加白芯，因此这里不再画灰虚线。
+            var baseWidth = (lineConf.strokeWidth !== undefined && lineConf.strokeWidth !== null && !isNaN(parseFloat(lineConf.strokeWidth)))
+                ? parseFloat(lineConf.strokeWidth)
+                : 5.4;
+            var outerWidth = Math.round((baseWidth + 1.6) * 10) / 10;
 
                 // 2. 常规线路：底层外描边 (主地图规范：隔离不同相交线路，增强立体可读性)
                 var pathOuter = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -128,8 +111,8 @@ window.OpenMapEditor.VectorRouteLayer = (function () {
                 pathOuter.setAttribute('stroke-width', String(outerWidth));
                 pathOuter.setAttribute('stroke-linecap', 'round');
                 pathOuter.setAttribute('stroke-linejoin', 'round');
-                pathOuter.setAttribute('fill', 'none');
-                outerLayer.appendChild(pathOuter);
+            pathOuter.setAttribute('fill', 'none');
+            outerLayer.appendChild(pathOuter);
 
                 // 3. 常规线路：表层实体主题色描边 (主地图规范)
                 var pathInner = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -142,26 +125,25 @@ window.OpenMapEditor.VectorRouteLayer = (function () {
                 if (lineConf.strokeDasharray) {
                     pathInner.setAttribute('stroke-dasharray', lineConf.strokeDasharray);
                 }
-                pathInner.setAttribute('fill', 'none');
-                innerLayer.appendChild(pathInner);
+            pathInner.setAttribute('fill', 'none');
+            innerLayer.appendChild(pathInner);
 
                 // 4. 叠加纹理 (例如市郊铁路/国铁 overlayStyle)
-                if (lineConf.overlayStyle) {
-                    var pathOverlay = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                    pathOverlay.setAttribute('d', pathD);
-                    pathOverlay.setAttribute('class', 'line-visual-overlay');
-                    pathOverlay.setAttribute('stroke', lineConf.overlayStyle.color || '#000000');
-                    pathOverlay.setAttribute('stroke-width', String(lineConf.overlayStyle.width || 2));
-                    if (lineConf.overlayStyle.opacity !== undefined) {
-                        pathOverlay.setAttribute('stroke-opacity', String(lineConf.overlayStyle.opacity));
-                    }
-                    if (lineConf.overlayStyle.dashArray) {
-                        pathOverlay.setAttribute('stroke-dasharray', lineConf.overlayStyle.dashArray);
-                    }
-                    pathOverlay.setAttribute('stroke-linecap', 'butt');
-                    pathOverlay.setAttribute('fill', 'none');
-                    overlayLayer.appendChild(pathOverlay);
+            if (lineConf.overlayStyle) {
+                var pathOverlay = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                pathOverlay.setAttribute('d', pathD);
+                pathOverlay.setAttribute('class', 'line-visual-overlay');
+                pathOverlay.setAttribute('stroke', lineConf.overlayStyle.color || '#000000');
+                pathOverlay.setAttribute('stroke-width', String(lineConf.overlayStyle.width || 2));
+                if (lineConf.overlayStyle.opacity !== undefined) {
+                    pathOverlay.setAttribute('stroke-opacity', String(lineConf.overlayStyle.opacity));
                 }
+                if (lineConf.overlayStyle.dashArray) {
+                    pathOverlay.setAttribute('stroke-dasharray', lineConf.overlayStyle.dashArray);
+                }
+                pathOverlay.setAttribute('stroke-linecap', 'butt');
+                pathOverlay.setAttribute('fill', 'none');
+                overlayLayer.appendChild(pathOverlay);
             }
 
             // 5. 选中高亮光晕 (Halo)

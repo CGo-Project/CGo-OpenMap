@@ -6342,6 +6342,7 @@ const stationsData = {
         }
     },
     "BP003": {
+        "amenities": ["airport"],
         "type": "tsf",
         "x": 6653.5,
         "y": 3273.6,
@@ -6358,6 +6359,7 @@ const stationsData = {
         }
     },
     "BP004": {
+        "amenities": ["airport"],
         "type": "dot",
         "x": 6499.7,
         "y": 3054.4,
@@ -6390,6 +6392,7 @@ const stationsData = {
         }
     },
     "DAE4": {
+        "amenities": ["airport"],
         "type": "dot",
         "x": 5347.5,
         "y": 7438.4,
@@ -8086,6 +8089,7 @@ const stationsData = {
         }
     },
     "JX08": {
+        "amenities": ["airport"],
         "type": "no",
         "x": 3319.5,
         "y": 9125.6,

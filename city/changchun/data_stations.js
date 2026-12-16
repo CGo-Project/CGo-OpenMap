@@ -2457,6 +2457,7 @@ const stationsData = {
         }
     },
     "0903": {
+        "amenities": ["airport"],
         "type": "no",
         "x": 2319,
         "y": 737,
@@ -2536,6 +2537,7 @@ const stationsData = {
     // UJL 龙嘉站（国铁，长吉城际）：rdot 自动渲染为文字色底板的铁路徽标，
     // 与 0903 龙嘉机场T3 建付费虚拟换乘并画连线（见 data_virtual_transfers.js）。
     "UJL": {
+        "amenities": ["airport"],
         "type": "rdot",
         "x": 2305,
         "y": 720,

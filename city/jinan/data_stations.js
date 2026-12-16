@@ -31,7 +31,7 @@ const stationsData = {
     "JN216": {"x":1383.67,"y":1143.4817219033748,"type":"tsf","cn":"凤凰北路","en":"FENGHUANG BEILU","align":"top-right","offset":{"x":7,"y":-6}},
     "JN217": {"x":1529.86,"y":1143.4817219033748,"type":"dot","cn":"鲍山","en":"BAOSHAN","align":"top","offset":{"x":0,"y":-8}},
     "JN218": {"x":1682.04,"y":1143.4817219033748,"type":"tsf","cn":"彭家庄","en":"PENGJIAZHUANG","align":"top","offset":{"x":7,"y":-11}},
-    "JN310": {"x":1632.88,"y":667.4923191334065,"type":"dot","cn":"机场南","en":"JINAN INTERNATIONAL AIRPORT SOUTH","align":"right","offset":{"x":8,"y":0},"textScale":{"cn":1,"en":0.8}},
+    "JN310": {"amenities": ["airport"], "x":1632.88,"y":667.4923191334065,"type":"dot","cn":"机场南","en":"JINAN INTERNATIONAL AIRPORT SOUTH","align":"right","offset":{"x":8,"y":0},"textScale":{"cn":1,"en":0.8}},
     "JN309": {"x":1632.88,"y":729.12,"type":"dot","cn":"临空","en":"LINKONG","align":"right","offset":{"x":8,"y":0}},
     "JN308": {"x":1632.88,"y":790.8676529590695,"type":"dot","cn":"临港北路","en":"LINGANGBEILU","align":"right","offset":{"x":8,"y":0}},
     "JN307": {"x":1611.78,"y":827.0365534958489,"type":"dot","cn":"川流","en":"CHUANLIU","align":"bottom","offset":{"x":0,"y":7}},

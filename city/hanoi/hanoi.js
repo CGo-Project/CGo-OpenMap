@@ -21,6 +21,24 @@
         TRAM_LINES: [],
         dataFiles: {},
 
+        // 吉灵：2A 号线已开通，3 号线该段仍在建。站序保留两条线的关系
+        // （金马 → 吉灵 → 文庙），但图元按已开通的 2A 号线颜色绘制。
+        FUTURE_TRANSFER_SINGLE_OPEN: { HN310: "HN-2A" },
+
+        renderStationIcon(station) {
+            const openLineId = station && this.FUTURE_TRANSFER_SINGLE_OPEN?.[station.id];
+            if (!openLineId) return null;
+            const line = (typeof linesData !== "undefined")
+                ? linesData.find(l => l.id === openLineId)
+                : null;
+            const color = line?.color || "var(--station-stroke)";
+            return {
+                width: 10,
+                height: 10,
+                html: `<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" style="fill:var(--map-bg);"/><circle cx="5" cy="5" r="4.21" style="fill:${color};"/><circle cx="5" cy="5" r="3.5" style="fill:var(--map-bg);"/></svg>`
+            };
+        },
+
         isTramLine() { return false; },
         isTramStation() { return false; },
         formatOwnerName(raw) { return raw || "河内都市铁路"; },

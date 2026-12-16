@@ -2015,6 +2015,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "S103": {
+        "amenities": ["airport"],
         type: "no",
         x: 296,
         y: 764,
@@ -2025,6 +2026,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "S104": {
+        "amenities": ["airport"],
         type: "dot",
         x: 347,
         y: 817,

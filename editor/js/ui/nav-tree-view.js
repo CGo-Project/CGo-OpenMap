@@ -701,15 +701,21 @@ window.OpenMapEditor.NavTreeView = (function () {
                 item.setAttribute('data-tree-type', 'notopen');
                 item.setAttribute('data-notopen-idx', String(idx));
 
-                var label = no.name || no.id || ('在建走向 #' + (idx + 1));
-                var swatch = '<span class="tree-line-swatch" style="background:#94a3b8;border:1px dashed #475569;"></span>';
+                var noStyle = no.style || {};
+                var isDashed = !!(noStyle.dashArray && noStyle.dashArray !== 'none' && noStyle.dashArray !== '0,0');
+                var hollow = !isDashed;
+                var label = no.name || no.id || (hollow ? ('空心线路 #' + (idx + 1)) : ('在建走向 #' + (idx + 1)));
+                var swatch = hollow
+                    ? '<span class="tree-line-swatch" style="background:#ffffff;border:2px solid #64748b;"></span>'
+                    : '<span class="tree-line-swatch" style="background:#94a3b8;border:1px dashed #475569;"></span>';
                 var nameHtml = highlightText(label, query);
                 var ptCount = (no.points || []).length;
                 var ptSub = '<span class="tree-leaf-sub">' + ptCount + ' 个折点</span>';
 
                 item.innerHTML = swatch +
                     '<div class="tree-leaf-text">' + nameHtml + ptSub + '</div>' +
-                    '<span class="tree-leaf-badge" style="background:#f1f5f9;color:#64748b;">虚线</span>';
+                    '<span class="tree-leaf-badge" style="background:#f1f5f9;color:#64748b;">' +
+                    (hollow ? '空心' : '虚线') + '</span>';
 
                 item.addEventListener('click', function (e) {
                     e.stopPropagation();

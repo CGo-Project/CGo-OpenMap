@@ -1676,6 +1676,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "M0802": {
+        "amenities": ["airport"],
         type: "dot",
         x: 837,
         y: 288,
