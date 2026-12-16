@@ -21,6 +21,94 @@
 
     document.documentElement.classList.add("map-qingdao");
 
+    // 青岛专题入口：独立于公共工具栏；各专题只注册自己的按钮。
+    window.QingdaoTopicControls = (() => {
+        let group, observer, frame = 0;
+        function layout() {
+            frame = 0;
+            const main = document.getElementById("main-content");
+            const header = document.querySelector(".tool-header");
+            const island = document.querySelector(".tool-header .header-island-right");
+            const more = document.getElementById("options-btn");
+            if (!group || !main || !header || !more) return;
+            const bounds = main.getBoundingClientRect();
+            const mobile = matchMedia("(max-width: 640px)").matches;
+            // 移动端双岛合并为单胶囊，岛屿 display:contents 没有自己的矩形。
+            const islandBox = island?.getBoundingClientRect();
+            const anchor = !mobile && islandBox?.width && islandBox?.height ? islandBox : header.getBoundingClientRect();
+            const bodyStyle = getComputedStyle(document.body);
+            const rightSidebar = !mobile && document.body.dataset.cgowmRightSidebar === "expanded"
+                ? parseFloat(bodyStyle.getPropertyValue("--cwm-sidebar-right-width")) || 0 : 0;
+            const leftSidebar = !mobile ? parseFloat(bodyStyle.getPropertyValue("--cwm-sidebar-left-width")) || 0 : 0;
+            const edge = Math.min(anchor.right, bounds.right, window.innerWidth - rightSidebar - (rightSidebar ? 14 : 0));
+            const right = Math.max(8, bounds.right - edge);
+            const top = Math.max(8, anchor.bottom - bounds.top + 8);
+            const available = Math.max(0, bounds.width - right - leftSidebar - 12);
+            const blocked = document.body.classList.contains("mobile-panel-docked-full") ||
+                (mobile && document.querySelector("#legend-overlay.is-open"));
+            group.hidden = !!blocked || available < 108 || bounds.height - top < 44;
+            group.style.right = `${right}px`;
+            group.style.top = `${top}px`;
+            group.style.maxWidth = `${available}px`;
+            group.style.maxHeight = `${Math.max(0, bounds.height - top - 12)}px`;
+        }
+        function schedule() { if (!frame) frame = requestAnimationFrame(layout); }
+        function register({ id, label, icon, order = 0, onClick }) {
+            const main = document.getElementById("main-content");
+            const zoom = document.getElementById("modern-zoom-control");
+            if (!main || !zoom || document.getElementById(id)) return false;
+            if (!group) {
+                group = document.createElement("div");
+                group.id = "qd-topic-controls";
+                group.setAttribute("role", "group");
+                group.setAttribute("aria-label", "青岛特色专题");
+                zoom.after(group);
+                observer = new ResizeObserver(schedule);
+                [main, zoom, ...document.querySelectorAll(".tool-header, .header-island")].forEach(el => observer.observe(el));
+                const mutations = new MutationObserver(schedule);
+                [document.body, document.documentElement, document.getElementById("legend-overlay"), zoom].filter(Boolean)
+                    .forEach(el => mutations.observe(el, { attributes: true, attributeFilter: ["class", "style", "header-mode", "data-header-mode", "data-cgowm-left-sidebar", "data-cgowm-right-sidebar"] }));
+                window.addEventListener("resize", schedule);
+                document.addEventListener("transitionend", schedule);
+            }
+            const btn = document.createElement("cgo-button");
+            btn.id = id;
+            btn.setAttribute("variant", "ghost");
+            btn.setAttribute("pill", "");
+            btn.setAttribute("icon", icon);
+            btn.setAttribute("type", "button");
+            btn.textContent = label;
+            btn.title = label;
+            btn.dataset.order = String(order);
+            btn.addEventListener("click", event => { event.stopPropagation(); onClick(); });
+            const shell = document.createElement("div");
+            shell.className = "qd-topic-pill glass-surface";
+            shell.dataset.order = String(order);
+            shell.appendChild(btn);
+            const next = [...group.children].find(el => Number(el.dataset.order) > order);
+            group.insertBefore(shell, next || null);
+            sync(id, false);
+            schedule();
+            return true;
+        }
+        function sync(id, active) {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.setAttribute("variant", active ? "primary" : "ghost");
+            btn.toggleAttribute("active", active);
+            customElements.whenDefined("cgo-button").then(async () => {
+                await btn.updateComplete;
+                btn.shadowRoot?.querySelector("button")?.setAttribute("aria-pressed", btn.hasAttribute("active") ? "true" : "false");
+            });
+        }
+        function focus(id) {
+            const btn = document.getElementById(id);
+            (btn?.shadowRoot?.querySelector("button") || btn)?.focus({ preventScroll: true });
+        }
+        return { register, sync, focus };
+    })();
+
+
     // Qingdao sea SVG theme adaptation is a rendering behavior, not data.
     if (typeof document !== "undefined") {
         // Sea theme colors. Manual app theme wins; when no data-theme exists yet,

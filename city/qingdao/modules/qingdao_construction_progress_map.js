@@ -2113,8 +2113,7 @@
     function syncButton() {
         const btn = document.getElementById(BUTTON_ID);
         if (!btn) return;
-        btn.classList.toggle("on", visible);
-        btn.setAttribute("aria-pressed", visible ? "true" : "false");
+        window.QingdaoTopicControls.sync(BUTTON_ID, visible);
         btn.title = "建设进度";
     }
 
@@ -2199,7 +2198,7 @@
         if (focusInsideOverlay) {
             const progressButton = document.getElementById(BUTTON_ID);
             if (progressButton) {
-                try { progressButton.focus({ preventScroll: true }); }
+                try { window.QingdaoTopicControls.focus(BUTTON_ID); }
                 catch (_) { try { progressButton.focus(); } catch (_) { /* 忽略 */ } }
             }
         }
@@ -2261,24 +2260,10 @@
     }
 
     function installControl() {
-        const ctrl = document.getElementById("modern-zoom-control");
-        if (!ctrl || document.getElementById(BUTTON_ID)) return false;
-
-        const btn = document.createElement("button");
-        btn.id = BUTTON_ID;
-        btn.type = "button";
-        btn.title = "建设进度";
-        btn.setAttribute("aria-label", "建设进度");
-        btn.setAttribute("aria-pressed", "false");
-        btn.innerHTML = '<cgo-icon name="layer" size="20"></cgo-icon>';
-        btn.addEventListener("click", (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            setVisible();
+        return window.QingdaoTopicControls.register({
+            id: BUTTON_ID, label: "建设进度", icon: "layer", order: 20,
+            onClick: () => setVisible()
         });
-
-        ctrl.appendChild(btn);
-        return true;
     }
 
     function init() {
