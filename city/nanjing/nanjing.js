@@ -24,10 +24,51 @@
             stanameCsvUrl: "./city/nanjing/staname.csv",
             amapDataUrl: "./city/nanjing/amap_data.json"
         },
+        /* 车站信息板「周边地图」卡片：高德瓦片 + 本站经纬度落针（坐标取自高德地铁图，GCJ-02） */
+        stacard: {
+            script: "./city/nanjing/stacard/script.js",
+            geoDataUrl: "./city/nanjing/amap_data.json",
+            basePath: "./city/nanjing/stacard/",
+            getRenderer: () => window.NanjingStaCard || window.StaCard || null
+        },
+        async initStaCard(options = {}) {
+            return await this.stacard.getRenderer()?.init?.({
+                basePath: this.stacard.basePath,
+                geoDataUrl: this.stacard.geoDataUrl,
+                ...options
+            });
+        },
+        hasStaCard(stationId, lineId, stationInfo) {
+            return Boolean(this.stacard.getRenderer()?.hasCard?.(stationId, lineId, stationInfo));
+        },
+        getStaCardHtml(station, lineInfo, isCrossPlatform = false) {
+            return this.stacard.getRenderer()?.getCardPlaceholderHtml?.(station, lineInfo, isCrossPlatform) || "";
+        },
+        async renderStaCards(infoPanel, station) {
+            return await this.stacard.getRenderer()?.renderPanelCards?.(infoPanel, station);
+        },
+        /* 车站信息板：首末车时刻模块（展示形式参考青岛，数据在 data_timetable.js） */
+        stationBoard: {
+            scripts: [
+                "modules/nanjing_timetable.js"
+            ],
+            modules: {
+                "nanjing-timetable": { enabled: true, targetTab: "line-tab", order: 22 }
+            }
+        },
         CROSS_PLATFORM_STATIONS: [],
         MERGE_STATIONS: []
     };
 
+    function loadNanjingModules() {
+        if (typeof document === "undefined" || typeof document.write !== "function") return;
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261215.140000";
+        (NanjingCity.stationBoard?.scripts || []).forEach((scriptPath) => {
+            document.write(`<script src="./city/nanjing/${scriptPath}?v=${version}"><\/script>`);
+        });
+    }
+
     window.NANJING_CITY = NanjingCity;
     window.CURRENT_CITY = NanjingCity;
+    loadNanjingModules();
 })();

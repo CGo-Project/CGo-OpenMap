@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261214.132500';
+const CACHE_NAME = 'cgo-openmap-v261215.140000';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -730,6 +730,7 @@ const ASSETS_TO_CACHE = [
     './city/nanjing/data_timetable.js',
     './city/nanjing/data_notopen.js',
     './city/nanjing/stacard/script.js',
+    './city/nanjing/modules/nanjing_timetable.js',
     './city/nanjing/staname.csv',
     './city/nanjing/amap_data.json',
     './city/nanjing/assets/railway.svg',
@@ -743,6 +744,8 @@ const ASSETS_TO_CACHE = [
     './assets/svg/icon@S8.svg',
     './assets/svg/icon@S9.svg',
     './assets/svg/icon@NMA.svg',
+    // 滁州线路徽标（宁滁线文字徽标）
+    './assets/svg/icon@CZ1.svg',
     // 厦门线路徽标（快速公交 BRT 文字徽标）
     './assets/svg/icon@l06.svg',
 
@@ -881,6 +884,16 @@ const ASSETS_TO_CACHE = [
     "./city/wuhu/data_timetable.js",
     "./city/wuhu/data_virtual_transfers.js",
     "./city/wuhu/stacard/script.js",
+    "./city/chuzhou/data_legend.js",
+    "./city/chuzhou/data_lines.js",
+    "./city/chuzhou/data_stations.js",
+    "./city/chuzhou/chuzhou.js",
+    "./city/chuzhou/data_notopen.js",
+    "./city/chuzhou/data_scattered.js",
+    "./city/chuzhou/data_timetable.js",
+    "./city/chuzhou/data_virtual_transfers.js",
+    "./city/chuzhou/stacard/script.js",
+    "./city/chuzhou/amap_data.json",
     "./city/jinan/assets/jinan_water_water_873.svg",
     "./city/jinan/assets/jinan_text_labels.svg",
     "./city/jinan/assets/icon@jy.svg",

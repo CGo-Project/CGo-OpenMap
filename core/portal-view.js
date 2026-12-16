@@ -237,7 +237,24 @@
             return timeA - timeB;
         });
 
-        grid.innerHTML = sorted.map(city => {
+        // 关联城市紧随：注册项可用 sortAfter 指定锚点城市 ID（如滁州紧随南京），
+        // 让线网关联的邻城在概览中相邻展示；锚点不存在时按原排序保持不动。
+        const sortedIds = new Set(sorted.map(c => c.id));
+        const followers = new Map();
+        sorted.forEach(c => {
+            if (c.sortAfter && sortedIds.has(c.sortAfter) && c.sortAfter !== c.id) {
+                if (!followers.has(c.sortAfter)) followers.set(c.sortAfter, []);
+                followers.get(c.sortAfter).push(c);
+            }
+        });
+        const ordered = [];
+        sorted.forEach(c => {
+            if (c.sortAfter && sortedIds.has(c.sortAfter) && c.sortAfter !== c.id) return;
+            ordered.push(c);
+            (followers.get(c.id) || []).forEach(f => ordered.push(f));
+        });
+
+        grid.innerHTML = ordered.map(city => {
             const isRecruiting = city.status === 'recruiting' || (city.maintainers && city.maintainers.some(m => m.isRecruiting));
 
             // 根据注册表 status 决定胶囊框内容与视觉样式：

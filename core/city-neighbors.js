@@ -569,13 +569,13 @@
 #nb-hint .nb-hint-text { overflow: hidden; text-overflow: ellipsis; }
 #nb-hint[data-edge="top"] { top: 88px; }
 #nb-hint[data-edge="bottom"] { bottom: 28px; }
-/* 左右邻城：贴到对应一侧，不要再停在屏幕正中——像苏州 11 号线那样贴右边的走廊，
-   居中摆放的提示胶囊会正好压住线路与站名。 */
-#nb-hint[data-edge="left"] { left: 18px; top: 50%; }
-#nb-hint[data-edge="right"] { left: auto; right: 18px; top: 50%; }
-#nb-hint[data-edge="left"], #nb-hint[data-edge="right"] { transform: translate(0, -50%) scale(.92); }
+/* 左右邻城：贴到对应一侧的底部（不要再停在屏幕正中，也不要贴到 50% 高度——
+   左侧 50% 正好被 #modern-zoom-control 缩放/定位控件组压住，提示胶囊会被挡住）。 */
+#nb-hint[data-edge="left"] { left: 18px; right: auto; top: auto; bottom: 28px; }
+#nb-hint[data-edge="right"] { left: auto; right: 18px; top: auto; bottom: 28px; }
+#nb-hint[data-edge="left"], #nb-hint[data-edge="right"] { transform: translate(0, 0) scale(.92); }
 #nb-hint.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
-#nb-hint.on[data-edge="left"], #nb-hint.on[data-edge="right"] { transform: translate(0, -50%) scale(1); }
+#nb-hint.on[data-edge="left"], #nb-hint.on[data-edge="right"] { transform: translate(0, 0) scale(1); }
 #nb-hint.ready { background: var(--primary-color, #00263b); color: #fff; }
 #nb-hint .nb-ring { width: 26px; height: 26px; transform: rotate(-90deg); flex: none; }
 #nb-hint .nb-ring-bg { fill: none; stroke: currentColor; opacity: .15; stroke-width: 3; }
