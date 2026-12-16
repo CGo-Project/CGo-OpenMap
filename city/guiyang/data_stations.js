@@ -89,7 +89,7 @@ const stationsData = {
     "GY325": { type: "dot", x: 800.59, y: 1603.89, cn: "花溪南站", en: "Huaxinan Railway Station", align: "right" },
     "GY326": { type: "dot", x: 800.59, y: 1663.99, cn: "浪风关", en: "Langfengguan", align: "left" },
     "GY327": { type: "dot", x: 800.59, y: 1724.1, cn: "桐木岭(省委党校)", en: "Tongmuling", align: "bottom" },
-    "GYS101": { type: "dot", x: 172.68, y: 1476.02, cn: "皂角坝", en: "Zaojiaoba", align: "bottom" },
+    "GYS101": { type: "dot", x: 172.68, y: 1476.06, cn: "皂角坝", en: "Zaojiaoba", align: "bottom" },
     "GYS102": {"type":"dot","x":246.71,"y":1476.02,"cn":"贵安站","en":"Gui'an Railway Station","align":"top-left","offset":{"x":13,"y":0}},
     "GYS103": { type: "dot", x: 297.91, y: 1476.02, cn: "大科城", en: "Dakecheng", align: "bottom" },
     "GYS104": { type: "dot", x: 349.12, y: 1476.02, cn: "数谷大道", en: "Shugu Avenue", align: "top" },
