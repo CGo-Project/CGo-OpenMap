@@ -60,9 +60,10 @@
   ```
 
   它会扫描全仓静态资源与 SW `CACHE_NAME` 的全部版本串是否**完全一致**且格式合法，并核对 `ASSETS_TO_CACHE` 本地文件是否存在。
+- ✅ **版本号一键更新**：`node scripts/bump-version.mjs` 按当前时间生成 `yymmdd.hhmmss` 并统改全站版本串（含 `sw.js` 的 `CACHE_NAME`），末尾自动跑 `check-cache-assets.mjs` 验收；`--set <yymmdd.hhmmss>` 指定版本、`--dry-run` 只预览。新增文件仍须手动登记到 `ASSETS_TO_CACHE`。
 - 🚨 **最常见的翻车点：只改了 `main.html` 和 `sw.js`**。地图页版本号更新了，但首页 `index.html`、
   编辑器页、隐私政策页、内置说明页仍是旧值 —— 这不是「次要文件无所谓」，而是会让全站版本一致性直接失败
-  （参见 PR #60 的评审意见）。**一次改动，6 个文件一起改，然后跑一次脚本。**
+  （参见 PR #60 的评审意见）。**一次改动，全站版本串一起改（推荐直接跑 `node scripts/bump-version.mjs`），然后跑一次校验脚本。**
 - 💡 **排错第一准则**：在开发与调试过程中，**若出现“无论怎么修改代码/数据，页面表现都毫无变化、怎么改都不起作用”的情况，请务必首先思考是否是 Service Worker 强缓存导致的可能性！**
 
 ### 🚨 铁律五（最重要！）：UI 图标必须严格使用 CGoUI 矢量组件，严禁在界面与模块中滥用 Emoji
@@ -132,6 +133,10 @@
 
 > 历史坑：早期自造标用 190×150 + 4px 白描边 + 固定 `font-size` 无 `textLength`，
 > 结果每枚标的字号、字重、上下留白都不一致，缩到侧栏 22px 时糊成一团。
+
+> 📚 **规则分片（`./.agents/rules/`）**：按需查阅，别把整份文档塞进上下文。
+> - [cache-versioning.md](.agents/rules/cache-versioning.md)：SW 缓存名与全站版本号硬性规范（铁律四细则）
+> - [large-files.md](.agents/rules/large-files.md)：大文件清单与「禁整读」约定
 
 ---
 
@@ -546,7 +551,7 @@ OpenMap Editor（`editor/index.html`）提供三大核心流水线：
 node editor/tests/selfcheck.js
 ```
 
-零依赖、零构建、不需要浏览器。覆盖 `city-project-io.js` 的条目级无损回写、`data-sanitizer.js` 几何校正、折角反算算法、交路（way）模型与高亮方案、维基百科 HTML 表格提取，断言直接跑在 `city/` 下的**全部真实城市数据**上（当前 1016 项断言 / 40 座城市）。改动相关模块后**必须** 100% 跑通再提交。
+零依赖、零构建、不需要浏览器。默认只打印失败项与末尾汇总；加 `--verbose` 才输出全部通过项与分组标题（CI 即用 `--verbose`）。覆盖 `city-project-io.js` 的条目级无损回写、`data-sanitizer.js` 几何校正、折角反算算法、交路（way）模型与高亮方案、维基百科 HTML 表格提取，断言直接跑在 `city/` 下的**全部真实城市数据**上（当前 1016 项断言 / 40 座城市）。改动相关模块后**必须** 100% 跑通再提交。
 
 ### 5.2 代码生成完整性自检（由 `openmap_codegen.js` 的 `validateData()` 实际执行）
 

@@ -1,7 +1,9 @@
 /**
  * CGo OpenMap - 开放地图编辑器纯函数层回归自检 (editor/tests/selfcheck.js)
  *
- * 用法：node editor/tests/selfcheck.js（零依赖、零构建、不需要浏览器）
+ * 用法（零依赖、零构建、不需要浏览器）：
+ *   node editor/tests/selfcheck.js            # 默认静默：只打印失败项与末尾汇总
+ *   node editor/tests/selfcheck.js --verbose  # 打印全部断言与分组标题
  *
  * 覆盖两块出错后果最重的纯逻辑：city-project-io.js 的条目级无损回写（拿 city/ 下全部
  * 真实城市数据跑往返，断言改动生效、其余条目零改动、未被改字段完好），以及
@@ -34,13 +36,28 @@ const PipelineSurgical = require(path.join(ROOT, 'editor/js/pipelines/pipeline-s
 let failed = 0;
 let passed = 0;
 
+// 默认静默：只输出失败项与末尾汇总；--verbose 才打印每条通过项与分组标题。
+const VERBOSE = process.argv.includes('--verbose') || process.argv.includes('-v');
+let currentSection = '';
+let quietSectionPrinted = '';
+
 function check(cond, msg) {
-    if (cond) { passed++; console.log('  ✓ ' + msg); }
-    else { failed++; console.log('  ✗ ' + msg); }
+    if (cond) {
+        passed++;
+        if (VERBOSE) console.log('  ✓ ' + msg);
+    } else {
+        failed++;
+        if (!VERBOSE && quietSectionPrinted !== currentSection) {
+            console.log('\n══ ' + (currentSection || '自检') + ' ══');
+            quietSectionPrinted = currentSection;
+        }
+        console.log('  ✗ ' + msg);
+    }
 }
 
 function section(title) {
-    console.log('\n══ ' + title + ' ══');
+    currentSection = title;
+    if (VERBOSE) console.log('\n══ ' + title + ' ══');
 }
 
 /** 在隔离作用域里求值一份城市数据文件 */
@@ -2802,7 +2819,7 @@ section('全城市车站 type 必填 / 合法与字段结构（#57）');
 // 轨交专属专业图元体系与零件盒 (对标 RMP 战役)
 // ============================================================================
 {
-    console.log('\n══ 轨交图元进阶：胶囊/哑铃换乘、交通枢纽徽标与车站编号 ══');
+    section('轨交图元进阶：胶囊/哑铃换乘、交通枢纽徽标与车站编号');
     const Icons = require(path.join(ROOT, 'core/station-icons.js'));
 
     // 1. 换乘胶囊与哑铃图元及基础车站图元规范
@@ -2834,7 +2851,7 @@ section('全城市车站 type 必填 / 合法与字段结构（#57）');
 // 多线共线平行走线路由器 (ParallelCorridorRouter)
 // ============================================================================
 {
-    console.log('\n══ 多线共线平行走线路由器 (ParallelCorridorRouter) ══');
+    section('多线共线平行走线路由器 (ParallelCorridorRouter)');
     global.window = global.window || {};
     require(path.join(ROOT, 'editor/js/algorithms/parallel-corridor.js'));
     const Router = global.window.OpenMapEditor.ParallelCorridorRouter;
@@ -2867,7 +2884,7 @@ section('全城市车站 type 必填 / 合法与字段结构（#57）');
 // 轨交资产零件盒 (AssetDrawer) 资产库自检
 // ============================================================================
 {
-    console.log('\n══ 轨交资产零件盒 (AssetDrawer) 资产目录 ══');
+    section('轨交资产零件盒 (AssetDrawer) 资产目录');
     require(path.join(ROOT, 'editor/js/ui/asset-drawer.js'));
     const AssetDrawer = global.window.OpenMapEditor.AssetDrawer;
 
@@ -2880,7 +2897,7 @@ section('全城市车站 type 必填 / 合法与字段结构（#57）');
 // 统一图层与拓扑大纲树状图 (NavTreeView) 显示/锁定/选择/排序自检
 // ============================================================================
 {
-    console.log('\n══ 统一图层与拓扑大纲树状图 (NavTreeView) ══');
+    section('统一图层与拓扑大纲树状图 (NavTreeView)');
 
     // 1. 结构完整性：旧顶置层已被移除，由全高大纲容器接管
     const editorHtml = fs.readFileSync(path.join(ROOT, 'editor/index.html'), 'utf8');
@@ -3161,7 +3178,7 @@ section('线上编辑器：不提供在线城市库，已有城市只能从本�
     // ============================================================================
     // 三十一、编辑器超越标准与五大核心体系升级 (EDITOR_SURPASS_PLAN)
     // ============================================================================
-    console.log('\n══ 编辑器超越升级核心算法与导入导出自检 (Surpass Plan) ══');
+    section('编辑器超越升级核心算法与导入导出自检 (Surpass Plan)');
     global.window = global.window || {};
 
     // 1. RMP Native Importer
@@ -3785,9 +3802,10 @@ function finish() {
 console.log('\n' + '─'.repeat(64));
 if (failed === 0) {
     console.log(`全部通过：${passed} 项断言，覆盖 ${cities.length} 座城市（${cities.join('、')}）`);
+    if (!VERBOSE) console.log('（默认只显示汇总；加 --verbose 可查看全部断言）');
     process.exit(0);
 } else {
-    console.log(`失败 ${failed} 项 / 通过 ${passed} 项`);
+    console.log(`失败 ${failed} 项 / 通过 ${passed} 项` + (VERBOSE ? '' : '（加 --verbose 查看全部通过项）'));
     process.exit(1);
 }
 }

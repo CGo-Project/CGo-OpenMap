@@ -47,14 +47,14 @@
     <title>CGo OpenMap - 城市轨道交通线路图开放平台</title>
 
     <!-- CGoUI 核心 Web Components 脚本预加载 -->
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261215.220903">
-    <script type="module" src="core/cgo-ui.js?v=261215.220903"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261216.004818">
+    <script type="module" src="core/cgo-ui.js?v=261216.004818"></script>
 
     <!-- 仅引用本地 css/ 样式表以保证项目完全独立性 -->
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261215.220903">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261215.220903">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261215.220903">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261215.220903">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261216.004818">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261216.004818">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261216.004818">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261216.004818">
 
     <style>
         html {
@@ -713,16 +713,15 @@
         @media (max-width: 420px) {
             .view-switch-box .tab-pill-group {
                 display: grid;
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 2px;
             }
 
             .view-switch-box .tab-btn {
                 justify-content: center;
-            }
-
-            #view-mode-recent {
-                grid-column: 1 / -1;
+                padding: 5px 4px;
+                font-size: 11.5px;
+                gap: 3px;
             }
 
             #view-mode-recent .recent-tab-label {
@@ -1037,6 +1036,782 @@
             flex: 0 0 auto;
         }
 
+        /* ===== 首页世界地图视图（墨卡托投影矢量地图） ===== */
+        :root {
+            --map-ocean-1: #f2f8fc;
+            --map-ocean-2: #e2eef6;
+            --map-land: #ffffff;
+            --map-land-stroke: #c6d9e6;
+            --map-border: #b6cbd9;
+            --map-admin1: #a9c2d2;
+            --map-graticule: rgba(0, 66, 102, 0.075);
+            --map-marker-ring: #ffffff;
+            --map-marker-shadow: rgba(0, 38, 59, 0.28);
+            --map-cluster-bg: #006098;
+            --map-cluster-text: #ffffff;
+            --map-label-bg: rgba(255, 255, 255, 0.88);
+            --map-label-border: rgba(0, 38, 59, 0.12);
+            --map-label-text: #162d3b;
+            --map-tip-bg: rgba(255, 255, 255, 0.97);
+            --map-hint-bg: rgba(255, 255, 255, 0.78);
+        }
+
+        [data-theme="dark"] {
+            --map-ocean-1: #172530;
+            --map-ocean-2: #0d161e;
+            --map-land: #22323e;
+            --map-land-stroke: #3c5262;
+            --map-border: #344a58;
+            --map-admin1: #465e70;
+            --map-graticule: rgba(255, 255, 255, 0.06);
+            --map-marker-ring: #0f1a22;
+            --map-marker-shadow: rgba(0, 0, 0, 0.55);
+            --map-cluster-bg: #38bdf8;
+            --map-cluster-text: #06283d;
+            --map-label-bg: rgba(17, 27, 35, 0.86);
+            --map-label-border: rgba(255, 255, 255, 0.14);
+            --map-label-text: #e6eef4;
+            --map-tip-bg: rgba(27, 33, 38, 0.97);
+            --map-hint-bg: rgba(17, 27, 35, 0.78);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --map-ocean-1: #172530;
+                --map-ocean-2: #0d161e;
+                --map-land: #22323e;
+                --map-land-stroke: #3c5262;
+                --map-border: #344a58;
+                --map-admin1: #465e70;
+                --map-graticule: rgba(255, 255, 255, 0.06);
+                --map-marker-ring: #0f1a22;
+                --map-marker-shadow: rgba(0, 0, 0, 0.55);
+                --map-cluster-bg: #38bdf8;
+                --map-cluster-text: #06283d;
+                --map-label-bg: rgba(17, 27, 35, 0.86);
+                --map-label-border: rgba(255, 255, 255, 0.14);
+                --map-label-text: #e6eef4;
+                --map-tip-bg: rgba(27, 33, 38, 0.97);
+                --map-hint-bg: rgba(17, 27, 35, 0.78);
+            }
+        }
+
+        .city-map-container {
+            margin-bottom: 40px;
+        }
+
+        .portal-map-search {
+            min-width: 200px;
+            width: min(300px, 46vw);
+            flex: 0 1 300px;
+        }
+
+        .portal-map-search .form-control {
+            height: 32px;
+            padding: 0 30px 0 32px;
+            font-size: 12.5px;
+            border-radius: var(--radius-sm, 6px);
+        }
+
+        .portal-map-shell {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md, 12px);
+            background: var(--card-bg);
+            box-shadow: 0 4px 20px rgba(0, 38, 59, 0.07);
+            overflow: hidden;
+        }
+
+        .portal-map-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .portal-map-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .portal-map-info cgo-icon {
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .portal-map-info cgo-icon {
+            color: #38bdf8;
+        }
+
+        .portal-map-stage {
+            position: relative;
+            width: 100%;
+            height: clamp(340px, 60vh, 640px);
+            overflow: hidden;
+            background: radial-gradient(120% 120% at 50% 0%, var(--map-ocean-1), var(--map-ocean-2));
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            outline: none;
+        }
+
+        .portal-map-stage.dragging {
+            cursor: grabbing;
+        }
+
+        .portal-map-stage:focus-visible {
+            box-shadow: inset 0 0 0 2px var(--focus-ring, #1a73e8);
+        }
+
+        .portal-map-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .portal-map-svg .map-graticule path {
+            fill: none;
+            stroke: var(--map-graticule);
+            stroke-width: 1px;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .portal-map-svg .map-land {
+            fill: var(--map-land);
+            stroke: var(--map-land-stroke);
+            stroke-width: 0.8px;
+            stroke-linejoin: round;
+            vector-effect: non-scaling-stroke;
+            transition: fill 0.25s ease;
+        }
+
+        .portal-map-svg .map-borders {
+            fill: none;
+            stroke: var(--map-border);
+            stroke-width: 0.6px;
+            stroke-opacity: 0.65;
+            stroke-linejoin: round;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .portal-map-svg .map-admin {
+            fill: none;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+            vector-effect: non-scaling-stroke;
+            pointer-events: none;
+        }
+
+        .portal-map-svg .map-admin1 {
+            stroke: var(--map-admin1);
+            stroke-width: 0.65px;
+            stroke-opacity: 0.9;
+        }
+
+        .portal-map-markers {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .portal-map-edges {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .map-edge-chip {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            max-width: 142px;
+            padding: 3px 7px;
+            margin: 0;
+            border-radius: 999px;
+            border: 1px solid var(--map-label-border);
+            background: var(--map-label-bg);
+            color: var(--map-label-text);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.3;
+            white-space: nowrap;
+            cursor: pointer;
+            pointer-events: auto;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .map-edge-chip:hover,
+        .map-edge-chip:focus-visible {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .map-edge-chip:hover,
+        [data-theme="dark"] .map-edge-chip:focus-visible {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+        .map-edge-chip:focus-visible {
+            outline: 2px solid var(--focus-ring, #1a73e8);
+            outline-offset: 2px;
+        }
+
+        .map-edge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--edge-color, var(--primary-color));
+            border: 1.5px solid var(--map-marker-ring);
+        }
+
+        .map-edge-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 3px;
+            border-radius: 999px;
+            background: var(--map-cluster-bg);
+            color: var(--map-cluster-text);
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+
+        .map-edge-name {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .map-edge-arrow {
+            flex-shrink: 0;
+            color: var(--text-light);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .portal-map-user {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 0;
+            z-index: 8;
+            pointer-events: none;
+        }
+
+        .portal-map-user[hidden] {
+            display: none;
+        }
+
+        .portal-map-user-pulse {
+            position: absolute;
+            left: -14px;
+            top: -14px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(26, 115, 232, 0.2);
+            border: 1px solid rgba(26, 115, 232, 0.45);
+            animation: portalMapPulse 2s ease-out infinite;
+        }
+
+        .portal-map-user-dot {
+            position: absolute;
+            left: -7px;
+            top: -7px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #1a73e8;
+            border: 2px solid var(--map-marker-ring);
+            box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.2), 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .portal-map-user-label {
+            position: absolute;
+            left: 12px;
+            top: -24px;
+            white-space: nowrap;
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 1px solid var(--map-label-border);
+            background: var(--map-label-bg);
+            color: var(--map-label-text);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+            font-size: 10.5px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        @keyframes portalMapPulse {
+            0% {
+                transform: scale(0.55);
+                opacity: 0.95;
+            }
+
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes portalMapSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .portal-map-geo-card {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            z-index: 12;
+            min-width: 190px;
+            max-width: min(280px, calc(100% - 72px));
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--map-tip-bg);
+            color: var(--text-main);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+            font-size: 12px;
+            line-height: 1.45;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .portal-map-geo-card[hidden] {
+            display: none;
+        }
+
+        .portal-map-geo-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+
+        .portal-map-geo-head > cgo-icon {
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .portal-map-geo-head > cgo-icon {
+            color: #38bdf8;
+        }
+
+        .portal-map-geo-title {
+            flex: 1;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .portal-map-geo-close {
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .portal-map-geo-close:hover {
+            color: var(--text-main);
+            background: var(--btn-info-bg);
+        }
+
+        .portal-map-geo-coords {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-light);
+            margin-bottom: 4px;
+            white-space: nowrap;
+        }
+
+        .portal-map-geo-nearest {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            font-size: 11.5px;
+            color: var(--text-light);
+        }
+
+        .portal-map-geo-city {
+            padding: 1px 7px;
+            border-radius: 999px;
+            border: 1px solid var(--map-label-border);
+            background: var(--map-label-bg);
+            color: var(--primary-color);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.35;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .portal-map-geo-city:hover {
+            border-color: var(--primary-color);
+            background: var(--btn-info-bg);
+        }
+
+        [data-theme="dark"] .portal-map-geo-city {
+            color: #38bdf8;
+        }
+
+        .portal-map-geo-dist {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .portal-map-geo-loading,
+        .portal-map-geo-error {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: var(--text-light);
+        }
+
+        .portal-map-geo-loading cgo-icon {
+            color: var(--primary-color);
+            animation: portalMapSpin 1s linear infinite;
+        }
+
+        .portal-map-geo-error cgo-icon {
+            color: var(--warning-color, #f59e0b);
+            flex-shrink: 0;
+        }
+
+        .map-city-marker.is-nearest .map-marker-dot {
+            box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.25), 0 2px 6px var(--map-marker-shadow);
+        }
+
+        .map-cluster-marker.is-nearest {
+            box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.25), 0 2px 8px var(--map-marker-shadow);
+        }
+
+        .map-city-marker.is-nearest.with-label .map-marker-label {
+            border-color: rgba(26, 115, 232, 0.45);
+        }
+
+        .portal-map-ctrl:disabled {
+            opacity: 0.6;
+            cursor: progress;
+        }
+
+        .map-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            font-family: inherit;
+            cursor: pointer;
+            pointer-events: auto;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .map-city-marker {
+            width: 30px;
+            height: 30px;
+        }
+
+        .map-marker-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--marker-color, var(--primary-color));
+            border: 1.5px solid var(--map-marker-ring);
+            box-shadow: 0 1px 4px var(--map-marker-shadow);
+            transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease;
+        }
+
+        .map-marker-label {
+            display: none;
+            position: absolute;
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.25;
+            padding: 2px 6px;
+            border: 1px solid var(--map-label-border);
+            border-radius: 999px;
+            background: var(--map-label-bg);
+            color: var(--map-label-text);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .map-city-marker.with-label .map-marker-label {
+            display: block;
+        }
+
+        .map-city-marker.label-right .map-marker-label {
+            left: calc(50% + 9px);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .map-city-marker.label-left .map-marker-label {
+            right: calc(50% + 9px);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .map-city-marker.label-top .map-marker-label {
+            left: 50%;
+            bottom: calc(50% + 9px);
+            transform: translateX(-50%);
+        }
+
+        .map-city-marker.label-bottom .map-marker-label {
+            left: 50%;
+            top: calc(50% + 9px);
+            transform: translateX(-50%);
+        }
+
+        .map-city-marker:hover .map-marker-dot,
+        .map-city-marker:focus-visible .map-marker-dot {
+            transform: translate(-50%, -50%) scale(1.55);
+            box-shadow: 0 0 0 4px rgba(0, 96, 152, 0.18), 0 2px 6px var(--map-marker-shadow);
+        }
+
+        .map-cluster-marker {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--map-cluster-bg);
+            color: var(--map-cluster-text);
+            border: 2px solid var(--map-marker-ring);
+            box-shadow: 0 2px 8px var(--map-marker-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: box-shadow 0.16s ease, filter 0.16s ease;
+        }
+
+        .map-cluster-marker:hover,
+        .map-cluster-marker:focus-visible {
+            filter: brightness(1.08);
+            box-shadow: 0 0 0 5px rgba(0, 96, 152, 0.18), 0 3px 10px var(--map-marker-shadow);
+        }
+
+        .map-cluster-count {
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.2px;
+        }
+
+        .map-marker:focus-visible {
+            outline: none;
+        }
+
+        .map-city-marker:focus-visible .map-marker-dot,
+        .map-cluster-marker:focus-visible {
+            outline: 2px solid var(--focus-ring, #1a73e8);
+            outline-offset: 2px;
+        }
+
+        .portal-map-tooltip {
+            position: absolute;
+            z-index: 20;
+            left: 0;
+            top: 0;
+            max-width: 280px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--map-tip-bg);
+            color: var(--text-main);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+            font-size: 12px;
+            line-height: 1.45;
+            pointer-events: none;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .portal-map-tip-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .portal-map-tip-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .portal-map-tip-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .portal-map-tip-code {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .portal-map-tip-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .portal-map-tip-meta .badge {
+            font-size: 10.5px;
+            padding: 1px 7px;
+        }
+
+        .portal-map-tip-stations {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .portal-map-tip-desc {
+            font-size: 11.5px;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .portal-map-tip-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .portal-map-tip-hint {
+            color: #38bdf8;
+        }
+
+        .portal-map-controls {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .portal-map-ctrl {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .portal-map-ctrl:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: var(--btn-info-bg);
+        }
+
+        [data-theme="dark"] .portal-map-ctrl:hover {
+            color: #38bdf8;
+        }
+
+        .portal-map-hint {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            z-index: 8;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--map-label-border);
+            background: var(--map-hint-bg);
+            color: var(--text-light);
+            font-size: 11px;
+            line-height: 1.4;
+            pointer-events: none;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
         /* 响应式适配 (CGoUI 640px 唯一断点规范) */
         @media (max-width: 640px) {
             .section-headline {
@@ -1053,13 +1828,53 @@
 
             .view-switch-box .tab-pill-group {
                 width: 100%;
-                max-width: 320px;
+                max-width: 100%;
                 display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
             }
 
             .view-switch-box .tab-btn {
-                flex: 1;
+                flex: 1 1 auto;
                 justify-content: center;
+            }
+
+            .portal-map-stage {
+                height: auto;
+                aspect-ratio: 1000 / 586;
+                min-height: 240px;
+                max-height: 52vh;
+            }
+
+            .portal-map-toolbar {
+                padding: 9px 10px;
+                gap: 8px;
+            }
+
+            .portal-map-search {
+                width: 100%;
+                flex: 1 1 100%;
+            }
+
+            .portal-map-hint {
+                display: none;
+            }
+
+            .portal-map-controls {
+                top: 8px;
+                right: 8px;
+            }
+
+            .portal-map-ctrl {
+                width: 30px;
+                height: 30px;
+            }
+
+            .portal-map-geo-card {
+                left: 8px;
+                top: 8px;
+                padding: 8px 9px;
+                max-width: calc(100% - 58px);
             }
 
             .alpha-quickbar {
@@ -1305,7 +2120,12 @@
             </div>
             <div class="view-switch-box">
                 <div class="tab-pill-group" role="tablist" aria-label="城市排序方式">
-                    <button class="tab-btn active" id="view-mode-time" role="tab" aria-selected="true"
+                    <button class="tab-btn active" id="view-mode-map" role="tab" aria-selected="true"
+                        title="在墨卡托投影世界地图上查看已收录城市">
+                        <cgo-icon name="world" size="14"></cgo-icon>
+                        <span>地图</span>
+                    </button>
+                    <button class="tab-btn" id="view-mode-time" role="tab" aria-selected="false"
                         title="按录入时间排序（卡片视图）">
                         <cgo-icon name="view-grid" size="14"></cgo-icon>
                         <span>总览</span>
@@ -1335,6 +2155,7 @@
         </div>
 
         <!-- 城市展示视图 -->
+        <div class="city-map-container" id="city-map-container" style="display: none;"></div>
         <div class="city-grid" id="city-grid"></div>
         <div class="city-alpha-container" id="city-alpha-container" style="display: none;"></div>
         <div class="city-distance-container" id="city-distance-container" style="display: none;"></div>
@@ -1406,10 +2227,13 @@
     </footer>
 
     <!-- 脚本加载 -->
-    <script src="city/data.js?v=261215.220903"></script>
-    <script src="core/tool-theme.js?v=261215.220903"></script>
-    <script src="core/portal-data.js?v=261215.220903"></script>
-    <script src="core/portal-view.js?v=261215.220903"></script>
+    <script>window.CGO_ASSET_VERSION = "261216.004818";</script>
+    <script src="city/data.js?v=261216.004818"></script>
+    <script src="core/tool-theme.js?v=261216.004818"></script>
+    <script src="core/portal-data.js?v=261216.004818"></script>
+    <script src="core/portal-map-data.js?v=261216.004818"></script>
+    <script src="core/portal-map.js?v=261216.004818"></script>
+    <script src="core/portal-view.js?v=261216.004818"></script>
 
     <!-- 离线 Service Worker 注册 -->
     <script>

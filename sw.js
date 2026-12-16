@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261215.220903';
+const CACHE_NAME = 'cgo-openmap-v261216.004818';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -56,6 +56,9 @@ const ASSETS_TO_CACHE = [
     './main.html',
     './core/portal-data.js',
     './core/portal-view.js',
+    './core/portal-map-data.js',
+    './core/portal-map.js',
+    './core/portal-map-admin1-data.js',
     './core/mobile-sheet.js',
     './core/panel-tab-swipe.js',
     './readme.html',
@@ -1004,7 +1007,7 @@ const CORE_SHELL_PATTERNS = [
     /^\.\/(?:index\.html|main\.html|offline\.html)?$/,
     /^\.\/manifest\.json$/,
     /^\.\/css\//,
-    /^\.\/core\/(?:cgo-ui|tool-theme|portal-data|portal-view|a11y|script|station-board|station-icons|line-routing|path-geometry|mobile-sheet|panel-tab-swipe)\.js$/,
+    /^\.\/core\/(?:cgo-ui|tool-theme|portal-data|portal-view|portal-map-data|portal-map|a11y|script|station-board|station-icons|line-routing|path-geometry|mobile-sheet|panel-tab-swipe)\.js$/,
     /^\.\/city\/data\.js$/,
     /^\.\/assets\/icons\/(?:favicon\.ico|icon-192\.png|mapicon\.png|mapicon2\.png)$/
 ];
