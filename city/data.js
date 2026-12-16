@@ -32,7 +32,7 @@
      * - "demo"     : 核心范例。用于北京等系统基准标杆，在门户首屏优先推荐展示。
      * - "active"   : 已上线。用于质量评定达到 S、A、B 级（≥70分）的成熟可用线路图，在门户正常展示。
      * - "updating" : 更新中。用于评定为 C 级（预警观察，60~69分）或 D 级（下架维护，<60分）的城市，提示当前处于维护迭代中。
-     * - "offline"  : 不上线。用于特定规划网、实验室测试网或暂不面向门户公开展出的城市（如北京规划 beijing_plan），在概览、距离、首字母、最近使用里均不展示。
+     * - "offline"  : 不上线。用于特定规划网、实验室测试网或暂不面向门户公开展出的城市，在概览、距离、首字母、最近使用里均不展示。
      *
      * themeColor 与 themeColorDark 色彩微调规范（亮暗对比度优先）：
      * - themeColor: 亮色模式城市专属主色（3/6/8 位 Hex，驱动标题、按钮与高亮，留空默认继承系统深蓝 #00263b）；
@@ -750,7 +750,7 @@
             officialMapUrl: "https://maptable.com/s/p/eb54wo4tt5vk/map",
             registerDate: "2026-10-25",
             stationCount: 643,
-            status: "offline",
+            status: "active",
             maintainers: [
                 { name: "北京交通大作战", role: "数据源原作者", github: "https://maptable.com/s/p/eb54wo4tt5vk/map" },
                 { name: "NaL", role: "城市主理人", github: "https://github.com/NokiaimuL" },
