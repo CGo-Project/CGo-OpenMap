@@ -13,7 +13,9 @@
     const CLUSTER_RADIUS = 24;       // 屏幕像素：低于该距离的城市聚合为簇
     const LABEL_HEIGHT = 20;         // 标签碰撞估算高度（px）
     const INITIAL_CENTER = { lng: 105, lat: 35 }; // 默认视角中心：中国
+    const MOBILE_INITIAL_CENTER = { lng: 117.5, lat: 31.5 }; // 移动端默认视角中心：中国东部
     const INITIAL_ZOOM = 2.6;        // 相对整张世界地图宽度的初始放大倍率
+    const MOBILE_INITIAL_ZOOM = 10.0; // 移动端竖屏默认聚焦中国东部的放大倍率（与定位后视图同一尺度）
     const ADMIN1_MIN_ZOOM = 1.8;     // 省/州界线显示与懒加载阈值
 
     const state = {
@@ -30,6 +32,7 @@
         markerItems: [],
         visiblePoints: [],
         edgeGroups: [],
+        edgeSignature: '',
         adminLayer: null,
         adminLoaded: false,
         adminLoading: false,
@@ -47,12 +50,15 @@
         searchInput: null,
         searchClear: null,
         rafId: 0,
+        panRafId: 0,
+        markerSignature: '',
         resizeObserver: null,
         pointers: new Map(),
         drag: null,
         pinch: null,
         geoLoading: false,
         geoRequestId: 0,
+        autoLocateChecked: false,
         userLocation: null,
         nearestCity: null,
         nearestCityId: ''
@@ -205,9 +211,17 @@
         const { sw, sh } = getStageSize();
         const aspect = sw && sh ? sw / sh : map.width / map.height;
         const limits = getViewLimits(sw || 1, sh || 1);
-        const w = clamp(map.width / INITIAL_ZOOM, limits.minWidth, limits.maxWidth);
+        const isMobile = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches;
+        // 移动端默认聚焦中国东部；竖屏时放大到 10 倍左右（至少铺满屏幕高度），
+        // 确保东部城市群清晰可读。桌面端仍保持中国全境 2.6 倍初始视图。
+        const coverZoom = map.width / Math.max(1, map.height * aspect);
+        const initialZoom = isMobile && aspect < 1
+            ? Math.max(MOBILE_INITIAL_ZOOM, coverZoom)
+            : Math.max(INITIAL_ZOOM, Math.min(coverZoom, 4.5));
+        const w = clamp(map.width / initialZoom, limits.minWidth, limits.maxWidth);
         const h = w / aspect;
-        const center = projectPoint(INITIAL_CENTER.lng, INITIAL_CENTER.lat, map);
+        const centerSpec = isMobile ? MOBILE_INITIAL_CENTER : INITIAL_CENTER;
+        const center = projectPoint(centerSpec.lng, centerSpec.lat, map);
         return clampView({ x: center.x - w / 2, y: center.y - h / 2, w, h }, sw, sh);
     }
 
@@ -238,9 +252,7 @@
         if (!state.active) return;
         if (opts && opts.recluster === false) {
             positionMarkers();
-            // 拖拽/平移时先即时移动已有标记，再在下一帧重建视野内外的标记与贴边指示，
-            // 保证城市滑入视野时立刻出现（而不是等到松手后才出现）
-            scheduleRebuild();
+            refreshPanMarkers();
         } else {
             rebuildMarkers();
         }
@@ -355,6 +367,32 @@
         positionUserMarker();
     }
 
+    function onscreenSignature(layout, topInset) {
+        const ids = [];
+        const top = topInset || 0;
+        (state.visiblePoints || []).forEach(point => {
+            const sp = mapToStage(point.x, point.y, layout);
+            if (sp.x >= 0 && sp.x <= layout.sw && sp.y >= top && sp.y <= layout.sh) {
+                ids.push(point.city.id);
+            }
+        });
+        return ids.join('|');
+    }
+
+    // 平移时只要视野内城市集合不变，就只移动已有标记，不重复重建 DOM；
+    // 有城市进入/离开视野时才重建标记与聚合，保证拖动跟手且城市及时出现。
+    function refreshPanMarkers() {
+        const layout = computeLayout();
+        if (!layout.sw || !layout.sh) return;
+        const reserved = getEdgeReservedRects();
+        const topInset = getTopUiInset(layout.sw, layout.sh, reserved);
+        if (onscreenSignature(layout, topInset) !== state.markerSignature) {
+            rebuildMarkers();
+            return;
+        }
+        updateEdgeIndicators(reserved, topInset);
+    }
+
     function applyLabelLayout(layout) {
         if (!layout.sw || !layout.sh) return;
         const occupied = [];
@@ -411,10 +449,38 @@
                 h: rect.height + 6
             });
         });
+        ['.portal-map-toolbar', '.section-headline'].forEach(selector => {
+            const el = document.querySelector(selector);
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            if (rect.right <= stageRect.left || rect.left >= stageRect.right ||
+                rect.bottom <= stageRect.top || rect.top >= stageRect.bottom) return;
+            rects.push({
+                x: rect.left - stageRect.left - 3,
+                y: rect.top - stageRect.top - 3,
+                w: rect.width + 6,
+                h: rect.height + 6
+            });
+        });
         return rects;
     }
 
-    function edgePointFor(screenX, screenY, layout) {
+    function getTopUiInset(sw, sh, reserved) {
+        if (!sw || !sh) return 0;
+        const rects = reserved || getEdgeReservedRects();
+        let topBarBottom = 0;
+        rects.forEach(rect => {
+            if (rect.w > sw * 0.5 &&
+                rect.x < sw * 0.65 && rect.x + rect.w > sw * 0.35 &&
+                rect.y < sh * 0.5) {
+                topBarBottom = Math.max(topBarBottom, rect.y + rect.h);
+            }
+        });
+        return topBarBottom > 5 ? topBarBottom + 4 : 0;
+    }
+
+    function edgePointFor(screenX, screenY, layout, topSafe) {
         const cx = layout.sw / 2;
         const cy = layout.sh / 2;
         const dx = screenX - cx;
@@ -423,9 +489,12 @@
         const ux = dx / len;
         const uy = dy / len;
         const halfW = Math.max(20, cx - 46);
-        const halfH = Math.max(16, cy - 20);
         const tx = Math.abs(ux) > 1e-6 ? halfW / Math.abs(ux) : Infinity;
-        const ty = Math.abs(uy) > 1e-6 ? halfH / Math.abs(uy) : Infinity;
+        const top = Math.max(20, Math.min(cy - 20, (topSafe || 0) + 16));
+        const bottom = Math.max(cy + 16, layout.sh - 20);
+        const ty = Math.abs(uy) > 1e-6
+            ? (uy < 0 ? (cy - top) / Math.abs(uy) : (bottom - cy) / Math.abs(uy))
+            : Infinity;
         const t = Math.min(tx, ty);
         return {
             x: cx + ux * t,
@@ -435,19 +504,22 @@
         };
     }
 
-    function updateEdgeIndicators() {
+    function updateEdgeIndicators(reservedArg, topSafeArg) {
         const layer = state.edgeLayer;
         if (!layer || !state.active) return;
         const layout = computeLayout();
         if (!layout.sw || !layout.sh) return;
         const { sw, sh } = layout;
+        const reserved = reservedArg || getEdgeReservedRects();
+        // 顶部悬浮 UI（标签栏、搜索栏等）下方才是可见地图区域：城市进入该区域以上即视为视野外
+        const topSafe = topSafeArg !== undefined ? topSafeArg : getTopUiInset(sw, sh, reserved);
         const points = state.visiblePoints || [];
         const candidates = [];
         points.forEach(point => {
             const sp = mapToStage(point.x, point.y, layout);
-            // 城市标记中心在可视区域外即视为视野外，贴边显示方向
-            if (sp.x >= 0 && sp.x <= sw && sp.y >= 0 && sp.y <= sh) return;
-            const edge = edgePointFor(sp.x, sp.y, layout);
+            // 城市标记中心在有效可视区域外（含顶部悬浮 UI 区域）即视为视野外，贴边显示方向
+            if (sp.x >= 0 && sp.x <= sw && sp.y >= topSafe && sp.y <= sh) return;
+            const edge = edgePointFor(sp.x, sp.y, layout, topSafe);
             candidates.push({
                 point,
                 sx: sp.x,
@@ -458,8 +530,9 @@
             });
         });
         if (!candidates.length) {
-            if (state.edgeGroups.length) {
+            if (state.edgeGroups.length || state.edgeSignature) {
                 state.edgeGroups = [];
+                state.edgeSignature = '';
                 layer.innerHTML = '';
             }
             return;
@@ -491,27 +564,33 @@
         });
         groups.sort((a, b) => b.priority - a.priority);
         state.edgeGroups = groups;
-
-        layer.innerHTML = groups.map((group, idx) => {
-            if (group.members.length === 1) {
-                const p = group.members[0].point;
-                const styleColor = p.color ? ` style="--edge-color:${p.color}"` : '';
-                return `<button type="button" class="map-edge-chip" data-city-id="${escHtml(p.city.id)}" aria-label="视野外城市 ${escHtml(p.city.name)}，点击进入线路图"${styleColor}><span class="map-edge-dot"></span><span class="map-edge-name">${escHtml(p.city.name)}</span><cgo-icon name="arrow-up" size="11" class="map-edge-arrow"></cgo-icon></button>`;
-            }
-            const first = group.members[0].point;
-            const names = group.members.map(m => m.point.city.name);
-            const aria = names.length > 6 ? `${names.slice(0, 6).join('、')} 等 ${names.length} 座视野外城市` : names.join('、');
-            return `<button type="button" class="map-edge-chip map-edge-chip-group" data-edge-group="${idx}" aria-label="视野外城市：${escHtml(aria)}，点击定位查看" style="--edge-color:var(--map-cluster-bg)"><span class="map-edge-count">${group.members.length}</span><span class="map-edge-name">${escHtml(first.city.name)} +${group.members.length - 1}</span><cgo-icon name="arrow-up" size="11" class="map-edge-arrow"></cgo-icon></button>`;
-        }).join('');
+        const angleFor = (group) => Math.atan2(group.sy - sh / 2, group.sx - sw / 2) * 180 / Math.PI + 90;
+        const signature = groups.map(group => `${group.side}:${group.members.map(m => m.point.city.id).join(',')}`).join(';');
+        // 平移过程中只要贴边分组成员不变，就复用现有 DOM 并只更新位置与箭头角度，
+        // 避免每拖一点就重建箭头导致的“重新指向正上方”与闪烁。
+        if (signature !== state.edgeSignature || layer.children.length !== groups.length) {
+            layer.innerHTML = groups.map((group, idx) => {
+                const angle = angleFor(group);
+                if (group.members.length === 1) {
+                    const p = group.members[0].point;
+                    const styleColor = p.color ? ` style="--edge-color:${p.color}"` : '';
+                    return `<button type="button" class="map-edge-chip" data-city-id="${escHtml(p.city.id)}" aria-label="视野外城市 ${escHtml(p.city.name)}，点击进入线路图"${styleColor}><span class="map-edge-dot"></span><span class="map-edge-name">${escHtml(p.city.name)}</span><cgo-icon name="arrow-up" size="11" class="map-edge-arrow" style="transform:rotate(${angle}deg)"></cgo-icon></button>`;
+                }
+                const first = group.members[0].point;
+                const names = group.members.map(m => m.point.city.name);
+                const aria = names.length > 6 ? `${names.slice(0, 6).join('、')} 等 ${names.length} 座视野外城市` : names.join('、');
+                return `<button type="button" class="map-edge-chip map-edge-chip-group" data-edge-group="${idx}" aria-label="视野外城市：${escHtml(aria)}，点击定位查看" style="--edge-color:var(--map-cluster-bg)"><span class="map-edge-count">${group.members.length}</span><span class="map-edge-name">${escHtml(first.city.name)} +${group.members.length - 1}</span><cgo-icon name="arrow-up" size="11" class="map-edge-arrow" style="transform:rotate(${angle}deg)"></cgo-icon></button>`;
+            }).join('');
+            state.edgeSignature = signature;
+        }
 
         const chips = layer.querySelectorAll('.map-edge-chip');
-        const occupied = getEdgeReservedRects();
+        const occupied = reserved;
         groups.forEach((group, i) => {
             const el = chips[i];
             const arrow = el.querySelector('.map-edge-arrow');
             if (arrow) {
-                const angle = Math.atan2(group.sy - sh / 2, group.sx - sw / 2) * 180 / Math.PI + 90;
-                arrow.style.transform = `rotate(${angle}deg)`;
+                arrow.style.transform = `rotate(${angleFor(group)}deg)`;
             }
             const chipW = el.offsetWidth || 80;
             const chipH = el.offsetHeight || 22;
@@ -573,11 +652,15 @@
         state.visiblePoints = visible;
         updateStatus(visible.length);
 
-        // 视野内城市才绘制地图标记/聚合；视野外城市统一由贴边方向指示器承载
+        // 有效可视区域 = 舞台减去顶部悬浮 UI（搜索栏等）后的区域；
+        // 城市标记中心进入顶部 UI 区域即按视野外处理，显示贴边标签
+        const reserved = getEdgeReservedRects();
+        const topInset = getTopUiInset(layout.sw, layout.sh, reserved);
         const onScreen = visible.filter(point => {
             const sp = mapToStage(point.x, point.y, layout);
-            return sp.x >= 0 && sp.x <= layout.sw && sp.y >= 0 && sp.y <= layout.sh;
+            return sp.x >= 0 && sp.x <= layout.sw && sp.y >= topInset && sp.y <= layout.sh;
         });
+        state.markerSignature = onScreen.map(point => point.city.id).join('|');
 
         let domItems = [];
         const clusterList = [];
@@ -650,7 +733,7 @@
 
         positionMarkers();
         applyLabelLayout(layout);
-        updateEdgeIndicators();
+        updateEdgeIndicators(reserved, topInset);
     }
 
     // ---------------------------------------------------------------
@@ -897,9 +980,11 @@
         if (state.active) rebuildMarkers();
     }
 
-    function locateUser() {
+    function locateUser(options) {
+        const auto = !!(options && options.auto);
         if (state.geoLoading) return;
         if (!navigator.geolocation) {
+            if (auto) return;
             const msg = '您的浏览器不支持地理位置定位服务。';
             renderGeoCardError(msg);
             showToast(msg, 'warning');
@@ -908,7 +993,7 @@
         state.geoLoading = true;
         const token = ++state.geoRequestId;
         updateLocateButtonState();
-        renderGeoCardLoading();
+        if (!auto) renderGeoCardLoading();
         navigator.geolocation.getCurrentPosition(
             (pos) => {
                 if (token !== state.geoRequestId) return;
@@ -948,6 +1033,7 @@
                 if (token !== state.geoRequestId) return;
                 state.geoLoading = false;
                 updateLocateButtonState();
+                if (auto) return;
                 let msg = '无法获取当前位置，请检查浏览器的位置权限设置。';
                 if (err && err.code === 1) msg = '您已拒绝位置权限。请在浏览器设置中允许位置访问后重试。';
                 else if (err && err.code === 2) msg = '网络定位失败，暂时无法确定当前位置信息。';
@@ -957,6 +1043,27 @@
             },
             { timeout: 10000, enableHighAccuracy: false, maximumAge: 300000 }
         );
+    }
+
+    function maybeAutoLocate() {
+        if (state.autoLocateChecked || state.userLocation || state.geoLoading) return;
+        if (!navigator.geolocation) {
+            state.autoLocateChecked = true;
+            return;
+        }
+        const permissions = navigator.permissions;
+        if (!permissions || typeof permissions.query !== 'function') {
+            state.autoLocateChecked = true;
+            return;
+        }
+        state.autoLocateChecked = true;
+        permissions.query({ name: 'geolocation' }).then(result => {
+            if (result && result.state === 'granted' && !state.userLocation && !state.geoLoading) {
+                locateUser({ auto: true });
+            }
+        }).catch(() => {
+            /* 不支持 Permissions API 或查询失败时保持默认视图，等待用户手动点击定位 */
+        });
     }
 
     function setQuery(rawValue) {
@@ -1008,9 +1115,8 @@
         }
     }
 
-    function onPointerMove(e) {
-        if (!state.pointers.has(e.pointerId)) return;
-        state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    function applyPointerFrame() {
+        if (!state.active) return;
         if (state.pointers.size >= 2 && state.pinch) {
             const pts = [...state.pointers.values()];
             const rect = state.stage.getBoundingClientRect();
@@ -1033,11 +1139,14 @@
             setView(view, { recluster: true });
             return;
         }
-        if (state.drag && state.drag.id === e.pointerId) {
-            const dx = e.clientX - state.drag.lastX;
-            const dy = e.clientY - state.drag.lastY;
-            state.drag.lastX = e.clientX;
-            state.drag.lastY = e.clientY;
+        if (state.drag) {
+            const pointer = state.pointers.get(state.drag.id);
+            if (!pointer) return;
+            const dx = pointer.x - state.drag.lastX;
+            const dy = pointer.y - state.drag.lastY;
+            if (!dx && !dy) return;
+            state.drag.lastX = pointer.x;
+            state.drag.lastY = pointer.y;
             const layout = computeLayout();
             if (!layout.scale) return;
             const cur = state.view;
@@ -1050,8 +1159,34 @@
         }
     }
 
+    function schedulePointerFrame() {
+        if (state.panRafId) return;
+        state.panRafId = requestAnimationFrame(() => {
+            state.panRafId = 0;
+            applyPointerFrame();
+        });
+    }
+
+    function onPointerMove(e) {
+        if (!state.pointers.has(e.pointerId)) return;
+        state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (state.pointers.size >= 2 && state.pinch) {
+            schedulePointerFrame();
+            return;
+        }
+        if (state.drag && state.drag.id === e.pointerId) {
+            schedulePointerFrame();
+        }
+    }
+
     function onPointerUp(e) {
         if (!state.pointers.has(e.pointerId)) return;
+        state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (state.panRafId) {
+            cancelAnimationFrame(state.panRafId);
+            state.panRafId = 0;
+        }
+        applyPointerFrame();
         state.pointers.delete(e.pointerId);
         try { state.stage.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
         if (state.pointers.size === 0) {
@@ -1413,6 +1548,7 @@
         } else {
             scheduleRebuild();
         }
+        maybeAutoLocate();
     }
 
     function hide() {
@@ -1421,6 +1557,10 @@
         if (state.rafId) {
             cancelAnimationFrame(state.rafId);
             state.rafId = 0;
+        }
+        if (state.panRafId) {
+            cancelAnimationFrame(state.panRafId);
+            state.panRafId = 0;
         }
         state.pointers.clear();
         state.drag = null;

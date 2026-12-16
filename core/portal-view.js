@@ -107,6 +107,7 @@
 
     function updateViewModeUI(mode) {
         currentViewMode = mode;
+        document.documentElement.classList.toggle('portal-map-view', mode === 'map');
         try { localStorage.setItem(VIEW_MODE_KEY, mode); } catch (e) { }
 
         const timeBtn = document.getElementById('view-mode-time');
