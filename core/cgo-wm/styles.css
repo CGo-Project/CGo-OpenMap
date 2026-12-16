@@ -14,6 +14,7 @@
   --cwm-text-muted: var(--text-light, #64748b);
   --cwm-primary: var(--primary-color, #00678f);
   --cwm-danger: var(--danger-color, #c62828);
+  --cwm-font-sans: inherit;
 }
 
 .cgowm-host {
@@ -57,7 +58,7 @@
   border: 1px solid var(--cwm-border);
   border-radius: var(--cwm-radius);
   box-shadow: var(--cwm-shadow);
-  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--cwm-font-sans, inherit);
   isolation: isolate;
   transition: box-shadow var(--cwm-transition), opacity var(--cwm-transition), border-color 140ms ease;
 }
@@ -272,7 +273,9 @@
   border-radius: 6px 6px 0 0;
   background: transparent;
   color: var(--cwm-text-muted);
-  font: 11.5px/1 var(--font-sans, system-ui, sans-serif);
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1;
   font-weight: 500;
   cursor: pointer;
   flex: 0 1 auto;
@@ -352,7 +355,9 @@
   border-radius: 5px;
   color: var(--cwm-text-muted);
   background: transparent;
-  font: 16px/1 var(--font-sans, system-ui, sans-serif);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1;
   cursor: pointer;
 }
 

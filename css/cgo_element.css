@@ -93,7 +93,7 @@ a:hover {
 :root {
     /* 字体栈 */
     --font-sans:
-        'Noto Sans SC', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+        'Arimo', 'Noto Sans SC', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
         sans-serif;
     --font-en: 'Arimo', 'Arial', sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;

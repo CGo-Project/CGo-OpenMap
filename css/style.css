@@ -36,6 +36,7 @@
     /* 警告色作文字：#fff 4.80 / --warning-bg≈#fff9e6 4.56 */
     --danger-text: #d92617;
     /* 危险色作文字：#fff 4.95 / --danger-bg #fff1f1 4.51 */
+    --font-sans: "Arimo", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
 [data-theme="dark"] {
@@ -82,7 +83,7 @@
 */
 html,
 body {
-    font-family: "Arimo", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+    font-family: var(--font-sans) !important;
     font-weight: 500;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -1234,7 +1235,7 @@ html.nb-fadein #map-content {
     color: var(--text-main) !important;
     background-color: var(--bg-color) !important;
     transition: border-color 0.2s;
-    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-family: var(--font-sans);
 }
 
 /* 基础规则的 border / background 带 !important，聚焦态必须同样带上才不会被压掉 */

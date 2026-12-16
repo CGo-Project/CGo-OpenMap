@@ -25,6 +25,11 @@
     --cwm-shadow-focus: 0 22px 54px -10px rgba(0, 38, 59, 0.26), 0 8px 24px -4px rgba(0, 38, 59, 0.16);
     --cgowm-sidebar-top: calc(env(safe-area-inset-top, 0px) + 84px);
     --cgowm-sidebar-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    --cwm-font-sans: inherit;
+}
+
+.cgowm-window {
+    font-family: var(--cwm-font-sans, inherit);
 }
 
 [data-theme="dark"],
