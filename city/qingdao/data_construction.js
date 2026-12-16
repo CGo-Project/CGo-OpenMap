@@ -14,8 +14,8 @@ window.QINGDAO_CONSTRUCTION_DATA = {
     "QDM05": {
         "stations": {
             "M0221": {
-                "date": "—",
-                "status": "主体结构施工",
+                "date": "2026-10",
+                "status": "主体结构完成",
                 "side": "",
                 "sourceName": "麦岛"
             },
@@ -26,8 +26,8 @@ window.QINGDAO_CONSTRUCTION_DATA = {
                 "sourceName": "北山公园"
             },
             "M0503": {
-                "date": "—",
-                "status": "主体结构施工",
+                "date": "2026-10",
+                "status": "主体结构完成",
                 "side": "",
                 "sourceName": "福宁立交"
             },
@@ -789,8 +789,8 @@ window.QINGDAO_CONSTRUCTION_DATA = {
                     },
                     {
                         "side": "右线",
-                        "date": "2026-03-20",
-                        "status": "区间掘进中"
+                        "date": "2026-12-04",
+                        "status": "区间贯通"
                     }
                 ]
             },
@@ -824,7 +824,7 @@ window.QINGDAO_CONSTRUCTION_DATA = {
                     {
                         "side": "右线",
                         "date": "—",
-                        "status": "暂未掘进"
+                        "status": "区间掘进中"
                     }
                 ]
             },
@@ -1157,7 +1157,7 @@ window.QINGDAO_CONSTRUCTION_DATA = {
             },
             "M0812": {
                 "date": "—",
-                "status": "主体结构施工",
+                "status": "主体结构封顶",
                 "side": "",
                 "sourceName": "东南山"
             }
@@ -1204,8 +1204,8 @@ window.QINGDAO_CONSTRUCTION_DATA = {
                 "details": [
                     {
                         "side": "左线",
-                        "date": "—",
-                        "status": "暂未掘进"
+                        "date": "2026-11-20",
+                        "status": "区间掘进中"
                     },
                     {
                         "side": "右线",
@@ -1237,8 +1237,8 @@ window.QINGDAO_CONSTRUCTION_DATA = {
                 "sourceName": "太湖路"
             },
             "M0822": {
-                "date": "2023-10-20",
-                "status": "主体结构施工",
+                "date": "2026-11",
+                "status": "主体结构封顶",
                 "side": "",
                 "sourceName": "站前大道"
             },
@@ -2001,8 +2001,8 @@ window.QINGDAO_CONSTRUCTION_DATA = {
                 "details": [
                     {
                         "side": "左线",
-                        "date": "—",
-                        "status": "暂未掘进"
+                        "date": "2026-11-02",
+                        "status": "区间掘进中"
                     },
                     {
                         "side": "右线",
