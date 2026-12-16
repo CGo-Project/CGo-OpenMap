@@ -186,6 +186,7 @@
             scripts: [
                 "modules/lanzhou_station_names.js",
                 "modules/lanzhou_timetable.js",
+                "modules/lanzhou_full_timetable.js",
                 "modules/lanzhou_travel_guide.js",
                 "modules/lanzhou_operation_status.js",
                 "modules/lanzhou_fare_table.js"
@@ -210,11 +211,27 @@
                     targetTab: "station-info",
                     order: 15
                 },
+                // 关闭默认邻站模块，由 lanzhou-directions-next-train 接管（已开通地铁站合并展示下两班车，其余站沿用默认）
+                "adjacent-stations": {
+                    enabled: false
+                },
+                // 方向与下两班车：挂载于每条经停线路选项卡（order 20，替代默认邻站）
+                "lanzhou-directions-next-train": {
+                    enabled: true,
+                    targetTab: "line-tab",
+                    order: 20
+                },
                 // 首末车时刻：挂载于每条经停线路选项卡，排在高德切片与邻站之后
                 "lanzhou-line-timetable": {
                     enabled: true,
                     targetTab: "line-tab",
                     order: 22
+                },
+                // 逐班车时刻表：挂载于每条经停线路选项卡，紧随首末车时刻之后
+                "lanzhou-full-timetable": {
+                    enabled: true,
+                    targetTab: "line-tab",
+                    order: 23
                 },
                 // 运营情况：挂载于每条经停线路选项卡最下方（order 90 晚于邻站 20 / 时刻 22 / 换乘 30）
                 // 关闭方式：将 enabled 置为 false 即可全城隐藏；文案与精细隐藏见 modules/lanzhou_operation_status.js
@@ -247,8 +264,10 @@
     if (typeof document !== "undefined" && typeof document.write === "function") {
         const v = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261215.140000";
         document.write(`<scr` + `ipt src="./city/lanzhou/data_station_names.js?v=${v}"><\/scr` + `ipt>`);
+        document.write(`<scr` + `ipt src="./city/lanzhou/data_full_timetable.js?v=${v}"><\/scr` + `ipt>`);
         document.write(`<scr` + `ipt src="./city/lanzhou/modules/lanzhou_station_names.js?v=${v}"><\/scr` + `ipt>`);
         document.write(`<scr` + `ipt src="./city/lanzhou/modules/lanzhou_timetable.js?v=${v}"><\/scr` + `ipt>`);
+        document.write(`<scr` + `ipt src="./city/lanzhou/modules/lanzhou_full_timetable.js?v=${v}"><\/scr` + `ipt>`);
         document.write(`<scr` + `ipt src="./city/lanzhou/modules/lanzhou_travel_guide.js?v=${v}"><\/scr` + `ipt>`);
         document.write(`<scr` + `ipt src="./city/lanzhou/modules/lanzhou_operation_status.js?v=${v}"><\/scr` + `ipt>`);
         document.write(`<scr` + `ipt src="./city/lanzhou/modules/lanzhou_fare_table.js?v=${v}"><\/scr` + `ipt>`);
