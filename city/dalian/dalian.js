@@ -160,6 +160,9 @@
                 "dalian-timetable": { enabled: true, targetTab: "line-tab", order: 15 },
                 "adjacent-stations": { enabled: true, targetTab: "line-tab", order: 20 },
                 "transfers": { enabled: true, targetTab: "line-tab", order: 30 },
+                // 在建线路入口与进度分区都放在 line-tab 最末端（transfers=30 之后）
+                "dalian-construction-links": { enabled: true, targetTab: "line-tab", order: 39 },
+                "dalian-construction-progress": { enabled: true, targetTab: "line-tab", order: 40 },
                 "station-type": { enabled: true, targetTab: "station-info", order: 10 },
                 // 官网设施位置（卫生间 / 充值机 / 无障碍电梯）：配置驱动，与沈阳同用共享层
                 "dalian-facilities": { enabled: true, targetTab: "station-info", order: 6 },
@@ -429,7 +432,7 @@
 
     function loadStationBoardModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261217.072221";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261217.125852";
         // 共享层（临时位于 core/shared/，须早于各城模块加载）
         // 环线方向文案（内环 / 外环）：须早于行程规划与时刻表渲染
         document.write(`<script src="./core/shared/route/loop-direction.js?v=${version}"><\/script>`);
@@ -488,6 +491,11 @@
         document.write(`<script src="./core/shared/station/exits.js?v=${version}"><\/script>`);
         // 出入口检索：全局搜索栏与行程规划起终点的出入口命中（须在 exits.js 之后）
         document.write(`<script src="./core/shared/station/exit-search.js?v=${version}"><\/script>`);
+        // 建设进度（共享层；信息卡 + 专题图）。顺序：共享 API → 城市数据 → 城市配置 → 专题图。
+        document.write(`<script src="./core/shared/construction/construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./city/dalian/data_construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./city/dalian/modules/dalian_construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./core/shared/construction/construction-progress-map.js?v=${version}"><\/script>`);
         (DalianCity.stationBoard?.scripts || []).forEach((scriptPath) => {
             document.write(`<script src="./city/dalian/${scriptPath}?v=${version}"><\/script>`);
         });

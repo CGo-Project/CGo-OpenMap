@@ -1,0 +1,351 @@
+/* CGo OpenMap - 建设进度共享层样式（多城共用，由 construction.js 按自身 URL 自动注入）
+   信息卡沿用沈阳「车站设施」列表的骨架：左侧图标 + 名称，右侧状态 / 条数 + 详情按钮，
+   展开区为小一号的浅色明细，底部注明数据来源。颜色全部走现有主题变量；仅状态色点
+   使用与 CGoConstruction.statusColor 一致的固定语义色（不随亮暗主题改变）。
+   本文件不依赖 .cgo-fac-* 任何规则，可与设施模块分别加载。 */
+
+/* ── 板块与标题 ─────────────────────────────────────────────────────── */
+
+.cgo-con-section {
+    /* 与「换乘」板块同一套灰色虚线分隔：上方留白 + 虚线，再接标题 */
+    margin: 14px 0 5px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--divider, var(--border-color));
+    font-size: 13px;
+}
+
+.cgo-con-title {
+    margin-bottom: 6px;
+}
+
+/* ── 折叠行（复用 .info-row / .info-label / .info-value 基础骨架） ── */
+
+/* 行内左侧有图标，基线对齐会让图标悬空，改用居中；
+   整组左缩进 + 收紧行距，与相邻模块的普通信息行区分开 */
+.cgo-con-row {
+    align-items: center;
+    margin-bottom: 6px;
+    padding-left: 10px;
+}
+
+/* 区间名可能较长：名称栏允许收缩并省略，右侧「N 条 / 状态 + 详情」不被挤掉 */
+.cgo-con-row .cgo-con-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+.cgo-con-name cgo-icon {
+    flex: none;
+    color: var(--primary-color);
+}
+
+.cgo-con-label-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cgo-con-row .info-value {
+    flex: none;
+}
+
+/* 开合按钮：无边框、继承字色，与车站设施板块的同类按钮保持一致 */
+.cgo-con-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cgo-con-toggle:hover,
+.cgo-con-toggle:focus-visible {
+    color: var(--primary-color, #1a73e8);
+}
+
+.cgo-con-toggle:focus-visible {
+    outline: 2px solid var(--primary-color, #1a73e8);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* 「详情 / 收起」用常规字重：它继承 .info-value 的加粗，需显式压回去，
+   与加粗的状态 / 条数形成层级 */
+.cgo-con-more {
+    font-weight: 400;
+}
+
+/* 右侧：状态（色点 + 文本）或条数 */
+.cgo-con-state,
+.cgo-con-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.cgo-con-state-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cgo-con-count {
+    white-space: nowrap;
+}
+
+/* ── 状态色点（与 API statusColor 完全一致） ───────────────────────── */
+
+.cgo-con-dot {
+    display: inline-block;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 2px;
+    background: #9aa0a6;
+}
+
+.cgo-con-dot--building {
+    background: #e3a62f;
+}
+
+.cgo-con-dot--complete {
+    background: #2f9d63;
+}
+
+.cgo-con-dot--not-started {
+    background: #9aa0a6;
+}
+
+/* ── 展开区 / 明细列表 ─────────────────────────────────────────────── */
+
+/* 展开区：小一号的浅色正文，与折叠态拉开层次；左缩进与上面的行对齐 */
+.cgo-con-detail {
+    margin: -2px 0 6px;
+    padding-left: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.cgo-con-detail[hidden] {
+    display: none;
+}
+
+/* 明细列表：信息卡展开区与专题图区间弹窗共用（renderSegmentDetails 的输出）。
+   弹窗里若没有 .cgo-con-detail 包裹，这组规则也能独立成立。 */
+.cgo-con-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.cgo-con-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.cgo-con-group + .cgo-con-group {
+    margin-top: 3px;
+}
+
+/* parts 分段标题：比明细略重、不用主题色抢眼 */
+.cgo-con-part {
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+/* 单条进度：side、状态点 + 状态、日期；窄屏自动换行 */
+.cgo-con-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    row-gap: 2px;
+    min-height: 20px;
+}
+
+.cgo-con-side {
+    flex: none;
+    min-width: 2.5em;
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cgo-con-status {
+    min-width: 0;
+    color: var(--text-main);
+}
+
+.cgo-con-status .cgo-con-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+}
+
+.cgo-con-date {
+    flex: none;
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cgo-con-date:empty {
+    display: none;
+}
+
+.cgo-con-date--estimated {
+    font-style: italic;
+}
+
+/* 来源工程名：仅当与本地站名不同时出现 */
+.cgo-con-extra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    color: var(--text-light);
+}
+
+.cgo-con-extra-label {
+    color: var(--text-light);
+}
+
+.cgo-con-extra-value {
+    color: var(--text-main);
+}
+
+/* ── 底部数据来源注 ─────────────────────────────────────────────────── */
+
+/* 左缩进与上面的行对齐；图标与首行文字顶端对齐 */
+.cgo-con-source {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 6px;
+    padding-left: 10px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-light);
+}
+
+.cgo-con-source cgo-icon {
+    flex: none;
+    margin-top: 2px;
+}
+
+/* ── 移动端 ────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+    .cgo-con-row,
+    .cgo-con-detail,
+    .cgo-con-source {
+        padding-left: 6px;
+    }
+
+    .cgo-con-row .cgo-con-name {
+        margin-right: 6px;
+    }
+}
+
+/* 亮 / 暗主题：文字与来源注全部走 --text-main / --text-light 等主题变量，
+   强调色走 --primary-color；状态点保持固定语义色，无需单独写暗色分支。 */
+
+/* ── 区间行右侧：左右线状态色块并列（替代「N 条」计数） ────────────── */
+
+.cgo-con-blocks {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+}
+
+.cgo-con-status-block {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    border-radius: 2px;
+    background: #9aa0a6;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09);
+}
+
+.cgo-con-status-block--building { background: #e3a62f; }
+.cgo-con-status-block--complete { background: #2f9d63; }
+.cgo-con-status-block--not-started { background: #9aa0a6; }
+
+/* 暂无公开节点的「上一区间 / 下一区间」占位：不折叠、不编日期 */
+.cgo-con-row--missing {
+    align-items: center;
+}
+
+.cgo-con-muted {
+    color: var(--text-light) !important;
+    font-weight: 400 !important;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ── 换乘既有站的「在建线路」入口（点击打开未开通线路的车站详情） ────── */
+
+.cgo-con-links {
+    margin: 14px 0 5px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--divider, var(--border-color));
+}
+
+.cgo-con-link-row {
+    align-items: center;
+}
+
+.cgo-con-link-row .info-value {
+    display: inline-flex;
+    align-items: center;
+}
+
+.cgo-con-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 6px;
+    margin: -3px -6px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--primary-color);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.cgo-con-link-btn:hover,
+.cgo-con-link-btn:focus-visible {
+    background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+    outline: none;
+}
+
+.cgo-con-link-btn cgo-icon {
+    flex: none;
+}

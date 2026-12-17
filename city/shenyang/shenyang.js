@@ -74,6 +74,9 @@
         LINE_SORT_ORDER: [],
         LINE_SYNC_GROUPS: [],
         SUBURBAN_LINES: ["Rwy"],
+        // 机场/国铁已由 data_scattered 与 rdot 站型图元表达；站名后不再重复挂设施徽标，
+        // 但 amenities 字段继续保留作语义数据（编辑器/检索/后续功能可读取）。
+        showLabelAmenities: false,
         MERGE_STATIONS: [],
         CROSS_PLATFORM_STATIONS: [],
         /**
@@ -233,6 +236,10 @@
                 "shenyang-facilities": { enabled: true, targetTab: "station-info", order: 6 },
                 // 站名题写者插在「车站设施」(6) 与「车站类型」(10) 之间
                 "shenyang-calligrapher-intro": { enabled: true, targetTab: "station-info", order: 7 },
+                // 换乘站的在建线路入口（如 1 号线中街 → 6 号线中街）；放在内容区最末端（transfers=30 之后）
+                "shenyang-construction-links": { enabled: true, targetTab: "line-tab", order: 39 },
+                // 建设进度（上一区间 / 本站 / 下一区间）；机制由共享层注册；按用户要求放在 line-tab 最末端
+                "shenyang-construction-progress": { enabled: true, targetTab: "line-tab", order: 40 },
                 "adjacent-stations": { enabled: true, targetTab: "line-tab", order: 20 },
                 "transfers": { enabled: true, targetTab: "line-tab", order: 30 },
                 "station-type": { enabled: true, targetTab: "station-info", order: 10 },
@@ -593,7 +600,7 @@
     function loadStationBoardModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
         document.documentElement?.classList?.add("map-shenyang");
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261217.072221";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261217.125852";
         // 环线方向文案（内环 / 外环）：须早于行程规划与时刻表渲染
         document.write(`<script src="./core/shared/route/loop-direction.js?v=${version}"><\/script>`);
         // 站距「约X米」估算：有经纬度优先取球面距离（异常偏离回退画布等比，见文件头注释）
@@ -622,6 +629,12 @@
         document.write(`<script src="./city/shenyang/data_exits.js?v=${version}"><\/script>`);
         // 「快速前往」静态推荐清单（行程规划面板；约定全局 CGO_HOTSPOTS）
         document.write(`<script src="./city/shenyang/data_hotspots.js?v=${version}"><\/script>`);
+        // 建设进度：共享 API → 沈阳数据 → 城市配置 → 共享专题图
+        // 顺序不可颠倒：专题图注册时读取 CGoConstruction.getApi 与城市配置；数据须先于卡片/专题图。
+        document.write(`<script src="./core/shared/construction/construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./city/shenyang/data_construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./city/shenyang/modules/shenyang_construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./core/shared/construction/construction-progress-map.js?v=${version}"><\/script>`);
         // 共享层（本目录下，须早于各城模块加载）
         document.write(`<script src="./core/shared/station/timetable-renderer.js?v=${version}"><\/script>`);
         document.write(`<script src="./core/shared/base/station-title.js?v=${version}"><\/script>`);

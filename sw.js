@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261217.072221';
+const CACHE_NAME = 'cgo-openmap-v261217.125852';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -311,6 +311,8 @@ const ASSETS_TO_CACHE = [
     './city/shenyang/data_virtual_transfers.js',
     './city/shenyang/data_scattered.js',
     './city/shenyang/data_notopen.js',
+    './city/shenyang/data_construction.js',
+    './city/shenyang/modules/shenyang_construction.js',
     './city/shenyang/data_opening.js',
     './city/shenyang/data_opening_history.js',
     './city/shenyang/data_legend.js',
@@ -336,6 +338,15 @@ const ASSETS_TO_CACHE = [
     './core/shared/station/calligraphy.css',
     './core/shared/station/facilities.js',
     './core/shared/station/facilities.css',
+    // 建设进度（共享层）：数据/信息卡 + 专题图（沈阳试点，后续城市复用）
+    './core/shared/construction/construction.js',
+    './core/shared/construction/construction.css',
+    './core/shared/construction/construction-progress-map.js',
+    './core/shared/construction/construction-progress-map.css',
+    './city/dalian/data_construction.js',
+    './city/dalian/modules/dalian_construction.js',
+    './city/changchun/data_construction.js',
+    './city/changchun/modules/changchun_construction.js',
     './core/shared/station/exit-vertical.js',
     './core/shared/station/exits.js',
     './core/shared/station/exit-search.js',
