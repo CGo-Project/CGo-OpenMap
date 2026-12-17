@@ -77,6 +77,9 @@
         LINE_SORT_ORDER: ["CCM01", "CCM02", "CCM03", "CCM04", "CCM05", "CCM06", "CCM07", "CCM08", "CCM09"],
         LINE_SYNC_GROUPS: [],
         SUBURBAN_LINES: ["Rwy"],
+        // 龙嘉机场徽标已由 data_scattered 表达；站名后不再重复挂设施徽标，
+        // 但 amenities 字段继续保留作语义数据（编辑器/检索/后续功能可读取）。
+        showLabelAmenities: false,
         /**
          * 有轨电车线路 ID；用于区分地铁站 / 有轨站（侧栏标题、导航链接等）。
          */
@@ -191,6 +194,9 @@
             modules: {
                 "stacard": { enabled: true, order: 10, targetTab: "line-tab" },
                 "changchun-timetable": { enabled: true, order: 15, targetTab: "line-tab" },
+                // 在建线路入口与进度分区都放在 line-tab 最末端
+                "changchun-construction-links": { enabled: true, targetTab: "line-tab", order: 39 },
+                "changchun-construction-progress": { enabled: true, targetTab: "line-tab", order: 40 },
                 // 官方公众号表格里的设施位置（卫生间 / 母婴室 / 无障碍电梯 / 升降平台 /
                 // 售卖机 / 充电宝 / AED / 自助照相机）：配置驱动，与沈阳、大连同用共享层
                 "changchun-facilities": { enabled: true, targetTab: "station-info", order: 6 },
@@ -464,7 +470,7 @@
 
     function loadStationBoardModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261217.072221";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261217.125852";
         // 公共栅格化零件（沿革视频导出与分享卡海报共用；本城导出层先于 poster.js 加载，故置于最前）
         document.write(`<script src="./core/shared/base/svg-raster.js?v=${version}"><\/script>`);
         // 开通沿革时间线（发展史动态演示的数据源，约定全局 CGO_OPENING_HISTORY）
@@ -525,6 +531,11 @@
         document.write(`<script src="./core/shared/station/exits.js?v=${version}"><\/script>`);
         // 出入口检索：全局搜索栏与行程规划起终点的出入口命中（须在 exits.js 之后）
         document.write(`<script src="./core/shared/station/exit-search.js?v=${version}"><\/script>`);
+        // 建设进度（共享层；信息卡 + 专题图）。顺序：共享 API → 城市数据 → 城市配置 → 专题图。
+        document.write(`<script src="./core/shared/construction/construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./city/changchun/data_construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./city/changchun/modules/changchun_construction.js?v=${version}"><\/script>`);
+        document.write(`<script src="./core/shared/construction/construction-progress-map.js?v=${version}"><\/script>`);
         (ChangchunCity.stationBoard?.scripts || []).forEach((scriptPath) => {
             document.write(`<script src="./city/changchun/${scriptPath}?v=${version}"><\/script>`);
         });

@@ -27,26 +27,44 @@ html[data-theme="dark"].map-shenyang #scattered-layer img[src$="/underline_90.sv
     z-index: 31;
 }
 
+/* 呼出线独立层：普通模式下与 #lines-layer 同级（10，靠 DOM 顺序压在线路之上、站点/站名之下）；
+   建设进度模式下抬到 28，压在进度层（25）之上、未开通线路标签（30）之下。
+   与 #lines-layer 同为 100% 画布坐标系，引线坐标可直接复用。 */
+.map-shenyang #shenyang-callout-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 10;
+}
+
+body.cgo-construction-progress-on #shenyang-callout-layer {
+    z-index: 28;
+}
+
 /* 呼出线由城市脚本按标签实际尺寸动态绘制。外描边隔离底图，内线跟随主题文字色。 */
-.map-shenyang #lines-layer #shenyang-label-callout-lines {
+.map-shenyang :is(#lines-layer, #shenyang-callout-layer) #shenyang-label-callout-lines {
     pointer-events: none;
     overflow: visible;
 }
 
-.map-shenyang #lines-layer .shenyang-label-callout-line-halo,
-.map-shenyang #lines-layer .shenyang-label-callout-line {
+.map-shenyang :is(#lines-layer, #shenyang-callout-layer) .shenyang-label-callout-line-halo,
+.map-shenyang :is(#lines-layer, #shenyang-callout-layer) .shenyang-label-callout-line {
     fill: none;
     stroke-linecap: round;
     pointer-events: none;
     vector-effect: non-scaling-stroke;
 }
 
-.map-shenyang #lines-layer .shenyang-label-callout-line-halo {
+.map-shenyang :is(#lines-layer, #shenyang-callout-layer) .shenyang-label-callout-line-halo {
     stroke: var(--map-bg);
     stroke-width: 4px;
 }
 
-.map-shenyang #lines-layer .shenyang-label-callout-line {
+.map-shenyang :is(#lines-layer, #shenyang-callout-layer) .shenyang-label-callout-line {
     stroke: var(--text-main);
     stroke-width: 1.2px;
 }
@@ -58,7 +76,7 @@ html[data-theme="dark"].map-shenyang #scattered-layer img[src$="/underline_90.sv
     border-bottom-color: #D0021B;
 }
 
-.map-shenyang #lines-layer .shenyang-label-callout-line.cgo-callout-active {
+.map-shenyang :is(#lines-layer, #shenyang-callout-layer) .shenyang-label-callout-line.cgo-callout-active {
     stroke: #D0021B;
     stroke-width: 1.6px;
 }

@@ -2837,6 +2837,9 @@ section('全城市车站 type 必填 / 合法与字段结构（#57）');
     const requiredAmenities = ['airport', 'crh', 'railway', 'ferry', 'maglev', 'tram', 'pr', 'accessible'];
     const allAmenitiesPresent = requiredAmenities.every(k => !!Icons.AMENITY_ICONS[k]);
     check(allAmenitiesPresent, '8 大交通枢纽设施原生矢量徽标完整收录 (机场/高铁/国铁/轮渡/磁浮/电车/P+R/无障碍)');
+    const cgoAmenityKeys = ['airport', 'crh', 'railway', 'maglev', 'tram', 'accessible'];
+    check(cgoAmenityKeys.every(k => String(Icons.AMENITY_ICONS[k]).includes('<cgo-icon')),
+        '交通设施徽标优先复用 CGoUI 标准图标（无匹配项才保留矢量兜底）');
 
     const amenitiesHtml = Icons.renderAmenitiesHtml(['airport', 'crh']);
     check(amenitiesHtml.includes('amenity-airport') && amenitiesHtml.includes('amenity-crh'), '交通设施徽标组 HTML 渲染准确');

@@ -6,8 +6,8 @@
  * 为改善线路图的留白与拐角观感，部分站点在映射坐标上做了局部排版偏移，详见对应线路控制点。
  * 原始数据未提供英文名的车站保留为空，避免使用未经核验的翻译。
  * 地图中英文标签支持在 cn/en 中使用 <br> 换行；搜索和导航仍使用自动清理换行后的标准站名。
- * 站名前置图标使用 labelIcon: { icon }（CGoUI 内置图标名，随主题自动染色）或
- * { src, alt?, title? }（城市自绘 SVG），也可使用 label: { cn, icon } 独立配置标签文本。
+ * 机场/国铁等交通设施使用 amenities: ["airport" | "railway"] 标注，由统一设施徽标渲染；
+ * 大连的徽标样式（机场蓝底白图标、国铁透明底红图标）见 modules/dalian_map.js。
  */
 
 const stationsData = {
@@ -300,15 +300,12 @@ const stationsData = {
         }
     },
     "0301": {
+        "amenities": ["railway"],
         "type": "tsf",
         "x": 1115,
         "y": 729,
         "cn": "大连站",
         "en": "Dalian Railway<br> Station",
-        "labelIcon": {
-            "icon": "railway",
-            "title": "铁路换乘"
-        },
         "align": "top-right",
         "offset": {
             "x": 0,
@@ -792,10 +789,6 @@ const stationsData = {
         "y": 651,
         "cn": "机场",
         "en": "Airport",
-        "labelIcon": {
-            "icon": "plane",
-            "title": "机场"
-        },
         "align": "right",
         "offset": {
             "x": 6,
@@ -935,15 +928,12 @@ const stationsData = {
         }
     },
     "0102": {
+        "amenities": ["railway"],
         "type": "tsf",
         "x": 922,
         "y": 456,
         "cn": "大连北站",
         "en": "Dalian North Railway Station",
-        "labelIcon": {
-            "icon": "railway",
-            "title": "铁路换乘"
-        },
         "align": "right",
         "offset": {
             "x": 6,
