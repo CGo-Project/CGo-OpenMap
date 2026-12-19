@@ -281,7 +281,7 @@ const stationsData = {
         }
     },
     "0136": {
-        "type": "no",
+        "type": "dot",
         "x": 1080,
         "y": 1664,
         "cn": "红石",
@@ -293,7 +293,7 @@ const stationsData = {
         }
     },
     "0137": {
-        "type": "no",
+        "type": "dot",
         "x": 1080,
         "y": 1760,
         "cn": "兴创路(国际博览中心北)",
@@ -305,7 +305,7 @@ const stationsData = {
         }
     },
     "0138": {
-        "type": "no",
+        "type": "dot",
         "x": 1080,
         "y": 1800,
         "cn": "兴博路(国际博览中心南)",
@@ -317,7 +317,7 @@ const stationsData = {
         }
     },
     "0139": {
-        "type": "no",
+        "type": "dot",
         "x": 1080,
         "y": 1860,
         "cn": "兴启路(国医中心)",
@@ -2574,3 +2574,4 @@ if (typeof window !== 'undefined') {
     window.stationsData = stationsData;
     if (window.CHANGCHUN_CITY) window.CHANGCHUN_CITY.stationsData = stationsData;
 }
+
