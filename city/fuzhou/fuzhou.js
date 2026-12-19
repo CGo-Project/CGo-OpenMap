@@ -641,7 +641,7 @@
        route-data → route-planner → route-panel 顺序不可颠倒，sidebar-refit / map-tools 须晚于 route-panel */
     function loadStationBoardModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261217.072221";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261219.104513";
         const shared = "./core/shared";
         const write = (src) => document.write(`<script src="${src}?v=${version}"><\/script>`);
 
