@@ -528,13 +528,18 @@ const CGO_OPENING_SCHEDULE = [
             "0127-1": "0127"
         },
         holdStations: ["0508"],          // 暂缓开通的车站 ID：所在区段开通时仍保持未开通（可选）
-        notOpenLines: ["CCM05"]          // 需要撤销的 data_notopen.js 条目标识（可选）
+        notOpenLines: ["CCM05"]          // 需要撤销的 data_notopen.js 条目标识（可选），按条目的 id 或 lineId 匹配
     }
 ];
 ```
 
 字段全部可选，只写 `lineId` + `opensAt` + `name` 也能工作（此时该线所有未开通车站
 统一转为 `dot`，区段虚线保留）。
+
+> **分段开通**：同一条线分阶段开通时，给 `data_notopen.js` 的每个未开通段写唯一 `id`
+> （如 `CCM01-south-phase1` / `CCM01-south-phase2`），`notOpenLines` 写该 id 即可只撤销
+> 对应区段；写 `lineId` 仍会一次撤销该线全部未开通段。站点侧配合 `stationIds` 限定本次
+> 转为开通态的站。（例：长春 1 号线南延先期段 2026-12-21 开通 0135→0139，0140/0141 保留未开通）
 
 ### 4.3 行为
 

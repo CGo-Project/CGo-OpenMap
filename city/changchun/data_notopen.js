@@ -4,15 +4,31 @@
  * 官方交互图脚本未提供未开通线路的结构化站点与路径数据，暂不从静态图估算，
  * 待取得可核验的官方图层后再补入虚线线路。
  */
-// lineId 用于与开通时刻表 (data_opening.js) 关联，见 core/shared/README.md；
+// id / lineId 用于与开通时刻表 (data_opening.js) 关联，见 core/shared/README.md：
+// notOpenLines 写 id 时只撤销该条目，写 lineId 时撤销该线全部未开通段。
 // 未登记开通时刻的条目一律保持永久未开通。
 const NOT_OPEN_LINES = [
-    { // 1号线
+    { // 1号线南延先期段（红嘴子→兴启路，0135–0139）：2026-12-21 开通
+        id: "CCM01-south-phase1",
         lineId: "CCM01",
         points: [
             {
                 "x": 1080,
                 "y": 1508
+            },
+            {
+                "x": 1080,
+                "y": 1860
+            },
+        ]
+    },
+    { // 1号线南延剩余段（兴启路→永春南，0139–0141）：柳家、永春南计划 2027 年底开通
+        id: "CCM01-south-phase2",
+        lineId: "CCM01",
+        points: [
+            {
+                "x": 1080,
+                "y": 1860
             },
             {
                 "x": 1080,
