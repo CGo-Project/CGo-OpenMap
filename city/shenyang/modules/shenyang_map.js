@@ -8,6 +8,9 @@
     const CITY_STYLE_ID = "shenyang-city-style";
     const CALLOUT_LABEL_CLASS = "label-callout";
     const CALLOUT_LINES_ID = "shenyang-label-callout-lines";
+    // 呼出线独立成层并放在 #labels-layer 之前：普通模式 z10（压在线路上、站点/站名之下），
+    // 建设进度模式 z28（压进度层 25、未开通线路标签 30 之下）；具体层级见 city/shenyang/style.css。
+    const CALLOUT_HOST_ID = "shenyang-callout-layer";
     const SVG_NS = "http://www.w3.org/2000/svg";
 
     function loadCityStylesheet() {
@@ -90,11 +93,30 @@
         return path;
     }
 
+    function getCalloutHost() {
+        let host = document.getElementById(CALLOUT_HOST_ID);
+        if (host) return host;
+        const mapContent = document.getElementById("map-content");
+        if (!mapContent) return null;
+        host = document.createElementNS(SVG_NS, "svg");
+        host.id = CALLOUT_HOST_ID;
+        host.setAttribute("aria-hidden", "true");
+        host.setAttribute("pointer-events", "none");
+        host.setAttribute("data-cgo-callout-host", "");
+        const labelsLayer = document.getElementById("labels-layer");
+        // 插在站名层之前：普通模式 z10、进度模式 z28，两种模式都低于站名层（30）。
+        if (labelsLayer && labelsLayer.parentNode === mapContent) {
+            mapContent.insertBefore(host, labelsLayer);
+        } else {
+            mapContent.appendChild(host);
+        }
+        return host;
+    }
+
     function syncStationCallouts() {
         const labelsLayer = document.getElementById("labels-layer");
-        const linesLayer = document.getElementById("lines-layer");
         const city = window.SHENYANG_CITY;
-        if (!labelsLayer || !linesLayer || !city) return;
+        if (!labelsLayer || !city) return;
 
         const labels = [...labelsLayer.querySelectorAll(".label-group")];
         labels.forEach((label) => {
@@ -104,8 +126,9 @@
         });
 
         const calloutLabels = labels.filter((label) => label.classList.contains(CALLOUT_LABEL_CLASS));
+        const host = getCalloutHost();
         let calloutLayer = document.getElementById(CALLOUT_LINES_ID);
-        if (!calloutLabels.length) {
+        if (!calloutLabels.length || !host) {
             calloutLayer?.remove();
             return;
         }
@@ -116,9 +139,12 @@
             calloutLayer.setAttribute("aria-hidden", "true");
             calloutLayer.setAttribute("pointer-events", "none");
             // 本层是「站名标签的一部分」，不是线网：共享层的路线高亮淡化规则据此放过它，
-            // 它自己则跟随标签的淡化（见 shared/base/label-active.js）
+            // 它自己则跟随标签的淡化（见 shared/base/label-active.js）。独立 host 让
+            // 线网、进度层、呼出线、站名的 z-index 可以分别控制。
             calloutLayer.setAttribute("data-cgo-callout-layer", "");
-            linesLayer.appendChild(calloutLayer);
+            host.appendChild(calloutLayer);
+        } else if (calloutLayer.parentElement !== host) {
+            host.appendChild(calloutLayer);
         }
 
         calloutLayer.replaceChildren();
@@ -129,6 +155,8 @@
             calloutLayer.appendChild(createCalloutPath("shenyang-label-callout-line-halo", endpoints, sid));
             calloutLayer.appendChild(createCalloutPath("shenyang-label-callout-line", endpoints, sid));
         });
+        // 引线重建后立即同步 active / 淡化状态（label-active 原本只盯 #lines-layer 的重画）。
+        try { window.CGoLabelActive?.sync?.(); } catch (err) { /* 忽略 */ }
     }
 
     function installStationCalloutObserver() {

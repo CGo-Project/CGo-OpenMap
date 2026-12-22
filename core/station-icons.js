@@ -79,18 +79,19 @@
     };
 
     /**
-     * 综合交通设施徽标矢量库 (Transit Hub Amenities Vector Library)
-     * 全部基于原生 SVG 矢量绘制，严格杜绝 Emoji，自适应主题色与高对比度排版
+     * 综合交通设施徽标图标库 (Transit Hub Amenities Icon Library)
+     * 优先复用 CGoUI 标准图标（<cgo-icon>，随 currentColor 与主题自适应）；
+     * 仅 CGoUI 暂未收录的 ferry / pr 保留本地矢量兜底，避免语义强行套用不匹配的图标。
      */
     const AMENITY_ICONS = {
-        airport: `<svg viewBox="0 0 14 14" width="13" height="13"><path d="M7 1.5 L8.2 5.5 L12.5 7 L12.5 8.2 L8.2 7.2 L8.2 10.5 L9.5 11.5 L9.5 12.5 L7 12 L4.5 12.5 L4.5 11.5 L5.8 10.5 L5.8 7.2 L1.5 8.2 L1.5 7 L5.8 5.5 Z" fill="currentColor"/></svg>`,
-        crh: `<svg viewBox="0 0 14 14" width="13" height="13"><path d="M3.2 2.5 C3.2 1.8 4.2 1.2 7 1.2 C9.8 1.2 10.8 1.8 10.8 2.5 L11.2 8.5 C11.2 10.2 10 11.2 7 11.2 C4 11.2 2.8 10.2 2.8 8.5 Z M4.2 3.5 L4.2 6 L9.8 6 L9.8 3.5 Z M4.8 8.5 A1 1 0 1 0 4.8 8.49 Z M9.2 8.5 A1 1 0 1 0 9.2 8.49 Z M4 11.8 L3 13 M10 11.8 L11 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>`,
-        railway: `<svg viewBox="0 0 14 14" width="13" height="13"><rect x="3" y="2" width="8" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="3" y1="5.5" x2="11" y2="5.5" stroke="currentColor" stroke-width="1.2"/><circle cx="5" cy="8.2" r="0.9" fill="currentColor"/><circle cx="9" cy="8.2" r="0.9" fill="currentColor"/><line x1="4" y1="12" x2="2.5" y2="13.2" stroke="currentColor" stroke-width="1.2"/><line x1="10" y1="12" x2="11.5" y2="13.2" stroke="currentColor" stroke-width="1.2"/></svg>`,
+        airport: `<cgo-icon name="plane" size="10"></cgo-icon>`,
+        crh: `<cgo-icon name="crh" size="10"></cgo-icon>`,
+        railway: `<cgo-icon name="railway" size="10"></cgo-icon>`,
         ferry: `<svg viewBox="0 0 14 14" width="13" height="13"><path d="M4 3 L10 3 L9.2 5.5 L4.8 5.5 Z M2.5 7 L11.5 7 L10.5 10.2 L3.5 10.2 Z M1.5 11.8 C3 11 4.5 12.6 6 11.8 C7.5 11 9 12.6 10.5 11.8 C11.5 11.2 12.5 12 13 12.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
-        maglev: `<svg viewBox="0 0 14 14" width="13" height="13"><path d="M2.5 3 C2.5 2 4 1.5 7 1.5 C10 1.5 11.5 2 11.5 3 L12 7.5 C12 9 10.5 9.8 7 9.8 C3.5 9.8 2 9 2 7.5 Z" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="4" y1="4.5" x2="10" y2="4.5" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="12" x2="12" y2="12" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2,2"/></svg>`,
-        tram: `<svg viewBox="0 0 14 14" width="13" height="13"><rect x="3" y="3.5" width="8" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="7" y1="3.5" x2="7" y2="1.2" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="1.2" x2="9" y2="1.2" stroke="currentColor" stroke-width="1.2"/><line x1="3" y1="6.8" x2="11" y2="6.8" stroke="currentColor" stroke-width="1.2"/><circle cx="5" cy="9" r="0.8" fill="currentColor"/><circle cx="9" cy="9" r="0.8" fill="currentColor"/></svg>`,
+        maglev: `<cgo-icon name="monorail" size="10"></cgo-icon>`,
+        tram: `<cgo-icon name="tram" size="10"></cgo-icon>`,
         pr: `<svg viewBox="0 0 14 14" width="13" height="13"><rect x="1.5" y="1.5" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M5 10.2 L5 3.8 L7.8 3.8 C9 3.8 9.8 4.5 9.8 5.6 C9.8 6.7 9 7.4 7.8 7.4 L5 7.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
-        accessible: `<svg viewBox="0 0 14 14" width="13" height="13"><circle cx="7" cy="3" r="1.2" fill="currentColor"/><path d="M5.5 5.5 L7.8 5.5 L7.8 8.8 L9.8 11.2 M5.5 8 C6.2 8.8 7.2 9.2 8.2 8.8 C8.8 8.5 9.2 7.8 9.2 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`
+        accessible: `<cgo-icon name="elevator" size="10"></cgo-icon>`
     };
 
     /** 交通设施元数据定义 */

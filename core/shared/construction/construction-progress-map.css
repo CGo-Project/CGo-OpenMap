@@ -1,0 +1,901 @@
+/*
+ * CGo OpenMap - 共享「建设进度」专题图层样式
+ * 由 construction-progress-map.js 按自身 URL 自动注入（保留 ?v=）。
+ * 只负责：专题模式图层关系、进度轨道/站体/热区、图例、区间弹窗、入口按钮。
+ * 区间明细（.cgo-con-*）的样式由 construction.css 提供，本文件不重复定义。
+ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   1. 专题模式：保留原站名与呼出线，只替换基础线路 / 站点
+   ───────────────────────────────────────────────────────────────────
+   - 不克隆、不移动标签节点；专题模式下给 #labels-layer 去 stacking context，让 .label-group
+     的 z-index 直接参与 #map-content 排序。图层从下到上：基础线网（#lines-layer z10）→
+     基础站点（#stations-layer z20）→ 背景线路站名标签（z22，滤镜淡化）→ 进度层（z25）→
+     沈城呼出线独立层（z28）→ 未开通线路/在建边界站标签（.cgo-cpm-label-active，z30）→
+     选中标签（.active，z35）。本文件不再抬高 #lines-layer；呼出线由城市脚本挂到独立 host 层，
+     因此背景线网与背景站名都在进度图元之下，呼出线压在进度层之上，未开通线路标签在呼出线之上。
+   - 非在建线路保留为背景线，使用路线规划同一套滤镜变量 --cgo-dim-filter 逐图元淡化
+     （与 route-panel.css 一致，不用 opacity，避免半透明叠影）；整条线都未开通的
+     在建线路由 JS 标记 .cgo-cpm-base-hidden 隐藏底图线，由进度层按状态配色重绘；
+     已有运营段的 9/10 号线不隐藏，保留淡化底图线，在建延伸段由进度层叠绘。
+   - 站内交互热区（.line-interaction）位于 .line-visual-group 内，专题模式下统一
+     关闭 pointer-events，避免基础线路挡在进度层热区上面。
+   - 退出专题只需移除 body class（并清掉 .cgo-cpm-base-hidden）：基础线路 / 站点自然恢复。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 背景线网：与路线规划结果同源的滤镜淡化（逐内线/叠线，外描边保留隔离作用） */
+body.cgo-construction-progress-on #lines-layer .line-visual-group:not(.cgo-cpm-base-hidden) .line-visual-inner,
+body.cgo-construction-progress-on #lines-layer .line-visual-group:not(.cgo-cpm-base-hidden) .line-visual-overlay {
+    filter: var(--cgo-dim-filter, contrast(0.3) brightness(1.7) saturate(0.7));
+}
+
+/* 整条线都未开通的在建线路：原始底图线隐藏，由进度层用状态配色重绘；
+   已有运营段的线路（如 9/10 号线）不隐藏，保留为淡化背景线。 */
+body.cgo-construction-progress-on #lines-layer .line-visual-group.cgo-cpm-base-hidden {
+    opacity: 0;
+}
+
+body.cgo-construction-progress-on #lines-layer .line-visual-group * {
+    pointer-events: none !important;
+}
+
+/* 虚拟换乘连接器同样属于基础线网装饰：随背景线网一起用滤镜淡化 */
+body.cgo-construction-progress-on #lines-layer .virtual-connectors {
+    filter: var(--cgo-dim-filter, contrast(0.3) brightness(1.7) saturate(0.7));
+}
+
+body.cgo-construction-progress-on #not-open-layer,
+body.cgo-construction-progress-on #highlight-layer {
+    opacity: 0;
+}
+
+/* 基础站点与背景线网同滤镜淡化；进度层上的在建站点不受影响 */
+body.cgo-construction-progress-on #stations-layer .station {
+    filter: var(--cgo-dim-filter, contrast(0.3) brightness(1.7) saturate(0.7));
+}
+
+/* 站名标签分层：去 #labels-layer 的 stacking context，让每个 .label-group 的 z-index
+   直接参与 #map-content 排序。背景线路标签（z22、滤镜淡化）位于进度层（25）之下；
+   未开通线路/在建边界站标签（.cgo-cpm-label-active，z30）保持原色，位于呼出线层（28）之上；
+   被选中的标签沿用核心 .active 的 z35。不移动/不克隆标签节点。 */
+body.cgo-construction-progress-on #labels-layer {
+    z-index: auto;
+}
+
+body.cgo-construction-progress-on #labels-layer .label-group {
+    z-index: 22;
+    filter: var(--cgo-dim-filter, contrast(0.3) brightness(1.7) saturate(0.7));
+}
+
+body.cgo-construction-progress-on #labels-layer .label-group:is(.cgo-cpm-label-active, .active) {
+    filter: none;
+}
+
+body.cgo-construction-progress-on #labels-layer .label-group.cgo-cpm-label-active {
+    z-index: 30;
+}
+
+body.cgo-construction-progress-on #labels-layer .label-group.active {
+    z-index: 35;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   2. 进度图层（追加到 #map-content，坐标与地图 1:1）
+   ═══════════════════════════════════════════════════════════════════ */
+
+#cgo-construction-progress-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    pointer-events: none;
+    overflow: visible;
+    /* 站体外圈描边：亮色给白圈一点边界，暗色避免白圈在深底上发虚 */
+    --cgo-cpm-station-stroke: rgba(12, 22, 32, 0.34);
+}
+
+[data-theme="dark"] #cgo-construction-progress-layer {
+    --cgo-cpm-station-stroke: rgba(0, 0, 0, 0.55);
+}
+
+#cgo-construction-progress-layer .cgo-cpm-track,
+#cgo-construction-progress-layer .cgo-cpm-station {
+    pointer-events: none;
+}
+
+#cgo-construction-progress-layer .cgo-cpm-station-halo {
+    stroke: var(--cgo-cpm-station-stroke);
+    stroke-width: 1.2;
+}
+
+#cgo-construction-progress-layer .cgo-cpm-station-core {
+    stroke: none;
+}
+
+/* 区间热区：透明加宽描边，负责点击 / 键盘与焦点环。 */
+#cgo-construction-progress-layer .cgo-con-hit {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.001);
+    stroke-width: 18;
+    stroke-linecap: butt;
+    pointer-events: stroke;
+    cursor: pointer;
+    outline: none;
+}
+
+#cgo-construction-progress-layer .cgo-con-hit:focus {
+    outline: none;
+}
+
+@media (hover: hover) {
+    #cgo-construction-progress-layer .cgo-con-hit:hover {
+        stroke: var(--focus-ring, #1a73e8);
+        stroke-opacity: 0.12;
+    }
+}
+
+#cgo-construction-progress-layer .cgo-con-hit:focus-visible {
+    stroke: var(--focus-ring, #1a73e8);
+    stroke-opacity: 0.38;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   3. 入口按钮（挂 #modern-zoom-control，沿用控件圆形按钮骨架）
+   ═══════════════════════════════════════════════════════════════════ */
+
+#modern-zoom-control #cgo-construction-progress-btn {
+    position: relative;
+}
+
+#modern-zoom-control #cgo-construction-progress-btn.on,
+#modern-zoom-control #cgo-construction-progress-btn.on:hover {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+#modern-zoom-control #cgo-construction-progress-btn.on:hover {
+    filter: brightness(1.08);
+}
+
+#modern-zoom-control #cgo-construction-progress-btn:focus-visible {
+    outline: 2px solid var(--focus-ring, #1a73e8);
+    outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   4. 图例（固定左下；桌面 / 移动端均不压地图控件）
+   ═══════════════════════════════════════════════════════════════════ */
+
+#cgo-construction-legend {
+    position: fixed;
+    left: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-width: min(360px, calc(100vw - 40px));
+    padding: 10px 12px;
+    background: var(--card-sub-bg, var(--card-bg, #ffffff));
+    color: var(--text-main);
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    font-family: "Arimo", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#cgo-construction-legend[hidden] {
+    display: none !important;
+}
+
+.cgo-cpm-legend-head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-main);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.cgo-cpm-legend-head cgo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    flex: none;
+}
+
+.cgo-cpm-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 12px;
+}
+
+.cgo-cpm-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.cgo-cpm-legend-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 8px;
+    flex: none;
+}
+
+.cgo-cpm-legend-bar {
+    display: block;
+    width: 12px;
+    height: 8px;
+    border-radius: 4px;
+    flex: none;
+    background: var(--cgo-cpm-line-color, var(--primary-color));
+}
+
+/* 已完成：线路色实线 */
+.cgo-cpm-legend-bar--complete {
+    background: var(--cgo-cpm-line-color, var(--primary-color));
+}
+
+/* 建设中：线路色 + 白芯（中间约 2.8px 白带） */
+.cgo-cpm-legend-bar--building {
+    background: linear-gradient(
+        to bottom,
+        var(--cgo-cpm-line-color, var(--primary-color)) 0 calc(50% - 1.4px),
+        #ffffff calc(50% - 1.4px) calc(50% + 1.4px),
+        var(--cgo-cpm-line-color, var(--primary-color)) calc(50% + 1.4px) 100%
+    );
+}
+
+/* 未开始：灰 */
+.cgo-cpm-legend-bar--not-started {
+    background: #7d7d7d;
+}
+
+.cgo-cpm-legend-hint {
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.cgo-cpm-legend-note {
+    color: var(--text-light);
+    font-size: 10.5px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.cgo-cpm-legend-note[hidden] {
+    display: none;
+}
+
+/* 桌面端固定侧栏（body.legend-pinned）打开时，图例让开侧栏宽度。 */
+@media (min-width: 641px) {
+    body.legend-pinned:not(.pinned-hidden) #cgo-construction-legend {
+        left: 380px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   5. 区间弹窗（fixed；桌面跟随点击位置，≤640px 底部抽屉）
+   ═══════════════════════════════════════════════════════════════════ */
+
+#cgo-construction-segment-popup {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2600;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    max-height: min(72vh, 560px);
+    overflow: hidden;
+    background: var(--card-bg, var(--card-sub-bg, #ffffff));
+    color: var(--text-main);
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+    border-radius: 12px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+    font-family: "Arimo", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+    outline: none;
+}
+
+#cgo-construction-segment-popup[hidden] {
+    display: none !important;
+}
+
+#cgo-construction-segment-popup.is-open {
+    animation: cgo-cpm-popup-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cgo-cpm-popup-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cgo-cpm-popup-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: none;
+    padding: 13px 14px 10px 16px;
+    border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+}
+
+.cgo-cpm-popup-heading {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cgo-cpm-popup-kicker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    color: var(--text-light);
+    font-size: 11.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cgo-cpm-popup-line-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--primary-color);
+    box-shadow: 0 0 0 1px var(--border-color, rgba(0, 0, 0, 0.12));
+}
+
+.cgo-cpm-popup-line-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cgo-cpm-popup-title {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.cgo-cpm-popup-sub {
+    margin: 4px 0 0;
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.cgo-cpm-popup-sub[hidden] {
+    display: none;
+}
+
+.cgo-cpm-popup-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    margin: -3px -2px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.cgo-cpm-popup-close:hover {
+    background: var(--card-sub-bg, rgba(0, 0, 0, 0.05));
+    color: var(--text-main);
+}
+
+.cgo-cpm-popup-close:focus-visible {
+    outline: 2px solid var(--focus-ring, #1a73e8);
+    outline-offset: 1px;
+    border-radius: 50%;
+}
+
+.cgo-cpm-popup-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 11px 16px 12px;
+    color: var(--text-main);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.cgo-cpm-popup-body:focus-visible {
+    outline: 2px solid var(--focus-ring, #1a73e8);
+    outline-offset: -2px;
+}
+
+.cgo-cpm-popup-body .cgo-con-detail-list {
+    font-size: 12.5px;
+}
+
+.cgo-cpm-popup-note {
+    flex: none;
+    padding: 8px 16px 11px;
+    border-top: 1px dashed var(--border-color, rgba(0, 0, 0, 0.12));
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.cgo-cpm-popup-note[hidden] {
+    display: none;
+}
+
+/* 兜底明细（仅当共享 API 未提供 renderSegmentDetails 时出现） */
+.cgo-cpm-fallback {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cgo-cpm-fallback-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: 12.5px;
+    color: var(--text-main);
+}
+
+.cgo-cpm-fallback-part {
+    flex: 1 0 100%;
+    color: var(--text-light);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.cgo-cpm-fallback-side {
+    min-width: 2.5em;
+    color: var(--text-light);
+}
+
+.cgo-cpm-fallback-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cgo-cpm-fallback-status::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9aa0a6;
+}
+
+.cgo-cpm-fallback-status--complete::before {
+    background: #2f9d63;
+}
+
+.cgo-cpm-fallback-status--building::before {
+    background: #e3a62f;
+}
+
+.cgo-cpm-fallback-date {
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.cgo-cpm-fallback-date:empty {
+    display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   6. 移动端（≤640px）：图例收紧、弹窗改为底部抽屉
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+    #cgo-construction-legend {
+        left: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        max-width: min(300px, calc(100vw - 24px));
+        padding: 8px 10px;
+        gap: 5px;
+        border-radius: 9px;
+    }
+
+    .cgo-cpm-legend-hint {
+        display: none;
+    }
+
+    .cgo-cpm-legend-note {
+        font-size: 10px;
+    }
+
+    #cgo-construction-segment-popup {
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        width: auto;
+        max-width: none;
+        max-height: min(78vh, 640px);
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        border-radius: 16px 16px 0 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.28);
+    }
+
+    #cgo-construction-segment-popup.is-open {
+        animation-name: cgo-cpm-sheet-in;
+    }
+
+    #cgo-construction-segment-popup::before {
+        content: "";
+        display: block;
+        flex: none;
+        width: 38px;
+        height: 4px;
+        margin: 7px auto 1px;
+        border-radius: 999px;
+        background: var(--border-color, rgba(0, 0, 0, 0.18));
+    }
+
+    .cgo-cpm-popup-head {
+        padding: 8px 12px 9px 16px;
+    }
+
+    .cgo-cpm-popup-title {
+        font-size: 15px;
+    }
+
+    .cgo-cpm-popup-body {
+        padding: 10px 16px 12px;
+    }
+
+    .cgo-cpm-popup-note {
+        padding: 8px 16px 12px;
+    }
+}
+
+@keyframes cgo-cpm-sheet-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   7. 降低动效偏好
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+    #cgo-construction-segment-popup.is-open {
+        animation: none;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   8. CGoWM 窗口形态：图例 / 区间详情作为可拖动窗口
+   ───────────────────────────────────────────────────────────────────
+   桌面端由 CGoWM 承载；移动端仍走普通浮层（图例固定左下、详情底部抽屉）。
+   进入窗口时去掉 fixed 定位、边框与阴影，由 CGoWM 壳提供标题栏与窗体。
+   ═══════════════════════════════════════════════════════════════════ */
+
+.cgowm-window.cgo-cpm-legend-window > .cgowm-content,
+.cgowm-window.cgo-cpm-detail-window > .cgowm-content {
+    padding: 0;
+    overflow: auto;
+}
+
+#cgo-construction-legend.cgo-cpm-in-wm,
+#cgo-construction-segment-popup.cgo-cpm-in-wm {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+#cgo-construction-legend.cgo-cpm-in-wm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px 13px;
+    font-size: 12px;
+}
+
+#cgo-construction-legend.cgo-cpm-in-wm .cgo-cpm-legend-head {
+    display: none;
+}
+
+#cgo-construction-legend.cgo-cpm-in-wm .cgo-cpm-legend-hint,
+#cgo-construction-legend.cgo-cpm-in-wm .cgo-cpm-legend-note {
+    font-size: 11.5px;
+}
+
+#cgo-construction-segment-popup.cgo-cpm-in-wm {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px 13px;
+}
+
+#cgo-construction-segment-popup.cgo-cpm-in-wm .cgo-cpm-popup-head {
+    display: block;
+    padding: 0;
+    margin: 0 0 8px;
+    border-bottom: 0;
+}
+
+/* 窗口标题栏已显示线路 + 区间名，内容里只保留起讫行 */
+#cgo-construction-segment-popup.cgo-cpm-in-wm .cgo-cpm-popup-kicker,
+#cgo-construction-segment-popup.cgo-cpm-in-wm .cgo-cpm-popup-title,
+#cgo-construction-segment-popup.cgo-cpm-in-wm .cgo-cpm-popup-close {
+    display: none;
+}
+
+#cgo-construction-segment-popup.cgo-cpm-in-wm .cgo-cpm-popup-sub {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#cgo-construction-segment-popup.cgo-cpm-in-wm .cgo-cpm-popup-body {
+    padding: 0;
+    overflow: visible;
+    max-height: none;
+}
+
+#cgo-construction-segment-popup.cgo-cpm-in-wm .cgo-cpm-popup-note {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+}
+
+/* 图例退出按钮：与图例内文字同字号、低干扰；图标走 CGoUI */
+.cgo-cpm-legend-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1px;
+}
+
+.cgo-cpm-legend-exit {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-light);
+    font: inherit;
+    font-size: 11.5px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.cgo-cpm-legend-exit:hover,
+.cgo-cpm-legend-exit:focus-visible {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.cgo-cpm-legend-exit cgo-icon {
+    flex: none;
+}
+
+/* 图例在普通浮层形态下需可点击（退出按钮）；不再整块 pointer-events:none */
+#cgo-construction-legend:not(.cgo-cpm-in-wm) {
+    pointer-events: auto;
+}
+
+/* 移动端详情底部抽屉会盖住左下图例；详情打开期间先收起图例，关闭详情后恢复。 */
+@media (max-width: 640px) {
+    body.cgo-construction-detail-open #cgo-construction-legend {
+        display: none !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   9. 合并窗口内的当前区间明细（桌面端 CGoWM：图例 + 区间详情同一窗口）
+   ───────────────────────────────────────────────────────────────────
+   CGoWM 标题栏显示「建设进度」；区间明细作为窗口内容的一部分，滚动查看。
+   ═══════════════════════════════════════════════════════════════════ */
+
+.cgo-cpm-inline-detail {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--divider, var(--border-color, rgba(0, 0, 0, 0.12)));
+}
+
+.cgo-cpm-inline-detail[hidden] {
+    display: none !important;
+}
+
+.cgo-cpm-inline-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.cgo-cpm-inline-heading {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cgo-cpm-inline-kicker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+    color: var(--text-light);
+    font-size: 11.5px;
+    line-height: 1.3;
+}
+
+.cgo-cpm-inline-title {
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.cgo-cpm-inline-sub {
+    margin-top: 3px;
+    color: var(--text-light);
+    font-size: 11.5px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.cgo-cpm-inline-sub[hidden] {
+    display: none;
+}
+
+.cgo-cpm-inline-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.cgo-cpm-inline-close:hover,
+.cgo-cpm-inline-close:focus-visible {
+    color: var(--text-main);
+    background: var(--hover-bg, rgba(127, 127, 127, 0.14));
+    outline: none;
+}
+
+.cgo-cpm-inline-body {
+    color: var(--text-main);
+}
+
+.cgo-cpm-inline-body .cgo-con-detail-list {
+    color: var(--text-light);
+}
+
+/* 桌面 CGoWM 图例窗口自带标题栏关闭按钮（关闭即退出专题）；「退出建设进度」只在移动端回退图例显示。 */
+#cgo-construction-legend.cgo-cpm-in-wm .cgo-cpm-legend-actions {
+    display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   10. 图例符号：状态语义对齐 SJURT，颜色/线型沿用青岛项目
+   ───────────────────────────────────────────────────────────────────
+   图例统一一个中性色，每条状态 = 一段线 + 一个站点图元：
+   已封顶/已贯通=实心站；施工中/掘进中=白芯线+白芯站；
+   未开工/数据暂缺=灰色实线+空心站。地图实际颜色按线路色（未开工/暂缺为灰色实线）。
+   ═══════════════════════════════════════════════════════════════════ */
+
+.cgo-cpm-legend-symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 18px;
+    flex: none;
+    color: var(--text-light, #8a8f98);
+}
+
+.cgo-cpm-legend-symbol-svg {
+    display: block;
+    overflow: visible;
+}
+
+.cgo-cpm-legend-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.cgo-cpm-legend-line--complete,
+.cgo-cpm-legend-line--building {
+    stroke-width: 4;
+}
+
+.cgo-cpm-legend-line--core {
+    stroke: #ffffff;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+.cgo-cpm-legend-line--not-started {
+    stroke-width: 4;
+    opacity: 0.9;
+}
+
+.cgo-cpm-legend-station--complete,
+.cgo-cpm-legend-station--building {
+    fill: currentColor;
+}
+
+.cgo-cpm-legend-station-core {
+    fill: #ffffff;
+}
+
+.cgo-cpm-legend-station--unstarted {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    opacity: 0.9;
+}

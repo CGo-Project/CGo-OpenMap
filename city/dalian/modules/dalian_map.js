@@ -37,8 +37,7 @@
         const label = station?.label && typeof station.label === "object" ? station.label : {};
         const text = label.text ?? label.cn ?? station?.labelText ?? station?.cn ?? "";
         const enText = label.en ?? label.enText ?? station?.labelEnText ?? station?.labelEn ?? station?.en ?? "";
-        const icon = label.icon ?? station?.labelIcon ?? null;
-        return { text: String(text), enText: String(enText), icon };
+        return { text: String(text), enText: String(enText) };
     }
 
     function hasLabelBreak(text) {
@@ -61,8 +60,7 @@
                 || labelConfig.text != null
                 || labelConfig.cn != null
                 || station?.labelText != null
-                || hasLabelBreak(config.text)
-                || Boolean(config.icon);
+                || hasLabelBreak(config.text);
             const hasEnOverride = station.dalianLabelEnText != null
                 || labelConfig.en != null
                 || labelConfig.enText != null
@@ -109,14 +107,18 @@
         style.textContent = `
             #info-panel .panel-cn-name,
             .ctx-header { white-space: pre-line; }
-            #labels-layer .dalian-label-icon {
-                width: 1em;
-                height: 1em;
-                margin-right: 2px;
-                vertical-align: -0.12em;
-                object-fit: contain;
-                /* <cgo-icon> 分支：内置图标尺寸走 --cgo-icon-size，与 <img> 分支同为 1em */
-                --cgo-icon-size: 1em;
+            /* 交通设施徽标：大连定制为「机场实底白图标、国铁透明底红图标」，均去描边与阴影 */
+            #labels-layer .amenity-badge {
+                border: 0;
+                box-shadow: none;
+            }
+            #labels-layer .amenity-badge.amenity-airport {
+                background: #00227A;
+                color: #ffffff;
+            }
+            #labels-layer .amenity-badge.amenity-railway {
+                background: transparent;
+                color: #C5361E;
             }
             #labels-layer .dalian-label-cn-text {
                 display: inline-block;
@@ -152,43 +154,27 @@
             const config = getLabelConfig(station);
             const cnText = station.dalianLabelText ?? config.text;
             const enText = station.dalianLabelEnText ?? config.enText;
-            const hasCnEnhancement = station.dalianLabelText != null || Boolean(config.icon) || hasLabelBreak(cnText);
+            const hasCnEnhancement = station.dalianLabelText != null || hasLabelBreak(cnText);
             const hasEnEnhancement = station.dalianLabelEnText != null || hasLabelBreak(enText);
             if (!hasCnEnhancement && !hasEnEnhancement) return;
 
-            const iconConfig = typeof config.icon === "string" ? { src: config.icon } : (config.icon || {});
-            // 两种图标写法取其一：icon 为 CGoUI 内置图标名（随主题自动染色），
-            // src 为城市自绘 SVG 路径（保留兼容）。
-            const iconKey = iconConfig.icon ? `cgo:${iconConfig.icon}` : (iconConfig.src || "");
-            const labelKey = `${cnText}\u0000${iconKey}\u0000${enText}`;
+            const labelKey = `${cnText}\u0000${enText}`;
             // ⚠️ 这个键**只挂在 JS 属性上，不能写进 data-\***：它用 U+0000 拼成，而 NUL 在 XML 里
             //    非法 ——「线网发展史」导出视频要把整棵 DOM 序列化成 SVG，一旦写进属性，整份 SVG 会因
             //    `invalid attribute value` 解析失败（实测每帧 14 个 NUL，即 7 个增强标签 × 2 个分隔符）。
             if (label.__dalianLabelKey === labelKey) return;
 
             if (hasCnEnhancement) {
+                // 站名重排时保留 core 生成的编号胶囊与设施徽标，避免多行站名吞掉 amenities。
+                const codeBadge = cnLabel.querySelector(".station-code-pill");
+                const amenitiesGroup = cnLabel.querySelector(".station-amenities-group");
                 cnLabel.replaceChildren();
+                if (codeBadge) cnLabel.appendChild(codeBadge);
                 const contentElement = document.createElement("span");
                 contentElement.className = "dalian-label-content";
-                if (iconConfig.icon) {
-                    const icon = document.createElement("cgo-icon");
-                    icon.className = "dalian-label-icon";
-                    icon.setAttribute("name", iconConfig.icon);
-                    icon.title = iconConfig.title || "";
-                    icon.setAttribute("aria-hidden", "true");
-                    contentElement.appendChild(icon);
-                } else if (iconConfig.src) {
-                    const icon = document.createElement("img");
-                    icon.className = "dalian-label-icon";
-                    icon.src = iconConfig.src;
-                    icon.alt = iconConfig.alt || "";
-                    icon.title = iconConfig.title || "";
-                    icon.setAttribute("aria-hidden", icon.alt ? "false" : "true");
-                    icon.draggable = false;
-                    contentElement.appendChild(icon);
-                }
                 contentElement.appendChild(createLabelLines(cnText, "dalian-label-cn-text", "dalian-label-cn-line"));
                 cnLabel.appendChild(contentElement);
+                if (amenitiesGroup) cnLabel.appendChild(amenitiesGroup);
             }
             if (hasEnEnhancement && enLabel) {
                 enLabel.replaceChildren();
