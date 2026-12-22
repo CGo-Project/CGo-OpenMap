@@ -118,6 +118,7 @@
                         white-space:normal;
                         overflow-wrap:break-word;
                         word-break:normal;
+                        font-family:var(--font-en);
                     ">${renderHistoricalTranslation(text, meta)}</span>
                 </div>
             `;

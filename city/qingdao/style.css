@@ -67,21 +67,6 @@
     -webkit-user-select: none;
 }
 
-/* 与香港城市侧扩展按钮相同：专题按钮仍放在核心缩放栏内，但逻辑完全留在青岛目录。 */
-.map-qingdao #modern-zoom-control .qd-topic-separator {
-    width: 20px;
-    height: 1px;
-    flex: 0 0 1px;
-    background-color: var(--border-color, #e0e0e0);
-    margin: 4px 0;
-    pointer-events: none;
-}
-
-.map-qingdao #modern-zoom-control button#qd-interval-time-btn.on {
-    background-color: var(--primary-color) !important;
-    color: var(--btn-text, #fff) !important;
-}
-
 /* 区间用时开启提示：右下角轻提示，不阻挡地图操作。 */
 .map-qingdao #qd-interval-time-hint {
     position: fixed;
@@ -762,3 +747,35 @@ html[data-theme="dark"] .map-qingdao #qd-construction-legend {
                 filter: invert(1);
             }
         
+
+
+/* 青岛特色专题：右上角独立胶囊，复用公共玻璃表面和 CGoUI 按钮。 */
+.map-qingdao #qd-topic-controls {
+    position: absolute;
+    z-index: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 5px;
+    margin: -5px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior-y: contain;
+}
+.map-qingdao #qd-topic-controls[hidden] { display: none; }
+.map-qingdao #qd-topic-controls::-webkit-scrollbar { display: none; }
+.map-qingdao #qd-topic-controls .qd-topic-pill {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border-radius: var(--radius-full, 9999px);
+    overflow: visible;
+}
+.map-qingdao #qd-topic-controls cgo-button { display: flex; width: 100%; }
+/* Ghost 默认使用品牌色文字；普通入口与顶栏统一使用正文色。 */
+.map-qingdao #qd-topic-controls cgo-button[variant="ghost"] {
+    --primary-color: var(--text-main);
+}

@@ -1,7 +1,7 @@
 /**
  * CGo OpenMap - 青岛「区间用时」专题图层
  *
- * - 入口挂载到左侧 #modern-zoom-control，不修改 core/；
+ * - 入口注册至青岛独立专题控件，不修改 core/；
  * - 首次打开时惰性生成区间用时图层；
  * - 时间标记沿实际 SVG 线路路径定位到相邻车站之间的路径中点；
  * - 图层 pointer-events:none，打开后仍可正常拖动、缩放、点击车站/线路；
@@ -216,8 +216,7 @@
     function syncButton() {
         const btn = document.getElementById(BUTTON_ID);
         if (!btn) return;
-        btn.classList.toggle("on", visible);
-        btn.setAttribute("aria-pressed", visible ? "true" : "false");
+        window.QingdaoTopicControls.sync(BUTTON_ID, visible);
         // 悬停提示保持固定名称，不随开关状态变化。
         btn.title = "区间用时";
     }
@@ -316,29 +315,10 @@
     }
 
     function installControl() {
-        const ctrl = document.getElementById("modern-zoom-control");
-        if (!ctrl || document.getElementById(BUTTON_ID)) return false;
-
-        const sep = document.createElement("div");
-        sep.className = "qd-topic-separator";
-        sep.setAttribute("aria-hidden", "true");
-
-        const btn = document.createElement("button");
-        btn.id = BUTTON_ID;
-        btn.type = "button";
-        btn.title = "区间用时";
-        btn.setAttribute("aria-label", "区间用时");
-        btn.setAttribute("aria-pressed", "false");
-        btn.innerHTML = '<cgo-icon name="time" size="20"></cgo-icon>';
-        btn.addEventListener("click", (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            setVisible();
+        return window.QingdaoTopicControls.register({
+            id: BUTTON_ID, label: "区间用时", icon: "time", order: 10,
+            onClick: () => setVisible()
         });
-
-        ctrl.appendChild(sep);
-        ctrl.appendChild(btn);
-        return true;
     }
 
     function init() {
