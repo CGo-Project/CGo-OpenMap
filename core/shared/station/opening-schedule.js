@@ -219,14 +219,22 @@
         });
     }
 
-    /** 撤销该条目对应的未开通区段虚线（按 NOT_OPEN_LINES 条目上的 lineId 匹配） */
+    /**
+     * 撤销该条目对应的未开通区段虚线。
+     *
+     * 按 NOT_OPEN_LINES 条目上的 id 或 lineId 匹配：同一条线分阶段开通（如长春
+     * 1 号线南延先期段 4 站）时，给每个未开通段写唯一 id，条目的 notOpenLines
+     * 写这个 id 就只撤销已开通那一段；写 lineId 仍会一次撤销该线全部未开通段。
+     */
     function removeNotOpenSegments(entry) {
         const segments = notOpenLinesRef();
         if (!segments) return;
         const keys = (Array.isArray(entry.notOpenLines) ? entry.notOpenLines : []).map(String);
         if (!keys.length) return;
         for (let i = segments.length - 1; i >= 0; i--) {
-            if (keys.includes(String(segments[i]?.lineId))) segments.splice(i, 1);
+            const segment = segments[i];
+            const matchIds = [segment?.id, segment?.lineId];
+            if (matchIds.some((value) => value != null && keys.includes(String(value)))) segments.splice(i, 1);
         }
     }
 

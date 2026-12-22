@@ -17,7 +17,8 @@
  *   merge         未开通站 → 既有站的合并映射（换乘侧站开通后并入既有站）
  *   holdStations  可选：暂缓开通的车站 ID，所在区段开通时仍保持未开通
  *                 （不转正、不显示倒计时，footer 回落「该车站目前尚未运营」）
- *   notOpenLines  需要撤销的 data_notopen.js 条目标识（按条目上的 lineId 匹配）
+ *   notOpenLines  需要撤销的 data_notopen.js 条目标识（按条目上的 id 或 lineId 匹配；
+ *                 分段开通时写 id 只撤销对应区段，写 lineId 撤销该线全部未开通段）
  *   noticeSummary 可选：新开通通知的摘要（默认「{name} 已于 {时刻} 开通运营」）
  *   noticeDetail  可选：帮助弹窗中的通知正文（默认同摘要）
  *   noticeWindowDays 可选：该条目的通知推送窗口天数（默认 30 天）
@@ -64,6 +65,22 @@ const CGO_OPENING_SCHEDULE = [
         opensAt: "2026-10-22T05:36+08:00",
         opensAs: "dot",
         stationIds: ["0508"]
+    },
+    {
+        // 1 号线南延先期段：红嘴子—兴启路（红石、兴创路、兴博路、兴启路）。
+        // 柳家（0140）、永春南（0141）计划 2027 年底开通，其未开通虚线继续由
+        // data_notopen.js 的 CCM01-south-phase2 条目保留。
+        // 官方公布 12 月 21 日开通；当日新开通站两方向中较早的首班车是
+        // 上行兴启路 5:19（下行兴启路 6:19），按当日首班车取 5:19 作为开通时刻。
+        id: "CCM01-south-phase1",
+        lineId: "CCM01",
+        name: "1号线南延线先期段",
+        opensAt: "2026-12-21T05:19+08:00",
+        opensAs: "dot",
+        stationIds: ["0136", "0137", "0138", "0139"],
+        notOpenLines: ["CCM01-south-phase1"],
+        noticeSummary: "1号线南延线先期段（红嘴子—兴启路）已于 2026年12月21日开通运营",
+        noticeDetail: "1号线南延线先期段红石、兴创路、兴博路、兴启路四站开通初期运营；柳家、永春南两站计划 2027 年底开通。"
     }
 ];
 
