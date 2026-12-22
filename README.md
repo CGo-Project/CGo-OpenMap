@@ -303,6 +303,7 @@ openmap/
 
 - **北京线网**：[NaL](https://github.com/NokiaimuL/)（城市主理人） · SierraQin（运营数据支持） · Freedom Space（市郊铁路校对）
 - **济南线网**：[小董_ag](https://github.com/xdgzsag)（城市主理人）
+- **南昌线网**：城市主理人招募中，欢迎认领（[社区贡献与城市主理人指南](./CONTRIBUTING.md)；4 条线 113 站、9 座换乘；线路色取官方 VI；1、4 号线逐站站距完整，2 号线 11 段待补；含“跟着地铁游南昌”文旅导览）
 - **沈阳线网**：[jrzhang](https://github.com/beepingflijo)（城市主理人） · 从恒隆到细河（运营数据支持）
 - **青岛线网**：[YoTra青通](https://github.com/YoTraYoungTraffic)（城市主理人）
 - [ ] **合肥线网**：[Evin](https://github.com/walternie)（城市主理人；*维护说明：当前正在进行排版规整与数据核实维护，暂缓在门户主页展示，欢迎共同完善*）

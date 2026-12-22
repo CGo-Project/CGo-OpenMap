@@ -1003,7 +1003,20 @@ const ASSETS_TO_CACHE = [
     "./city/guiyang/data_stations.js",
     "./city/guiyang/data_timetable.js",
     "./city/guiyang/data_virtual_transfers.js",
-    "./city/guiyang/stacard/script.js"
+    "./city/guiyang/stacard/script.js",
+    // 南昌（1/2/3/4 号线，含 2025 年延长线）
+    "./city/nanchang/nanchang.js",
+    "./city/nanchang/data_stations.js",
+    "./city/nanchang/data_lines.js",
+    "./city/nanchang/data_legend.js",
+    "./city/nanchang/data_notopen.js",
+    "./city/nanchang/data_scattered.js",
+    "./city/nanchang/data_timetable.js",
+    "./city/nanchang/data_virtual_transfers.js",
+    "./city/nanchang/modules/nanchang_cultural.js",
+    "./city/nanchang/stacard/script.js",
+    "./city/nanchang/staname.csv",
+    "./city/nanchang/README.md"
 ];
 
 /**
