@@ -87,7 +87,7 @@
     let fullLoadPromise = null;
 
     function getAssetVersion() {
-        return (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261224.145755";
+        return (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261224.225329";
     }
 
     /**

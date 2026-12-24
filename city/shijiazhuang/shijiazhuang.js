@@ -379,7 +379,7 @@
     window.CURRENT_CITY = ShijiazhuangCity;
 
     if (typeof document !== 'undefined' && typeof document.write === 'function') {
-        const v = (typeof window !== 'undefined' && window.CGO_ASSET_VERSION) || '261224.145755';
+        const v = (typeof window !== 'undefined' && window.CGO_ASSET_VERSION) || '261224.225329';
         document.write(`<scr` + `ipt src="./city/shijiazhuang/modules/shijiazhuang_cultural.js?v=${v}"><\/scr` + `ipt>`);
     }
 
