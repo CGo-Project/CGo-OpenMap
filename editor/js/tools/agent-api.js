@@ -128,7 +128,7 @@ window.OpenMapEditor.AgentAPI = (function () {
     }
 
     /**
-     * 导出纯净 SVG 字符串
+     * 导出纯净 SVG 字符串（已固化 CSS 变量）
      * @returns {string}
      */
     function renderSvgString() {
@@ -136,9 +136,58 @@ window.OpenMapEditor.AgentAPI = (function () {
         if (!app || !app.project) return '';
         var svgEl = document.getElementById('editorSvg');
         if (!svgEl || !window.OpenMapEditor.BundleExporter) return '';
-        var cleanSvg = window.OpenMapEditor.BundleExporter.prepareCleanSvgClone(svgEl, app.project);
+        var cleanSvg = window.OpenMapEditor.BundleExporter.prepareCleanSvgClone(svgEl, app.project, { theme: 'light', backgroundColor: '#ffffff' });
         var nodeToSerialize = (cleanSvg && cleanSvg.clone) ? cleanSvg.clone : cleanSvg;
-        return nodeToSerialize ? new XMLSerializer().serializeToString(nodeToSerialize) : '';
+        if (!nodeToSerialize) return '';
+        var xml = new XMLSerializer().serializeToString(nodeToSerialize);
+        if (typeof window.OpenMapEditor.BundleExporter.resolveCssVariables === 'function') {
+            xml = window.OpenMapEditor.BundleExporter.resolveCssVariables(xml, cleanSvg && cleanSvg.palette);
+        }
+        return xml;
+    }
+
+    /**
+     * 导出标准 openmap-editor 封套对象（供外部软件 / Agent 互通）
+     * @param {Object} [meta]
+     * @returns {Object|null}
+     */
+    function exportEnvelope(meta) {
+        var app = getApp();
+        if (!app || !app.project) return null;
+        var hb = window.OpenMapEditor.HostBridge;
+        if (hb && typeof hb.buildDesignEnvelope === 'function') {
+            return hb.buildDesignEnvelope(app.project, meta);
+        }
+        return {
+            type: 'openmap-editor',
+            schemaVersion: 1,
+            cityId: (meta && meta.cityId) || '',
+            cityName: (meta && meta.cityName) || '',
+            title: (meta && meta.title) || '城市轨道交通线网图',
+            project: JSON.parse(JSON.stringify(app.project))
+        };
+    }
+
+    /**
+     * 编程式载入 OpenMap 工程对象或封套
+     * @param {Object} projectObj
+     * @param {Object} [options]
+     * @returns {Promise<boolean>}
+     */
+    async function loadProject(projectObj, options) {
+        var hb = window.OpenMapEditor.HostBridge;
+        var norm = (hb && typeof hb.normalizeProjectPayload === 'function')
+            ? hb.normalizeProjectPayload(projectObj)
+            : (projectObj && projectObj.nodes ? { project: projectObj } : null);
+        if (!norm || !norm.project || typeof window.OpenMapEditor.loadProjectObject !== 'function') {
+            return false;
+        }
+        await window.OpenMapEditor.loadProjectObject(norm.project, Object.assign({
+            cityId: norm.cityId,
+            cityName: norm.cityName,
+            label: norm.title
+        }, options || {}));
+        return true;
     }
 
     return {
@@ -146,7 +195,9 @@ window.OpenMapEditor.AgentAPI = (function () {
         getSelection: getSelection,
         select: select,
         execute: execute,
-        renderSvgString: renderSvgString
+        renderSvgString: renderSvgString,
+        exportEnvelope: exportEnvelope,
+        loadProject: loadProject
     };
 })();
 

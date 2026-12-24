@@ -3799,6 +3799,204 @@ section('线上编辑器：不提供在线城市库，已有城市只能从本�
         !portalEmojiRe.test(fs.readFileSync(path.join(ROOT, 'core/portal-data.js'), 'utf8')) &&
         !portalEmojiRe.test(portalViewSrc),
         'PortalScore: index.html / portal-data.js / portal-view.js 严格零 Emoji');
+
+    // ========================================================================
+    // HostBridge 与软件数据互通回归自检
+    // ========================================================================
+    section('HostBridge 与软件数据互通');
+    const hbSrc = fs.readFileSync(path.join(ROOT, 'editor/js/core/host-bridge.js'), 'utf8');
+    const makeHbSandbox = (opts = {}) => {
+        const listeners = {};
+        const posted = [];
+        const domNodes = new Map();
+        const attrs = new Map();
+        const doc = {
+            documentElement: {
+                style: {},
+                setAttribute(k, v) { attrs.set(k, v); },
+                getAttribute(k) { return attrs.get(k) || ''; }
+            },
+            getElementById(id) {
+                if (!domNodes.has(id)) {
+                    domNodes.set(id, {
+                        id,
+                        hidden: true,
+                        title: '',
+                        textContent: '',
+                        innerHTML: '',
+                        onclick: null,
+                        querySelector() { return { textContent: '' }; }
+                    });
+                }
+                return domNodes.get(id);
+            },
+            querySelector() { return null; }
+        };
+        const parentWin = {
+            postMessage(msg, targetOrigin) { posted.push({ msg, targetOrigin }); }
+        };
+        const win = {
+            location: {
+                href: opts.href || 'http://localhost:5173/dev/openmap/editor/?projectSession=ps-test&embedded=1&theme=dark',
+                origin: opts.origin || 'http://localhost:5173',
+                protocol: opts.protocol || 'http:',
+                search: opts.search || '?projectSession=ps-test&embedded=1&theme=dark'
+            },
+            parent: opts.embedded === false ? null : parentWin,
+            opener: null,
+            localStorage: {
+                getItem: (k) => (opts.lsMap && opts.lsMap.has(k) ? opts.lsMap.get(k) : null),
+                setItem: (k, v) => { if (opts.lsMap) opts.lsMap.set(k, String(v)); }
+            },
+            addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+            removeEventListener(type, fn) {
+                listeners[type] = (listeners[type] || []).filter((h) => h !== fn);
+            },
+            matchMedia: () => ({ matches: false }),
+            OpenMapEditor: {
+                ProjectModel,
+                BundleExporter: CodeGen,
+                HistoryManager: { getDirtyCount: () => 2, markSaved() {} }
+            }
+        };
+        if (opts.embedded === false) win.parent = win;
+        const sb = vmMod.createContext({
+            window: win,
+            self: win,
+            document: doc,
+            URL,
+            URLSearchParams,
+            Origin: opts.hasOriginApi === false ? undefined : globalThis.Origin,
+            globalThis: {},
+            console: { log() {}, warn() {}, error() {} },
+            setTimeout,
+            clearTimeout
+        });
+        sb.globalThis = sb;
+        vmMod.runInContext(hbSrc, sb);
+        return { hb: win.OpenMapEditor.HostBridge, win, doc, attrs, listeners, posted, parentWin };
+    };
+
+    const hbEnvOrigin = makeHbSandbox({});
+    check(hbEnvOrigin.hb.isTrustedOrigin({ origin: 'http://localhost:5173', source: hbEnvOrigin.parentWin }) === true,
+        'HostBridge: 同源 MessageEvent 通过 isTrustedOrigin');
+    check(hbEnvOrigin.hb.isTrustedOrigin({ origin: 'https://evil.example', source: hbEnvOrigin.parentWin }) === false,
+        'HostBridge: 跨源 MessageEvent 被 isTrustedOrigin 拒绝');
+    check(hbEnvOrigin.hb.isTrustedOrigin({ origin: 'null', source: hbEnvOrigin.parentWin }) === false,
+        'HostBridge: 序列化 "null" 来源被 isTrustedOrigin 拒绝');
+
+    const hbEnvFallback = makeHbSandbox({ hasOriginApi: false });
+    check(hbEnvFallback.hb.isTrustedOrigin({ origin: 'http://localhost:5173', source: hbEnvFallback.parentWin }) === true &&
+        hbEnvFallback.hb.isTrustedOrigin({ origin: 'https://evil.example', source: hbEnvFallback.parentWin }) === false &&
+        hbEnvFallback.hb.isTrustedOrigin({ origin: 'null', source: hbEnvFallback.parentWin }) === false,
+        'HostBridge: 无 Origin API 降级路径同源/跨源/"null" 校验正确');
+
+    const rawOmProj = ProjectModel.createProject(2000, 1500);
+    rawOmProj.lines.push({ id: 'L1', name: '1号线', color: '#c23531' });
+    rawOmProj.segments.push({ id: 'seg_1', lineId: 'L1', points: [{ x: 100, y: 100 }, { x: 200, y: 100 }], _wayKeys: ['way1'], _aliasKeys: ['a'] });
+    const env1 = hbEnvFallback.hb.buildDesignEnvelope(rawOmProj, { cityId: 'beijing', cityName: '北京', title: '测试线网图' });
+    const env2 = hbEnvFallback.hb.buildDesignEnvelope(rawOmProj, { cityId: 'beijing', cityName: '北京', title: '测试线网图' });
+    check(env1.type === 'openmap-editor' && env1.schemaVersion === 1 &&
+        JSON.stringify(env1) === JSON.stringify(env2) &&
+        !('_wayKeys' in env1.project.segments[0]) &&
+        Array.isArray(rawOmProj.segments[0]._wayKeys),
+        'HostBridge: buildDesignEnvelope 确定性无易变时间戳且不破坏原始 _wayKeys');
+
+    const normFromEnv = hbEnvFallback.hb.normalizeProjectPayload(env1);
+    const normFromRaw = hbEnvFallback.hb.normalizeProjectPayload(rawOmProj);
+    check(normFromEnv && normFromEnv.cityId === 'beijing' && normFromEnv.project.lines.length === 1 &&
+        normFromRaw && normFromRaw.project.lines.length === 1,
+        'HostBridge: normalizeProjectPayload 同时支持封套与原生 OpenMap JSON');
+
+    const lsMock = new Map();
+    lsMock.set('cgo_prj_bridge_ps-test', JSON.stringify({
+        sessionId: 'ps-test',
+        projectId: 'p1',
+        stationId: 'st1',
+        stationName: '西黄村站',
+        treeId: 't1',
+        nodeId: 'n1',
+        nodeCode: 'L06-XHC-MP-01',
+        nodeTitle: '城市轨道交通线网图',
+        cityId: 'beijing',
+        cityName: '北京',
+        design: env1
+    }));
+    const hbRun = makeHbSandbox({ lsMap: lsMock });
+    let loadedCount = 0;
+    const hbApp = { project: null };
+    const initRes = await hbRun.hb.init({
+        getApp: () => hbApp,
+        loadProjectObject: (p) => { hbApp.project = p; loadedCount += 1; },
+        getSvgEl: () => null,
+        onDirtyReset() {},
+        showToast() {}
+    });
+    check(initRes.linked === true && initRes.loaded === true && loadedCount === 1 &&
+        hbRun.attrs.get('data-host-linked') === '1' &&
+        hbRun.posted.some((x) => x.msg.kind === 'cgo-project-ready' && x.msg.initialDesign && x.msg.initialDesign.type === 'openmap-editor'),
+        'HostBridge: init 成功加载会话设计并发送带 initialDesign 的 cgo-project-ready');
+
+    const dispatchMsg = (data) => {
+        (hbRun.listeners.message || []).forEach((fn) => fn({
+            origin: 'http://localhost:5173',
+            source: hbRun.parentWin,
+            data
+        }));
+    };
+    dispatchMsg({ kind: 'cgo-theme-sync', theme: 'light' });
+    check(hbRun.attrs.get('data-theme') === 'light', 'HostBridge: cgo-theme-sync 实时切换主题');
+
+    dispatchMsg({ kind: 'cgo-project-inspect', requestId: 'req-i1', sessionId: 'ps-test' });
+    const inspMsg = hbRun.posted.find((x) => x.msg.kind === 'cgo-project-inspect-result' && x.msg.requestId === 'req-i1');
+    check(Boolean(inspMsg && inspMsg.msg.design && inspMsg.msg.dirtyCount === 2),
+        'HostBridge: cgo-project-inspect 返回完整封套与脏计数');
+
+    dispatchMsg({ kind: 'cgo-project-inspect', requestId: 'req-missing-sid' });
+    check(!hbRun.posted.some((x) => x.msg.requestId === 'req-missing-sid'),
+        'HostBridge: 缺失 sessionId 的 cgo-project-inspect 消息必须被拒绝');
+
+    dispatchMsg({ kind: 'cgo-project-inspect', requestId: 'req-fast-inspect', sessionId: 'ps-test', includePreview: false });
+    const fastInspMsg = hbRun.posted.find((x) => x.msg.kind === 'cgo-project-inspect-result' && x.msg.requestId === 'req-fast-inspect');
+    check(Boolean(fastInspMsg && fastInspMsg.msg.design && fastInspMsg.msg.svgPreview === ''),
+        'HostBridge: cgo-project-inspect includePreview=false 时跳过预览 SVG 渲染');
+
+    const hbCssSrc = fs.readFileSync(path.join(ROOT, 'editor/css/editor-layout.css'), 'utf8');
+    const hbBadgeCss = (hbCssSrc.match(/\.host-bridge-badge\s*\{[^}]*\}/) || [''])[0];
+    const hbExporterSrc = fs.readFileSync(path.join(ROOT, 'editor/js/tools/bundle-exporter.js'), 'utf8');
+    check(hbCssSrc.includes('[data-host-linked="1"] .title-bar-save.has-changes') &&
+        !hbBadgeCss.includes('11px') &&
+        hbSrc.includes('../../../vitool/project.html') &&
+        !hbSrc.includes("'../../vitool/project.html'") &&
+        hbSrc.includes("phase: 'handshake'") &&
+        hbExporterSrc.includes("'#smartGuidesLayer'"),
+        'HostBridge: CSS 联动态脏按钮对比度、12px 字号、返回路径、handshake 标记与 smartGuidesLayer 清理回归通过');
+
+    const reloadProj = ProjectModel.createProject(2400, 1600);
+    reloadProj.lines.push({ id: 'L6', name: '6号线', color: '#b58500' });
+    dispatchMsg({ kind: 'cgo-project-reload', requestId: 'req-r1', sessionId: 'ps-test', design: reloadProj });
+    await new Promise((r) => setTimeout(r, 20));
+    const reloadMsg = hbRun.posted.find((x) => x.msg.kind === 'cgo-project-reloaded' && x.msg.requestId === 'req-r1');
+    check(Boolean(reloadMsg && reloadMsg.msg.ok === true && hbApp.project.lines[0].id === 'L6'),
+        'HostBridge: cgo-project-reload 无损热重载新工程并回执');
+
+    dispatchMsg({ kind: 'cgo-project-trigger-save', sessionId: 'ps-test', closeAfter: true });
+    await new Promise((r) => setTimeout(r, 20));
+    const saveMsg = hbRun.posted.find((x) => x.msg.kind === 'cgo-project-save' && x.msg.closeAfter === true);
+    check(Boolean(saveMsg && saveMsg.msg.toolId === 'openmap-editor' && saveMsg.msg.design.project.lines[0].id === 'L6'),
+        'HostBridge: cgo-project-trigger-save 回传最新工程封套与 closeAfter');
+
+    const hbEditorHtmlSrc = fs.readFileSync(path.join(ROOT, 'editor/index.html'), 'utf8');
+    const hbCgoUiSrc = fs.readFileSync(path.join(ROOT, 'core/cgo-ui.js'), 'utf8');
+    const hbIconSet = new Set([...hbCgoUiSrc.matchAll(/(?:["']([a-z0-9-]+)["']|([a-z0-9-]+))\s*:\s*\{\s*d\s*:/gi)].map((m) => m[1] || m[2]));
+    check(typeof PipelineSurgical.buildProjectFromCityData === 'function' &&
+        hbEditorHtmlSrc.includes('id="hostBridgeBadge"') &&
+        hbEditorHtmlSrc.includes('id="btnHostReturn"') &&
+        hbEditorHtmlSrc.includes('js/core/host-bridge.js') &&
+        hbIconSet.has('link') && hbIconSet.has('back') &&
+        !portalEmojiRe.test(hbSrc) &&
+        !portalEmojiRe.test(hbEditorHtmlSrc),
+        'HostBridge: PipelineSurgical 导出 buildProjectFromCityData 且 editor/index.html 图标已注册零 Emoji');
 })().then(finish, err => { failed++; console.log('  ✗ 本地目录载入自检异常：' + (err && err.stack || err)); finish(); });
 
 function finish() {

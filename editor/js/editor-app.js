@@ -3378,7 +3378,34 @@
         // 7. 填充已有城市列表
         populateCitySelect();
 
-        // 8. 优先恢复上次会话（F5 / 崩溃后不丢工作），没有才新建空白工程
+        // 8. 宿主软件联动优先于本地会话恢复，避免覆盖独立工作台进度
+        var hostBridge = window.OpenMapEditor.HostBridge;
+        var hasHostSession = hostBridge && typeof hostBridge.hasSessionParam === 'function' && hostBridge.hasSessionParam();
+        if (hasHostSession) {
+            createDefaultProject();
+            hostBridge.init({
+                getApp: function () { return app; },
+                loadProjectObject: loadProjectObject,
+                loadCityAsTemplate: loadCityAsTemplate,
+                focusStationByName: focusStationByName,
+                onDirtyReset: function () {
+                    if (window.OpenMapEditor.HistoryManager && typeof window.OpenMapEditor.HistoryManager.markSaved === 'function') {
+                        window.OpenMapEditor.HistoryManager.markSaved();
+                    }
+                },
+                getSvgEl: function () { return document.getElementById('editorSvg'); },
+                showToast: showToast
+            }).catch(function (err) {
+                console.warn('[Editor] 宿主联动初始化失败:', err);
+            });
+            return;
+        }
+
+        if (hostBridge && typeof hostBridge.initThemeListener === 'function') {
+            hostBridge.initThemeListener();
+        }
+
+        // 8b. 优先恢复上次会话（F5 / 崩溃后不丢工作），没有才新建空白工程
         var sessionRestored = restoreSessionIfAny();
         if (!sessionRestored) {
             createDefaultProject();
@@ -3386,6 +3413,104 @@
 
         // 9. 解析 URL 参数（恢复成功时不得被 ?city= 覆盖，详见 StartupPolicy）
         parseUrlParams(sessionRestored);
+    }
+
+    function focusStationByName(stationName) {
+        if (!stationName || !app.project || !app.project.nodes) return false;
+        var target = String(stationName).replace(/站$/, '').trim();
+        if (!target) return false;
+        var ids = Object.keys(app.project.nodes);
+        var matchId = null;
+        for (var i = 0; i < ids.length; i++) {
+            var n = app.project.nodes[ids[i]];
+            if (!n || n.type === 'temp') continue;
+            var cn = String(n.cn || '').replace(/<[^>]*>/g, '').replace(/站$/, '').trim();
+            if (cn && cn === target) {
+                matchId = ids[i];
+                break;
+            }
+        }
+        if (!matchId) return false;
+        var node = app.project.nodes[matchId];
+        app.selected = { type: 'node', id: matchId };
+        if (window.OpenMapEditor.ViewportLayer && typeof window.OpenMapEditor.ViewportLayer.centerOn === 'function') {
+            window.OpenMapEditor.ViewportLayer.centerOn(node.x, node.y, 1.15);
+        }
+        renderAll();
+        return true;
+    }
+
+    function loadProjectObject(projectObj, options) {
+        if (!projectObj || typeof projectObj !== 'object') return false;
+        var opts = options || {};
+        if (!opts.keepSurgical && window.OpenMapEditor.PipelineSurgical && window.OpenMapEditor.PipelineSurgical.resetContext) {
+            window.OpenMapEditor.PipelineSurgical.resetContext();
+        }
+        if (window.OpenMapEditor.PipelineDraw && window.OpenMapEditor.PipelineDraw.cancelDraft) {
+            window.OpenMapEditor.PipelineDraw.cancelDraft();
+        }
+        var pm = window.OpenMapEditor.ProjectModel;
+        app.project = (pm && typeof pm.normalize === 'function') ? pm.normalize(projectObj) : projectObj;
+        app.selected = null;
+        app.activeLineId = (app.project.lines && app.project.lines[0]) ? app.project.lines[0].id : null;
+        if (app.activeLineId && window.OpenMapEditor.PipelineDraw && window.OpenMapEditor.PipelineDraw.setActiveLine) {
+            window.OpenMapEditor.PipelineDraw.setActiveLine(app.activeLineId);
+        }
+        var hb = window.OpenMapEditor.HostBridge;
+        if (hb && typeof hb.setActiveMeta === 'function') {
+            hb.setActiveMeta({
+                cityId: opts.cityId !== undefined ? opts.cityId : undefined,
+                cityName: opts.cityName !== undefined ? opts.cityName : undefined,
+                title: opts.label !== undefined ? opts.label : undefined
+            });
+        }
+        var docLabel = document.getElementById('currentDocLabel');
+        if (docLabel && opts.label) {
+            docLabel.textContent = opts.label;
+        }
+        if (window.OpenMapEditor.HistoryManager && typeof window.OpenMapEditor.HistoryManager.clear === 'function') {
+            window.OpenMapEditor.HistoryManager.clear();
+        }
+        if (app.project.canvas && window.OpenMapEditor.ViewportLayer && typeof window.OpenMapEditor.ViewportLayer.fitCanvas === 'function') {
+            window.OpenMapEditor.ViewportLayer.fitCanvas(app.project.canvas.width, app.project.canvas.height);
+        }
+        renderAll();
+        if (opts.focusStationName) {
+            focusStationByName(opts.focusStationName);
+        }
+        if (!opts.skipToast && opts.label) {
+            showToast('已载入工程：' + opts.label, 'success');
+        }
+        return true;
+    }
+
+    async function loadCityAsTemplate(cityId, options) {
+        var opts = options || {};
+        var io = window.OpenMapEditor.CityProjectIO || window.CityProjectIO;
+        var surgical = window.OpenMapEditor.PipelineSurgical;
+        if (!io || typeof io.loadCity !== 'function' || !surgical || typeof surgical.buildProjectFromCityData !== 'function') {
+            throw new Error('城市模板载入模块未就绪');
+        }
+        var result = await io.loadCity(cityId);
+        var cityMeta = {
+            id: result.id || cityId,
+            name: result.name || (result.meta && result.meta.name) || cityId,
+            meta: result.meta || null,
+            base: result.base || ''
+        };
+        var project = surgical.buildProjectFromCityData(cityMeta, result.sources || {}, result.data);
+        // 脱离服务器源码回写上下文，作为可编辑模板使用
+        if (typeof surgical.resetContext === 'function') {
+            surgical.resetContext();
+        }
+        loadProjectObject(project, {
+            cityId: cityMeta.id,
+            cityName: cityMeta.name,
+            label: opts.label || (cityMeta.name + ' 线网图模板'),
+            focusStationName: opts.stationName || '',
+            skipToast: opts.skipToast
+        });
+        return { city: cityMeta, project: project };
     }
 
     function createDefaultProject() {
@@ -3440,6 +3565,10 @@
     }
 
     function saveSessionNow(force) {
+        // 宿主联动模式下不写入独立工作台会话，避免覆盖用户正在维护的其它城市
+        if (window.OpenMapEditor.HostBridge && typeof window.OpenMapEditor.HostBridge.isLinked === 'function' && window.OpenMapEditor.HostBridge.isLinked()) {
+            return;
+        }
         // 2 秒内重复触发（例如连续 mouseup）直接忽略，避免反复序列化整个工程；关闭/隐藏页面时传入 force=true 强制落盘
         var now = Date.now();
         if (!force && now - lastSessionAt < 2000) return;
@@ -4689,6 +4818,16 @@
      */
     async function handleSmartSave() {
         if (!app.project) { showToast('尚未创建或载入工程'); return; }
+
+        var hostBridge = window.OpenMapEditor.HostBridge;
+        if (hostBridge && typeof hostBridge.isLinked === 'function' && hostBridge.isLinked()) {
+            try {
+                await hostBridge.saveToHost();
+            } catch (err) {
+                showToast('回传工程失败：' + (err.message || err), 'error');
+            }
+            return;
+        }
 
         var surgical = window.OpenMapEditor.PipelineSurgical;
         var dirHandle = surgical && surgical.getLinkedDirectoryHandle && surgical.getLinkedDirectoryHandle();
@@ -6367,6 +6506,13 @@
                 } else if (app.selected) {
                     app.selected = null;
                     renderAll();
+                } else if (
+                    !document.querySelector('cgo-modal.open, dialog[open]') &&
+                    window.OpenMapEditor.HostBridge &&
+                    typeof window.OpenMapEditor.HostBridge.isEmbedded === 'function' &&
+                    window.OpenMapEditor.HostBridge.isEmbedded()
+                ) {
+                    window.OpenMapEditor.HostBridge.notifyEscape();
                 }
             } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
                 // 工具切换与视口快捷操作
@@ -7326,6 +7472,9 @@
     window.OpenMapEditor.renderAll = renderAll;
     window.OpenMapEditor.scheduleRender = scheduleRender;
     window.OpenMapEditor.setTool = setTool;
+    window.OpenMapEditor.loadProjectObject = loadProjectObject;
+    window.OpenMapEditor.loadCityAsTemplate = loadCityAsTemplate;
+    window.OpenMapEditor.focusStationByName = focusStationByName;
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);

@@ -258,6 +258,67 @@ body.office-app-shell .mobile-status-bar-fill,
     display: block;
 }
 
+/* 宿主工程联动状态徽标与保存主按钮态 */
+.host-bridge-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    margin-left: 4px;
+    border-radius: 999px;
+    font-size: var(--font-size-base-sub, 12px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--office-primary);
+    background: var(--office-primary-light);
+    border: 1px solid var(--office-border);
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.host-bridge-badge[hidden],
+#btnHostReturn[hidden] {
+    display: none !important;
+}
+
+#btnHostReturn {
+    gap: 4px;
+    padding: 3px 8px;
+    border-color: var(--office-border);
+}
+
+[data-host-linked="1"] .title-bar-save,
+[data-host-linked="1"] .title-bar-save.has-changes {
+    background: var(--office-primary);
+    border-color: var(--office-primary);
+    color: #ffffff;
+}
+
+[data-host-linked="1"] .title-bar-save:hover,
+[data-host-linked="1"] .title-bar-save.has-changes:hover {
+    filter: brightness(1.08);
+    background: var(--office-primary);
+    border-color: var(--office-primary);
+    color: #ffffff;
+}
+
+[data-theme="dark"][data-host-linked="1"] .title-bar-save,
+[data-theme="dark"][data-host-linked="1"] .title-bar-save.has-changes {
+    color: #0b1220;
+}
+
+[data-theme="dark"][data-host-linked="1"] .title-bar-save:hover,
+[data-theme="dark"][data-host-linked="1"] .title-bar-save.has-changes:hover {
+    color: #0b1220;
+}
+
+[data-host-linked="1"] .title-bar-save .save-dirty-dot {
+    box-shadow: 0 0 0 2px var(--office-primary);
+}
+
+
 .title-bar-save.has-changes {
     color: var(--office-primary, #0078d4);
     border-color: var(--office-primary, #0078d4);

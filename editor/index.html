@@ -30,9 +30,16 @@
     <!-- 0. 防闪烁主题与模式强隔离脚本 (Anti-Flicker，最先执行) -->
     <script>
         (function () {
-            // 1. 全局深浅色主题同步
-            var t = localStorage.getItem('app-theme') || localStorage.getItem('cgo-theme');
-            document.documentElement.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+            // 1. 全局深浅色主题同步（优先读取 URL ?theme= 消除嵌入闪烁）
+            var urlTheme = null;
+            try {
+                var qTheme = new URLSearchParams(location.search).get('theme');
+                if (qTheme === 'dark' || qTheme === 'light') urlTheme = qTheme;
+            } catch (e) { }
+            var t = urlTheme || localStorage.getItem('app-theme') || localStorage.getItem('cgo-theme');
+            var resolvedTheme = t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', resolvedTheme);
+            try { document.documentElement.style.colorScheme = resolvedTheme; } catch (e) { }
 
             // 2. 页面特性严格由页面自身决定：编辑器为全屏生产力工作台，强锁定经典吸顶无渐变模式
             document.documentElement.setAttribute('header-mode', 'classic');
@@ -52,11 +59,11 @@
         rel="stylesheet">
 
     <!-- 1. CGoUI 基础样式体系 (相对根目录引用) -->
-    <link rel="modulepreload" href="../core/cgo-ui.js?v=261222.113742">
-    <link rel="stylesheet" href="../css/cgo_clr.css?v=261222.113742">
-    <link rel="stylesheet" href="../css/cgo_element.css?v=261222.113742">
-    <link rel="stylesheet" href="../css/cgo_ui.css?v=261222.113742">
-    <link rel="stylesheet" href="../css/cgo_components.css?v=261222.113742">
+    <link rel="modulepreload" href="../core/cgo-ui.js?v=261224.145755">
+    <link rel="stylesheet" href="../css/cgo_clr.css?v=261224.145755">
+    <link rel="stylesheet" href="../css/cgo_element.css?v=261224.145755">
+    <link rel="stylesheet" href="../css/cgo_ui.css?v=261224.145755">
+    <link rel="stylesheet" href="../css/cgo_components.css?v=261224.145755">
 
     <!-- 2. OpenMap Editor 专属布局与 Ribbon 样式 -->
     <link rel="stylesheet" href="css/editor-layout.css">
@@ -114,7 +121,7 @@
             </div>
             <div class="office-doc-title">
                 <span class="app-brand">OpenMap Editor</span>
-                <span class="doc-sep">Beta5 /</span>
+                <span class="doc-sep">RC /</span>
                 <span class="doc-name" id="currentDocLabel">未打开工程</span>
             </div>
             <!-- 快速访问工具栏：撤销 / 重做在任何功能区页签下都可见 -->
@@ -130,6 +137,10 @@
                     <cgo-icon name="time" size="15"></cgo-icon>
                 </button>
             </div>
+            <span class="host-bridge-badge" id="hostBridgeBadge" hidden title="当前已连接外部导向工程，按 Ctrl+S 可直接回传">
+                <cgo-icon name="link" size="12"></cgo-icon>
+                <span id="hostBridgeLabel">工程联动</span>
+            </span>
         </div>
 
         <div class="title-bar-center"></div>
@@ -143,6 +154,9 @@
             </button>
             <button class="title-bar-btn" id="btnHeaderLinkDir" title="关联本地城市目录 (File System Access API 原地直存)">
                 <cgo-icon name="folder" size="15"></cgo-icon>
+            </button>
+            <button class="title-bar-btn" id="btnHostReturn" hidden title="返回导向工程">
+                <cgo-icon name="back" size="15"></cgo-icon><span>返回工程</span>
             </button>
             <button class="title-bar-btn title-bar-save" id="btnHeaderSave" title="保存改动 (Ctrl+S，若关联本地目录则直接原地保存)">
                 <cgo-icon name="save" size="15"></cgo-icon><span>保存</span><span class="save-dirty-dot"
@@ -332,7 +346,7 @@
                         </button>
                         <button class="ribbon-action-btn-lg" id="btnApplyParallelCorridor"
                             title="将共线运行的重复线段自动平移展开为平行走线并匹配换乘胶囊">
-                            <div class="ribbon-icon"><cgo-icon name="layers" size="18"></cgo-icon></div>
+                            <div class="ribbon-icon"><cgo-icon name="unfold" size="18"></cgo-icon></div>
                             <span class="btn-text">平行走线</span>
                         </button>
                     </div>
@@ -345,11 +359,13 @@
                 <!-- 导入流水线 -->
                 <div class="ribbon-group">
                     <div class="ribbon-group-controls">
-                        <button class="ribbon-action-btn-lg" id="btnIngestRmp" title="载入 Rail Map Painter (.json) 原生工程文件并无损转换">
+                        <button class="ribbon-action-btn-lg" id="btnIngestRmp"
+                            title="载入 Rail Map Painter (.json) 原生工程文件并无损转换">
                             <div class="ribbon-icon"><cgo-icon name="route" size="18"></cgo-icon></div>
                             <span class="btn-text">导入RMP</span>
                         </button>
-                        <input type="file" id="inputImportRmpFile" accept=".json,application/json" style="display:none;">
+                        <input type="file" id="inputImportRmpFile" accept=".json,application/json"
+                            style="display:none;">
                         <button class="ribbon-action-btn-lg" id="btnIngestPdf" title="载入 PDF/AI 原生矢量文件直通抽取">
                             <div class="ribbon-icon"><cgo-icon name="export-pdf" size="18"></cgo-icon></div>
                             <span class="btn-text">PDF识别</span>
@@ -984,12 +1000,14 @@
             <div class="shortcut-row"><span class="desc">放置辅助临时点</span><span class="shortcut-kbd">T</span></div>
             <div class="shortcut-row"><span class="desc">折点编辑模式</span><span class="shortcut-kbd">P</span></div>
             <div class="shortcut-row"><span class="desc">吸管取色工具</span><span class="shortcut-kbd">I</span></div>
-            <div class="shortcut-row"><span class="desc">走线：135°/90°/斜90°/直线</span><span class="shortcut-kbd">1 / 2 / 3 / 4</span></div>
+            <div class="shortcut-row"><span class="desc">走线：135°/90°/斜90°/直线</span><span class="shortcut-kbd">1 / 2 / 3
+                    / 4</span></div>
             <div class="shortcut-row"><span class="desc">循环切换走线模式</span><span class="shortcut-kbd">L</span></div>
             <div class="shortcut-row"><span class="desc">翻转选中线段折角</span><span class="shortcut-kbd">Q</span></div>
             <div class="shortcut-row"><span class="desc">水域多边形/河道</span><span class="shortcut-kbd">W</span></div>
             <div class="shortcut-row"><span class="desc">自由注释文本</span><span class="shortcut-kbd">X</span></div>
-            <div class="shortcut-row"><span class="desc">网格与对齐开关 / 拖拽临时免吸附</span><span class="shortcut-kbd">G / 按住 Alt</span></div>
+            <div class="shortcut-row"><span class="desc">网格与对齐开关 / 拖拽临时免吸附</span><span class="shortcut-kbd">G / 按住
+                    Alt</span></div>
             <div class="shortcut-row"><span class="desc">智能参考线与磁吸</span><span class="shortcut-kbd">Ctrl + U</span></div>
         </div>
 
@@ -1007,14 +1025,16 @@
                     方向键</span></div>
             <div class="shortcut-row"><span class="desc">追加/反选多选</span><span class="shortcut-kbd">Shift 或 Ctrl +
                     点击</span></div>
-            <div class="shortcut-row"><span class="desc">双击车站/文本快速改名</span><span class="shortcut-kbd">双击车站 / 文字</span></div>
+            <div class="shortcut-row"><span class="desc">双击车站/文本快速改名</span><span class="shortcut-kbd">双击车站 / 文字</span>
+            </div>
         </div>
 
         <div class="shortcut-category-title"><cgo-icon name="sparkle" size="14"></cgo-icon> 走线约束与视口漫游</div>
         <div class="shortcut-grid">
             <div class="shortcut-row"><span class="desc">平移视口漫游</span><span class="shortcut-kbd">空格 + 拖动 / 中键拖动</span>
             </div>
-            <div class="shortcut-row"><span class="desc">缩放画布 / 复位 100%</span><span class="shortcut-kbd">+ / - / 0</span></div>
+            <div class="shortcut-row"><span class="desc">缩放画布 / 复位 100%</span><span class="shortcut-kbd">+ / - /
+                    0</span></div>
             <div class="shortcut-row"><span class="desc">自适应全图居中</span><span class="shortcut-kbd">F</span></div>
             <div class="shortcut-row"><span class="desc">查找并定位车站</span><span class="shortcut-kbd">Ctrl + F</span></div>
             <div class="shortcut-row"><span class="desc">锁定 45°/90° 正交走向</span><span class="shortcut-kbd">Shift
@@ -1117,11 +1137,11 @@
     </cgo-modal>
 
     <!-- 模块脚本加载链 -->
-    <script type="module" src="../core/cgo-ui.js?v=261222.113742"></script>
-    <script src="../core/line-routing.js?v=261222.113742"></script>
-    <script src="../core/path-geometry.js?v=261222.113742"></script>
-    <script src="../core/station-icons.js?v=261222.113742"></script>
-    <script src="../city/data.js?v=261222.113742"></script>
+    <script type="module" src="../core/cgo-ui.js?v=261224.145755"></script>
+    <script src="../core/line-routing.js?v=261224.145755"></script>
+    <script src="../core/path-geometry.js?v=261224.145755"></script>
+    <script src="../core/station-icons.js?v=261224.145755"></script>
+    <script src="../city/data.js?v=261224.145755"></script>
 
     <!-- 外部辅助库 (PDF.js 用于矢量提取) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1186,6 +1206,9 @@
     <script src="js/ui/asset-drawer.js"></script>
     <script src="js/ui/confirm-dialog.js"></script>
     <script src="js/ui/context-menu.js"></script>
+
+    <!-- 宿主软件双向数据互通桥 -->
+    <script src="js/core/host-bridge.js"></script>
 
     <!-- 主入口集成脚本 -->
     <script src="js/editor-app.js"></script>

@@ -1450,6 +1450,7 @@
     }
 
     return {
+        buildProjectFromCityData: buildProjectFromCityData,
         loadCity: loadCity,
         loadCityFromDirectory: loadCityFromDirectory,
         init: init,

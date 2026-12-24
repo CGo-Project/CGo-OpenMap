@@ -690,8 +690,8 @@ window.OpenMapEditor.BundleExporter = (function () {
         var clone = svgEl.cloneNode(true);
         clone.removeAttribute('style');
 
-        // 移除网格、底图（除非指定保留）、草稿线、手柄、框选框等编辑辅助图元
-        var removeSelectors = ['#gridLayer', '#draftLayer', '#handleLayer', '#editorRubberBand', '.viewport-hud'];
+        // 移除网格、底图（除非指定保留）、草稿线、手柄、智能参考线、框选框等编辑辅助图元
+        var removeSelectors = ['#gridLayer', '#draftLayer', '#smartGuidesLayer', '#handleLayer', '#editorRubberBand', '.viewport-hud'];
         if (!opt.includeGhost) removeSelectors.push('#ghostLayer');
         removeSelectors.forEach(function (sel) {
             var el = clone.querySelector(sel);
