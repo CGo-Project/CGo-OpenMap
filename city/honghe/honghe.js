@@ -57,7 +57,7 @@
     };
 
     function getAssetVersion() {
-        return (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261225.234913";
+        return (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261226.000039";
     }
 
     function loadStationBoardModules() {
