@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261224.225329';
+const CACHE_NAME = 'cgo-openmap-v261225.111114';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -143,6 +143,28 @@ const ASSETS_TO_CACHE = [
     './city/beijing_plan/data_scattered.js',
     './city/beijing_plan/data_timetable.js',
     './city/beijing_plan/data_virtual_transfers.js',
+    './city/beijing_plan/assets/line_A.svg',
+    './city/beijing_plan/assets/line_C.svg',
+    './city/beijing_plan/assets/line_D.svg',
+    './city/beijing_plan/assets/line_E.svg',
+    './city/beijing_plan/assets/line_F.svg',
+    './city/beijing_plan/assets/line_G.svg',
+    './city/beijing_plan/assets/line_H.svg',
+    './city/beijing_plan/assets/line_L.svg',
+    './city/beijing_plan/assets/line_M.svg',
+    './city/beijing_plan/assets/line_N.svg',
+    './city/beijing_plan/assets/line_P.svg',
+    './city/beijing_plan/assets/line_R.svg',
+    './city/beijing_plan/assets/line_S.svg',
+    './city/beijing_plan/assets/line_T.svg',
+    './city/beijing_plan/assets/line_Y.svg',
+    './city/beijing_plan/assets/line_LF.svg',
+    './city/beijing_plan/assets/line_JL.svg',
+    './city/beijing_plan/assets/line_JW.svg',
+    './city/beijing_plan/assets/line_NW.svg',
+    './city/beijing_plan/assets/line_R1.svg',
+    './city/beijing_plan/assets/line_X.svg',
+    './city/beijing_plan/assets/line_T1.svg',
     './city/beijing_plan/stacard/script.js',
     './city/beijing_plan/staname.csv',
 

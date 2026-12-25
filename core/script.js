@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261224.225329";
+const APP_VERSION = "261225.111114";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -2915,10 +2915,17 @@ function getConnectorPath(conn) {
     const sFrom = processedStations[conn.from];
     const sTo = processedStations[conn.to];
     if (sFrom && sTo) {
-        let x1 = sFrom.x + (conn.offsetFrom?.x || 0);
-        let y1 = sFrom.y + (conn.offsetFrom?.y || 0);
-        let x2 = sTo.x + (conn.offsetTo?.x || 0);
-        let y2 = sTo.y + (conn.offsetTo?.y || 0);
+        const nodeOffset = (station, lineId) => {
+            if (!lineId || !Array.isArray(station.transferNodes)) return { x: 0, y: 0 };
+            const n = station.transferNodes.find(item => item && item.lineId === lineId);
+            return n ? { x: Number(n.dx) || 0, y: Number(n.dy) || 0 } : { x: 0, y: 0 };
+        };
+        const fromOff = nodeOffset(sFrom, conn.fromLine);
+        const toOff = nodeOffset(sTo, conn.toLine);
+        let x1 = sFrom.x + fromOff.x + (conn.offsetFrom?.x || 0);
+        let y1 = sFrom.y + fromOff.y + (conn.offsetFrom?.y || 0);
+        let x2 = sTo.x + toOff.x + (conn.offsetTo?.x || 0);
+        let y2 = sTo.y + toOff.y + (conn.offsetTo?.y || 0);
         return `M ${x1} ${y1} L ${x2} ${y2}`;
     }
     return null;

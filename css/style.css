@@ -2041,16 +2041,16 @@ html.nb-fadein #map-content {
 
 .panel-tabs-nav {
     display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    overflow-x: visible;
+    overflow-y: visible;
     flex: 1;
     margin-top: 0;
     margin-right: 0;
     margin-left: 0;
     margin-bottom: -1px;
     padding: 0 0px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
 }
 
 .panel-tabs-nav::-webkit-scrollbar {
