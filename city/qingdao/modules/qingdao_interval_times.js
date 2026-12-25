@@ -52,7 +52,7 @@
     }
 
     function getConfig() {
-        return window.QINGDAO_INTERVAL_TIME_DATA || { defaultMinutes: 2, lines: {} };
+        return window.QINGDAO_INTERVAL_TIME_DATA || { lines: {} };
     }
 
     function getMinutes(line, index, fromId, toId) {
@@ -64,11 +64,11 @@
             value = lineCfg[index];
         } else if (lineCfg && typeof lineCfg === "object") {
             value = lineCfg[`${fromId}>${toId}`];
-            if (value === undefined) value = lineCfg[`${toId}>${fromId}`];
+            if (value === undefined || value === null || value === "") value = lineCfg[`${toId}>${fromId}`];
         }
 
         return value === undefined || value === null || value === ""
-            ? (cfg.defaultMinutes ?? 2)
+            ? null
             : value;
     }
 
@@ -197,13 +197,16 @@
                 // 任一端尚未开通，则该相邻区间属于在建/未开通区间，不显示用时。
                 if (!fromStation || !toStation || fromStation.type === "no" || toStation.type === "no") continue;
 
+                // 缺少实际用时数据的区间不生成标记。
+                const minutes = getMinutes(line, i, fromId, toId);
+                if (minutes === null) continue;
+
                 const a = lengthOf(fromId);
                 const b = lengthOf(toId);
                 if (a === null || b === null) continue;
 
                 const midpointLength = (a + b) / 2;
                 const point = path.getPointAtLength(midpointLength);
-                const minutes = getMinutes(line, i, fromId, toId);
                 layer.appendChild(createBadge(line, fromId, toId, minutes, point));
                 badgeCount++;
             }

@@ -997,37 +997,37 @@
     }
 
     // 已通过临时位置编辑器核定的「新」星标偏移（地图单位）。
-    // 与编辑器导出的 v1 key 格式对应；不加载临时编辑器，不存入 localStorage。
+    // 区间偏移按实际左/右线固定绑定，与施工状态和星标显示数量无关。
     const LATEST_MARKER_POSITION_OFFSETS = Object.freeze({
-        "segment:QDM06:M0630:M0629:1": {
+        "segment:QDM06:M0630:M0629:左线": {
                 "dx": -0.7,
                 "dy": 7
         },
-        "segment:QDM06:M0629:M0628:1": {
+        "segment:QDM06:M0629:M0628:左线": {
                 "dx": -1.7,
                 "dy": 7
         },
-        "segment:QDM06:M0628:M0627:1": {
+        "segment:QDM06:M0628:M0627:左线": {
                 "dx": -1.7,
                 "dy": 7
         },
-        "segment:QDM06:M0628:M0627:2": {
+        "segment:QDM06:M0628:M0627:右线": {
                 "dx": 3.3,
                 "dy": 1.7
         },
-        "segment:QDM06:M1312:M0625:2": {
+        "segment:QDM06:M1312:M0625:右线": {
                 "dx": -8.8,
                 "dy": -0.2
         },
-        "segment:QDM06:M1312:M0625:1": {
+        "segment:QDM06:M1312:M0625:左线": {
                 "dx": -0.3,
                 "dy": 6.2
         },
-        "segment:QDM06:M0623:M0622:1": {
+        "segment:QDM06:M0623:M0622:左线": {
                 "dx": -0.7,
                 "dy": 6.2
         },
-        "segment:QDM06:M0623:M0622:2": {
+        "segment:QDM06:M0623:M0622:右线": {
                 "dx": 20.3,
                 "dy": 1.7
         },
@@ -1043,11 +1043,11 @@
                 "dx": 15.5,
                 "dy": 40.5
         },
-        "segment:QDM05:M0527:M0528:1": {
+        "segment:QDM05:M0527:M0528:左线": {
                 "dx": 0.2,
                 "dy": 6
         },
-        "segment:QDM05:M0527:M0528:2": {
+        "segment:QDM05:M0527:M0528:右线": {
                 "dx": -0.3,
                 "dy": 2.3
         },
@@ -1059,51 +1059,51 @@
                 "dx": -3,
                 "dy": 2
         },
-        "segment:QDM07S:M0812:M0303:1": {
+        "segment:QDM07S:M0812:M0303:左线": {
                 "dx": 2.7,
                 "dy": -3.8
         },
-        "segment:QDM07S:M0812:M0303:2": {
+        "segment:QDM07S:M0812:M0303:右线": {
                 "dx": -1.8,
                 "dy": 11.3
         },
-        "segment:QDM07S:M0724:M0112:1": {
+        "segment:QDM07S:M0724:M0112:左线": {
                 "dx": 2.2,
                 "dy": -1.3
         },
-        "segment:QDM07S:M0724:M0112:2": {
+        "segment:QDM07S:M0724:M0112:右线": {
                 "dx": -4,
                 "dy": 13.5
         },
-        "segment:QDM15:M1506:M0713:1": {
+        "segment:QDM15:M1506:M0713:左线": {
                 "dx": 0.7,
                 "dy": 1
         },
-        "segment:QDM15:M0907:M1506:1": {
+        "segment:QDM15:M0907:M1506:左线": {
                 "dx": 1.7,
                 "dy": 6.5
         },
-        "segment:QDM15:M0907:M1506:2": {
+        "segment:QDM15:M0907:M1506:右线": {
                 "dx": -3.5,
                 "dy": -2
         },
-        "segment:QDM09:M0912:M0911:1": {
+        "segment:QDM09:M0912:M0911:左线": {
                 "dx": 0.5,
                 "dy": 6.9
         },
-        "segment:QDM09:M0912:M0911:2": {
+        "segment:QDM09:M0912:M0911:右线": {
                 "dx": -2.7,
                 "dy": 2
         },
-        "segment:QDM07N:M0710:M0709:2": {
+        "segment:QDM07N:M0710:M0709:右线": {
                 "dx": -3.7,
                 "dy": 2.2
         },
-        "segment:QDM07N:M0710:M0709:1": {
+        "segment:QDM07N:M0710:M0709:左线": {
                 "dx": 0.8,
                 "dy": 3.7
         },
-        "segment:QDM15:M1511:M1510:1": {
+        "segment:QDM15:M1511:M1510:左线": {
                 "dx": 0.8,
                 "dy": 4.1
         },
@@ -1111,11 +1111,11 @@
                 "dx": 0.8,
                 "dy": -18.6
         },
-        "segment:QDM15:M1511:M1510:2": {
+        "segment:QDM15:M1511:M1510:右线": {
                 "dx": -0.8,
                 "dy": 4.3
         },
-        "segment:QDM08B:M0822:M0823:2": {
+        "segment:QDM08B:M0822:M0823:右线": {
                 "dx": -14.4,
                 "dy": 6.7
         },
@@ -1127,7 +1127,7 @@
                 "dx": -0.3,
                 "dy": -59
         },
-        "segment:QDM08B:M0822:M0823:1": {
+        "segment:QDM08B:M0822:M0823:左线": {
                 "dx": 10.8,
                 "dy": 1.5
         }
@@ -1153,12 +1153,8 @@
                 return LATEST_MARKER_POSITION_OFFSETS[`station:${meta.stationId}`] || null;
             }
             if (meta.kind !== "segment") return null;
-            const group = `segment:${meta.lineId}:${meta.fromId}:${meta.toId}`;
-            // 编辑器按左线→右线生成次序编号，单独右线为 :1。
-            // 固化「检查模式」时的左右线存在情况，避免今后仅一侧更新时编号漂移。
-            const reviewSides = unfinishedSegmentSides(meta.segment, api);
-            const ordinal = meta.side === "右线" && reviewSides.has("左线") ? 2 : 1;
-            return LATEST_MARKER_POSITION_OFFSETS[`${group}:${ordinal}`] || null;
+            const key = `segment:${meta.lineId}:${meta.fromId}:${meta.toId}:${meta.side}`;
+            return LATEST_MARKER_POSITION_OFFSETS[key] || null;
         };
         const addMarker = (x, y, avoidX = 0, avoidY = 0, tangentX = 0, tangentY = 0, meta = null) => {
             const el = document.createElement("div");

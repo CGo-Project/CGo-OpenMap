@@ -373,22 +373,6 @@ const linesData = [
         ]
     },
     {
-        id: "QDM02U",
-        name: "2号线（在建段）",
-        color: "rgb(179, 39, 46)",
-        isVirtual: true,
-        stationIds: [],
-        distances: [],
-        useStrictRounding: false,
-        pathPoints: [{ x: 1665, y: 765 }, { x: 1665, y: 720 }, { x: 2007, y: 720 }],
-        overlayStyle: {
-            color: "var(--map-bg)",
-            width: "3.4",
-            opacity: 1,
-            dashArray: "none"
-        }
-    },
-    {
         id: "QDM01",
         name: "1号线",
         color: "rgb(238, 163, 0)",
@@ -414,6 +398,21 @@ const linesData = [
         ]
     }
 ];
+
+// 下王埠临时线位：15号线在建期间与已运营的2号线共用末端中心线。
+// 保留上方原始折点及车站坐标；开通15号线、移除 QDM15U 后自动恢复。
+if (typeof window !== "undefined" && window.QINGDAO_CITY && linesData.some(line => line.id === "QDM15U")) {
+    const y = linesData.find(line => line.id === "QDM02").pathPoints[0].y;
+    for (const line of linesData.filter(line => line.id === "QDM15" || line.id === "QDM15U")) {
+        line.pathPoints.slice(-2).forEach(point => { point.y = y; });
+    }
+    if (typeof stationsData !== "undefined") {
+        const station = stationsData.M0208;
+        // 仅移动车站图元，站名以反向偏移保持原位；15号线开通后自动恢复原始参数。
+        station.offset = { ...station.offset, y: (station.offset?.y || 0) + station.y - y };
+        station.y = y;
+    }
+}
 
 const LINE_META = {};
 if (typeof window !== "undefined") {

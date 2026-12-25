@@ -374,7 +374,6 @@ tag1,tag2,tag3,tag4,tag5,tag6,ch,2018,2019,2020,2021,2022,2023,2024,2025
 
 ```js
 window.QINGDAO_INTERVAL_TIME_DATA = {
-    defaultMinutes: 2,
     lines: {
         QDM01: {
             "M0712>M0713": 2,
@@ -384,7 +383,6 @@ window.QINGDAO_INTERVAL_TIME_DATA = {
 };
 ```
 
-- `defaultMinutes`：某个相邻车站对缺少显式数据时的兜底分钟数。
 - `lines`：按线路 ID 分组。
 - 每个区间键使用 `fromStationId>toStationId` 格式，值为分钟数。
 - 模块也兼容按数组索引保存的格式，但青岛当前数据使用对象键。
@@ -395,7 +393,7 @@ window.QINGDAO_INTERVAL_TIME_DATA = {
 2. 跳过 `isVirtual`、`isPointOnly`、`drawOnly` 线路。
 3. 按 `stationIds` 相邻顺序读取每个区间。
 4. 如果任一端车站 `type === "no"`，则不显示该区间用时。
-5. 先读取 `from>to`，缺失时尝试 `to>from`，仍缺失才使用 `defaultMinutes`。
+5. 先读取 `from>to`，缺失时尝试 `to>from`，仍缺失则不显示该区间用时。
 6. 通过 SVG path 的实际弧长定位两个车站在线路上的位置，再取二者弧长中点放置标记，而不是简单取两个车站坐标的直线中点。
 
 因此，区间用时与 `data_lines.js` 的 `distances` 是两种完全不同的数据：

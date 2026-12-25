@@ -1821,9 +1821,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "-" },
+                { label: "首车-往世博园", value: "-" },
                 { label: "首车-往四川路(轮渡)", value: "05:45" },
-                { label: "末车-往李村公园", value: "-" },
+                { label: "末车-往世博园", value: "-" },
                 { label: "末车-往四川路(轮渡)", value: "22:55" }
             ]
         },
@@ -1833,9 +1833,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:16" },
+                { label: "首车-往世博园", value: "06:16" },
                 { label: "首车-往四川路(轮渡)", value: "05:47" },
-                { label: "末车-往李村公园", value: "23:49" },
+                { label: "末车-往世博园", value: "23:49" },
                 { label: "末车-往四川路(轮渡)", value: "22:57" }
             ]
         },
@@ -1845,9 +1845,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:14" },
+                { label: "首车-往世博园", value: "06:14" },
                 { label: "首车-往四川路(轮渡)", value: "05:49" },
-                { label: "末车-往李村公园", value: "23:47" },
+                { label: "末车-往世博园", value: "23:47" },
                 { label: "末车-往四川路(轮渡)", value: "22:59" }
             ]
         },
@@ -1857,9 +1857,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:12" },
+                { label: "首车-往世博园", value: "06:12" },
                 { label: "首车-往四川路(轮渡)", value: "05:50" },
-                { label: "末车-往李村公园", value: "23:45" },
+                { label: "末车-往世博园", value: "23:45" },
                 { label: "末车-往四川路(轮渡)", value: "23:00" }
             ]
         },
@@ -1869,9 +1869,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:09" },
+                { label: "首车-往世博园", value: "06:09" },
                 { label: "首车-往四川路(轮渡)", value: "05:53" },
-                { label: "末车-往李村公园", value: "23:42" },
+                { label: "末车-往世博园", value: "23:42" },
                 { label: "末车-往四川路(轮渡)", value: "23:03" }
             ]
         },
@@ -1881,9 +1881,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:06" },
+                { label: "首车-往世博园", value: "06:06" },
                 { label: "首车-往四川路(轮渡)", value: "05:56" },
-                { label: "末车-往李村公园", value: "23:39" },
+                { label: "末车-往世博园", value: "23:39" },
                 { label: "末车-往四川路(轮渡)", value: "23:06" }
             ]
         },
@@ -1893,9 +1893,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:05" },
+                { label: "首车-往世博园", value: "06:05" },
                 { label: "首车-往四川路(轮渡)", value: "05:45" },
-                { label: "末车-往李村公园", value: "23:38" },
+                { label: "末车-往世博园", value: "23:38" },
                 { label: "末车-往四川路(轮渡)", value: "23:08" }
             ]
         },
@@ -1905,9 +1905,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:30" },
+                { label: "首车-往世博园", value: "06:30" },
                 { label: "首车-往四川路(轮渡)", value: "05:47" },
-                { label: "末车-往李村公园", value: "23:35" },
+                { label: "末车-往世博园", value: "23:35" },
                 { label: "末车-往四川路(轮渡)", value: "23:11" }
             ]
         },
@@ -1917,9 +1917,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:28" },
+                { label: "首车-往世博园", value: "06:28" },
                 { label: "首车-往四川路(轮渡)", value: "05:49" },
-                { label: "末车-往李村公园", value: "23:33" },
+                { label: "末车-往世博园", value: "23:33" },
                 { label: "末车-往四川路(轮渡)", value: "23:13" }
             ]
         },
@@ -1929,9 +1929,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:25" },
+                { label: "首车-往世博园", value: "06:25" },
                 { label: "首车-往四川路(轮渡)", value: "05:52" },
-                { label: "末车-往李村公园", value: "23:30" },
+                { label: "末车-往世博园", value: "23:30" },
                 { label: "末车-往四川路(轮渡)", value: "23:15" }
             ]
         },
@@ -1941,9 +1941,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:23" },
+                { label: "首车-往世博园", value: "06:23" },
                 { label: "首车-往四川路(轮渡)", value: "05:54" },
-                { label: "末车-往李村公园", value: "23:28" },
+                { label: "末车-往世博园", value: "23:28" },
                 { label: "末车-往四川路(轮渡)", value: "23:18" }
             ]
         },
@@ -1953,9 +1953,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:21" },
+                { label: "首车-往世博园", value: "06:21" },
                 { label: "首车-往四川路(轮渡)", value: "05:56" },
-                { label: "末车-往李村公园", value: "23:26" },
+                { label: "末车-往世博园", value: "23:26" },
                 { label: "末车-往四川路(轮渡)", value: "23:20" }
             ]
         },
@@ -1965,9 +1965,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:19" },
+                { label: "首车-往世博园", value: "06:19" },
                 { label: "首车-往四川路(轮渡)", value: "05:58" },
-                { label: "末车-往李村公园", value: "23:24" },
+                { label: "末车-往世博园", value: "23:24" },
                 { label: "末车-往四川路(轮渡)", value: "23:22" }
             ]
         },
@@ -1977,9 +1977,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:17" },
+                { label: "首车-往世博园", value: "06:17" },
                 { label: "首车-往四川路(轮渡)", value: "06:00" },
-                { label: "末车-往李村公园", value: "23:22" },
+                { label: "末车-往世博园", value: "23:22" },
                 { label: "末车-往四川路(轮渡)", value: "23:24" }
             ]
         },
@@ -1989,9 +1989,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:15" },
+                { label: "首车-往世博园", value: "06:15" },
                 { label: "首车-往四川路(轮渡)", value: "06:02" },
-                { label: "末车-往李村公园", value: "23:20" },
+                { label: "末车-往世博园", value: "23:20" },
                 { label: "末车-往四川路(轮渡)", value: "23:26" }
             ]
         },
@@ -2001,9 +2001,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:13" },
+                { label: "首车-往世博园", value: "06:13" },
                 { label: "首车-往四川路(轮渡)", value: "06:04" },
-                { label: "末车-往李村公园", value: "23:18" },
+                { label: "末车-往世博园", value: "23:18" },
                 { label: "末车-往四川路(轮渡)", value: "23:28" }
             ]
         },
@@ -2013,9 +2013,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:11" },
+                { label: "首车-往世博园", value: "06:11" },
                 { label: "首车-往四川路(轮渡)", value: "06:06" },
-                { label: "末车-往李村公园", value: "23:16" },
+                { label: "末车-往世博园", value: "23:16" },
                 { label: "末车-往四川路(轮渡)", value: "23:30" }
             ]
         },
@@ -2025,9 +2025,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:08" },
+                { label: "首车-往世博园", value: "06:08" },
                 { label: "首车-往四川路(轮渡)", value: "06:09" },
-                { label: "末车-往李村公园", value: "23:13" },
+                { label: "末车-往世博园", value: "23:13" },
                 { label: "末车-往四川路(轮渡)", value: "23:32" }
             ]
         },
@@ -2037,9 +2037,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:06" },
+                { label: "首车-往世博园", value: "06:06" },
                 { label: "首车-往四川路(轮渡)", value: "06:12" },
-                { label: "末车-往李村公园", value: "23:11" },
+                { label: "末车-往世博园", value: "23:11" },
                 { label: "末车-往四川路(轮渡)", value: "23:35" }
             ]
         },
@@ -2049,9 +2049,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:04" },
+                { label: "首车-往世博园", value: "06:04" },
                 { label: "首车-往四川路(轮渡)", value: "06:14" },
-                { label: "末车-往李村公园", value: "23:09" },
+                { label: "末车-往世博园", value: "23:09" },
                 { label: "末车-往四川路(轮渡)", value: "23:37" }
             ]
         },
@@ -2061,9 +2061,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "06:01" },
+                { label: "首车-往世博园", value: "06:01" },
                 { label: "首车-往四川路(轮渡)", value: "06:16" },
-                { label: "末车-往李村公园", value: "23:06" },
+                { label: "末车-往世博园", value: "23:06" },
                 { label: "末车-往四川路(轮渡)", value: "23:39" }
             ]
         },
@@ -2073,9 +2073,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "05:59" },
+                { label: "首车-往世博园", value: "05:59" },
                 { label: "首车-往四川路(轮渡)", value: "06:18" },
-                { label: "末车-往李村公园", value: "23:04" },
+                { label: "末车-往世博园", value: "23:04" },
                 { label: "末车-往四川路(轮渡)", value: "23:42" }
             ]
         },
@@ -2085,9 +2085,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "05:57" },
+                { label: "首车-往世博园", value: "05:57" },
                 { label: "首车-往四川路(轮渡)", value: "06:20" },
-                { label: "末车-往李村公园", value: "23:02" },
+                { label: "末车-往世博园", value: "23:02" },
                 { label: "末车-往四川路(轮渡)", value: "23:44" }
             ]
         },
@@ -2097,9 +2097,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "05:55" },
+                { label: "首车-往世博园", value: "05:55" },
                 { label: "首车-往四川路(轮渡)", value: "06:22" },
-                { label: "末车-往李村公园", value: "23:00" },
+                { label: "末车-往世博园", value: "23:00" },
                 { label: "末车-往四川路(轮渡)", value: "23:46" }
             ]
         },
@@ -2109,9 +2109,9 @@ const GLOBAL_SCHEDULE_DATA = {
             url: "https://www.qd-metro.com/operate.php",
             source: "青岛地铁首末班车时刻表(用户提供)",
             items: [
-                { label: "首车-往李村公园", value: "05:53" },
+                { label: "首车-往世博园", value: "05:53" },
                 { label: "首车-往四川路(轮渡)", value: "-" },
-                { label: "末车-往李村公园", value: "22:58" },
+                { label: "末车-往世博园", value: "22:58" },
                 { label: "末车-往四川路(轮渡)", value: "-" }
             ]
         }
@@ -3927,6 +3927,139 @@ const QINGDAO_RAPID_TIMETABLE_20261009 = {
     }
 };
 
+// 2026-12-25 收到的2号线东延开通运行图（图片未注明正式生效日，随本次开通状态更新启用）。
+const QINGDAO_TIMETABLE_VALUES_20261225 = {
+    QDM02: {
+        "M0209": ["06:33", "06:00", "23:36", "22:40"],
+        "M0305": ["06:31", "06:02", "23:34", "22:42"],
+        "M0211": ["06:29", "06:04", "23:32", "22:44"],
+        "M0212": ["06:27", "06:05", "23:30", "22:45"],
+        "M0213": ["06:24", "06:08", "23:27", "22:48"],
+        "M0214": ["06:21", "06:11", "23:24", "22:51"],
+        "M0215": ["06:20", "06:00", "23:23", "22:53"],
+        "M0216": ["06:45", "06:02", "23:20", "22:56"],
+        "M0217": ["06:43", "06:04", "23:18", "22:58"],
+        "M0218": ["06:40", "06:07", "23:15", "23:00"],
+        "M0219": ["06:38", "06:09", "23:13", "23:03"],
+        "M0220": ["06:36", "06:11", "23:11", "23:05"],
+        "M0221": ["06:34", "06:13", "23:09", "23:07"],
+        "M0222": ["06:32", "06:15", "23:07", "23:09"],
+        "M0223": ["06:30", "06:17", "23:05", "23:11"],
+        "M0224": ["06:28", "06:19", "23:03", "23:13"],
+        "M0316": ["06:26", "06:21", "23:01", "23:15"],
+        "M0226": ["06:23", "06:24", "22:58", "23:17"],
+        "M0227": ["06:21", "06:27", "22:56", "23:20"],
+        "M0228": ["06:19", "06:29", "22:54", "23:22"],
+        "M0229": ["06:16", "06:31", "22:51", "23:24"],
+        "M0230": ["06:14", "06:33", "22:49", "23:27"],
+        "M0231": ["06:12", "06:35", "22:47", "23:29"],
+        "M0232": ["06:10", "06:37", "22:45", "23:31"],
+        "M0233": ["06:08", "-", "22:43", "-"]
+    }
+};
+
+const QINGDAO_TIMETABLE_ENTRY_OVERRIDES_20261225 = {
+    QDM02: {
+        "M1108": {
+            cn: "世博园",
+            sourceCn: "世博园",
+            url: "https://www.qd-metro.com/operate.php",
+            source: "青岛地铁首末班车时刻表(用户提供)",
+            items: [
+                { label: "首车-往世博园", value: "-" },
+                { label: "首车-往四川路(轮渡)", value: "06:00" },
+                { label: "末车-往世博园", value: "-" },
+                { label: "末车-往四川路(轮渡)", value: "22:22" }
+            ]
+        },
+        "M0202": {
+            cn: "毕家上流<br>(世博园南门)",
+            sourceCn: "毕家上流(世博园南门)",
+            url: "https://www.qd-metro.com/operate.php",
+            source: "青岛地铁首末班车时刻表(用户提供)",
+            items: [
+                { label: "首车-往世博园", value: "06:48" },
+                { label: "首车-往四川路(轮渡)", value: "06:02" },
+                { label: "末车-往世博园", value: "23:51" },
+                { label: "末车-往四川路(轮渡)", value: "22:24" }
+            ]
+        },
+        "M0203": {
+            cn: "南王家上流",
+            sourceCn: "南王家上流",
+            url: "https://www.qd-metro.com/operate.php",
+            source: "青岛地铁首末班车时刻表(用户提供)",
+            items: [
+                { label: "首车-往世博园", value: "06:46" },
+                { label: "首车-往四川路(轮渡)", value: "06:04" },
+                { label: "末车-往世博园", value: "23:49" },
+                { label: "末车-往四川路(轮渡)", value: "22:26" }
+            ]
+        },
+        "M0204": {
+            cn: "李家上流<br>(八医东院区)",
+            sourceCn: "李家上流(八医东院区)",
+            url: "https://www.qd-metro.com/operate.php",
+            source: "青岛地铁首末班车时刻表(用户提供)",
+            items: [
+                { label: "首车-往世博园", value: "06:44" },
+                { label: "首车-往四川路(轮渡)", value: "06:06" },
+                { label: "末车-往世博园", value: "23:47" },
+                { label: "末车-往四川路(轮渡)", value: "22:28" }
+            ]
+        },
+        "M0205": {
+            cn: "上臧",
+            sourceCn: "上臧",
+            url: "https://www.qd-metro.com/operate.php",
+            source: "青岛地铁首末班车时刻表(用户提供)",
+            items: [
+                { label: "首车-往世博园", value: "06:42" },
+                { label: "首车-往四川路(轮渡)", value: "06:08" },
+                { label: "末车-往世博园", value: "23:45" },
+                { label: "末车-往四川路(轮渡)", value: "22:30" }
+            ]
+        },
+        "M0206": {
+            cn: "长涧",
+            sourceCn: "长涧",
+            url: "https://www.qd-metro.com/operate.php",
+            source: "青岛地铁首末班车时刻表(用户提供)",
+            items: [
+                { label: "首车-往世博园", value: "06:40" },
+                { label: "首车-往四川路(轮渡)", value: "06:10" },
+                { label: "末车-往世博园", value: "23:43" },
+                { label: "末车-往四川路(轮渡)", value: "22:32" }
+            ]
+        },
+        "M0207": {
+            cn: "佛耳崖",
+            sourceCn: "佛耳崖",
+            url: "https://www.qd-metro.com/operate.php",
+            source: "青岛地铁首末班车时刻表(用户提供)",
+            items: [
+                { label: "首车-往世博园", value: "06:38" },
+                { label: "首车-往四川路(轮渡)", value: "06:12" },
+                { label: "末车-往世博园", value: "23:41" },
+                { label: "末车-往四川路(轮渡)", value: "22:34" }
+            ]
+        },
+        "M0208": {
+            cn: "下王埠(外贸学院)",
+            sourceCn: "下王埠(外贸学院)",
+            url: "https://www.qd-metro.com/operate.php",
+            source: "青岛地铁首末班车时刻表(用户提供)",
+            items: [
+                { label: "首车-往世博园", value: "06:36" },
+                { label: "首车-往四川路(轮渡)", value: "06:14" },
+                { label: "末车-往世博园", value: "23:39" },
+                { label: "末车-往四川路(轮渡)", value: "22:37" }
+            ]
+        },
+        "M0223": { sourceCn: "青岛中央法务区(燕儿岛路)" }
+    }
+};
+
 /**
  * 青岛运行图版本表。
  *
@@ -3947,6 +4080,13 @@ const QINGDAO_TIMETABLE_VERSIONS = [
         rapidReplacements: {
             QDM08: QINGDAO_RAPID_TIMETABLE_20261009
         }
+    },
+    {
+        id: "2026-12-25",
+        name: "2号线东延开通运行图",
+        effectiveAt: "2026-12-25T00:00:00+08:00",
+        regularValues: QINGDAO_TIMETABLE_VALUES_20261225,
+        entryOverrides: QINGDAO_TIMETABLE_ENTRY_OVERRIDES_20261225
     }
 
     // 后续运行图直接继续追加，例如：

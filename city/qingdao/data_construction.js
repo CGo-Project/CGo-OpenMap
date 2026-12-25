@@ -784,8 +784,8 @@ window.QINGDAO_CONSTRUCTION_DATA = {
                 "details": [
                     {
                         "side": "左线",
-                        "date": "2026-04-24",
-                        "status": "区间掘进中"
+                        "date": "2026-12-19",
+                        "status": "区间贯通"
                     },
                     {
                         "side": "右线",
