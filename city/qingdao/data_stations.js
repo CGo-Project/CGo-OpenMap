@@ -266,7 +266,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "M0202": {
-        type: "no",
+        type: "dot",
         x: 1962,
         y: 720,
         cn: "毕家上流<br>(世博园南门)",
@@ -276,7 +276,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "M0203": {
-        type: "no",
+        type: "dot",
         x: 1917,
         y: 720,
         cn: "南王家上流",
@@ -286,7 +286,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "M0204": {
-        type: "no",
+        type: "dot",
         x: 1872,
         y: 720,
         cn: "李家上流<br>(八医东院区)",
@@ -296,7 +296,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "M0205": {
-        type: "no",
+        type: "dot",
         x: 1827,
         y: 720,
         cn: "上臧",
@@ -306,7 +306,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "M0206": {
-        type: "no",
+        type: "dot",
         x: 1782,
         y: 720,
         cn: "长涧",
@@ -316,7 +316,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "M0207": {
-        type: "no",
+        type: "dot",
         x: 1737,
         y: 720,
         cn: "佛耳崖",
@@ -326,7 +326,7 @@ const stationsData = {
         textScale: { cn: 1.0, en: 1.0 }
     },
     "M0208": {
-        type: "no",
+        type: "tsf",
         x: 1692,
         y: 715.5,
         cn: "下王埠(外贸学院)",
