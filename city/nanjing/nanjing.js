@@ -62,7 +62,7 @@
 
     function loadNanjingModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261226.000039";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261226.072000";
         (NanjingCity.stationBoard?.scripts || []).forEach((scriptPath) => {
             document.write(`<script src="./city/nanjing/${scriptPath}?v=${version}"><\/script>`);
         });
