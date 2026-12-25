@@ -1,157 +1,411 @@
-/**
- * CGo OpenMap - 北京规划 图例分类配置 (city/beijing_plan/data_legend.js)
- */
-
+/* CGo OpenMap - 北京规划（SM74 试验版）图例 */
 const legendData = {
-    "groups": [
-        {
-            "title": "城市轨道交通线网",
-            "lineIds": [
-                "M1",
-                "M2",
-                "M3",
-                "M4",
-                "M5",
-                "M6",
-                "M7",
-                "M9",
-                "M8",
-                "M10",
-                "M11",
-                "M12",
-                "M13",
-                "M14",
-                "M15",
-                "M16",
-                "M17",
-                "M19",
-                "M1B",
-                "M18",
-                "M22",
-                "M101",
-                "M13_EXP",
-                "M28",
-                "M101_NORTH",
-                "M102",
-                "M103",
-                "M104",
-                "M28_NORTH"
-            ]
-        },
-        {
-            "title": "延伸段与规划新建线",
-            "lineIds": [
-                "XAE",
-                "M3_EAST",
-                "M7_P3",
-                "M11_P2W",
-                "M12_SOUTH",
-                "M15_P2",
-                "M19_P2N",
-                "M19_P2S",
-                "R4_P1",
-                "M17_BR",
-                "M3_WEST",
-                "CP_SOUTH",
-                "YF_BRANCH",
-                "M11_P2E",
-                "LIJIN",
-                "M19_P2SB",
-                "M8_SOUTH",
-                "M9_SOUTH",
-                "M11_EAST",
-                "M12_EAST",
-                "M15_WEST",
-                "M6_SOUTH",
-                "M101_EAST",
-                "R1"
-            ]
-        },
-        {
-            "title": "郊区快线与有轨电车",
-            "lineIds": [
-                "YZ",
-                "FS",
-                "YF",
-                "S1",
-                "CP",
-                "CAE",
-                "DAE",
-                "XJ",
-                "YZ_T1"
-            ]
-        },
-        {
-            "title": "市郊铁路网",
-            "lineIds": [
-                "S_FZX",
-                "S_S2",
-                "S_HRMY",
-                "S_TM",
-                "S_DBH",
-                "S_XCLK",
-                "S_XCLK_FZX"
-            ]
-        },
-        {
-            "title": "综合客运高速铁路干线",
-            "lineIds": [
-                "CR_JINGHA",
-                "CR_JINGXIONG",
-                "CR_GUAN",
-                "CR_JINGTANG",
-                "CR_JINGGUANG_HSR",
-                "CR_JINGZHANG",
-                "CR_JINGGUANG",
-                "CR_JINGHU",
-                "CR_JINGJIN"
-            ]
-        }
-    ]
+ "groups": [
+  {
+   "title": "城市轨道交通线网",
+   "lineIds": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39",
+    "R1",
+    "YZ_T1",
+    "X"
+   ]
+  },
+  {
+   "title": "市郊铁路网",
+   "lineIds": [
+    "S_A",
+    "S_C",
+    "S_D",
+    "S_E",
+    "S_F",
+    "S_G",
+    "S_H",
+    "S_JL",
+    "S_JW",
+    "S_L",
+    "S_LF",
+    "S_M",
+    "S_N",
+    "S_NW",
+    "S_P",
+    "S_R",
+    "S_S",
+    "S_T",
+    "S_Y"
+   ]
+  }
+ ]
 };
 
 const LEGEND_CONFIG = [
-    { type: 'title', title: '城市轨道交通线网', subtitle: 'Urban Rail Transit', marginTop: 8 },
-    { type: 'grid', cols: 2, items: [
-        { targets: ["M1"] }, { targets: ["M2"] }, { targets: ["M3"] }, { targets: ["M4"] },
-        { targets: ["M5"] }, { targets: ["M6"] }, { targets: ["M7"] }, { targets: ["M9"] },
-        { targets: ["M8"] }, { targets: ["M10"] }, { targets: ["M11"] }, { targets: ["M12"] },
-        { targets: ["M13"] }, { targets: ["M14"] }, { targets: ["M15"] }, { targets: ["M16"] },
-        { targets: ["M17"] }, { targets: ["M19"] }, { targets: ["M1B"] }, { targets: ["M18"] },
-        { targets: ["M22"] }, { targets: ["M101"] }, { targets: ["M13_EXP"] }, { targets: ["M28"] },
-        { targets: ["M101_NORTH"] }, { targets: ["M102"] }, { targets: ["M103"] }, { targets: ["M104"] },
-        { targets: ["M28_NORTH"] }
-    ] },
-    { type: 'title', title: '延伸段与规划新建线', subtitle: 'Extensions & Planned Lines', marginTop: 14 },
-    { type: 'grid', cols: 2, items: [
-        { targets: ["XAE"] }, { targets: ["M3_EAST"] }, { targets: ["M7_P3"] }, { targets: ["M11_P2W"] },
-        { targets: ["M12_SOUTH"] }, { targets: ["M15_P2"] }, { targets: ["M19_P2N"] }, { targets: ["M19_P2S"] },
-        { targets: ["R4_P1"] }, { targets: ["M17_BR"] }, { targets: ["M3_WEST"] }, { targets: ["CP_SOUTH"] },
-        { targets: ["YF_BRANCH"] }, { targets: ["M11_P2E"] }, { targets: ["LIJIN"] }, { targets: ["M19_P2SB"] },
-        { targets: ["M8_SOUTH"] }, { targets: ["M9_SOUTH"] }, { targets: ["M11_EAST"] }, { targets: ["M12_EAST"] },
-        { targets: ["M15_WEST"] }, { targets: ["M6_SOUTH"] }, { targets: ["M101_EAST"] }, { targets: ["R1"] }
-    ] },
-    { type: 'title', title: '郊区快线与有轨电车', subtitle: 'Suburban Express & Tram', marginTop: 14 },
-    { type: 'grid', cols: 2, items: [
-        { targets: ["YZ"] }, { targets: ["FS"] }, { targets: ["YF"] }, { targets: ["S1"] },
-        { targets: ["CP"] }, { targets: ["CAE"] }, { targets: ["DAE"] }, { targets: ["XJ"] },
-        { targets: ["YZ_T1"] }
-    ] },
-    { type: 'title', title: '市郊铁路网', subtitle: 'Suburban Railway', marginTop: 14 },
-    { type: 'grid', cols: 2, items: [
-        { targets: ["S_FZX"] }, { targets: ["S_S2"] }, { targets: ["S_HRMY"] }, { targets: ["S_TM"] },
-        { targets: ["S_DBH"] }, { targets: ["S_XCLK"] }, { targets: ["S_XCLK_FZX"] }
-    ] },
-    { type: 'title', title: '综合客运高速铁路干线', subtitle: 'High-Speed Railway', marginTop: 14 },
-    { type: 'grid', cols: 2, items: [
-        { targets: ["CR_JINGHA"] }, { targets: ["CR_JINGXIONG"] }, { targets: ["CR_GUAN"] },
-        { targets: ["CR_JINGTANG"] }, { targets: ["CR_JINGGUANG_HSR"] }, { targets: ["CR_JINGZHANG"] },
-        { targets: ["CR_JINGGUANG"] }, { targets: ["CR_JINGHU"] }, { targets: ["CR_JINGJIN"] }
-    ] }
+ {
+  "type": "title",
+  "title": "城市轨道交通线网",
+  "subtitle": "Urban Rail Transit",
+  "marginTop": 8
+ },
+ {
+  "type": "grid",
+  "cols": 3,
+  "items": [
+   {
+    "targets": [
+     "M1"
+    ]
+   },
+   {
+    "targets": [
+     "M2"
+    ]
+   },
+   {
+    "targets": [
+     "M3"
+    ]
+   },
+   {
+    "targets": [
+     "M4"
+    ]
+   },
+   {
+    "targets": [
+     "M5"
+    ]
+   },
+   {
+    "targets": [
+     "M6"
+    ]
+   },
+   {
+    "targets": [
+     "M7"
+    ]
+   },
+   {
+    "targets": [
+     "M8"
+    ]
+   },
+   {
+    "targets": [
+     "M9"
+    ]
+   },
+   {
+    "targets": [
+     "M10"
+    ]
+   },
+   {
+    "targets": [
+     "M11"
+    ]
+   },
+   {
+    "targets": [
+     "M12"
+    ]
+   },
+   {
+    "targets": [
+     "M13"
+    ]
+   },
+   {
+    "targets": [
+     "M14"
+    ]
+   },
+   {
+    "targets": [
+     "M15"
+    ]
+   },
+   {
+    "targets": [
+     "M16"
+    ]
+   },
+   {
+    "targets": [
+     "M17"
+    ]
+   },
+   {
+    "targets": [
+     "M18"
+    ]
+   },
+   {
+    "targets": [
+     "M19"
+    ]
+   },
+   {
+    "targets": [
+     "M20"
+    ]
+   },
+   {
+    "targets": [
+     "M21"
+    ]
+   },
+   {
+    "targets": [
+     "M22"
+    ]
+   },
+   {
+    "targets": [
+     "M23"
+    ]
+   },
+   {
+    "targets": [
+     "M24"
+    ]
+   },
+   {
+    "targets": [
+     "M25"
+    ]
+   },
+   {
+    "targets": [
+     "M26"
+    ]
+   },
+   {
+    "targets": [
+     "M27"
+    ]
+   },
+   {
+    "targets": [
+     "M28"
+    ]
+   },
+   {
+    "targets": [
+     "M29"
+    ]
+   },
+   {
+    "targets": [
+     "M30"
+    ]
+   },
+   {
+    "targets": [
+     "M31"
+    ]
+   },
+   {
+    "targets": [
+     "M32"
+    ]
+   },
+   {
+    "targets": [
+     "M33"
+    ]
+   },
+   {
+    "targets": [
+     "M34"
+    ]
+   },
+   {
+    "targets": [
+     "M35"
+    ]
+   },
+   {
+    "targets": [
+     "M36"
+    ]
+   },
+   {
+    "targets": [
+     "M37"
+    ]
+   },
+   {
+    "targets": [
+     "M38"
+    ]
+   },
+   {
+    "targets": [
+     "M39"
+    ]
+   },
+   {
+    "targets": [
+     "R1"
+    ]
+   },
+   {
+    "targets": [
+     "YZ_T1"
+    ]
+   },
+   {
+    "targets": [
+     "X"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "title",
+  "title": "市郊铁路网",
+  "subtitle": "Suburban Railway",
+  "marginTop": 14
+ },
+ {
+  "type": "grid",
+  "cols": 2,
+  "items": [
+   {
+    "targets": [
+     "S_A"
+    ]
+   },
+   {
+    "targets": [
+     "S_C"
+    ]
+   },
+   {
+    "targets": [
+     "S_D"
+    ]
+   },
+   {
+    "targets": [
+     "S_E"
+    ]
+   },
+   {
+    "targets": [
+     "S_F"
+    ]
+   },
+   {
+    "targets": [
+     "S_G"
+    ]
+   },
+   {
+    "targets": [
+     "S_H"
+    ]
+   },
+   {
+    "targets": [
+     "S_JL"
+    ]
+   },
+   {
+    "targets": [
+     "S_JW"
+    ]
+   },
+   {
+    "targets": [
+     "S_L"
+    ]
+   },
+   {
+    "targets": [
+     "S_LF"
+    ]
+   },
+   {
+    "targets": [
+     "S_M"
+    ]
+   },
+   {
+    "targets": [
+     "S_N"
+    ]
+   },
+   {
+    "targets": [
+     "S_NW"
+    ]
+   },
+   {
+    "targets": [
+     "S_P"
+    ]
+   },
+   {
+    "targets": [
+     "S_R"
+    ]
+   },
+   {
+    "targets": [
+     "S_S"
+    ]
+   },
+   {
+    "targets": [
+     "S_T"
+    ]
+   },
+   {
+    "targets": [
+     "S_Y"
+    ]
+   }
+  ]
+ }
 ];
 
 window.LEGEND_CONFIG = LEGEND_CONFIG;
-
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { legendData, LEGEND_CONFIG };
-}
+if (typeof module !== 'undefined' && module.exports) { module.exports = { legendData, LEGEND_CONFIG }; }

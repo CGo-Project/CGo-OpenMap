@@ -291,7 +291,7 @@
     // 城市车站总数缓存表（用于概览页面次级排序：车站规模从多到少）
     const CITY_STATION_COUNTS = {
         'beijing': 510,
-        'beijing_plan': 643,
+        'beijing_plan': 848,
         'shanghai': 414,
         'shenzhen': 359,
         'qingdao': 262,

@@ -1,4 +1,65 @@
-/* CGo OpenMap - 北京规划 专属样式 */
-.city-beijing_plan {
-    --theme-color: #244AA3;
+/* CGo OpenMap - 北京规划（SM74 试验版）专属样式
+ *
+ * 换乘站使用 transferNodes / transferEdges 的逐线 dot 节点拓扑；
+ * 单线站沿用 OpenMap 内置 dot / tsf。这里只保留交互与站卡排版微调。
+ */
+
+/* 换乘节点 SVG 填满站点盒 */
+.station .bp-transfer-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+/* 换乘站逐线节点 */
+.station.bp-transfer-nodes {
+    z-index: 22;
+    /* 只让实际的换乘节点命中区可点，SVG 包围盒空白处不再触发车站选择 */
+    pointer-events: none;
+}
+.station.bp-transfer-nodes .bp-transfer-node-hit {
+    pointer-events: all;
+}
+
+/* 点击站点不放大（用户要求：选中保留高亮与站卡，但不再放大图元/站名） */
+#map-content.bp-transfer-editable .station.active {
+    transform: none !important;
+    filter: none !important;
+}
+#map-content.bp-transfer-editable .label-group.active .stacn {
+    font-size: 11.5px !important;
+    line-height: 13.8px !important;
+    transform: none !important;
+}
+#map-content.bp-transfer-editable .label-group.active .staen {
+    font-size: 6.65px !important;
+    line-height: 6.35px !important;
+    transform: none !important;
+}
+
+/* 编辑器里选中站点时，站名只保持红色高亮，不放大字号/行高（仅北京规划） */
+.cgo-map-replica .label-group.active .stacn {
+    font-size: 11.5px !important;
+    line-height: 13.8px !important;
+    transform: none !important;
+}
+.cgo-map-replica .label-group.active .staen {
+    font-size: 6.65px !important;
+    line-height: 6.35px !important;
+    transform: none !important;
+}
+
+/* 名称式线路标较宽：站卡标题栏略缩小线路标，保证站名不被挤掉 */
+body:has(#map-content.bp-transfer-editable) #info-panel .panel-badges {
+    gap: 4px;
+    margin-left: 8px;
+    flex-wrap: wrap;
+}
+body:has(#map-content.bp-transfer-editable) #info-panel .panel-badges .line-badge {
+    height: 32px;
+}
+body:has(#map-content.bp-transfer-editable) #info-panel .panel-header {
+    flex-wrap: wrap;
+    row-gap: 6px;
 }

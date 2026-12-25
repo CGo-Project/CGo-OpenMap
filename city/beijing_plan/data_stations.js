@@ -1,10304 +1,17375 @@
-/**
- * CGo OpenMap - 北京规划 车站数据库 (city/beijing_plan/data_stations.js)
- * 来源: 脑斧地图 - 北京轨道交通规划全网数据
- * 投影: Web Mercator 真实地理流线型映射
- */
-
+/* CGo OpenMap - 北京规划（SM74 试验版）车站数据 */
 const stationsData = {
-    "M101": {
-        "type": "no",
-        "x": 3728.7,
-        "y": 4228.9,
-        "cn": "福寿岭",
-        "en": "Fushouling",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M602": {
-        "type": "tsf",
-        "x": 3772.1,
-        "y": 4353.9,
-        "cn": "苹果园",
-        "en": "Pingguoyuan",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M103": {
-        "type": "dot",
-        "x": 3842.1,
-        "y": 4511.1,
-        "cn": "古城",
-        "en": "Gucheng",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M104": {
-        "type": "no",
-        "x": 3980.5,
-        "y": 4511.3,
-        "cn": "八角游乐园",
-        "en": "Bajiao Amusement Park",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M105": {
-        "type": "dot",
-        "x": 4125.8,
-        "y": 4511.7,
-        "cn": "八宝山",
-        "en": "Babaoshan",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M106": {
-        "type": "dot",
-        "x": 4235.9,
-        "y": 4511.9,
-        "cn": "玉泉路",
-        "en": "Yuquanlu",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M107": {
-        "type": "dot",
-        "x": 4374.6,
-        "y": 4512,
-        "cn": "五棵松",
-        "en": "Wukesong",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M108": {
-        "type": "dot",
-        "x": 4513.7,
-        "y": 4512.3,
-        "cn": "万寿路",
-        "en": "Wanshoulu",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M109": {
-        "type": "tsf",
-        "x": 4618,
-        "y": 4512.4,
-        "cn": "公主坟",
-        "en": "Gongzhufen",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M110": {
-        "type": "tsf",
-        "x": 4694.4,
-        "y": 4513,
-        "cn": "军事博物馆",
-        "en": "Military Museum",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M111": {
-        "type": "tsfo",
-        "x": 4780.2,
-        "y": 4496.5,
-        "cn": "木樨地",
-        "en": "Muxidi",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 0.9,
-            "en": 1
-        }
-    },
-    "M112": {
-        "type": "dot",
-        "x": 4909.3,
-        "y": 4516.1,
-        "cn": "南礼士路",
-        "en": "Nanlishilu",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M113": {
-        "type": "tsf",
-        "x": 4942.3,
-        "y": 4516.5,
-        "cn": "复兴门",
-        "en": "Fuxingmen",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 0.9,
-            "en": 0.9
-        }
-    },
-    "M114": {
-        "type": "tsf",
-        "x": 5064.3,
-        "y": 4516.6,
-        "cn": "西单",
-        "en": "Xidan",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M115": {
-        "type": "dot",
-        "x": 5180.8,
-        "y": 4514.5,
-        "cn": "天安门西",
-        "en": "Tian'anmenxi",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M116": {
-        "type": "dot",
-        "x": 5250.4,
-        "y": 4511.9,
-        "cn": "天安门东",
-        "en": "Tian'anmendong",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M117": {
-        "type": "tsf",
-        "x": 5322.4,
-        "y": 4509.2,
-        "cn": "王府井",
-        "en": "Wangfujing",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M118": {
-        "type": "tsf",
-        "x": 5375.8,
-        "y": 4507.3,
-        "cn": "东单",
-        "en": "Dongdan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M119": {
-        "type": "tsf",
-        "x": 5489.1,
-        "y": 4504.3,
-        "cn": "建国门",
-        "en": "Jianguomen",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M120": {
-        "type": "tsf",
-        "x": 5599.8,
-        "y": 4505,
-        "cn": "永安里",
-        "en": "Yong'anli",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M121": {
-        "type": "tsf",
-        "x": 5673.3,
-        "y": 4505.5,
-        "cn": "国贸",
-        "en": "Guomao",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M122": {
-        "type": "tsf",
-        "x": 5788.7,
-        "y": 4507.6,
-        "cn": "大望路",
-        "en": "Dawanglu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M123": {
-        "type": "dot",
-        "x": 5910.6,
-        "y": 4480.8,
-        "cn": "四惠",
-        "en": "Sihui",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M124": {
-        "type": "dot",
-        "x": 6048.9,
-        "y": 4502.7,
-        "cn": "四惠东",
-        "en": "Sihuidong",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M125": {
-        "type": "dot",
-        "x": 2775.4,
-        "y": 7955.2,
-        "cn": "高碑店",
-        "en": "Gaobeidian",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M126": {
-        "type": "dot",
-        "x": 6309.8,
-        "y": 4494.8,
-        "cn": "传媒大学",
-        "en": "Communication<br>Univ. of China",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M127": {
-        "type": "dot",
-        "x": 6453.3,
-        "y": 4486,
-        "cn": "双桥",
-        "en": "Shuangqiao",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M128": {
-        "type": "dot",
-        "x": 6594.2,
-        "y": 4494.8,
-        "cn": "管庄",
-        "en": "Guaanzhuang",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M129": {
-        "type": "dot",
-        "x": 6715.6,
-        "y": 4520.5,
-        "cn": "八里桥",
-        "en": "Baliqiao",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2209": {
-        "type": "no",
-        "x": 6970.8,
-        "y": 4423.2,
-        "cn": "通州北关",
-        "en": "Tongzhou Beiguan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M131": {
-        "type": "dot",
-        "x": 6882.4,
-        "y": 4630.6,
-        "cn": "果园",
-        "en": "Guoyuan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M132": {
-        "type": "dot",
-        "x": 6945.9,
-        "y": 4656,
-        "cn": "九棵树",
-        "en": "Jiukeshu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M133": {
-        "type": "dot",
-        "x": 7009.5,
-        "y": 4711.7,
-        "cn": "梨园",
-        "en": "Liyuan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M134": {
-        "type": "dot",
-        "x": 7065.3,
-        "y": 4779.8,
-        "cn": "临河里",
-        "en": "Linheli",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M135": {
-        "type": "dot",
-        "x": 7107.5,
-        "y": 4809.1,
-        "cn": "土桥",
-        "en": "Tuqiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M136": {
-        "type": "tsf",
-        "x": 7153.1,
-        "y": 4933.3,
-        "cn": "花庄",
-        "en": "Huazhuang",
-        "align": "right",
-        "offset": {
-            "x": 3.5,
-            "y": -6
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M137": {
-        "type": "tsf",
-        "x": 7059.9,
-        "y": 5001.3,
-        "cn": "环球度假区",
-        "en": "Universal Resort",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M217": {
-        "type": "dot",
-        "x": 4934.8,
-        "y": 4365.7,
-        "cn": "阜成门",
-        "en": "Fuchengmen",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M218": {
-        "type": "tsf",
-        "x": 4932.2,
-        "y": 4285.4,
-        "cn": "车公庄",
-        "en": "Chegongzhuang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M201": {
-        "type": "tsf",
-        "x": 4930.2,
-        "y": 4212.1,
-        "cn": "西直门",
-        "en": "Xizhimen",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M202": {
-        "type": "tsf",
-        "x": 5043.9,
-        "y": 4137.1,
-        "cn": "积水潭",
-        "en": "Jishuitan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M203": {
-        "type": "tsf",
-        "x": 5199,
-        "y": 4134,
-        "cn": "鼓楼大街",
-        "en": "Gulou Dajie",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M204": {
-        "type": "dot",
-        "x": 5299.8,
-        "y": 4132.8,
-        "cn": "安定门",
-        "en": "Andingmen",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M205": {
-        "type": "tsf",
-        "x": 5358.1,
-        "y": 4130.4,
-        "cn": "雍和宫",
-        "en": "Yonghegong Lama Temple",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "CAE2": {
-        "type": "dot",
-        "x": 5480.3,
-        "y": 4205.7,
-        "cn": "东直门",
-        "en": "Dongzhimen",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M207": {
-        "type": "tsf",
-        "x": 5482.5,
-        "y": 4273.7,
-        "cn": "东四十条",
-        "en": "Dongsi Shitiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 0.95,
-            "en": 0.95
-        }
-    },
-    "M208": {
-        "type": "tsf",
-        "x": 5485.4,
-        "y": 4358.7,
-        "cn": "朝阳门",
-        "en": "Chaoyangmen",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M210": {
-        "type": "dot",
-        "x": 5434.2,
-        "y": 4537.3,
-        "cn": "北京站",
-        "en": "Beijing Rwy. Sta.",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M211": {
-        "type": "tsf",
-        "x": 5372.6,
-        "y": 4572.6,
-        "cn": "崇文门",
-        "en": "Chongwenmen",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M212": {
-        "type": "tsf",
-        "x": 5234,
-        "y": 4586.1,
-        "cn": "前门",
-        "en": "Qianmen",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M213": {
-        "type": "dot",
-        "x": 5130.7,
-        "y": 4582.1,
-        "cn": "和平门",
-        "en": "Hepingmen",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M214": {
-        "type": "tsf",
-        "x": 5061.4,
-        "y": 4584.9,
-        "cn": "宣武门",
-        "en": "Xuanwumen",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M215": {
-        "type": "dot",
-        "x": 4984.6,
-        "y": 4587.7,
-        "cn": "长椿街",
-        "en": "Changchunjie",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M302": {
-        "type": "tsf",
-        "x": 5596.7,
-        "y": 4273,
-        "cn": "工人体育场",
-        "en": "Workers' Stadium",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 0.9,
-            "en": 0.9
-        }
-    },
-    "M303": {
-        "type": "tsf",
-        "x": 5676.8,
-        "y": 4273.3,
-        "cn": "团结湖",
-        "en": "Tuanjiehu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M304": {
-        "type": "tsf",
-        "x": 5791.8,
-        "y": 4273.4,
-        "cn": "朝阳公园",
-        "en": "Chaoyang Park",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M305": {
-        "type": "dot",
-        "x": 5937,
-        "y": 4259.1,
-        "cn": "石佛营",
-        "en": "Shifoying",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M306": {
-        "type": "dot",
-        "x": 5980.2,
-        "y": 4182.5,
-        "cn": "朝阳站",
-        "en": "Chaoyang Rwy. Sta.",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M307": {
-        "type": "dot",
-        "x": 6126.4,
-        "y": 4147.9,
-        "cn": "姚家园",
-        "en": "Yaojiayuan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M308": {
-        "type": "dot",
-        "x": 6257.2,
-        "y": 4112.9,
-        "cn": "东坝南",
-        "en": "Dongbanan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M309": {
-        "type": "dot",
-        "x": 6255.3,
-        "y": 3988.8,
-        "cn": "东坝",
-        "en": "Dongba",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M310": {
-        "type": "tsf",
-        "x": 6319.6,
-        "y": 3903.4,
-        "cn": "东坝北",
-        "en": "Dongbabei",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M401": {
-        "type": "dot",
-        "x": 4364.8,
-        "y": 3585.4,
-        "cn": "安河桥北",
-        "en": "Anheqiaobei",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M402": {
-        "type": "dot",
-        "x": 4410,
-        "y": 3668.1,
-        "cn": "北宫门",
-        "en": "Beigongmen",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M403": {
-        "type": "tsf",
-        "x": 4501.6,
-        "y": 3694.3,
-        "cn": "西苑",
-        "en": "Xiyuan",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M404": {
-        "type": "dot",
-        "x": 4625.1,
-        "y": 3686.5,
-        "cn": "圆明园",
-        "en": "Yuanmingyuan Park",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M405": {
-        "type": "dot",
-        "x": 4662.6,
-        "y": 3750.7,
-        "cn": "北京大学东门",
-        "en": "Peking Univ.<br>East Gate",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M406": {
-        "type": "dot",
-        "x": 4666.2,
-        "y": 3822,
-        "cn": "中关村",
-        "en": "Zhongguancun",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M407": {
-        "type": "tsf",
-        "x": 4672.1,
-        "y": 3893.5,
-        "cn": "海淀黄庄",
-        "en": "Haidian Huangzhuang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M408": {
-        "type": "tsf",
-        "x": 4697.1,
-        "y": 3973.7,
-        "cn": "人民大学",
-        "en": "Renmin Univ.",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M409": {
-        "type": "dot",
-        "x": 4708.3,
-        "y": 4055.2,
-        "cn": "魏公村",
-        "en": "Weigongcun",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M410": {
-        "type": "tsf",
-        "x": 4721.5,
-        "y": 4198.4,
-        "cn": "国家图书馆",
-        "en": "National Library",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M411": {
-        "type": "dot",
-        "x": 4815.6,
-        "y": 4232,
-        "cn": "动物园",
-        "en": "Beijing Zoo",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M413": {
-        "type": "dot",
-        "x": 5014.5,
-        "y": 4209.9,
-        "cn": "新街口",
-        "en": "Xinjiekou",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M414": {
-        "type": "tsf",
-        "x": 5035.7,
-        "y": 4283.6,
-        "cn": "平安里",
-        "en": "Ping'anli",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M415": {
-        "type": "dot",
-        "x": 5054.8,
-        "y": 4360.9,
-        "cn": "西四",
-        "en": "Xisi",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M416": {
-        "type": "dot",
-        "x": 5057.1,
-        "y": 4435.6,
-        "cn": "灵境胡同",
-        "en": "Lingjing Hutong",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M419": {
-        "type": "tsf",
-        "x": 5062.4,
-        "y": 4680.9,
-        "cn": "菜市口",
-        "en": "Caishikou",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M420": {
-        "type": "dot",
-        "x": 5062.3,
-        "y": 4779.6,
-        "cn": "陶然亭",
-        "en": "Taoranting",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M421": {
-        "type": "tsf",
-        "x": 5095.2,
-        "y": 4901.8,
-        "cn": "北京南站",
-        "en": "Beijingnan Rwy. Sta.",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M422": {
-        "type": "dot",
-        "x": 5042.9,
-        "y": 5007,
-        "cn": "马家堡",
-        "en": "Majiapu",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M423": {
-        "type": "tsf",
-        "x": 5041.6,
-        "y": 5074.3,
-        "cn": "角门西",
-        "en": "Jiaomenxi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M424": {
-        "type": "dot",
-        "x": 5039.9,
-        "y": 5155.2,
-        "cn": "公益西桥",
-        "en": "Gongyi Xiqiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M425": {
-        "type": "tsf",
-        "x": 5006.4,
-        "y": 5368.4,
-        "cn": "新宫",
-        "en": "Xingong",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M426": {
-        "type": "dot",
-        "x": 4760.3,
-        "y": 5554.6,
-        "cn": "西红门",
-        "en": "Xihongmen",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M427": {
-        "type": "dot",
-        "x": 4778.1,
-        "y": 5689.7,
-        "cn": "高米店北",
-        "en": "Gaomidianbei",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M428": {
-        "type": "dot",
-        "x": 4786.5,
-        "y": 5771.4,
-        "cn": "高米店南",
-        "en": "Gaomidiannan",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M429": {
-        "type": "dot",
-        "x": 4793.1,
-        "y": 5852.4,
-        "cn": "枣园",
-        "en": "Zaoyuan",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M430": {
-        "type": "dot",
-        "x": 4797,
-        "y": 5937.4,
-        "cn": "清源路",
-        "en": "Qingyuanlu",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M431": {
-        "type": "dot",
-        "x": 4801.4,
-        "y": 6022.7,
-        "cn": "黄村西大街",
-        "en": "Huangcun Xidajie",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M432": {
-        "type": "dot",
-        "x": 4804.3,
-        "y": 6090,
-        "cn": "黄村火车站",
-        "en": "Huangcun Rwy. Sta.",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M433": {
-        "type": "dot",
-        "x": 4720.5,
-        "y": 6165.6,
-        "cn": "义和庄",
-        "en": "Yihezhuang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M434": {
-        "type": "dot",
-        "x": 4746.3,
-        "y": 6355.3,
-        "cn": "生物医药基地",
-        "en": "Biomedical Base",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": -3
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M435": {
-        "type": "dot",
-        "x": 4741.3,
-        "y": 6468.3,
-        "cn": "天宫院",
-        "en": "Tiangongyuan",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": -3
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M501": {
-        "type": "dot",
-        "x": 5331.3,
-        "y": 2976.6,
-        "cn": "天通苑北",
-        "en": "Tiantongyuanbei",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M502": {
-        "type": "tsf",
-        "x": 5329.9,
-        "y": 3052.2,
-        "cn": "天通苑",
-        "en": "Tiantongyuan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "M503": {
-        "type": "dot",
-        "x": 5330.3,
-        "y": 3112.8,
-        "cn": "天通苑南",
-        "en": "Tiantongyuannan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M504": {
-        "type": "tsf",
-        "x": 5325.7,
-        "y": 3228.2,
-        "cn": "立水桥",
-        "en": "Lishuiqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M505": {
-        "type": "dot",
-        "x": 5343,
-        "y": 3315.3,
-        "cn": "立水桥南",
-        "en": "Lishuiqiaonan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M506": {
-        "type": "dot",
-        "x": 5367.9,
-        "y": 3412.5,
-        "cn": "北苑路北",
-        "en": "Beiyuanlubei",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M507": {
-        "type": "tsf",
-        "x": 5364.3,
-        "y": 3648.2,
-        "cn": "大屯路东",
-        "en": "Datunludong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M508": {
-        "type": "dot",
-        "x": 5361.8,
-        "y": 3781.4,
-        "cn": "惠新西街北口",
-        "en": "Huixin Xijie Beikou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M509": {
-        "type": "tsf",
-        "x": 5365.5,
-        "y": 3878.7,
-        "cn": "惠新西街南口",
-        "en": "Huixin Xijie Nankou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M510": {
-        "type": "tsf",
-        "x": 5368.5,
-        "y": 3950.5,
-        "cn": "和平西桥",
-        "en": "Heping Xiqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M511": {
-        "type": "dot",
-        "x": 5372.5,
-        "y": 4044.9,
-        "cn": "和平里北街",
-        "en": "Hepingli Beijie",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "CAE1": {
-        "type": "dot",
-        "x": 5360.7,
-        "y": 4207.2,
-        "cn": "北新桥",
-        "en": "Beixinqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M514": {
-        "type": "dot",
-        "x": 5364.1,
-        "y": 4273.7,
-        "cn": "张自忠路",
-        "en": "Zhangzizhonglu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M515": {
-        "type": "tsf",
-        "x": 5365.3,
-        "y": 4359.3,
-        "cn": "东四",
-        "en": "Dongsi",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M516": {
-        "type": "dot",
-        "x": 5367.3,
-        "y": 4426.8,
-        "cn": "灯市口",
-        "en": "Dengshikou",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M519": {
-        "type": "tsf",
-        "x": 5375,
-        "y": 4646.2,
-        "cn": "磁器口",
-        "en": "Ciqikou",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M520": {
-        "type": "dot",
-        "x": 5389,
-        "y": 4742.3,
-        "cn": "天坛东门",
-        "en": "Temple of Heaven<br>East Gate",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M521": {
-        "type": "tsf",
-        "x": 5394.1,
-        "y": 4897.6,
-        "cn": "蒲黄榆",
-        "en": "Puhuangyu",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M522": {
-        "type": "dot",
-        "x": 5396.7,
-        "y": 4970.9,
-        "cn": "刘家窑",
-        "en": "Liujiayao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M523": {
-        "type": "tsf",
-        "x": 5440.9,
-        "y": 5075,
-        "cn": "宋家庄",
-        "en": "Songjiazhuang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M601": {
-        "type": "tsf",
-        "x": 3668.2,
-        "y": 4373.2,
-        "cn": "金安桥",
-        "en": "Jin'anqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M603": {
-        "type": "dot",
-        "x": 3823.6,
-        "y": 4332.3,
-        "cn": "杨庄",
-        "en": "Yangzhuang",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M604": {
-        "type": "dot",
-        "x": 3943.6,
-        "y": 4280.2,
-        "cn": "西黄村",
-        "en": "Xihuangcun",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M605": {
-        "type": "dot",
-        "x": 4071.5,
-        "y": 4289.7,
-        "cn": "廖公庄",
-        "en": "Liaogongzhuang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M606": {
-        "type": "dot",
-        "x": 4236.3,
-        "y": 4314.4,
-        "cn": "田村",
-        "en": "Tiancun",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M607": {
-        "type": "dot",
-        "x": 4392.4,
-        "y": 4286.8,
-        "cn": "海淀五路居",
-        "en": "Haidian Wuluju",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M608": {
-        "type": "tsf",
-        "x": 4517,
-        "y": 4284.3,
-        "cn": "慈寿寺",
-        "en": "Cishousi",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M609": {
-        "type": "dot",
-        "x": 4618.4,
-        "y": 4286.6,
-        "cn": "花园桥",
-        "en": "Huayuanqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M610": {
-        "type": "tsf",
-        "x": 4722.8,
-        "y": 4285.2,
-        "cn": "白石桥南",
-        "en": "Baishiqiaonan",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M611": {
-        "type": "tsf",
-        "x": 4778.8,
-        "y": 4285.1,
-        "cn": "二里沟",
-        "en": "Erligou",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M612": {
-        "type": "dot",
-        "x": 4849.9,
-        "y": 4285,
-        "cn": "车公庄西",
-        "en": "Chegongzhuangxi",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M615": {
-        "type": "dot",
-        "x": 5148.9,
-        "y": 4277.6,
-        "cn": "北海北",
-        "en": "Beihaibei",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M616": {
-        "type": "tsf",
-        "x": 5265.7,
-        "y": 4275.5,
-        "cn": "南锣鼓巷",
-        "en": "Nanluoguxiang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M619": {
-        "type": "tsf",
-        "x": 5597.1,
-        "y": 4370.9,
-        "cn": "东大桥",
-        "en": "Dongdaqiao",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M620": {
-        "type": "tsf",
-        "x": 5675.7,
-        "y": 4368.5,
-        "cn": "呼家楼",
-        "en": "Hujialou",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M621": {
-        "type": "tsf",
-        "x": 5791.1,
-        "y": 4371.7,
-        "cn": "金台路",
-        "en": "Jintailu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M622": {
-        "type": "dot",
-        "x": 5955.7,
-        "y": 4372,
-        "cn": "十里堡",
-        "en": "Shilipu",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M623": {
-        "type": "dot",
-        "x": 6062.2,
-        "y": 4371,
-        "cn": "青年路",
-        "en": "Qingnianlu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M624": {
-        "type": "dot",
-        "x": 6369.9,
-        "y": 4362.3,
-        "cn": "褡裢坡",
-        "en": "Dalianpo",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M625": {
-        "type": "dot",
-        "x": 6461.9,
-        "y": 4360.6,
-        "cn": "黄渠",
-        "en": "Huangqu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M626": {
-        "type": "dot",
-        "x": 6598.1,
-        "y": 4347.9,
-        "cn": "常营",
-        "en": "Changying",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M627": {
-        "type": "dot",
-        "x": 6696.5,
-        "y": 4359.6,
-        "cn": "草房",
-        "en": "Caofang",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M628": {
-        "type": "dot",
-        "x": 6839.1,
-        "y": 4340.8,
-        "cn": "物资学院路",
-        "en": "Wuzixueyuanlu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M630": {
-        "type": "dot",
-        "x": 7040.2,
-        "y": 4482,
-        "cn": "通运门",
-        "en": "Tongyunmen",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2211": {
-        "type": "no",
-        "x": 7226.3,
-        "y": 4543,
-        "cn": "北运河东",
-        "en": "Beiyunhedong",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M633": {
-        "type": "dot",
-        "x": 7283.2,
-        "y": 4543.3,
-        "cn": "郝家府",
-        "en": "Haojiafu",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M631": {
-        "type": "dot",
-        "x": 7120.4,
-        "y": 4547.5,
-        "cn": "北运河西",
-        "en": "Beiyunhexi",
-        "align": "bottom-left",
-        "offset": {
-            "x": 0,
-            "y": -7
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M634": {
-        "type": "dot",
-        "x": 7368.7,
-        "y": 4542.6,
-        "cn": "东夏园",
-        "en": "Dongxiayuan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -0.5
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M635": {
-        "type": "dot",
-        "x": 7440,
-        "y": 4545.8,
-        "cn": "潞城",
-        "en": "Lucheng",
-        "align": "bottom",
-        "offset": {
-            "x": -6,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M701": {
-        "type": "tsf",
-        "x": 4693.2,
-        "y": 4624.5,
-        "cn": "北京西站",
-        "en": "Beijingxi Rwy. Sta.",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M702": {
-        "type": "dot",
-        "x": 4738,
-        "y": 4672.6,
-        "cn": "湾子",
-        "en": "Wanzi",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M703": {
-        "type": "tsf",
-        "x": 4786.6,
-        "y": 4673.8,
-        "cn": "达官营",
-        "en": "Daguanying",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M704": {
-        "type": "tsfo",
-        "x": 4948.4,
-        "y": 4679.3,
-        "cn": "广安门内",
-        "en": "Guang'anmennei",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M706": {
-        "type": "dot",
-        "x": 5134.5,
-        "y": 4679.4,
-        "cn": "虎坊桥",
-        "en": "Hufangqiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M707": {
-        "type": "tsf",
-        "x": 5230.6,
-        "y": 4663.4,
-        "cn": "珠市口",
-        "en": "Zhushikou",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M708": {
-        "type": "dot",
-        "x": 5301.7,
-        "y": 4650.1,
-        "cn": "桥湾",
-        "en": "Qiaowan",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M710": {
-        "type": "dot",
-        "x": 5481.4,
-        "y": 4641,
-        "cn": "广渠门内",
-        "en": "Guangqumennei",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M720": {
-        "type": "dot",
-        "x": 6119.5,
-        "y": 4942.6,
-        "cn": "双合",
-        "en": "Shuanghe",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1713": {
-        "type": "no",
-        "x": 5587,
-        "y": 4640.8,
-        "cn": "广渠门外",
-        "en": "Guangqumenwai",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M712": {
-        "type": "tsf",
-        "x": 5677,
-        "y": 4642.4,
-        "cn": "双井",
-        "en": "Shuangjing",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M713": {
-        "type": "tsf",
-        "x": 5786.3,
-        "y": 4643.6,
-        "cn": "九龙山",
-        "en": "Jiulongshan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M714": {
-        "type": "dot",
-        "x": 5858.9,
-        "y": 4643.6,
-        "cn": "大郊亭",
-        "en": "Dajiaoting",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M715": {
-        "type": "dot",
-        "x": 5926.6,
-        "y": 4648.4,
-        "cn": "百子湾",
-        "en": "Baiziwan",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M716": {
-        "type": "dot",
-        "x": 5965.3,
-        "y": 4695.1,
-        "cn": "化工",
-        "en": "Huagong",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M717": {
-        "type": "dot",
-        "x": 5948.1,
-        "y": 4810.9,
-        "cn": "南楼梓庄",
-        "en": "Nanlouzizhuang",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M718": {
-        "type": "dot",
-        "x": 5934.4,
-        "y": 4881.4,
-        "cn": "欢乐谷景区",
-        "en": "Happy Valley",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M719": {
-        "type": "dot",
-        "x": 6019.4,
-        "y": 4933.6,
-        "cn": "垡头",
-        "en": "Fatou",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M721": {
-        "type": "dot",
-        "x": 6188.7,
-        "y": 4976.9,
-        "cn": "焦化厂",
-        "en": "Jiaohuachang",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M725": {
-        "type": "dot",
-        "x": 6791.2,
-        "y": 4890.7,
-        "cn": "万盛西",
-        "en": "Wanshengxi",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M726": {
-        "type": "dot",
-        "x": 6940.5,
-        "y": 4885.3,
-        "cn": "万盛东",
-        "en": "Wanshengdong",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M727": {
-        "type": "dot",
-        "x": 7017.3,
-        "y": 4882.6,
-        "cn": "群芳",
-        "en": "Qunfang",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M728": {
-        "type": "dot",
-        "x": 7096,
-        "y": 4883.1,
-        "cn": "高楼金",
-        "en": "Gaoloujin",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M722": {
-        "type": "dot",
-        "x": 6296.9,
-        "y": 5030.6,
-        "cn": "黄厂",
-        "en": "Huangchang",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M723": {
-        "type": "dot",
-        "x": 6402.1,
-        "y": 4961.8,
-        "cn": "郎辛庄",
-        "en": "Langxinzhuang",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M724": {
-        "type": "dot",
-        "x": 6588.3,
-        "y": 4936.7,
-        "cn": "黑庄户",
-        "en": "Heizhuanghu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M903": {
-        "type": "dot",
-        "x": 4723.8,
-        "y": 4365.1,
-        "cn": "白堆子",
-        "en": "Baiduizi",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M906": {
-        "type": "dot",
-        "x": 4651.6,
-        "y": 4700.1,
-        "cn": "六里桥东",
-        "en": "Liuliqiaodong",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 0.95,
-            "en": 1
-        }
-    },
-    "M907": {
-        "type": "tsf",
-        "x": 4569,
-        "y": 4760.6,
-        "cn": "六里桥",
-        "en": "Liuliqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M908": {
-        "type": "tsf",
-        "x": 4513.1,
-        "y": 4884.9,
-        "cn": "七里庄",
-        "en": "Qilizhuang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M909": {
-        "type": "dot",
-        "x": 4511.9,
-        "y": 4984.3,
-        "cn": "丰台东大街",
-        "en": "Fengtai Dongdajie",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M910": {
-        "type": "tsf",
-        "x": 4533.4,
-        "y": 5110.9,
-        "cn": "丰台南路",
-        "en": "Fengtai Nanlu",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M911": {
-        "type": "dot",
-        "x": 4540.3,
-        "y": 5182.8,
-        "cn": "科怡路",
-        "en": "Keyilu",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M912": {
-        "type": "dot",
-        "x": 4540.8,
-        "y": 5245.8,
-        "cn": "丰台科技园",
-        "en": "Fengtai Science Park",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M913": {
-        "type": "tsf",
-        "x": 4575.2,
-        "y": 5340,
-        "cn": "郭公庄",
-        "en": "Guogongzhuang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M801": {
-        "type": "tsf",
-        "x": 4682,
-        "y": 2830.1,
-        "cn": "朱辛庄",
-        "en": "Zhuxinzhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M802": {
-        "type": "dot",
-        "x": 4761.9,
-        "y": 2953,
-        "cn": "育知路",
-        "en": "Yuzhilu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M803": {
-        "type": "dot",
-        "x": 4917,
-        "y": 2930.7,
-        "cn": "平西府",
-        "en": "Pingxifu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M804": {
-        "type": "tsf",
-        "x": 4998.5,
-        "y": 2999.6,
-        "cn": "回龙观东大街",
-        "en": "Huilongguan Dongdajie",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M805": {
-        "type": "tsf",
-        "x": 4981,
-        "y": 3078.5,
-        "cn": "霍营",
-        "en": "Huoying",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M806": {
-        "type": "dot",
-        "x": 4888.2,
-        "y": 3168.5,
-        "cn": "育新",
-        "en": "Yuxin",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M807": {
-        "type": "dot",
-        "x": 4916,
-        "y": 3278,
-        "cn": "西小口",
-        "en": "Xixiaokou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M808": {
-        "type": "dot",
-        "x": 4934.6,
-        "y": 3353.9,
-        "cn": "永泰庄",
-        "en": "Yongtaizhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M809": {
-        "type": "dot",
-        "x": 5057.9,
-        "y": 3486.6,
-        "cn": "林萃桥",
-        "en": "Lincuiqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M810": {
-        "type": "dot",
-        "x": 5191.5,
-        "y": 3587.5,
-        "cn": "森林公园南门",
-        "en": "Forest Park South Gate",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 0.9,
-            "en": 0.9
-        }
-    },
-    "M811": {
-        "type": "tsf",
-        "x": 5194.3,
-        "y": 3656.5,
-        "cn": "奥林匹克公园",
-        "en": "Olympic Park",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M812": {
-        "type": "dot",
-        "x": 5199,
-        "y": 3800.3,
-        "cn": "奥体中心",
-        "en": "Olympic Sports Center",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M813": {
-        "type": "tsf",
-        "x": 5201.6,
-        "y": 3880.5,
-        "cn": "北土城",
-        "en": "Beitucheng",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M814": {
-        "type": "tsf",
-        "x": 5204.1,
-        "y": 3956.4,
-        "cn": "安华桥",
-        "en": "Anhuaqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M815": {
-        "type": "dot",
-        "x": 5208.2,
-        "y": 4059.1,
-        "cn": "安德里北街",
-        "en": "Andeli Beijie",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M817": {
-        "type": "dot",
-        "x": 5215.4,
-        "y": 4237.9,
-        "cn": "什刹海",
-        "en": "Shichahai",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M819": {
-        "type": "dot",
-        "x": 5318.5,
-        "y": 4360.9,
-        "cn": "中国美术馆",
-        "en": "National Art Museum",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M820": {
-        "type": "dot",
-        "x": 5320.9,
-        "y": 4433.8,
-        "cn": "金鱼胡同",
-        "en": "Jinyu Hutong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 0.95,
-            "en": 1
-        }
-    },
-    "M824": {
-        "type": "dot",
-        "x": 5232.6,
-        "y": 4747.9,
-        "cn": "天桥",
-        "en": "Tianqiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M825": {
-        "type": "tsf",
-        "x": 5239.2,
-        "y": 4882.2,
-        "cn": "永定门外",
-        "en": "Yongdingmenwai",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M826": {
-        "type": "dot",
-        "x": 5241.8,
-        "y": 4954.8,
-        "cn": "木樨园",
-        "en": "Muxiyuan",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M827": {
-        "type": "dot",
-        "x": 5244.4,
-        "y": 5022.2,
-        "cn": "海户屯",
-        "en": "Haihutun",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M828": {
-        "type": "tsf",
-        "x": 5246.8,
-        "y": 5079.5,
-        "cn": "大红门",
-        "en": "Dahongmen",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M829": {
-        "type": "dot",
-        "x": 5250.1,
-        "y": 5156.5,
-        "cn": "大红门南",
-        "en": "Dahongmennan",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M830": {
-        "type": "dot",
-        "x": 5258,
-        "y": 5349,
-        "cn": "和义",
-        "en": "Heyi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M831": {
-        "type": "dot",
-        "x": 5307.9,
-        "y": 5433,
-        "cn": "东高地",
-        "en": "Donggaodi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M832": {
-        "type": "dot",
-        "x": 5371.7,
-        "y": 5483.3,
-        "cn": "火箭万源",
-        "en": "Huojian Wanyuan",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M833": {
-        "type": "dot",
-        "x": 5406.8,
-        "y": 5602,
-        "cn": "五福堂",
-        "en": "Wufutang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M834": {
-        "type": "dot",
-        "x": 5527.6,
-        "y": 5703.6,
-        "cn": "德茂",
-        "en": "Demao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M835": {
-        "type": "dot",
-        "x": 5574.8,
-        "y": 5800.3,
-        "cn": "瀛海",
-        "en": "Yinghai",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1001": {
-        "type": "tsfo",
-        "x": 4505.7,
-        "y": 3910.4,
-        "cn": "巴沟",
-        "en": "Bagou",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1002": {
-        "type": "tsf",
-        "x": 4596.5,
-        "y": 3897.5,
-        "cn": "苏州街",
-        "en": "Suzhoujie",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1004": {
-        "type": "dot",
-        "x": 4749.2,
-        "y": 3889.1,
-        "cn": "知春里",
-        "en": "Zhichunli",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1005": {
-        "type": "tsf",
-        "x": 4825.5,
-        "y": 3887.5,
-        "cn": "知春路",
-        "en": "Zhichunlu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1006": {
-        "type": "tsf",
-        "x": 4923.7,
-        "y": 3887,
-        "cn": "西土城",
-        "en": "Xitucheng",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1007": {
-        "type": "tsf",
-        "x": 5032.7,
-        "y": 3885.7,
-        "cn": "牡丹园",
-        "en": "Mudanyuan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1008": {
-        "type": "dot",
-        "x": 5113,
-        "y": 3884.3,
-        "cn": "健德门",
-        "en": "Jiandemen",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1010": {
-        "type": "dot",
-        "x": 5284.6,
-        "y": 3879.6,
-        "cn": "安贞门",
-        "en": "Anzhenmen",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1012": {
-        "type": "tsf",
-        "x": 5491.6,
-        "y": 3878.5,
-        "cn": "芍药居",
-        "en": "Shaoyaoju",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1013": {
-        "type": "tsf",
-        "x": 5574,
-        "y": 3918.3,
-        "cn": "太阳宫",
-        "en": "Taiyanggong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "CAE3": {
-        "type": "dot",
-        "x": 5647.5,
-        "y": 4021.9,
-        "cn": "三元桥",
-        "en": "Sanyuanqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1015": {
-        "type": "dot",
-        "x": 5678.3,
-        "y": 4130.7,
-        "cn": "亮马桥",
-        "en": "Liangmaqiao",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1016": {
-        "type": "dot",
-        "x": 5681.3,
-        "y": 4204,
-        "cn": "农业展览馆",
-        "en": "Agricultural<br>Exhibition Center",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 0.95,
-            "en": 1
-        }
-    },
-    "M1019": {
-        "type": "dot",
-        "x": 5676.1,
-        "y": 4406.1,
-        "cn": "金台夕照",
-        "en": "Jintai Xizhao",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1022": {
-        "type": "dot",
-        "x": 5674.6,
-        "y": 4724.7,
-        "cn": "劲松",
-        "en": "Jingsong",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1023": {
-        "type": "dot",
-        "x": 5672.5,
-        "y": 4799.5,
-        "cn": "潘家园",
-        "en": "Panjiayuan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1024": {
-        "type": "tsf",
-        "x": 5654,
-        "y": 4891.9,
-        "cn": "十里河",
-        "en": "Shilihe",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1025": {
-        "type": "dot",
-        "x": 5620,
-        "y": 5017,
-        "cn": "分钟寺",
-        "en": "Fenzhongsi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1026": {
-        "type": "dot",
-        "x": 5575.1,
-        "y": 5074.2,
-        "cn": "成寿寺",
-        "en": "Chengshousi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1028": {
-        "type": "dot",
-        "x": 5340.9,
-        "y": 5075.5,
-        "cn": "石榴庄",
-        "en": "Shiliuzhuang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1030": {
-        "type": "dot",
-        "x": 5143.5,
-        "y": 5081.4,
-        "cn": "角门东",
-        "en": "Jiaomendong",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "DAE2": {
-        "type": "tsfo",
-        "x": 4884.7,
-        "y": 5073,
-        "cn": "草桥",
-        "en": "Caoqiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1033": {
-        "type": "dot",
-        "x": 4781.5,
-        "y": 5082.7,
-        "cn": "纪家庙",
-        "en": "Jijiamiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1034": {
-        "type": "tsf",
-        "x": 4692,
-        "y": 5081.1,
-        "cn": "首经贸",
-        "en": "Capital Univ. of<br>Economics & Business",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1035": {
-        "type": "tsf",
-        "x": 4581.3,
-        "y": 5016.4,
-        "cn": "丰台站",
-        "en": "Fengtai Rwy. Sta.",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1036": {
-        "type": "dot",
-        "x": 4580.5,
-        "y": 4954.1,
-        "cn": "泥洼",
-        "en": "Niwa",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1037": {
-        "type": "tsf",
-        "x": 4576.4,
-        "y": 4881.5,
-        "cn": "西局",
-        "en": "Xiju",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1039": {
-        "type": "dot",
-        "x": 4618.7,
-        "y": 4595.6,
-        "cn": "莲花桥",
-        "en": "Lianhuaqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1041": {
-        "type": "dot",
-        "x": 4534,
-        "y": 4362.7,
-        "cn": "西钓鱼台",
-        "en": "Xidiaoyutai",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1043": {
-        "type": "dot",
-        "x": 4508.6,
-        "y": 4148,
-        "cn": "车道沟",
-        "en": "Chedaogou",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1044": {
-        "type": "tsf",
-        "x": 4511.5,
-        "y": 4051.7,
-        "cn": "长春桥",
-        "en": "Changchunqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1045": {
-        "type": "dot",
-        "x": 4478.5,
-        "y": 3985.5,
-        "cn": "火器营",
-        "en": "Huoqiying",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1101": {
-        "type": "dot",
-        "x": 3638.9,
-        "y": 4287.2,
-        "cn": "模式口",
-        "en": "Moshikou",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1103": {
-        "type": "dot",
-        "x": 3689.2,
-        "y": 4444.7,
-        "cn": "北辛安",
-        "en": "Beixin'an",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1104": {
-        "type": "dot",
-        "x": 3689.6,
-        "y": 4499.3,
-        "cn": "新首钢",
-        "en": "Shougang Park",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1201": {
-        "type": "dot",
-        "x": 4377.3,
-        "y": 4197.5,
-        "cn": "四季青桥",
-        "en": "Sijiqingqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1202": {
-        "type": "dot",
-        "x": 4434.5,
-        "y": 4065.4,
-        "cn": "蓝靛厂",
-        "en": "Landianchang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1204": {
-        "type": "tsf",
-        "x": 4606.4,
-        "y": 4017.6,
-        "cn": "苏州桥",
-        "en": "Suzhouqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1206": {
-        "type": "tsfo",
-        "x": 4859.4,
-        "y": 3966.3,
-        "cn": "大钟寺",
-        "en": "Dazhongsi",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1207": {
-        "type": "tsf",
-        "x": 4925.3,
-        "y": 3964.6,
-        "cn": "蓟门桥",
-        "en": "Jimenqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1208": {
-        "type": "tsf",
-        "x": 5033.1,
-        "y": 3962.4,
-        "cn": "北太平庄",
-        "en": "Beitaipingzhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 0.95,
-            "en": 0.85
-        }
-    },
-    "M1209": {
-        "type": "dot",
-        "x": 5118.2,
-        "y": 3959.1,
-        "cn": "马甸桥",
-        "en": "Madianqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "M1211": {
-        "type": "dot",
-        "x": 5293.7,
-        "y": 3952.8,
-        "cn": "安贞桥",
-        "en": "Anzhenqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1213": {
-        "type": "tsf",
-        "x": 5464.5,
-        "y": 3947.2,
-        "cn": "光熙门",
-        "en": "Guangximen",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "M1214": {
-        "type": "tsf",
-        "x": 5530.7,
-        "y": 3974.7,
-        "cn": "西坝河",
-        "en": "Xibahe",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1216": {
-        "type": "dot",
-        "x": 5801.2,
-        "y": 3921.1,
-        "cn": "将台西",
-        "en": "Jiangtaixi",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1217": {
-        "type": "dot",
-        "x": 5860.1,
-        "y": 3853.8,
-        "cn": "高家园",
-        "en": "Gaojiayuan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1218": {
-        "type": "dot",
-        "x": 5974.4,
-        "y": 3854.3,
-        "cn": "驼房营",
-        "en": "Tuofangying",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1219": {
-        "type": "dot",
-        "x": 6172.1,
-        "y": 3912.7,
-        "cn": "东坝西",
-        "en": "Dongbaxi",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1318": {
-        "type": "no",
-        "x": 4816.8,
-        "y": 3814.3,
-        "cn": "保福寺",
-        "en": "Baofusi",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1304": {
-        "type": "dot",
-        "x": 4813.3,
-        "y": 3741.7,
-        "cn": "五道口",
-        "en": "Wudaokou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1305": {
-        "type": "dot",
-        "x": 4702.3,
-        "y": 3398.4,
-        "cn": "上地",
-        "en": "Shangdi",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1306": {
-        "type": "tsf",
-        "x": 4669.1,
-        "y": 3332.4,
-        "cn": "清河站",
-        "en": "Qinghe Rwy. Sta.",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1307": {
-        "type": "tsf",
-        "x": 4616.5,
-        "y": 3236,
-        "cn": "西二旗",
-        "en": "Xi'erqi",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1308": {
-        "type": "dot",
-        "x": 4707.9,
-        "y": 3088.8,
-        "cn": "龙泽",
-        "en": "Longze",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1309": {
-        "type": "dot",
-        "x": 4818.2,
-        "y": 3085.5,
-        "cn": "回龙观",
-        "en": "Huilongguan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1319": {
-        "type": "no",
-        "x": 5153.4,
-        "y": 3140.4,
-        "cn": "东小口",
-        "en": "Dongxiaokou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1312": {
-        "type": "dot",
-        "x": 5479.9,
-        "y": 3307.9,
-        "cn": "北苑",
-        "en": "Beiyuan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1313": {
-        "type": "tsf",
-        "x": 5577.6,
-        "y": 3717,
-        "cn": "望京西",
-        "en": "Wangjingxi",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1316": {
-        "type": "dot",
-        "x": 5472.9,
-        "y": 4049.8,
-        "cn": "柳芳",
-        "en": "Liufang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M140": {
-        "type": "no",
-        "x": 3830.7,
-        "y": 4938.3,
-        "cn": "张郭庄",
-        "en": "Zhangguozhuang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1402": {
-        "type": "dot",
-        "x": 3918.4,
-        "y": 4913.6,
-        "cn": "园博园",
-        "en": "Garden<br>Expo Park",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1403": {
-        "type": "dot",
-        "x": 4161.8,
-        "y": 4936.1,
-        "cn": "大瓦窑",
-        "en": "Dawayao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1404": {
-        "type": "dot",
-        "x": 4241,
-        "y": 4891.4,
-        "cn": "郭庄子",
-        "en": "Guozhuangzi",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1405": {
-        "type": "dot",
-        "x": 4391.9,
-        "y": 4890.6,
-        "cn": "大井",
-        "en": "Dajing",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1408": {
-        "type": "dot",
-        "x": 4694.9,
-        "y": 4875.4,
-        "cn": "东管头",
-        "en": "Dongguantou",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "DAE1": {
-        "type": "no",
-        "x": 4766.1,
-        "y": 4875,
-        "cn": "丽泽商务区",
-        "en": "Lize Shangwuqu",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1410": {
-        "type": "dot",
-        "x": 4841.3,
-        "y": 4876.3,
-        "cn": "菜户营",
-        "en": "Caihuying",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1411": {
-        "type": "dot",
-        "x": 4934.6,
-        "y": 4933.6,
-        "cn": "西铁营",
-        "en": "Xitieying",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1414": {
-        "type": "no",
-        "x": 5157.3,
-        "y": 4867.8,
-        "cn": "陶然桥",
-        "en": "Taoranqiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1416": {
-        "type": "dot",
-        "x": 5319.7,
-        "y": 4900.9,
-        "cn": "景泰",
-        "en": "Jingtai",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1418": {
-        "type": "dot",
-        "x": 5524.3,
-        "y": 4894.3,
-        "cn": "方庄",
-        "en": "Fangzhuang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1420": {
-        "type": "dot",
-        "x": 5783,
-        "y": 4806,
-        "cn": "北工大西门",
-        "en": "Beijing Univ. of Tech. West Gate",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "M1421": {
-        "type": "dot",
-        "x": 5784.9,
-        "y": 4715.1,
-        "cn": "平乐园",
-        "en": "Pingleyuan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1424": {
-        "type": "no",
-        "x": 5789.9,
-        "y": 4438.9,
-        "cn": "红庙",
-        "en": "Hongmiao",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1427": {
-        "type": "dot",
-        "x": 5768,
-        "y": 4177.3,
-        "cn": "枣营",
-        "en": "Zaoying",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1428": {
-        "type": "dot",
-        "x": 5842.9,
-        "y": 4049.6,
-        "cn": "东风北桥",
-        "en": "Dongfeng Beiqiao",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1429": {
-        "type": "dot",
-        "x": 5870.6,
-        "y": 3937.6,
-        "cn": "将台",
-        "en": "Jiangtai",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1431": {
-        "type": "dot",
-        "x": 5811.9,
-        "y": 3814.4,
-        "cn": "望京南",
-        "en": "Wangjingnan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1432": {
-        "type": "dot",
-        "x": 5740.6,
-        "y": 3751.5,
-        "cn": "阜通",
-        "en": "Futong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1433": {
-        "type": "tsf",
-        "x": 5784.4,
-        "y": 3496.7,
-        "cn": "望京",
-        "en": "Wangjing",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1434": {
-        "type": "dot",
-        "x": 5708.8,
-        "y": 3585.9,
-        "cn": "东湖渠",
-        "en": "Donghuqu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1435": {
-        "type": "dot",
-        "x": 5704.2,
-        "y": 3500.3,
-        "cn": "来广营",
-        "en": "Laiguangying",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1436": {
-        "type": "dot",
-        "x": 5778.8,
-        "y": 3445.4,
-        "cn": "善各庄",
-        "en": "Shangezhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1501": {
-        "type": "dot",
-        "x": 4812.6,
-        "y": 3673.6,
-        "cn": "清华东路西口",
-        "en": "Qinghua Donglu Xikou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 0.9,
-            "en": 0.9
-        }
-    },
-    "M1502": {
-        "type": "tsf",
-        "x": 4915.9,
-        "y": 3669.4,
-        "cn": "六道口",
-        "en": "Liudaokou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1503": {
-        "type": "dot",
-        "x": 5023.7,
-        "y": 3663.5,
-        "cn": "北沙滩",
-        "en": "Beishatan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1505": {
-        "type": "dot",
-        "x": 5297.2,
-        "y": 3652.8,
-        "cn": "安立路",
-        "en": "Anlilu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1507": {
-        "type": "dot",
-        "x": 5457.6,
-        "y": 3666.1,
-        "cn": "关庄",
-        "en": "Guanzhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1510": {
-        "type": "dot",
-        "x": 5844.5,
-        "y": 3652.1,
-        "cn": "望京东",
-        "en": "Wangjingdong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1511": {
-        "type": "dot",
-        "x": 5880.3,
-        "y": 3488.7,
-        "cn": "崔各庄",
-        "en": "Cuigezhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1512": {
-        "type": "dot",
-        "x": 5948.4,
-        "y": 3392.6,
-        "cn": "马泉营",
-        "en": "Maquanying",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1513": {
-        "type": "dot",
-        "x": 6150.2,
-        "y": 3306.1,
-        "cn": "孙河",
-        "en": "Sunhe",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1514": {
-        "type": "dot",
-        "x": 6270.7,
-        "y": 3111.9,
-        "cn": "国展",
-        "en": "China Int'l<br>Exhibition Center",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1515": {
-        "type": "dot",
-        "x": 6279.5,
-        "y": 2999.8,
-        "cn": "花梨坎",
-        "en": "Hualikan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1516": {
-        "type": "dot",
-        "x": 6304.5,
-        "y": 2777.9,
-        "cn": "后沙峪",
-        "en": "Houshayu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1517": {
-        "type": "dot",
-        "x": 6567.5,
-        "y": 2695,
-        "cn": "南法信",
-        "en": "Nanfaxin",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1518": {
-        "type": "dot",
-        "x": 6751.3,
-        "y": 2704.1,
-        "cn": "石门",
-        "en": "Shimen",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1519": {
-        "type": "dot",
-        "x": 6775.9,
-        "y": 2732.8,
-        "cn": "顺义",
-        "en": "Shunyi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1520": {
-        "type": "dot",
-        "x": 6992.1,
-        "y": 2712.8,
-        "cn": "俸伯",
-        "en": "Fengbo",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1601": {
-        "type": "dot",
-        "x": 3551.8,
-        "y": 3191.8,
-        "cn": "北安河",
-        "en": "Bei'anhe",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1602": {
-        "type": "dot",
-        "x": 3726.7,
-        "y": 3170.9,
-        "cn": "温阳路",
-        "en": "Wenyanglu",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1603": {
-        "type": "dot",
-        "x": 3883,
-        "y": 3153.7,
-        "cn": "稻香湖路",
-        "en": "Daoxianghulu",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1604": {
-        "type": "dot",
-        "x": 4049.6,
-        "y": 3143.9,
-        "cn": "屯佃",
-        "en": "Tundian",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1605": {
-        "type": "dot",
-        "x": 4190.7,
-        "y": 3106.9,
-        "cn": "永丰",
-        "en": "Yongfeng",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1606": {
-        "type": "dot",
-        "x": 4246.9,
-        "y": 3150.8,
-        "cn": "永丰南",
-        "en": "Yongfengnan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1607": {
-        "type": "dot",
-        "x": 4301.7,
-        "y": 3285,
-        "cn": "西北旺",
-        "en": "Xibeiwang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1608": {
-        "type": "tsf",
-        "x": 4388.4,
-        "y": 3412.1,
-        "cn": "马连洼",
-        "en": "Malianwa",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1609": {
-        "type": "dot",
-        "x": 4447.4,
-        "y": 3503.3,
-        "cn": "农大南路",
-        "en": "Nongda Nanlu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1611": {
-        "type": "dot",
-        "x": 4549.6,
-        "y": 3813.6,
-        "cn": "万泉河桥",
-        "en": "Wanquanheqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1614": {
-        "type": "dot",
-        "x": 4616.4,
-        "y": 4147.4,
-        "cn": "万寿寺",
-        "en": "Wanshousi",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1617": {
-        "type": "dot",
-        "x": 4784.1,
-        "y": 4370.8,
-        "cn": "甘家口",
-        "en": "Ganjiakou",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP001": {
-        "type": "dot",
-        "x": 4784,
-        "y": 4452.2,
-        "cn": "��渊潭东门",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1621": {
-        "type": "dot",
-        "x": 4800.2,
-        "y": 4786.6,
-        "cn": "红莲南路",
-        "en": "Honglian Nanlu",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "M1623": {
-        "type": "tsf",
-        "x": 4708.7,
-        "y": 4993.7,
-        "cn": "东管头南",
-        "en": "Dongguantounan",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1626": {
-        "type": "dot",
-        "x": 4470.9,
-        "y": 5148,
-        "cn": "富丰桥",
-        "en": "Fufengqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1627": {
-        "type": "dot",
-        "x": 4375,
-        "y": 5156.7,
-        "cn": "看丹",
-        "en": "Kandan",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1628": {
-        "type": "dot",
-        "x": 4285.7,
-        "y": 5119.9,
-        "cn": "榆树庄",
-        "en": "Yushuzhuang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1629": {
-        "type": "dot",
-        "x": 4220.6,
-        "y": 5033.2,
-        "cn": "洪泰庄",
-        "en": "Hongtaizhuang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1630": {
-        "type": "dot",
-        "x": 4095.1,
-        "y": 5024.8,
-        "cn": "宛平城",
-        "en": "Wanpingcheng",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1701": {
-        "type": "dot",
-        "x": 5694.1,
-        "y": 2629.7,
-        "cn": "未来科学城北",
-        "en": "Future Science City North",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": -3
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP002": {
-        "type": "dot",
-        "x": 5683.3,
-        "y": 2737.1,
-        "cn": "未来科学城南",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1703": {
-        "type": "tsf",
-        "x": 5529,
-        "y": 3099.6,
-        "cn": "天通苑东",
-        "en": "Tiantongyuandong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1705": {
-        "type": "dot",
-        "x": 5530.2,
-        "y": 3385.8,
-        "cn": "红军营",
-        "en": "Hongjunying",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1709": {
-        "type": "dot",
-        "x": 5540.9,
-        "y": 4127.1,
-        "cn": "左家庄",
-        "en": "Zuojiazhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M1716": {
-        "type": "dot",
-        "x": 5775.1,
-        "y": 4973.8,
-        "cn": "周家庄",
-        "en": "Zhoujiazhuang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1717": {
-        "type": "dot",
-        "x": 5907.8,
-        "y": 5082.6,
-        "cn": "十八里店",
-        "en": "Shibalidian",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1718": {
-        "type": "dot",
-        "x": 6280.8,
-        "y": 5294.1,
-        "cn": "北神树",
-        "en": "Beishenshu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1719": {
-        "type": "dot",
-        "x": 6430.5,
-        "y": 5365.6,
-        "cn": "次渠北",
-        "en": "Ciqubei",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1720": {
-        "type": "tsf",
-        "x": 6522.5,
-        "y": 5408.7,
-        "cn": "次渠",
-        "en": "Ciqu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1721": {
-        "type": "dot",
-        "x": 6632.6,
-        "y": 5490.3,
-        "cn": "嘉会湖",
-        "en": "Jiahuihu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1905": {
-        "type": "tsfo",
-        "x": 4983.3,
-        "y": 4492.8,
-        "cn": "太平桥",
-        "en": "Taipingqiao",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M1906": {
-        "type": "tsfo",
-        "x": 4986.2,
-        "y": 4668.9,
-        "cn": "牛街",
-        "en": "Niujie",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1412": {
-        "type": "tsf",
-        "x": 4994.8,
-        "y": 4923.3,
-        "cn": "景风门",
-        "en": "Jingfengmen",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 0.95,
-            "en": 0.95
-        }
-    },
-    "M1909": {
-        "type": "dot",
-        "x": 4873.1,
-        "y": 5268,
-        "cn": "新发地",
-        "en": "Xinfadi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2402": {
-        "type": "dot",
-        "x": 5579.7,
-        "y": 5177.4,
-        "cn": "肖村",
-        "en": "Xiaocun",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2403": {
-        "type": "dot",
-        "x": 5655,
-        "y": 5232.1,
-        "cn": "小红门",
-        "en": "Xiaohongmen",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2404": {
-        "type": "dot",
-        "x": 5662.8,
-        "y": 5414.1,
-        "cn": "旧宫",
-        "en": "Jiugong",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2405": {
-        "type": "dot",
-        "x": 5794.6,
-        "y": 5444.5,
-        "cn": "亦庄桥",
-        "en": "Yizhuangqiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2406": {
-        "type": "dot",
-        "x": 5866,
-        "y": 5409.2,
-        "cn": "亦庄文化园",
-        "en": "Yizhuang Culture Park",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2407": {
-        "type": "dot",
-        "x": 5964.7,
-        "y": 5439.7,
-        "cn": "万源街",
-        "en": "Wanyuanjie",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2408": {
-        "type": "dot",
-        "x": 6014.1,
-        "y": 5519.8,
-        "cn": "荣京东街",
-        "en": "Rongjing Dongjie",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2409": {
-        "type": "dot",
-        "x": 6070.6,
-        "y": 5611.5,
-        "cn": "荣昌东街",
-        "en": "Rongchang Dongjie",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2410": {
-        "type": "dot",
-        "x": 6181.1,
-        "y": 5679.6,
-        "cn": "同济南路",
-        "en": "Tongji Nanlu",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2411": {
-        "type": "dot",
-        "x": 6329.2,
-        "y": 5583.9,
-        "cn": "经海路",
-        "en": "Jinghailu",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2412": {
-        "type": "dot",
-        "x": 6455.2,
-        "y": 5482.8,
-        "cn": "次渠南",
-        "en": "Ciqunan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2414": {
-        "type": "dot",
-        "x": 6591.1,
-        "y": 5329,
-        "cn": "亦庄火车站",
-        "en": "Yizhuang Rwy. Sta.",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2503": {
-        "type": "dot",
-        "x": 4693.3,
-        "y": 5214.8,
-        "cn": "花乡东桥",
-        "en": "Huaxiang Dongqiao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2504": {
-        "type": "dot",
-        "x": 4649.8,
-        "y": 5298.3,
-        "cn": "白盆窑",
-        "en": "Baipenyao",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2506": {
-        "type": "dot",
-        "x": 4509.2,
-        "y": 5394.6,
-        "cn": "大葆台",
-        "en": "Dabaotai",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2507": {
-        "type": "dot",
-        "x": 4048.7,
-        "y": 5481.7,
-        "cn": "稻田",
-        "en": "Daotian",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2508": {
-        "type": "dot",
-        "x": 4027.3,
-        "y": 5729,
-        "cn": "长阳",
-        "en": "Changyang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2509": {
-        "type": "dot",
-        "x": 3889.6,
-        "y": 5743.5,
-        "cn": "篱笆房",
-        "en": "Libafang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2510": {
-        "type": "dot",
-        "x": 3871.2,
-        "y": 5840.3,
-        "cn": "广阳城",
-        "en": "Guangyangcheng",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2511": {
-        "type": "dot",
-        "x": 3874.8,
-        "y": 5976.4,
-        "cn": "良乡大学城北",
-        "en": "Liangxiang Univ. Town North",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2512": {
-        "type": "dot",
-        "x": 3839.4,
-        "y": 6023.4,
-        "cn": "良乡大学城",
-        "en": "Liangxiang Univ. Town",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2513": {
-        "type": "dot",
-        "x": 3723.3,
-        "y": 6011.5,
-        "cn": "良乡大学城西",
-        "en": "Liangxiang Univ. Town West",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2514": {
-        "type": "dot",
-        "x": 3636,
-        "y": 6002.1,
-        "cn": "良乡南关",
-        "en": "Liangxiang Nanguan",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2515": {
-        "type": "dot",
-        "x": 3550.6,
-        "y": 5992.8,
-        "cn": "苏庄",
-        "en": "Suzhuang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2516": {
-        "type": "tsf",
-        "x": 3413.8,
-        "y": 5934.9,
-        "cn": "阎村东",
-        "en": "Yancundong",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 4
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M25w2": {
-        "type": "dot",
-        "x": 3343.2,
-        "y": 5958,
-        "cn": "紫草坞",
-        "en": "Zicaowu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M25w3": {
-        "type": "dot",
-        "x": 3316.6,
-        "y": 6010.8,
-        "cn": "阎村",
-        "en": "Yancun",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M25w4": {
-        "type": "dot",
-        "x": 3222.8,
-        "y": 6019.7,
-        "cn": "星城",
-        "en": "Xingcheng",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M25w5": {
-        "type": "dot",
-        "x": 3119.1,
-        "y": 6030.8,
-        "cn": "大石河东",
-        "en": "Dashihedong",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M25w6": {
-        "type": "dot",
-        "x": 3010.8,
-        "y": 6047.7,
-        "cn": "马各庄",
-        "en": "Magezhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M25w7": {
-        "type": "dot",
-        "x": 2964.2,
-        "y": 6064.7,
-        "cn": "饶乐府",
-        "en": "Raolefu",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M25w8": {
-        "type": "dot",
-        "x": 2882.6,
-        "y": 6021,
-        "cn": "房山城关",
-        "en": "Fangshan Chengguan",
-        "align": "top-right",
-        "offset": {
-            "x": -6.5,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M25w9": {
-        "type": "dot",
-        "x": 2796,
-        "y": 5914.6,
-        "cn": "燕山",
-        "en": "Yanshan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2603": {
-        "type": "dot",
-        "x": 3511.8,
-        "y": 4437.5,
-        "cn": "四道桥",
-        "en": "Sidaoqiao",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2604": {
-        "type": "dot",
-        "x": 3465.6,
-        "y": 4469,
-        "cn": "桥户营",
-        "en": "Qiaohuying",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2605": {
-        "type": "dot",
-        "x": 3445.7,
-        "y": 4529.7,
-        "cn": "上岸",
-        "en": "Shang'an",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": -1
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2606": {
-        "type": "dot",
-        "x": 3452.2,
-        "y": 4608.7,
-        "cn": "栗园庄",
-        "en": "Liyuanzhuang",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2607": {
-        "type": "dot",
-        "x": 3403.7,
-        "y": 4653.1,
-        "cn": "小园",
-        "en": "Xiaoyuan",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2608": {
-        "type": "dot",
-        "x": 3327.7,
-        "y": 4660.5,
-        "cn": "石厂",
-        "en": "Shichang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2701": {
-        "type": "dot",
-        "x": 4058.6,
-        "y": 1941.4,
-        "cn": "昌平西山口",
-        "en": "Changping Xishankou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2702": {
-        "type": "dot",
-        "x": 4124,
-        "y": 1959.6,
-        "cn": "十三陵景区",
-        "en": "Ming Tombs",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2703": {
-        "type": "dot",
-        "x": 4007.1,
-        "y": 2283.7,
-        "cn": "昌平",
-        "en": "Changping",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2704": {
-        "type": "dot",
-        "x": 4422.8,
-        "y": 2043.7,
-        "cn": "昌平东关",
-        "en": "Changping Dongguan",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2705": {
-        "type": "dot",
-        "x": 4539.4,
-        "y": 2033.6,
-        "cn": "北邵洼",
-        "en": "Beishaowa",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2706": {
-        "type": "dot",
-        "x": 4565.7,
-        "y": 2122.4,
-        "cn": "南邵",
-        "en": "Nanshao",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": -5
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2707": {
-        "type": "dot",
-        "x": 4500.1,
-        "y": 2406.6,
-        "cn": "沙河高教园",
-        "en": "Shahe Univ. Park",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": -3
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2708": {
-        "type": "dot",
-        "x": 4383.4,
-        "y": 2692.1,
-        "cn": "沙河",
-        "en": "Shahe",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2709": {
-        "type": "dot",
-        "x": 4567.7,
-        "y": 2638.9,
-        "cn": "巩华城",
-        "en": "Gonghuacheng",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": 0.5
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M2711": {
-        "type": "dot",
-        "x": 4554.1,
-        "y": 2907.9,
-        "cn": "生命科学园",
-        "en": "Life Science Park",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 0.95,
-            "en": 1
-        }
-    },
-    "M2714": {
-        "type": "dot",
-        "x": 4779.8,
-        "y": 3372,
-        "cn": "朱房北",
-        "en": "Zhufangbei",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "M2715": {
-        "type": "dot",
-        "x": 4857.8,
-        "y": 3379.8,
-        "cn": "清河小营桥",
-        "en": "Qinghe Xiaoyingqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2716": {
-        "type": "dot",
-        "x": 4914.3,
-        "y": 3546.4,
-        "cn": "学知园",
-        "en": "Xuezhiyuan",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2718": {
-        "type": "dot",
-        "x": 4919.4,
-        "y": 3781.1,
-        "cn": "学院桥",
-        "en": "Xueyuanqiao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "BP003": {
-        "amenities": ["airport"],
-        "type": "tsf",
-        "x": 6653.5,
-        "y": 3273.6,
-        "cn": "3号航站楼",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP004": {
-        "amenities": ["airport"],
-        "type": "dot",
-        "x": 6499.7,
-        "y": 3054.4,
-        "cn": "2号航站楼",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "DAE3": {
-        "type": "dot",
-        "x": 5016.9,
-        "y": 5999.3,
-        "cn": "大兴新城",
-        "en": "Daxing Xincheng",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "DAE4": {
-        "amenities": ["airport"],
-        "type": "dot",
-        "x": 5347.5,
-        "y": 7438.4,
-        "cn": "大兴机场",
-        "en": "Daxing Airport",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": 3
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "XJ01": {
-        "type": "dot",
-        "x": 3943.9,
-        "y": 3758.6,
-        "cn": "香山",
-        "en": "Fragrant Hills",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "XJ02": {
-        "type": "dot",
-        "x": 4013,
-        "y": 3759.9,
-        "cn": "国家植物园",
-        "en": "China National<br>Botanical Garden",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "XJ03": {
-        "type": "dot",
-        "x": 4112.6,
-        "y": 3837.9,
-        "cn": "万安",
-        "en": "Wan'an",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "XJ04": {
-        "type": "dot",
-        "x": 4214.2,
-        "y": 3850.3,
-        "cn": "茶棚",
-        "en": "Chapeng",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "XJ05": {
-        "type": "dot",
-        "x": 4313.7,
-        "y": 3815.9,
-        "cn": "颐和园西门",
-        "en": "Summer Palace<br>West Gate",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "T101": {
-        "type": "dot",
-        "x": 6335.5,
-        "y": 5439.8,
-        "cn": "定海园",
-        "en": "Dinghaiyuan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T102": {
-        "type": "dot",
-        "x": 6271.8,
-        "y": 5481.8,
-        "cn": "定海园西",
-        "en": "Dinghaiyuanxi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T103": {
-        "type": "dot",
-        "x": 6194.1,
-        "y": 5532.5,
-        "cn": "经海一路",
-        "en": "Jinghai Yilu",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T104": {
-        "type": "dot",
-        "x": 6103.4,
-        "y": 5590.7,
-        "cn": "亦创会展中心",
-        "en": "Yichuang Huizhan Zhongxin",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "T106": {
-        "type": "dot",
-        "x": 6041.3,
-        "y": 5654.1,
-        "cn": "亦庄同仁",
-        "en": "Yizhuang Tongren",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T107": {
-        "type": "dot",
-        "x": 6009.2,
-        "y": 5741,
-        "cn": "鹿圈东",
-        "en": "Lujuandong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T108": {
-        "type": "dot",
-        "x": 5989.7,
-        "y": 5792.6,
-        "cn": "泰河路",
-        "en": "Taihelu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T109": {
-        "type": "dot",
-        "x": 5971.2,
-        "y": 5834.2,
-        "cn": "九号村",
-        "en": "Jiuhaocun",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T110": {
-        "type": "dot",
-        "x": 5941,
-        "y": 5901.3,
-        "cn": "四海庄",
-        "en": "Sihaizhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T111": {
-        "type": "dot",
-        "x": 5921.1,
-        "y": 5945.3,
-        "cn": "太和桥北",
-        "en": "Taiheqiaobei",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T112": {
-        "type": "dot",
-        "x": 5927.6,
-        "y": 6032.9,
-        "cn": "瑞合庄",
-        "en": "Ruihezhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T113": {
-        "type": "dot",
-        "x": 5936.6,
-        "y": 6086.4,
-        "cn": "融兴街",
-        "en": "Rongxingjie",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "T114": {
-        "type": "dot",
-        "x": 5945.3,
-        "y": 6138.7,
-        "cn": "屈庄",
-        "en": "Quzhuang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP005": {
-        "type": "dot",
-        "x": 3713.6,
-        "y": 5882,
-        "cn": "良乡",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP006": {
-        "type": "dot",
-        "x": 3812.6,
-        "y": 5689.8,
-        "cn": "房山东",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M142": {
-        "type": "no",
-        "x": 3743.8,
-        "y": 5158.2,
-        "cn": "后吕村",
-        "en": "Houlyucun",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP007": {
-        "type": "dot",
-        "x": 5837.2,
-        "y": 4559.4,
-        "cn": "北京东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP008": {
-        "type": "tsf",
-        "x": 6978.2,
-        "y": 4597.8,
-        "cn": "中仓",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP009": {
-        "type": "dot",
-        "x": 7164.1,
-        "y": 4609.3,
-        "cn": "乔庄东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP010": {
-        "type": "dot",
-        "x": 1481.9,
-        "y": 1760.8,
-        "cn": "沙城",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP011": {
-        "type": "tsf",
-        "x": 3215.7,
-        "y": 1115.6,
-        "cn": "延庆",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP012": {
-        "type": "dot",
-        "x": 3208,
-        "y": 1461.9,
-        "cn": "八达岭",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP013": {
-        "type": "tsf",
-        "x": 3696.2,
-        "y": 2017.6,
-        "cn": "南口",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP014": {
-        "type": "dot",
-        "x": 2779.9,
-        "y": 1463.8,
-        "cn": "康庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP015": {
-        "type": "dot",
-        "x": 5005.4,
-        "y": 3088.2,
-        "cn": "黄土店",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP016": {
-        "type": "dot",
-        "x": 8240.2,
-        "y": 395.8,
-        "cn": "古北口",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP017": {
-        "type": "dot",
-        "x": 7161.2,
-        "y": 846.5,
-        "cn": "黑山寺",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP018": {
-        "type": "tsf",
-        "x": 6770.5,
-        "y": 1126.5,
-        "cn": "怀柔北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP019": {
-        "type": "tsf",
-        "x": 6633.7,
-        "y": 1269.2,
-        "cn": "雁栖湖",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP020": {
-        "type": "dot",
-        "x": 4261.5,
-        "y": 1997.4,
-        "cn": "昌平北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP021": {
-        "type": "tsf",
-        "x": 4920.7,
-        "y": 4194.1,
-        "cn": "北京北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP022": {
-        "type": "dot",
-        "x": 6634,
-        "y": 1551.7,
-        "cn": "怀柔",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP023": {
-        "type": "dot",
-        "x": 6726.2,
-        "y": 2212.5,
-        "cn": "牛栏山",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP024": {
-        "type": "dot",
-        "x": 6765.6,
-        "y": 4533.4,
-        "cn": "通州西",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP025": {
-        "type": "dot",
-        "x": 7559.7,
-        "y": 1324.1,
-        "cn": "密云北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP026": {
-        "type": "dot",
-        "x": 7137.6,
-        "y": 1499,
-        "cn": "统军庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP027": {
-        "type": "dot",
-        "x": 6718,
-        "y": 1226.7,
-        "cn": "雁栖小镇",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP028": {
-        "type": "dot",
-        "x": 10105.8,
-        "y": 551.4,
-        "cn": "承德南",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP029": {
-        "type": "dot",
-        "x": 9753.9,
-        "y": 723.8,
-        "cn": "安匠",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP030": {
-        "type": "dot",
-        "x": 9590.6,
-        "y": 1850.2,
-        "cn": "兴隆县西",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP031": {
-        "type": "dot",
-        "x": 7564.5,
-        "y": 1535.1,
-        "cn": "密云",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP032": {
-        "type": "dot",
-        "x": 6956.2,
-        "y": 1803.8,
-        "cn": "怀柔南",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP033": {
-        "type": "dot",
-        "x": 5819.5,
-        "y": 2287.4,
-        "cn": "顺义西",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP034": {
-        "type": "tsf",
-        "x": 4260.8,
-        "y": 9135.9,
-        "cn": "雄安",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP035": {
-        "type": "dot",
-        "x": 4928.7,
-        "y": 8785.1,
-        "cn": "霸州北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP036": {
-        "type": "dot",
-        "x": 5285.1,
-        "y": 8099.1,
-        "cn": "固安东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP037": {
-        "type": "dot",
-        "x": 4779.5,
-        "y": 6105.9,
-        "cn": "北京大兴",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP038": {
-        "type": "dot",
-        "x": 4853.2,
-        "y": 7855.8,
-        "cn": "固安",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2214": {
-        "type": "no",
-        "x": 7777.2,
-        "y": 4301,
-        "cn": "燕郊",
-        "en": "Yanjiao",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP039": {
-        "type": "dot",
-        "x": 8167.1,
-        "y": 4634.7,
-        "cn": "大厂",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP040": {
-        "type": "dot",
-        "x": 8581.9,
-        "y": 5784.7,
-        "cn": "香河",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP041": {
-        "type": "dot",
-        "x": 9329.1,
-        "y": 5954.2,
-        "cn": "宝坻",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP042": {
-        "type": "dot",
-        "x": 2455.2,
-        "y": 9289,
-        "cn": "保定东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP043": {
-        "type": "dot",
-        "x": 3180.7,
-        "y": 8203.9,
-        "cn": "高碑店东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP044": {
-        "type": "dot",
-        "x": 3458.3,
-        "y": 7536,
-        "cn": "涿州东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP045": {
-        "type": "dot",
-        "x": 400.1,
-        "y": 951.7,
-        "cn": "张家口",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP046": {
-        "type": "dot",
-        "x": 604.2,
-        "y": 1220.4,
-        "cn": "宣化北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP047": {
-        "type": "dot",
-        "x": 1034.8,
-        "y": 1492.2,
-        "cn": "下花园北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP048": {
-        "type": "dot",
-        "x": 1599.2,
-        "y": 1803.7,
-        "cn": "怀来",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP049": {
-        "type": "dot",
-        "x": 2330.8,
-        "y": 1748.4,
-        "cn": "东花园北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP050": {
-        "type": "dot",
-        "x": 3249.1,
-        "y": 1458.5,
-        "cn": "八达岭长城",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP051": {
-        "type": "dot",
-        "x": 2096,
-        "y": 9184,
-        "cn": "保定",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP052": {
-        "type": "dot",
-        "x": 2389.4,
-        "y": 8828.4,
-        "cn": "徐水",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP053": {
-        "type": "dot",
-        "x": 3114.4,
-        "y": 7368.1,
-        "cn": "涿州",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP054": {
-        "type": "tsf",
-        "x": 7216.3,
-        "y": 4499.9,
-        "cn": "北京通州",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP055": {
-        "type": "dot",
-        "x": 6939.7,
-        "y": 7321.8,
-        "cn": "廊坊",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP056": {
-        "type": "dot",
-        "x": 8102.1,
-        "y": 7710.2,
-        "cn": "武清",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M146": {
-        "type": "no",
-        "x": 3324.4,
-        "y": 5322.7,
-        "cn": "青龙湖东",
-        "en": "Qinglonghudong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M145": {
-        "type": "no",
-        "x": 3417.6,
-        "y": 5343.9,
-        "cn": "魏各庄",
-        "en": "Weigezhuang",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M144": {
-        "type": "no",
-        "x": 3526.7,
-        "y": 5328.6,
-        "cn": "王佐",
-        "en": "Wangzuo",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M143": {
-        "type": "no",
-        "x": 3682.2,
-        "y": 5335.7,
-        "cn": "云岗",
-        "en": "Yungang",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M141": {
-        "type": "no",
-        "x": 3714.1,
-        "y": 5010.9,
-        "cn": "北宫",
-        "en": "Beigong",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M139": {
-        "type": "no",
-        "x": 3859.1,
-        "y": 4843.6,
-        "cn": "园博园西",
-        "en": "Garden Expo Park West",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M138": {
-        "type": "no",
-        "x": 3853.1,
-        "y": 4598,
-        "cn": "衙门口西",
-        "en": "Yamenkouxi",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M636": {
-        "type": "dot",
-        "x": 7489.2,
-        "y": 4645.1,
-        "cn": "潞阳",
-        "en": "Luyang",
-        "align": "bottom-left",
-        "offset": {
-            "x": 0,
-            "y": -9
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1802": {
-        "type": "dot",
-        "x": 4486,
-        "y": 3312.8,
-        "cn": "上地软件园",
-        "en": "Shangdi<br>Software Park",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1803": {
-        "type": "dot",
-        "x": 4541.2,
-        "y": 3237.2,
-        "cn": "东北旺",
-        "en": "Dongbeiwang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1804": {
-        "type": "dot",
-        "x": 4651.4,
-        "y": 3075.2,
-        "cn": "龙泽西",
-        "en": "Longzexi",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP057": {
-        "type": "dot",
-        "x": 4729.6,
-        "y": 3086.6,
-        "cn": "还建龙泽",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1805": {
-        "type": "dot",
-        "x": 4786.2,
-        "y": 3024.3,
-        "cn": "回龙观西大街",
-        "en": "Huilongguan Xidajie",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 0.9,
-            "en": 0.95
-        }
-    },
-    "M1806": {
-        "type": "dot",
-        "x": 4857.7,
-        "y": 3011.2,
-        "cn": "文华路",
-        "en": "Wenhualu",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 0.95,
-            "en": 1
-        }
-    },
-    "M1808": {
-        "type": "dot",
-        "x": 5093.6,
-        "y": 2991.2,
-        "cn": "霍营东",
-        "en": "Huoyingdong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1810": {
-        "type": "dot",
-        "x": 5423.5,
-        "y": 3053.3,
-        "cn": "太平庄",
-        "en": "Taipingzhuang",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.9
-        }
-    },
-    "M1317": {
-        "type": "no",
-        "x": 4867.2,
-        "y": 4050.9,
-        "cn": "四道口",
-        "en": "Sidaokou",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M1714": {
-        "type": "dot",
-        "x": 5599.8,
-        "y": 4799.2,
-        "cn": "潘家园西",
-        "en": "Panjiayuanxi",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2222": {
-        "type": "no",
-        "x": 8756.4,
-        "y": 2906.4,
-        "cn": "平谷",
-        "en": "Pinggu",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2221": {
-        "type": "no",
-        "x": 8672,
-        "y": 2885.6,
-        "cn": "国农港",
-        "en": "Guononggang",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2220": {
-        "type": "no",
-        "x": 8507.9,
-        "y": 2886.5,
-        "cn": "马昌营",
-        "en": "Machangying",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2219": {
-        "type": "no",
-        "x": 8499.9,
-        "y": 3478.8,
-        "cn": "马坊物流港",
-        "en": "Mafang Wuliugang",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2218": {
-        "type": "no",
-        "x": 8323.2,
-        "y": 3863.4,
-        "cn": "齐心庄",
-        "en": "Qixinzhuang",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2217": {
-        "type": "no",
-        "x": 7962.3,
-        "y": 3770,
-        "cn": "高楼",
-        "en": "Gaolou",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2216": {
-        "type": "no",
-        "x": 7738.3,
-        "y": 3838.5,
-        "cn": "潮白大街",
-        "en": "Chaobai Dajie",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2215": {
-        "type": "no",
-        "x": 7751.9,
-        "y": 3994.6,
-        "cn": "神威大街",
-        "en": "Shenwei Dajie",
-        "align": "left",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2213": {
-        "type": "no",
-        "x": 7393.7,
-        "y": 4481.7,
-        "cn": "潞源东",
-        "en": "Luyuandong",
-        "align": "top-left",
-        "offset": {
-            "x": 0,
-            "y": 3
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2212": {
-        "type": "no",
-        "x": 7318.7,
-        "y": 4484.5,
-        "cn": "潞源",
-        "en": "Luyuan",
-        "align": "top-left",
-        "offset": {
-            "x": 1,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2210": {
-        "type": "no",
-        "x": 7096.2,
-        "y": 4462.8,
-        "cn": "芙蓉西路",
-        "en": "Furong Xilu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2208": {
-        "type": "no",
-        "x": 6852,
-        "y": 4461.3,
-        "cn": "永顺",
-        "en": "Yongshun",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2206": {
-        "type": "no",
-        "x": 6367.6,
-        "y": 4434.2,
-        "cn": "定福庄",
-        "en": "Dingfuzhuang",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2205": {
-        "type": "no",
-        "x": 6093.1,
-        "y": 4426,
-        "cn": "甘露园",
-        "en": "Ganluyuan",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2204": {
-        "type": "no",
-        "x": 5872.3,
-        "y": 4440.2,
-        "cn": "慈云寺",
-        "en": "Ciyunsi",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "JX08": {
-        "amenities": ["airport"],
-        "type": "no",
-        "x": 3319.5,
-        "y": 9125.6,
-        "cn": "雄安航站楼",
-        "en": "Xiongan Terminal",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "JX07": {
-        "type": "no",
-        "x": 3509.7,
-        "y": 9161.9,
-        "cn": "金融岛",
-        "en": "Jinrongdao",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP058": {
-        "type": "dot",
-        "x": 3639.7,
-        "y": 9167.9,
-        "cn": "第五组团",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "JX05": {
-        "type": "no",
-        "x": 4059.5,
-        "y": 9237.8,
-        "cn": "雄州",
-        "en": "Xiongzhou",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "JX03": {
-        "type": "no",
-        "x": 4993.6,
-        "y": 8839.4,
-        "cn": "霸州开发区",
-        "en": "Bazhou Development Zone",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -1
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 0.95
-        }
-    },
-    "JX02": {
-        "type": "no",
-        "x": 5592,
-        "y": 8245,
-        "cn": "永清临空",
-        "en": "Yongqing Linkong",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -1
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP059": {
-        "type": "dot",
-        "x": 6902.5,
-        "y": 4157,
-        "cn": "商务园",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP060": {
-        "type": "tsf",
-        "x": 6916.2,
-        "y": 4251.6,
-        "cn": "新通州西站",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP061": {
-        "type": "dot",
-        "x": 6942.8,
-        "y": 4301.8,
-        "cn": "通顺路",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP062": {
-        "type": "dot",
-        "x": 7046.5,
-        "y": 4296.5,
-        "cn": "通州会议中心",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP063": {
-        "type": "tsf",
-        "x": 7103.3,
-        "y": 4316,
-        "cn": "龙旺庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP064": {
-        "type": "tsf",
-        "x": 7133.7,
-        "y": 4439.5,
-        "cn": "通胡大街",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP065": {
-        "type": "dot",
-        "x": 7176.3,
-        "y": 4503.2,
-        "cn": "玉带河大街",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP066": {
-        "type": "dot",
-        "x": 7272.7,
-        "y": 4567.9,
-        "cn": "行政办公西区",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP067": {
-        "type": "tsf",
-        "x": 7285.1,
-        "y": 4706.8,
-        "cn": "北京大剧院",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP068": {
-        "type": "tsf",
-        "x": 7287.2,
-        "y": 4858.3,
-        "cn": "体育中心",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP069": {
-        "type": "dot",
-        "x": 7295.5,
-        "y": 4916.2,
-        "cn": "张家湾西",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP070": {
-        "type": "tsf",
-        "x": 7344.6,
-        "y": 4967.2,
-        "cn": "张家湾",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP071": {
-        "type": "dot",
-        "x": 7411.5,
-        "y": 4964.9,
-        "cn": "张家湾东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP072": {
-        "type": "dot",
-        "x": 6793.8,
-        "y": 1517.7,
-        "cn": "文化客厅",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP073": {
-        "type": "dot",
-        "x": 7390.9,
-        "y": 1336.1,
-        "cn": "云西",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP074": {
-        "type": "tsf",
-        "x": 6412.2,
-        "y": 3895.1,
-        "cn": "管庄路西口",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP075": {
-        "type": "dot",
-        "x": 6457.5,
-        "y": 3884.8,
-        "cn": "楼梓庄桥西",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP076": {
-        "type": "dot",
-        "x": 6540.9,
-        "y": 3886.2,
-        "cn": "楼梓庄",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP077": {
-        "type": "dot",
-        "x": 6630,
-        "y": 3868.6,
-        "cn": "高辛庄",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP078": {
-        "type": "dot",
-        "x": 6606.7,
-        "y": 3795.2,
-        "cn": "曹各庄北",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP079": {
-        "type": "tsf",
-        "x": 4616.9,
-        "y": 4362.1,
-        "cn": "航天桥",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP080": {
-        "type": "dot",
-        "x": 3737.2,
-        "y": 4562,
-        "cn": "型材",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP081": {
-        "type": "dot",
-        "x": 3798,
-        "y": 4593.3,
-        "cn": "锅炉厂南路",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP082": {
-        "type": "tsf",
-        "x": 4026.4,
-        "y": 4615.4,
-        "cn": "衙门口东",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP083": {
-        "type": "dot",
-        "x": 4091.5,
-        "y": 4640.1,
-        "cn": "鲁谷大街",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP084": {
-        "type": "dot",
-        "x": 4136.8,
-        "y": 4671.4,
-        "cn": "吴家村",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP085": {
-        "type": "dot",
-        "x": 4245.2,
-        "y": 4672.3,
-        "cn": "小瓦窑",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP086": {
-        "type": "dot",
-        "x": 4369.2,
-        "y": 4673.6,
-        "cn": "青塔",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP087": {
-        "type": "dot",
-        "x": 4731.2,
-        "y": 4742.2,
-        "cn": "马连道",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP088": {
-        "type": "dot",
-        "x": 7210.9,
-        "y": 2731.6,
-        "cn": "南彩",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP089": {
-        "type": "dot",
-        "x": 4957.4,
-        "y": 3536.6,
-        "cn": "上清桥南",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP090": {
-        "type": "dot",
-        "x": 4765.2,
-        "y": 3215.4,
-        "cn": "西三旗",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP091": {
-        "type": "dot",
-        "x": 4615,
-        "y": 2975,
-        "cn": "生命科学园南",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP092": {
-        "type": "tsf",
-        "x": 4464.8,
-        "y": 2861.2,
-        "cn": "生命谷",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP093": {
-        "type": "dot",
-        "x": 4940.4,
-        "y": 6148.6,
-        "cn": "海子角",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP094": {
-        "type": "dot",
-        "x": 4935.4,
-        "y": 6072.6,
-        "cn": "磁各庄西",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP095": {
-        "type": "dot",
-        "x": 4945.3,
-        "y": 5923.4,
-        "cn": "观音寺",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP096": {
-        "type": "dot",
-        "x": 4943.4,
-        "y": 5783.3,
-        "cn": "新媒体产业基地",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP097": {
-        "type": "dot",
-        "x": 4958.6,
-        "y": 5597.9,
-        "cn": "西红门东",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP098": {
-        "type": "dot",
-        "x": 5090.9,
-        "y": 5490,
-        "cn": "新宫南",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP099": {
-        "type": "dot",
-        "x": 6802.6,
-        "y": 3245.7,
-        "cn": "中德产业园",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP100": {
-        "type": "dot",
-        "x": 6890.4,
-        "y": 2966.5,
-        "cn": "临河",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP101": {
-        "type": "dot",
-        "x": 6859,
-        "y": 2821.1,
-        "cn": "燕京桥",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP102": {
-        "type": "dot",
-        "x": 5433.4,
-        "y": 2606.4,
-        "cn": "北七家",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP103": {
-        "type": "dot",
-        "x": 5464.4,
-        "y": 2712.3,
-        "cn": "定泗路",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP104": {
-        "type": "dot",
-        "x": 5466.8,
-        "y": 2821.7,
-        "cn": "海䴖落",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP105": {
-        "type": "dot",
-        "x": 4531.4,
-        "y": 4610,
-        "cn": "万丰路",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP106": {
-        "type": "tsf",
-        "x": 5731.5,
-        "y": 4452.6,
-        "cn": "光华路",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP107": {
-        "type": "dot",
-        "x": 5732,
-        "y": 4485,
-        "cn": "景辉街",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP108": {
-        "type": "dot",
-        "x": 5822.8,
-        "y": 4569.6,
-        "cn": "茂兴西路",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP109": {
-        "type": "dot",
-        "x": 5976,
-        "y": 4648.8,
-        "cn": "广渠路",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP110": {
-        "type": "dot",
-        "x": 6039.7,
-        "y": 4697,
-        "cn": "广渠东路",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP111": {
-        "type": "dot",
-        "x": 6004.4,
-        "y": 4347.9,
-        "cn": "石佛营东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP112": {
-        "type": "dot",
-        "x": 5997.9,
-        "y": 3842.1,
-        "cn": "酒仙桥",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP113": {
-        "type": "dot",
-        "x": 5991.8,
-        "y": 3691.8,
-        "cn": "草场地",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP114": {
-        "type": "dot",
-        "x": 4282,
-        "y": 2529.6,
-        "cn": "沙河北",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP115": {
-        "type": "dot",
-        "x": 4312.8,
-        "y": 4361.4,
-        "cn": "永定路",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP116": {
-        "type": "dot",
-        "x": 4459.5,
-        "y": 4361.1,
-        "cn": "恩济东街",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP117": {
-        "type": "dot",
-        "x": 4853.4,
-        "y": 4368.7,
-        "cn": "展览路",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP118": {
-        "type": "dot",
-        "x": 4790.2,
-        "y": 4057.3,
-        "cn": "皂君庙",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP119": {
-        "type": "dot",
-        "x": 2883.6,
-        "y": 6101.4,
-        "cn": "老城区",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP120": {
-        "type": "dot",
-        "x": 2843.7,
-        "y": 6168.9,
-        "cn": "顾册",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP121": {
-        "type": "dot",
-        "x": 2723.7,
-        "y": 6167.5,
-        "cn": "周口店",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "M2415": {
-        "type": "no",
-        "x": 6763,
-        "y": 5146.9,
-        "cn": "台湖",
-        "en": "Taihu",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP122": {
-        "type": "tsf",
-        "x": 5436.1,
-        "y": 5955.8,
-        "cn": "中日示范区",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP123": {
-        "type": "dot",
-        "x": 5871.1,
-        "y": 5917.1,
-        "cn": "示范区西区",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP124": {
-        "type": "dot",
-        "x": 6212,
-        "y": 5885.8,
-        "cn": "马驹桥",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP125": {
-        "type": "tsf",
-        "x": 7101.9,
-        "y": 3822.3,
-        "cn": "徐辛庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP126": {
-        "type": "dot",
-        "x": 4954.3,
-        "y": 4866.7,
-        "cn": "菜户营桥东",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP127": {
-        "type": "dot",
-        "x": 5150.6,
-        "y": 4974.6,
-        "cn": "洋桥",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP128": {
-        "type": "dot",
-        "x": 4918.5,
-        "y": 4786,
-        "cn": "南菜园",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP129": {
-        "type": "dot",
-        "x": 4914.3,
-        "y": 4671.9,
-        "cn": "广安门",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP130": {
-        "type": "dot",
-        "x": 4950.7,
-        "y": 4455,
-        "cn": "月坛桥",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP131": {
-        "type": "dot",
-        "x": 4999.4,
-        "y": 4453.6,
-        "cn": "金融街",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP132": {
-        "type": "dot",
-        "x": 4684.1,
-        "y": 5769.3,
-        "cn": "高米店西",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP133": {
-        "type": "dot",
-        "x": 4469.9,
-        "y": 5768.9,
-        "cn": "郝庄子",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP134": {
-        "type": "dot",
-        "x": 4460.4,
-        "y": 5908.6,
-        "cn": "芦城",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP135": {
-        "type": "dot",
-        "x": 4500.5,
-        "y": 6051,
-        "cn": "后辛庄",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP136": {
-        "type": "dot",
-        "x": 4532.7,
-        "y": 6178.4,
-        "cn": "首医大",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP137": {
-        "type": "dot",
-        "x": 4576.9,
-        "y": 6414,
-        "cn": "北臧村",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP138": {
-        "type": "dot",
-        "x": 6274.6,
-        "y": 3063.6,
-        "cn": "新国展",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP139": {
-        "type": "dot",
-        "x": 6760.5,
-        "y": 1294.9,
-        "cn": "科学中心",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP140": {
-        "type": "dot",
-        "x": 6770.8,
-        "y": 1349.1,
-        "cn": "雁栖湾",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP141": {
-        "type": "dot",
-        "x": 6783.8,
-        "y": 1417.7,
-        "cn": "杨雁路",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP142": {
-        "type": "dot",
-        "x": 4658.2,
-        "y": 5455.7,
-        "cn": "高立庄",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP143": {
-        "type": "dot",
-        "x": 5514.1,
-        "y": 4957.4,
-        "cn": "方庄桥",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP144": {
-        "type": "dot",
-        "x": 6147.8,
-        "y": 4850.9,
-        "cn": "王四营",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP145": {
-        "type": "dot",
-        "x": 6359.6,
-        "y": 4858.3,
-        "cn": "五方桥东",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP146": {
-        "type": "dot",
-        "x": 6404.3,
-        "y": 3825.7,
-        "cn": "东坝北街",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP147": {
-        "type": "dot",
-        "x": 4744.9,
-        "y": 3678.1,
-        "cn": "清华园",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": -2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP148": {
-        "type": "dot",
-        "x": 7478.6,
-        "y": 4814,
-        "cn": "胡郎路",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP149": {
-        "type": "tsf",
-        "x": 5535.6,
-        "y": 5950.1,
-        "cn": "瀛海南",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 2
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP150": {
-        "type": "dot",
-        "x": 7655.8,
-        "y": 4880.1,
-        "cn": "小甘棠",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP151": {
-        "type": "dot",
-        "x": 7374.2,
-        "y": 4847,
-        "cn": "城市绿心",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP152": {
-        "type": "dot",
-        "x": 7353.7,
-        "y": 4733.3,
-        "cn": "会展中心",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP153": {
-        "type": "dot",
-        "x": 7372.6,
-        "y": 4604.7,
-        "cn": "大营",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP154": {
-        "type": "tsf",
-        "x": 7377.7,
-        "y": 4394,
-        "cn": "召里",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP155": {
-        "type": "tsf",
-        "x": 7407.6,
-        "y": 4254.5,
-        "cn": "邢各庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP156": {
-        "type": "dot",
-        "x": 7357.8,
-        "y": 4165.5,
-        "cn": "宋庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP157": {
-        "type": "dot",
-        "x": 7307.4,
-        "y": 4182.5,
-        "cn": "小堡",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP158": {
-        "type": "dot",
-        "x": 7244.8,
-        "y": 4203.1,
-        "cn": "安贞医院",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP159": {
-        "type": "dot",
-        "x": 7175.3,
-        "y": 4204.6,
-        "cn": "疃里",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP160": {
-        "type": "tsf",
-        "x": 7092,
-        "y": 4215.7,
-        "cn": "潞苑",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP161": {
-        "type": "dot",
-        "x": 7034.3,
-        "y": 4215,
-        "cn": "刘庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP162": {
-        "type": "dot",
-        "x": 6971.4,
-        "y": 4230.9,
-        "cn": "范庄",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP163": {
-        "type": "tsf",
-        "x": 6937.9,
-        "y": 4375.4,
-        "cn": "胸科医院",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP164": {
-        "type": "tsf",
-        "x": 6948.2,
-        "y": 4504,
-        "cn": "新华大街",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP165": {
-        "type": "dot",
-        "x": 6944.5,
-        "y": 4575.4,
-        "cn": "潞河",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP166": {
-        "type": "dot",
-        "x": 6944.7,
-        "y": 4721.7,
-        "cn": "云景",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP167": {
-        "type": "tsf",
-        "x": 6942.5,
-        "y": 4782.5,
-        "cn": "云景南大街",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP168": {
-        "type": "dot",
-        "x": 6942,
-        "y": 4835,
-        "cn": "大马庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP169": {
-        "type": "dot",
-        "x": 6941.2,
-        "y": 4975.7,
-        "cn": "将军坟",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP170": {
-        "type": "dot",
-        "x": 6989.1,
-        "y": 5026.7,
-        "cn": "田家府",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP171": {
-        "type": "dot",
-        "x": 7160.4,
-        "y": 5020.3,
-        "cn": "施园",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP172": {
-        "type": "dot",
-        "x": 7231.2,
-        "y": 5022.7,
-        "cn": "张家湾古镇",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP173": {
-        "type": "dot",
-        "x": 6866.3,
-        "y": 4515.7,
-        "cn": "通州西门",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP174": {
-        "type": "dot",
-        "x": 7195.8,
-        "y": 4420.1,
-        "cn": "三元村",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP175": {
-        "type": "dot",
-        "x": 7515.5,
-        "y": 4396.2,
-        "cn": "师姑庄",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP176": {
-        "type": "dot",
-        "x": 6935.1,
-        "y": 5111.1,
-        "cn": "玉甫上营",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP177": {
-        "type": "dot",
-        "x": 6427.3,
-        "y": 4860.3,
-        "cn": "东马各庄",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP178": {
-        "type": "dot",
-        "x": 6606.2,
-        "y": 4689.5,
-        "cn": "郭家场",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP179": {
-        "type": "dot",
-        "x": 6813.7,
-        "y": 4732.3,
-        "cn": "半壁村",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP180": {
-        "type": "tsf",
-        "x": 6876.6,
-        "y": 4751.9,
-        "cn": "京州",
-        "en": "",
-        "align": "right",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP181": {
-        "type": "dot",
-        "x": 6997.1,
-        "y": 4781.4,
-        "cn": "车里坟",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP182": {
-        "type": "dot",
-        "x": 7101.7,
-        "y": 4718.7,
-        "cn": "玉桥中路",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP183": {
-        "type": "dot",
-        "x": 7167.2,
-        "y": 4683.8,
-        "cn": "玉桥东",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP184": {
-        "type": "dot",
-        "x": 5551.2,
-        "y": 4287.5,
-        "cn": "工体西路",
-        "en": "",
-        "align": "bottom",
-        "offset": {
-            "x": 4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP185": {
-        "type": "tsf",
-        "x": 7428.3,
-        "y": 4393.3,
-        "cn": "菜园",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP186": {
-        "type": "dot",
-        "x": 7269.5,
-        "y": 4286.9,
-        "cn": "六合村",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP187": {
-        "type": "dot",
-        "x": 4045.6,
-        "y": 4542.7,
-        "cn": "鲁谷",
-        "en": "",
-        "align": "left",
-        "offset": {
-            "x": -4,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "BP188": {
-        "type": "dot",
-        "x": 3372.9,
-        "y": 4518.5,
-        "cn": "冯村",
-        "en": "",
-        "align": "top",
-        "offset": {
-            "x": 0,
-            "y": 0
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
-    },
-    "JX09": {
-        "type": "no",
-        "x": 4364,
-        "y": 9083.3,
-        "cn": "昝岗",
-        "en": "Zangang",
-        "align": "right",
-        "offset": {
-            "x": 0,
-            "y": -5
-        },
-        "textScale": {
-            "cn": 1,
-            "en": 1
-        }
+ "M316": {
+  "type": "dot",
+  "x": 984,
+  "y": 1778,
+  "cn": "八角游乐园",
+  "en": "Bajiao Amusement Park",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M334": {
+  "type": "tsf",
+  "x": 1174,
+  "y": 1789,
+  "cn": "玉泉路",
+  "en": "Yuquan Rd",
+  "align": "bottom-right",
+  "offset": {
+   "x": 0.01,
+   "y": -11.16
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 11.09,
+    "dy": -11.01
+   },
+   {
+    "lineId": "M30",
+    "dx": 0.02,
+    "dy": -22.07
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M364": {
+  "type": "dot",
+  "x": 1174,
+  "y": 1855,
+  "cn": "玉泉路南",
+  "en": "Yuquan Rd South",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M372": {
+  "type": "tsf",
+  "x": 844,
+  "y": 1911,
+  "cn": "衙门口西",
+  "en": "Yamenkou West",
+  "align": "top-left",
+  "sameNameGroup": "D50",
+  "offset": {
+   "x": 11.5,
+   "y": 0.49
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 11.31,
+    "dy": -12.59
+   },
+   {
+    "lineId": "M11",
+    "dx": 23.17,
+    "dy": 0.34
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M371": {
+  "type": "dot",
+  "x": 747,
+  "y": 1911,
+  "cn": "古城南",
+  "en": "Gucheng South",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M387": {
+  "type": "dot",
+  "x": 1047,
+  "y": 1911,
+  "cn": "鲁谷南",
+  "en": "Lugu South",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M388": {
+  "type": "dot",
+  "x": 1117,
+  "y": 1911,
+  "cn": "小瓦窑西",
+  "en": "Xiaowayao West",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M383": {
+  "type": "dot",
+  "x": 1275,
+  "y": 1911,
+  "cn": "青塔",
+  "en": "Qingta",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M384": {
+  "type": "dot",
+  "x": 1361,
+  "y": 1911,
+  "cn": "金家村",
+  "en": "Jinjiacun",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M382": {
+  "type": "tsf",
+  "x": 1174,
+  "y": 1922,
+  "cn": "小瓦窑",
+  "en": "Xiaowayao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M11",
+    "dx": 11.08,
+    "dy": -11.07
+   },
+   {
+    "lineId": "M30",
+    "dx": 0.02,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M373": {
+  "type": "dot",
+  "x": 971,
+  "y": 1911,
+  "cn": "衙门口东",
+  "en": "Yamenkou East",
+  "align": "top",
+  "sameNameGroup": "D49",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M425": {
+  "type": "dot",
+  "x": 855,
+  "y": 2083,
+  "cn": "园博园西",
+  "en": "Garden Expo Park West",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M481": {
+  "type": "dot",
+  "x": 855,
+  "y": 2260,
+  "cn": "北宫",
+  "en": "Beigong",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M508": {
+  "type": "dot",
+  "x": 855,
+  "y": 2400,
+  "cn": "云岗",
+  "en": "Yungang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M520": {
+  "type": "dot",
+  "x": 766,
+  "y": 2466,
+  "cn": "王佐",
+  "en": "Wangzuo",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M519": {
+  "type": "dot",
+  "x": 610,
+  "y": 2466,
+  "cn": "青龙湖东",
+  "en": "Qinglonghu East",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M533": {
+  "type": "dot",
+  "x": 688,
+  "y": 2466,
+  "cn": "魏各庄",
+  "en": "Weigezhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M492": {
+  "type": "dot",
+  "x": 855,
+  "y": 2330,
+  "cn": "后吕村",
+  "en": "Houlyucun",
+  "align": "right",
+  "sameNameGroup": "D17",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M367": {
+  "type": "dot",
+  "x": 681,
+  "y": 1866,
+  "cn": "白庙",
+  "en": "Baimiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M352": {
+  "type": "dot",
+  "x": 681,
+  "y": 1823,
+  "cn": "养马场",
+  "en": "Yangmachang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M327": {
+  "type": "tsf",
+  "x": 681,
+  "y": 1768,
+  "cn": "新首钢",
+  "en": "Shougang Park",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M11",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "R1",
+    "dx": 11.56,
+    "dy": -11.56
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M308": {
+  "type": "dot",
+  "x": 681,
+  "y": 1718,
+  "cn": "北辛安",
+  "en": "Beixin’an",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M293": {
+  "type": "dot",
+  "x": 531,
+  "y": 1656,
+  "cn": "桥户营",
+  "en": "Qiaohuying",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M294": {
+  "type": "dot",
+  "x": 588,
+  "y": 1656,
+  "cn": "四道桥",
+  "en": "Sidaoqiao",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M311": {
+  "type": "dot",
+  "x": 427,
+  "y": 1757,
+  "cn": "冯村",
+  "en": "Fengcun",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M328": {
+  "type": "dot",
+  "x": 602,
+  "y": 1757,
+  "cn": "新首钢西",
+  "en": "Shougang Park West",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M313": {
+  "type": "tsf",
+  "x": 489,
+  "y": 1768,
+  "cn": "上岸",
+  "en": "Shang’an",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M26",
+    "dx": -0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "R1",
+    "dx": 11.55,
+    "dy": -11.56
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M353": {
+  "type": "dot",
+  "x": 489,
+  "y": 1823,
+  "cn": "栗园庄",
+  "en": "Liyuanzhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M374": {
+  "type": "dot",
+  "x": 450,
+  "y": 1871,
+  "cn": "小园",
+  "en": "Xiaoyuan",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M362": {
+  "type": "dot",
+  "x": 395,
+  "y": 1871,
+  "cn": "石厂",
+  "en": "Shichang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M264": {
+  "type": "tsf",
+  "x": 766,
+  "y": 1656,
+  "cn": "苹果园",
+  "en": "Pingguoyuan",
+  "align": "right",
+  "offset": {
+   "x": 0.68,
+   "y": -7.29
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 0,
+    "dy": -10.5
+   },
+   {
+    "lineId": "M6",
+    "dx": -11,
+    "dy": -23
+   },
+   {
+    "lineId": "M26",
+    "dx": -11,
+    "dy": 0.5
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M265": {
+  "type": "dot",
+  "x": 907,
+  "y": 1590,
+  "cn": "杨庄",
+  "en": "Yangzhuang",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M251": {
+  "type": "dot",
+  "x": 991,
+  "y": 1544,
+  "cn": "西黄村",
+  "en": "Xihuangcun",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M231": {
+  "type": "dot",
+  "x": 991,
+  "y": 1477,
+  "cn": "西下庄",
+  "en": "Xixiazhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M212": {
+  "type": "dot",
+  "x": 1070,
+  "y": 1477,
+  "cn": "巨山村",
+  "en": "Jushancun",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M213": {
+  "type": "dot",
+  "x": 1136,
+  "y": 1477,
+  "cn": "田村北",
+  "en": "Tiancun North",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M233": {
+  "type": "dot",
+  "x": 1070,
+  "y": 1544,
+  "cn": "廖公庄",
+  "en": "Liaogongzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M250": {
+  "type": "tsf",
+  "x": 1295,
+  "y": 1533,
+  "cn": "海淀五路居",
+  "en": "Haidian Wuluju",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 13
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 0.2,
+    "dy": 12.78
+   },
+   {
+    "lineId": "M12",
+    "dx": 0.2,
+    "dy": -11.99
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M240": {
+  "type": "dot",
+  "x": 766,
+  "y": 1523,
+  "cn": "福寿岭",
+  "en": "Fushouling",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M332": {
+  "type": "dot",
+  "x": 833,
+  "y": 1778,
+  "cn": "古城",
+  "en": "Gucheng",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M317": {
+  "type": "dot",
+  "x": 1097,
+  "y": 1778,
+  "cn": "八宝山",
+  "en": "Babaoshan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M354": {
+  "type": "dot",
+  "x": 1040,
+  "y": 1800,
+  "cn": "鲁谷",
+  "en": "Lugu",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M252": {
+  "type": "tsf",
+  "x": 1185,
+  "y": 1555,
+  "cn": "田村",
+  "en": "Tiancun",
+  "align": "top-right",
+  "offset": {
+   "x": -11.42,
+   "y": -11.03
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 10.56,
+    "dy": -0.4
+   },
+   {
+    "lineId": "M6",
+    "dx": 0,
+    "dy": -10.96
+   },
+   {
+    "lineId": "M30",
+    "dx": -11.25,
+    "dy": 0.29
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M290": {
+  "type": "dot",
+  "x": 1245,
+  "y": 1640,
+  "cn": "田村东",
+  "en": "Tiancun East",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M269": {
+  "type": "tsf",
+  "x": 1393,
+  "y": 1651,
+  "cn": "西钓鱼台",
+  "en": "Xidiaoyutai",
+  "align": "top-right",
+  "offset": {
+   "x": 0.53,
+   "y": -12.42
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 10.92,
+    "dy": -10.92
+   },
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M301": {
+  "type": "dot",
+  "x": 1174,
+  "y": 1694,
+  "cn": "金沟河路",
+  "en": "Jingouhe Rd",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M235": {
+  "type": "tsf",
+  "x": 1393,
+  "y": 1555,
+  "cn": "慈寿寺",
+  "en": "Cishousi",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 11.06,
+    "dy": -11.06
+   },
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M219": {
+  "type": "dot",
+  "x": 1295,
+  "y": 1468,
+  "cn": "四季青桥",
+  "en": "Sijiqingqiao",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M286": {
+  "type": "tsf",
+  "x": 1485,
+  "y": 1651,
+  "cn": "航天桥",
+  "en": "Hangtianqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 10.92,
+    "dy": -10.92
+   },
+   {
+    "lineId": "M7",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M236": {
+  "type": "tsf",
+  "x": 1485,
+  "y": 1555,
+  "cn": "花园桥",
+  "en": "Huayuanqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 11.06,
+    "dy": -11.06
+   },
+   {
+    "lineId": "M7",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M199": {
+  "type": "tsf",
+  "x": 1496,
+  "y": 1424,
+  "cn": "万寿寺",
+  "en": "Wanshousi",
+  "align": "left",
+  "offset": {
+   "x": -12.96,
+   "y": -0.17
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": -11.08,
+    "dy": 0
+   },
+   {
+    "lineId": "M16",
+    "dx": 10.86,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M154": {
+  "type": "tsf",
+  "x": 1393,
+  "y": 1211,
+  "cn": "巴沟",
+  "en": "Bagou",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M29",
+    "dx": -11.1,
+    "dy": -11.1
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M149": {
+  "type": "tsf",
+  "x": 1506,
+  "y": 1178,
+  "cn": "苏州街",
+  "en": "Suzhou St",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 11.11,
+    "dy": -11.04
+   },
+   {
+    "lineId": "M16",
+    "dx": 0.07,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M161": {
+  "type": "tsf",
+  "x": 1506,
+  "y": 1273,
+  "cn": "苏州桥",
+  "en": "Suzhouqiao",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 10.96,
+    "dy": -10.89
+   },
+   {
+    "lineId": "M16",
+    "dx": 0.07,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M163": {
+  "type": "dot",
+  "x": 1393,
+  "y": 1275,
+  "cn": "火器营",
+  "en": "Huoqiying",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M140": {
+  "type": "dot",
+  "x": 997,
+  "y": 1135,
+  "cn": "香山",
+  "en": "Fragrant Hills",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M139": {
+  "type": "dot",
+  "x": 1150,
+  "y": 1172,
+  "cn": "万安",
+  "en": "Wan’an",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M155": {
+  "type": "dot",
+  "x": 1215,
+  "y": 1200,
+  "cn": "茶棚",
+  "en": "Chapeng",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M143": {
+  "type": "dot",
+  "x": 1282,
+  "y": 1200,
+  "cn": "颐和园西门",
+  "en": "Summer Palace West Gate",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M135": {
+  "type": "dot",
+  "x": 1080,
+  "y": 1135,
+  "cn": "国家植物园",
+  "en": "National Botanical Garden",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M179": {
+  "type": "tsf",
+  "x": 1393,
+  "y": 1339,
+  "cn": "长春桥",
+  "en": "Changchunqiao",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M12",
+    "dx": 5.23,
+    "dy": 5.24
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M215": {
+  "type": "dot",
+  "x": 1393,
+  "y": 1455,
+  "cn": "车道沟",
+  "en": "Chedaogou",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M192": {
+  "type": "dot",
+  "x": 1334,
+  "y": 1408,
+  "cn": "蓝靛厂",
+  "en": "Landianchang",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M237": {
+  "type": "tsf",
+  "x": 1588,
+  "y": 1555,
+  "cn": "白石桥南",
+  "en": "Baishiqiao South",
+  "align": "right",
+  "offset": {
+   "x": 12.36,
+   "y": 6.18
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 0,
+    "dy": -11.12
+   },
+   {
+    "lineId": "M9",
+    "dx": -11.25,
+    "dy": 0.13
+   },
+   {
+    "lineId": "M21",
+    "dx": 11.05,
+    "dy": -0.07
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M270": {
+  "type": "tsf",
+  "x": 1576,
+  "y": 1651,
+  "cn": "白堆子",
+  "en": "Baiduizi",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 7
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 10.92,
+    "dy": -10.92
+   },
+   {
+    "lineId": "M9",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M271": {
+  "type": "tsf",
+  "x": 1717,
+  "y": 1651,
+  "cn": "甘家口",
+  "en": "Ganjiakou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 10.92,
+    "dy": -10.92
+   },
+   {
+    "lineId": "M16",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M305": {
+  "type": "dot",
+  "x": 1717,
+  "y": 1709,
+  "cn": "玉渊潭东门",
+  "en": "Yuyuantan Park East Gate",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M238": {
+  "type": "tsf",
+  "x": 1717,
+  "y": 1555,
+  "cn": "二里沟",
+  "en": "Erligou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 11.06,
+    "dy": -11.06
+   },
+   {
+    "lineId": "M16",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M254": {
+  "type": "dot",
+  "x": 1808,
+  "y": 1544,
+  "cn": "车公庄西",
+  "en": "Chegongzhuang West",
+  "align": "bottom-right",
+  "offset": {
+   "x": -12.07,
+   "y": 0.24
+  }
+ },
+ "M267": {
+  "type": "dot",
+  "x": 1320,
+  "y": 1640,
+  "cn": "定慧",
+  "en": "Dinghui",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M335": {
+  "type": "tsf",
+  "x": 1276,
+  "y": 1767,
+  "cn": "五棵松",
+  "en": "Wukesong",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 12.5
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 0,
+    "dy": 11.07
+   },
+   {
+    "lineId": "R1",
+    "dx": 0,
+    "dy": -11.74
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M336": {
+  "type": "dot",
+  "x": 1361,
+  "y": 1778,
+  "cn": "万寿路",
+  "en": "Wanshou Rd",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M337": {
+  "type": "tsf",
+  "x": 1462,
+  "y": 1789,
+  "cn": "公主坟",
+  "en": "Gongzhufen",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 7
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 11.08,
+    "dy": -11.09
+   },
+   {
+    "lineId": "M10",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M385": {
+  "type": "tsf",
+  "x": 1462,
+  "y": 1922,
+  "cn": "莲花桥",
+  "en": "Lianhuaqiao",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 7
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": -0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "M11",
+    "dx": 11.06,
+    "dy": -11.07
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M340": {
+  "type": "tsf",
+  "x": 1834,
+  "y": 1789,
+  "cn": "南礼士路",
+  "en": "Nanlishi Rd",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 7
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 11,
+    "dy": -11.1
+   },
+   {
+    "lineId": "M25",
+    "dx": -0.09,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M341": {
+  "type": "tsf",
+  "x": 2123,
+  "y": 1778,
+  "cn": "西单",
+  "en": "Xidan",
+  "align": "bottom-left",
+  "offset": {
+   "x": -0.07,
+   "y": 0.55
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": -11,
+    "dy": 0.47
+   },
+   {
+    "lineId": "M4",
+    "dx": 0,
+    "dy": -10.5
+   },
+   {
+    "lineId": "R1",
+    "dx": -11,
+    "dy": -22.82
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M339": {
+  "type": "tsf",
+  "x": 1705,
+  "y": 1778,
+  "cn": "木樨地",
+  "en": "Muxidi",
+  "align": "top-left",
+  "sameNameGroup": "D30",
+  "offset": {
+   "x": 12.07,
+   "y": -22.96
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 24.17,
+    "dy": 0.18
+   },
+   {
+    "lineId": "M16",
+    "dx": 12.18,
+    "dy": -10.74
+   },
+   {
+    "lineId": "R1",
+    "dx": 0.01,
+    "dy": -22.91
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M292": {
+  "type": "tsf",
+  "x": 681,
+  "y": 1656,
+  "cn": "金安桥",
+  "en": "Jin’anqiao",
+  "align": "top-right",
+  "sameNameGroup": "D53",
+  "offset": {
+   "x": -0.2,
+   "y": -24.61
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 12.67,
+    "dy": -23.24
+   },
+   {
+    "lineId": "M11",
+    "dx": -0.12,
+    "dy": -12.42
+   },
+   {
+    "lineId": "M26",
+    "dx": 12.8,
+    "dy": -0.5
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M239": {
+  "type": "dot",
+  "x": 681,
+  "y": 1523,
+  "cn": "模式口",
+  "en": "Moshikou",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M191": {
+  "type": "dot",
+  "x": 877,
+  "y": 1402,
+  "cn": "八大处",
+  "en": "Badachu",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M218": {
+  "type": "dot",
+  "x": 925,
+  "y": 1450,
+  "cn": "银保园",
+  "en": "Banking & Insurance Business Park",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M525": {
+  "type": "dot",
+  "x": 1300,
+  "y": 2448,
+  "cn": "富丰桥",
+  "en": "Fufengqiao",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M512": {
+  "type": "tsf",
+  "x": 1374,
+  "y": 2401,
+  "cn": "丰台南路",
+  "en": "Fengtai South Rd",
+  "align": "right",
+  "offset": {
+   "x": 1.67,
+   "y": 5.99
+  },
+  "transferNodes": [
+   {
+    "lineId": "M9",
+    "dx": 0.04,
+    "dy": -22
+   },
+   {
+    "lineId": "M16",
+    "dx": 11.11,
+    "dy": -11.08
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M546": {
+  "type": "tsf",
+  "x": 1374,
+  "y": 2551,
+  "cn": "丰台科技园",
+  "en": "Fengtai Science Park",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M9",
+    "dx": 0.04,
+    "dy": 0
+   },
+   {
+    "lineId": "M30",
+    "dx": 11.86,
+    "dy": -11.83
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M566": {
+  "type": "dot",
+  "x": 1399,
+  "y": 2732,
+  "cn": "大葆台",
+  "en": "Dabaotai",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M596": {
+  "type": "tsf",
+  "x": 1256,
+  "y": 2860,
+  "cn": "稻田",
+  "en": "Daotian",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M21",
+    "dx": -8.02,
+    "dy": -8.02
+   },
+   {
+    "lineId": "M25",
+    "dx": 7.57,
+    "dy": 7.56
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M605": {
+  "type": "dot",
+  "x": 1225,
+  "y": 2906,
+  "cn": "长阳",
+  "en": "Changyang",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M629": {
+  "type": "dot",
+  "x": 1103,
+  "y": 3028,
+  "cn": "良乡大学城北",
+  "en": "Liangxiang Univ. Town North",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M633": {
+  "type": "dot",
+  "x": 1053,
+  "y": 3060,
+  "cn": "良乡大学城",
+  "en": "Liangxiang Univ. Town",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M626": {
+  "type": "tsf",
+  "x": 955,
+  "y": 3049,
+  "cn": "良乡大学城西",
+  "en": "Liangxiang Univ. Town West",
+  "align": "right",
+  "offset": {
+   "x": -0.06,
+   "y": -5.41
+  },
+  "transferNodes": [
+   {
+    "lineId": "M21",
+    "dx": -0.02,
+    "dy": 21.92
+   },
+   {
+    "lineId": "M25",
+    "dx": 11.08,
+    "dy": 11.09
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M644": {
+  "type": "dot",
+  "x": 955,
+  "y": 3123,
+  "cn": "良乡大学城南",
+  "en": "Liangxiang Univ. Town South",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M601": {
+  "type": "dot",
+  "x": 1193,
+  "y": 2937,
+  "cn": "篱笆房",
+  "en": "Libafang",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M637": {
+  "type": "dot",
+  "x": 892,
+  "y": 3060,
+  "cn": "良乡南关",
+  "en": "Liangxiang Nanguan",
+  "align": "bottom-left",
+  "sameNameGroup": "D43",
+  "offset": {
+   "x": 18.98,
+   "y": 0.27
+  }
+ },
+ "M625": {
+  "type": "dot",
+  "x": 802,
+  "y": 3060,
+  "cn": "苏庄",
+  "en": "Suzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M624": {
+  "type": "dot",
+  "x": 745,
+  "y": 3060,
+  "cn": "阎村东",
+  "en": "Yancun East",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M622": {
+  "type": "dot",
+  "x": 631,
+  "y": 3060,
+  "cn": "阎村",
+  "en": "Yancun",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M621": {
+  "type": "dot",
+  "x": 518,
+  "y": 3060,
+  "cn": "大石河东",
+  "en": "Dashihe East",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M620": {
+  "type": "dot",
+  "x": 404,
+  "y": 3060,
+  "cn": "饶乐府",
+  "en": "Raolefu",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M641": {
+  "type": "dot",
+  "x": 363,
+  "y": 3087,
+  "cn": "房山南",
+  "en": "Fangshan South",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M647": {
+  "type": "dot",
+  "x": 334,
+  "y": 3116,
+  "cn": "房琉路",
+  "en": "Fangliu Rd",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M615": {
+  "type": "dot",
+  "x": 345,
+  "y": 3016,
+  "cn": "房山城关",
+  "en": "Fangshan Chengguan",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M608": {
+  "type": "dot",
+  "x": 305,
+  "y": 2975,
+  "cn": "燕山",
+  "en": "Yanshan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M650": {
+  "type": "dot",
+  "x": 305,
+  "y": 3145,
+  "cn": "顾册",
+  "en": "Guce",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M636": {
+  "type": "dot",
+  "x": 688,
+  "y": 3060,
+  "cn": "紫草坞",
+  "en": "Zicaowu",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M635": {
+  "type": "dot",
+  "x": 575,
+  "y": 3060,
+  "cn": "星城",
+  "en": "Xingcheng",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M634": {
+  "type": "dot",
+  "x": 461,
+  "y": 3060,
+  "cn": "马各庄",
+  "en": "Magezhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M603": {
+  "type": "dot",
+  "x": 955,
+  "y": 2926,
+  "cn": "房山东站",
+  "en": "Fangshandong Rwy. Sta.",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M613": {
+  "type": "dot",
+  "x": 955,
+  "y": 2970,
+  "cn": "良乡火车站",
+  "en": "Liangxiang Rwy. Sta.",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M564": {
+  "type": "tsf",
+  "x": 1452,
+  "y": 2695,
+  "cn": "郭公庄",
+  "en": "Guogongzhuang",
+  "align": "right",
+  "offset": {
+   "x": 0.99,
+   "y": -8.34
+  },
+  "transferNodes": [
+   {
+    "lineId": "M9",
+    "dx": 0.99,
+    "dy": 0
+   },
+   {
+    "lineId": "M25",
+    "dx": 0.99,
+    "dy": -16.79
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M559": {
+  "type": "tsf",
+  "x": 1670,
+  "y": 2719,
+  "cn": "高立庄",
+  "en": "Gaolizhuang",
+  "align": "top",
+  "sameNameGroup": "D56",
+  "offset": {
+   "x": 0,
+   "y": -11.94
+  },
+  "transferNodes": [
+   {
+    "lineId": "M9",
+    "dx": -0.03,
+    "dy": 11.02
+   },
+   {
+    "lineId": "M31",
+    "dx": -0.03,
+    "dy": -11.07
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M550": {
+  "type": "tsf",
+  "x": 1526,
+  "y": 2605,
+  "cn": "白盆窑",
+  "en": "Baipenyao",
+  "align": "right",
+  "offset": {
+   "x": 9,
+   "y": -1.17
+  },
+  "transferNodes": [
+   {
+    "lineId": "M25",
+    "dx": 0.07,
+    "dy": 0.07
+   },
+   {
+    "lineId": "M30",
+    "dx": -16.8,
+    "dy": -16.8
+   },
+   {
+    "lineId": "M31",
+    "dx": 15.47,
+    "dy": 15.47
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M526": {
+  "type": "dot",
+  "x": 1576,
+  "y": 2470,
+  "cn": "花乡东桥",
+  "en": "Huaxiang Dongqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M529": {
+  "type": "dot",
+  "x": 1374,
+  "y": 2476,
+  "cn": "科怡路",
+  "en": "Keyi Rd",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M501": {
+  "type": "tsf",
+  "x": 1454,
+  "y": 2368,
+  "cn": "丰台站",
+  "en": "Fengtai Rwy. Sta.",
+  "align": "right",
+  "offset": {
+   "x": 27.35,
+   "y": -8.68
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 7.63,
+    "dy": -20.87
+   },
+   {
+    "lineId": "M16",
+    "dx": 29.3,
+    "dy": -20.88
+   },
+   {
+    "lineId": "M21",
+    "dx": -13.91,
+    "dy": -20.87
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "M475": {
+  "type": "dot",
+  "x": 1375,
+  "y": 2245,
+  "cn": "丰台东大街",
+  "en": "Fengtai East St",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M457": {
+  "type": "tsf",
+  "x": 1375,
+  "y": 2171,
+  "cn": "七里庄",
+  "en": "Qilizhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M9",
+    "dx": -0.05,
+    "dy": 0
+   },
+   {
+    "lineId": "M14",
+    "dx": 10.88,
+    "dy": -10.92
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M427": {
+  "type": "tsf",
+  "x": 1692,
+  "y": 2138,
+  "cn": "丽泽商务区",
+  "en": "Lize Business District",
+  "align": "top-left",
+  "offset": {
+   "x": 22.58,
+   "y": -21.96
+  },
+  "transferNodes": [
+   {
+    "lineId": "M11",
+    "dx": -22.33,
+    "dy": -0.35
+   },
+   {
+    "lineId": "M14",
+    "dx": 0.06,
+    "dy": 22.16
+   },
+   {
+    "lineId": "M16",
+    "dx": 0.06,
+    "dy": -0.35
+   },
+   {
+    "lineId": "M25",
+    "dx": 0.06,
+    "dy": -22.17
+   },
+   {
+    "lineId": "M35",
+    "dx": 22.28,
+    "dy": -0.35
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ },
+ "M347": {
+  "type": "tsf",
+  "x": 1939,
+  "y": 1766,
+  "cn": "复兴门",
+  "en": "Fuxingmen",
+  "align": "bottom-left",
+  "offset": {
+   "x": -13,
+   "y": 12
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": -1,
+    "dy": 11.54
+   },
+   {
+    "lineId": "M2",
+    "dx": -12.15,
+    "dy": 22.69
+   },
+   {
+    "lineId": "M19",
+    "dx": 10.97,
+    "dy": -23.53
+   },
+   {
+    "lineId": "R1",
+    "dx": -1,
+    "dy": -11.55
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "siblings": [
+   {
+    "lineId": "",
+    "cn": "太平桥",
+    "en": "Taipingqiao",
+    "align": "bottom-right",
+    "offset": {
+     "x": 12.52,
+     "y": -42.72
     }
+   }
+  ]
+ },
+ "M462": {
+  "type": "dot",
+  "x": 1806,
+  "y": 2160,
+  "cn": "菜户营",
+  "en": "Caihuying",
+  "align": "bottom-right",
+  "sameNameGroup": "D48",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M456": {
+  "type": "tsf",
+  "x": 1950,
+  "y": 2171,
+  "cn": "景风门",
+  "en": "Jingfengmen",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M14",
+    "dx": 10.87,
+    "dy": -10.88
+   },
+   {
+    "lineId": "M19",
+    "dx": -0.02,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M419": {
+  "type": "dot",
+  "x": 1717,
+  "y": 2057,
+  "cn": "红莲南路",
+  "en": "Honglian South Rd",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M539": {
+  "type": "dot",
+  "x": 1442,
+  "y": 2540,
+  "cn": "四合庄",
+  "en": "Sihezhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M538": {
+  "type": "tsf",
+  "x": 1263,
+  "y": 2551,
+  "cn": "总部基地",
+  "en": "Advanced Business Park",
+  "align": "top-right",
+  "offset": {
+   "x": 0.23,
+   "y": -11.11
+  },
+  "transferNodes": [
+   {
+    "lineId": "M21",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M30",
+    "dx": 11.83,
+    "dy": -11.83
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M537": {
+  "type": "dot",
+  "x": 1212,
+  "y": 2540,
+  "cn": "南信号",
+  "en": "Nanxinhao",
+  "align": "top-right",
+  "sameNameGroup": "D12",
+  "offset": {
+   "x": -17.11,
+   "y": 0.16
+  }
+ },
+ "M534": {
+  "type": "dot",
+  "x": 1118,
+  "y": 2467,
+  "cn": "榆树庄",
+  "en": "Yushuzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M518": {
+  "type": "dot",
+  "x": 1063,
+  "y": 2467,
+  "cn": "洪泰庄",
+  "en": "Hongtaizhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M535": {
+  "type": "dot",
+  "x": 988,
+  "y": 2467,
+  "cn": "宛平城",
+  "en": "Wanpingcheng",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M522": {
+  "type": "tsf",
+  "x": 1174,
+  "y": 2478,
+  "cn": "看丹",
+  "en": "Kandan",
+  "align": "bottom-left",
+  "offset": {
+   "x": -0.23,
+   "y": -9.52
+  },
+  "transferNodes": [
+   {
+    "lineId": "M16",
+    "dx": 11.16,
+    "dy": -11.16
+   },
+   {
+    "lineId": "M30",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M507": {
+  "type": "dot",
+  "x": 1174,
+  "y": 2388,
+  "cn": "看丹北",
+  "en": "Kandan North",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M489": {
+  "type": "dot",
+  "x": 1174,
+  "y": 2303,
+  "cn": "程庄子",
+  "en": "Chengzhuangzi",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M477": {
+  "type": "dot",
+  "x": 1174,
+  "y": 2247,
+  "cn": "五里店",
+  "en": "Wulidian",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M411": {
+  "type": "dot",
+  "x": 1174,
+  "y": 2038,
+  "cn": "梅市口",
+  "en": "Meishikou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M455": {
+  "type": "tsf",
+  "x": 1174,
+  "y": 2171,
+  "cn": "郭庄子",
+  "en": "Guozhuangzi",
+  "align": "top-right",
+  "offset": {
+   "x": 0.38,
+   "y": -11.56
+  },
+  "transferNodes": [
+   {
+    "lineId": "M14",
+    "dx": 10.92,
+    "dy": -10.92
+   },
+   {
+    "lineId": "M30",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M459": {
+  "type": "tsf",
+  "x": 855,
+  "y": 2172,
+  "cn": "张郭庄",
+  "en": "Zhangguozhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 0.06,
+    "dy": 0
+   },
+   {
+    "lineId": "M14",
+    "dx": 0.92,
+    "dy": -11.36
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M476": {
+  "type": "dot",
+  "x": 1462,
+  "y": 2245,
+  "cn": "泥洼",
+  "en": "Niwa",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M502": {
+  "type": "tsf",
+  "x": 1576,
+  "y": 2384,
+  "cn": "首经贸",
+  "en": "Capital Univ. of Economics and Business",
+  "align": "bottom-right",
+  "offset": {
+   "x": -0.17,
+   "y": 11.67
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 11.5,
+    "dy": 11.34
+   },
+   {
+    "lineId": "M25",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M484": {
+  "type": "tsf",
+  "x": 1576,
+  "y": 2265,
+  "cn": "东管头南",
+  "en": "Dongguantou South",
+  "align": "right",
+  "offset": {
+   "x": 0.5,
+   "y": 2.5
+  },
+  "transferNodes": [
+   {
+    "lineId": "M16",
+    "dx": -13.28,
+    "dy": 2.86
+   },
+   {
+    "lineId": "M25",
+    "dx": -0.33,
+    "dy": 2.87
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M515": {
+  "type": "dot",
+  "x": 1733,
+  "y": 2395,
+  "cn": "纪家庙",
+  "en": "Jijiamiao",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M516": {
+  "type": "tsf",
+  "x": 1939,
+  "y": 2406,
+  "cn": "草桥",
+  "en": "Caoqiao",
+  "align": "left",
+  "sameNameGroup": "D47",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": -11.14
+   },
+   {
+    "lineId": "M19",
+    "dx": 10.85,
+    "dy": -0.29
+   },
+   {
+    "lineId": "M35",
+    "dx": -11.51,
+    "dy": 0.37
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "M234": {
+  "type": "tsf",
+  "x": 1927,
+  "y": 1544,
+  "cn": "车公庄",
+  "en": "Chegongzhuang",
+  "align": "top-right",
+  "offset": {
+   "x": 0.7,
+   "y": 0.34
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 0.01,
+    "dy": -11.5
+   },
+   {
+    "lineId": "M6",
+    "dx": -11,
+    "dy": 0.52
+   },
+   {
+    "lineId": "M18",
+    "dx": -22.16,
+    "dy": -12
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M296": {
+  "type": "dot",
+  "x": 1938,
+  "y": 1711,
+  "cn": "金融街",
+  "en": "Jinrong St",
+  "align": "top-right",
+  "offset": {
+   "x": -10,
+   "y": 0
+  }
+ },
+ "M357": {
+  "type": "dot",
+  "x": 1961,
+  "y": 1866,
+  "cn": "长椿街",
+  "en": "Changchun St",
+  "align": "top-right",
+  "offset": {
+   "x": -11.08,
+   "y": -0.56
+  }
+ },
+ "M380": {
+  "type": "dot",
+  "x": 1950,
+  "y": 1930,
+  "cn": "牛街",
+  "en": "Niujie St",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M358": {
+  "type": "dot",
+  "x": 2215,
+  "y": 1866,
+  "cn": "和平门",
+  "en": "Hepingmen",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M361": {
+  "type": "tsf",
+  "x": 2123,
+  "y": 1855,
+  "cn": "宣武门",
+  "en": "Xuanwumen",
+  "align": "top-left",
+  "offset": {
+   "x": 0.39,
+   "y": 11.47
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 11.04,
+    "dy": 11.05
+   },
+   {
+    "lineId": "M4",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M399": {
+  "type": "tsf",
+  "x": 2123,
+  "y": 1992,
+  "cn": "菜市口",
+  "en": "Caishikou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M7",
+    "dx": 11.44,
+    "dy": -11.45
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M406": {
+  "type": "tsf",
+  "x": 1717,
+  "y": 1968,
+  "cn": "达官营",
+  "en": "Daguanying",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": -7
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 11.71,
+    "dy": 11.71
+   },
+   {
+    "lineId": "M16",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M422": {
+  "type": "dot",
+  "x": 2123,
+  "y": 2066,
+  "cn": "陶然亭",
+  "en": "Taoranting",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M487": {
+  "type": "dot",
+  "x": 2123,
+  "y": 2285,
+  "cn": "马家堡",
+  "en": "Majiapu",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M503": {
+  "type": "tsf",
+  "x": 2123,
+  "y": 2384,
+  "cn": "角门西",
+  "en": "Jiaomen West",
+  "align": "top-left",
+  "offset": {
+   "x": -1.16,
+   "y": 10.91
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M10",
+    "dx": 11.5,
+    "dy": 11.51
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M500": {
+  "type": "tsf",
+  "x": 2232,
+  "y": 2395,
+  "cn": "角门东",
+  "en": "Jiaomen East",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M20",
+    "dx": -5.65,
+    "dy": 5.64
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M530": {
+  "type": "dot",
+  "x": 2057,
+  "y": 2475,
+  "cn": "公益西桥",
+  "en": "Gongyi Xiqiao",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M544": {
+  "type": "tsf",
+  "x": 1987,
+  "y": 2562,
+  "cn": "新宫",
+  "en": "Xingong",
+  "align": "right",
+  "offset": {
+   "x": 2.41,
+   "y": -9.33
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": 0.98,
+    "dy": -17.94
+   },
+   {
+    "lineId": "M19",
+    "dx": 0.97,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M549": {
+  "type": "dot",
+  "x": 2052,
+  "y": 2627,
+  "cn": "新宫南",
+  "en": "Xingong South",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M524": {
+  "type": "dot",
+  "x": 1950,
+  "y": 2468,
+  "cn": "新发地",
+  "en": "Xinfadi",
+  "align": "right",
+  "sameNameGroup": "D28",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M561": {
+  "type": "tsf",
+  "x": 2145,
+  "y": 2708,
+  "cn": "南苑西",
+  "en": "Nanyuan West",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M19",
+    "dx": -5.74,
+    "dy": 5.75
+   },
+   {
+    "lineId": "M31",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M577": {
+  "type": "dot",
+  "x": 2095,
+  "y": 2770,
+  "cn": "西红门东",
+  "en": "Xihongmen East",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M598": {
+  "type": "dot",
+  "x": 2096,
+  "y": 2896,
+  "cn": "团河西",
+  "en": "Tuanhe West",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M610": {
+  "type": "dot",
+  "x": 2096,
+  "y": 2955,
+  "cn": "观音寺",
+  "en": "Guanyinsi",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M616": {
+  "type": "dot",
+  "x": 2096,
+  "y": 3014,
+  "cn": "海子角",
+  "en": "Haizijiao",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M592": {
+  "type": "tsf",
+  "x": 2096,
+  "y": 2850,
+  "cn": "高米店东",
+  "en": "Gaomidian East",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M19",
+    "dx": -0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "M23",
+    "dx": 11.18,
+    "dy": 11.19
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M560": {
+  "type": "tsf",
+  "x": 2286,
+  "y": 2719,
+  "cn": "南苑",
+  "en": "Nanyuan",
+  "align": "right",
+  "sameNameGroup": "D14",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M20",
+    "dx": -0.06,
+    "dy": -0.22
+   },
+   {
+    "lineId": "M31",
+    "dx": 11.05,
+    "dy": -11.33
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M584": {
+  "type": "tsf",
+  "x": 2297,
+  "y": 2872,
+  "cn": "南苑南",
+  "en": "Nanyuan South",
+  "align": "top-right",
+  "sameNameGroup": "D15",
+  "offset": {
+   "x": -11.67,
+   "y": -10.67
+  },
+  "transferNodes": [
+   {
+    "lineId": "M19",
+    "dx": -11.11,
+    "dy": -10.78
+   },
+   {
+    "lineId": "M20",
+    "dx": -11.1,
+    "dy": 8.07
+   },
+   {
+    "lineId": "M23",
+    "dx": 8,
+    "dy": -10.79
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "M587": {
+  "type": "dot",
+  "x": 2198,
+  "y": 2861,
+  "cn": "团河",
+  "en": "Tuanhe",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M588": {
+  "type": "dot",
+  "x": 2438,
+  "y": 2861,
+  "cn": "医药创新公园",
+  "en": "Medical Innovation Park",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M589": {
+  "type": "dot",
+  "x": 2721,
+  "y": 2861,
+  "cn": "黄亦路",
+  "en": "Huangyi Rd",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M590": {
+  "type": "dot",
+  "x": 2819,
+  "y": 2861,
+  "cn": "博兴",
+  "en": "Boxing",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M579": {
+  "type": "dot",
+  "x": 1841,
+  "y": 2789,
+  "cn": "高米店北",
+  "en": "Gaomidian North",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M562": {
+  "type": "dot",
+  "x": 1910,
+  "y": 2708,
+  "cn": "欣旺大街",
+  "en": "Xinwang St",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M571": {
+  "type": "dot",
+  "x": 1978,
+  "y": 2708,
+  "cn": "同华大街",
+  "en": "Tonghua St",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M563": {
+  "type": "dot",
+  "x": 2048,
+  "y": 2708,
+  "cn": "西营房",
+  "en": "Xiyingfang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M591": {
+  "type": "tsf",
+  "x": 1841,
+  "y": 2850,
+  "cn": "高米店南",
+  "en": "Gaomidian South",
+  "align": "left",
+  "offset": {
+   "x": -1.17,
+   "y": -6
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": 0.06,
+    "dy": 0
+   },
+   {
+    "lineId": "M23",
+    "dx": 11.24,
+    "dy": 11.19
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M597": {
+  "type": "dot",
+  "x": 1841,
+  "y": 2893,
+  "cn": "枣园",
+  "en": "Zaoyuan",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M595": {
+  "type": "dot",
+  "x": 1586,
+  "y": 2861,
+  "cn": "郝庄子",
+  "en": "Haozhuangzi",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M580": {
+  "type": "dot",
+  "x": 1464,
+  "y": 2804,
+  "cn": "狼垡",
+  "en": "Langfa",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M619": {
+  "type": "dot",
+  "x": 1486,
+  "y": 3015,
+  "cn": "芦求路",
+  "en": "Luqiu Rd",
+  "align": "right",
+  "sameNameGroup": "D44",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M631": {
+  "type": "dot",
+  "x": 1486,
+  "y": 3074,
+  "cn": "太福庄",
+  "en": "Taifuzhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M645": {
+  "type": "dot",
+  "x": 1486,
+  "y": 3133,
+  "cn": "北臧村",
+  "en": "Beizangcun",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M604": {
+  "type": "tsf",
+  "x": 1474,
+  "y": 2927,
+  "cn": "清源西路",
+  "en": "Qingyuan West Rd",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M21",
+    "dx": -10.74,
+    "dy": -0.1
+   },
+   {
+    "lineId": "M23",
+    "dx": 11.09,
+    "dy": -0.11
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M609": {
+  "type": "dot",
+  "x": 1157,
+  "y": 2974,
+  "cn": "广阳城",
+  "en": "Guangyangcheng",
+  "align": "top-left",
+  "sameNameGroup": "D27",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M602": {
+  "type": "dot",
+  "x": 1841,
+  "y": 2925,
+  "cn": "清源路",
+  "en": "Qingyuan Rd",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M623": {
+  "type": "dot",
+  "x": 2286,
+  "y": 3032,
+  "cn": "孙村",
+  "en": "Suncun",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M638": {
+  "type": "dot",
+  "x": 2244,
+  "y": 3110,
+  "cn": "礼贤东",
+  "en": "Lixian East",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M643": {
+  "type": "dot",
+  "x": 2214,
+  "y": 3140,
+  "cn": "礼贤",
+  "en": "Lixian",
+  "align": "top-left",
+  "sameNameGroup": "D40",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M649": {
+  "type": "dot",
+  "x": 2964,
+  "y": 3169,
+  "cn": "青云店",
+  "en": "Qingyundian",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M639": {
+  "type": "dot",
+  "x": 2272,
+  "y": 3082,
+  "cn": "魏善庄",
+  "en": "Weishanzhuang",
+  "align": "right",
+  "sameNameGroup": "D57",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M617": {
+  "type": "dot",
+  "x": 2165,
+  "y": 3014,
+  "cn": "大兴新城",
+  "en": "Daxing Xincheng",
+  "align": "right",
+  "sameNameGroup": "D21",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M612": {
+  "type": "dot",
+  "x": 2286,
+  "y": 2963,
+  "cn": "大兴新城东",
+  "en": "Daxing Xincheng East",
+  "align": "right",
+  "sameNameGroup": "D22",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M651": {
+  "type": "tsf",
+  "x": 2176,
+  "y": 3207,
+  "cn": "大兴机场",
+  "en": "Daxing Airport",
+  "align": "left",
+  "sameNameGroup": "D23",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M20",
+    "dx": 11.37,
+    "dy": 0
+   },
+   {
+    "lineId": "M35",
+    "dx": -10.91,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M652": {
+  "type": "tsf",
+  "x": 2176,
+  "y": 3247,
+  "cn": "大兴机场南",
+  "en": "Daxing Airport South",
+  "align": "left",
+  "sameNameGroup": "D24",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M20",
+    "dx": 11.37,
+    "dy": 0
+   },
+   {
+    "lineId": "M35",
+    "dx": -10.91,
+    "dy": 0
+   },
+   {
+    "lineId": "X",
+    "dx": -10.91,
+    "dy": 21.53
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M665": {
+  "type": "dot",
+  "x": 2015,
+  "y": 3311,
+  "cn": "霸州开发区",
+  "en": "Bazhou Economic<br>Development Zone",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M664": {
+  "type": "dot",
+  "x": 1658,
+  "y": 3341,
+  "cn": "雄安站",
+  "en": "Xiongan Rwy. Sta.",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M667": {
+  "type": "dot",
+  "x": 1760,
+  "y": 3341,
+  "cn": "昝岗",
+  "en": "Zangang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M662": {
+  "type": "dot",
+  "x": 1448,
+  "y": 3341,
+  "cn": "大学",
+  "en": "University",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M660": {
+  "type": "dot",
+  "x": 1237,
+  "y": 3341,
+  "cn": "雄安城际",
+  "en": "Xiongan Intercity",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M658": {
+  "type": "dot",
+  "x": 1027,
+  "y": 3341,
+  "cn": "政务中心",
+  "en": "Government Center",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M656": {
+  "type": "dot",
+  "x": 816,
+  "y": 3341,
+  "cn": "小里西",
+  "en": "Xiaoli West",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M655": {
+  "type": "dot",
+  "x": 711,
+  "y": 3341,
+  "cn": "寨里",
+  "en": "Zhaili",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M653": {
+  "type": "dot",
+  "x": 270,
+  "y": 3341,
+  "cn": "保定东站",
+  "en": "Baodingdong Rwy. Sta.",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M663": {
+  "type": "dot",
+  "x": 1553,
+  "y": 3341,
+  "cn": "雄州",
+  "en": "Xiongzhou",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M661": {
+  "type": "dot",
+  "x": 1342,
+  "y": 3341,
+  "cn": "金融岛",
+  "en": "Financial Island",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M659": {
+  "type": "dot",
+  "x": 1132,
+  "y": 3341,
+  "cn": "中央方城",
+  "en": "Central Square City",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M657": {
+  "type": "dot",
+  "x": 921,
+  "y": 3341,
+  "cn": "小里北",
+  "en": "Xiaoli North",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M654": {
+  "type": "dot",
+  "x": 583,
+  "y": 3341,
+  "cn": "大因",
+  "en": "Dayin",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M666": {
+  "type": "dot",
+  "x": 2109,
+  "y": 3311,
+  "cn": "永清临空",
+  "en": "Yongqingxi Airport<br>Economic Zone",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "X",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "M611": {
+  "type": "dot",
+  "x": 1841,
+  "y": 2957,
+  "cn": "黄村西大街",
+  "en": "Huangcun West St",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M628": {
+  "type": "dot",
+  "x": 1841,
+  "y": 3032,
+  "cn": "黄村火车站",
+  "en": "Huangcun Rwy. Sta.",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M632": {
+  "type": "dot",
+  "x": 1841,
+  "y": 3073,
+  "cn": "义和庄",
+  "en": "Yihezhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M642": {
+  "type": "dot",
+  "x": 1841,
+  "y": 3111,
+  "cn": "生物医药基地",
+  "en": "Biomedical Base",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M648": {
+  "type": "dot",
+  "x": 1841,
+  "y": 3151,
+  "cn": "天宫院",
+  "en": "Tiangongyuan",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M574": {
+  "type": "tsf",
+  "x": 1830,
+  "y": 2719,
+  "cn": "西红门",
+  "en": "Xihongmen",
+  "align": "right",
+  "offset": {
+   "x": 12.79,
+   "y": 5.57
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": 11.35,
+    "dy": 0.2
+   },
+   {
+    "lineId": "M9",
+    "dx": 0.25,
+    "dy": 10.91
+   },
+   {
+    "lineId": "M31",
+    "dx": 0,
+    "dy": -11.15
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M586": {
+  "type": "dot",
+  "x": 1736,
+  "y": 2861,
+  "cn": "高米店西",
+  "en": "Gaomidian West",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M437": {
+  "type": "tsf",
+  "x": 2134,
+  "y": 2149,
+  "cn": "北京南站",
+  "en": "Beijingnan Rwy. Sta.",
+  "align": "top-left",
+  "offset": {
+   "x": -26.82,
+   "y": -10.73
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": -11.14,
+    "dy": -10.4
+   },
+   {
+    "lineId": "M11",
+    "dx": -11.15,
+    "dy": 10.94
+   },
+   {
+    "lineId": "M14",
+    "dx": -32.69,
+    "dy": 10.94
+   },
+   {
+    "lineId": "M20",
+    "dx": 11.45,
+    "dy": 10.94
+   }
+  ],
+  "transferEdges": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M359": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 1855,
+  "cn": "崇文门",
+  "en": "Chongwenmen",
+  "align": "top-left",
+  "offset": {
+   "x": -1,
+   "y": 10
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 11.05,
+    "dy": 11.05
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M407": {
+  "type": "tsf",
+  "x": 2533,
+  "y": 1969,
+  "cn": "磁器口",
+  "en": "Ciqikou",
+  "align": "bottom-right",
+  "offset": {
+   "x": -9,
+   "y": 12
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 7.97,
+    "dy": 10.94
+   },
+   {
+    "lineId": "M20",
+    "dx": -1.25,
+    "dy": 0.85
+   },
+   {
+    "lineId": "M5",
+    "dx": -11.25,
+    "dy": -9.15
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M395": {
+  "type": "tsf",
+  "x": 2308,
+  "y": 1992,
+  "cn": "珠市口",
+  "en": "Zhushikou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 11.42,
+    "dy": -11.45
+   },
+   {
+    "lineId": "M8",
+    "dx": -0.02,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M414": {
+  "type": "tsf",
+  "x": 2308,
+  "y": 2060,
+  "cn": "天桥",
+  "en": "Tianqiao",
+  "align": "right",
+  "offset": {
+   "x": 1.45,
+   "y": -7.12
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": -0.02,
+    "dy": 23
+   },
+   {
+    "lineId": "M20",
+    "dx": 11.17,
+    "dy": 11.2
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M443": {
+  "type": "tsf",
+  "x": 2308,
+  "y": 2171,
+  "cn": "永定门外",
+  "en": "Outer Yongdingmen",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": -0.02,
+    "dy": 0
+   },
+   {
+    "lineId": "M14",
+    "dx": 10.85,
+    "dy": -10.88
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M478": {
+  "type": "tsf",
+  "x": 2308,
+  "y": 2282,
+  "cn": "木樨园",
+  "en": "Muxiyuan",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": -0.02,
+    "dy": 0
+   },
+   {
+    "lineId": "M11",
+    "dx": 11.01,
+    "dy": -11.04
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M485": {
+  "type": "dot",
+  "x": 2215,
+  "y": 2254,
+  "cn": "洋桥",
+  "en": "Yangqiao",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M493": {
+  "type": "dot",
+  "x": 2308,
+  "y": 2333,
+  "cn": "海户屯",
+  "en": "Haihutun",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M504": {
+  "type": "tsf",
+  "x": 2308,
+  "y": 2406,
+  "cn": "大红门",
+  "en": "Dahongmen",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": -0.02,
+    "dy": 0
+   },
+   {
+    "lineId": "M10",
+    "dx": 11.06,
+    "dy": -11.09
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M528": {
+  "type": "dot",
+  "x": 2308,
+  "y": 2475,
+  "cn": "大红门南",
+  "en": "Dahongmen South",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M545": {
+  "type": "tsf",
+  "x": 2297,
+  "y": 2560,
+  "cn": "和义",
+  "en": "Heyi",
+  "align": "right",
+  "offset": {
+   "x": 13,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": 11.23,
+    "dy": 0
+   },
+   {
+    "lineId": "M20",
+    "dx": -11.12,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M553": {
+  "type": "dot",
+  "x": 2381,
+  "y": 2652,
+  "cn": "东高地",
+  "en": "Donggaodi",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M569": {
+  "type": "tsf",
+  "x": 2448,
+  "y": 2708,
+  "cn": "火箭万源",
+  "en": "Huojian Wanyuan",
+  "align": "bottom-left",
+  "offset": {
+   "x": 3.37,
+   "y": 11.13
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": 2.28,
+    "dy": 13.59
+   },
+   {
+    "lineId": "M31",
+    "dx": 2.29,
+    "dy": -0.28
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M576": {
+  "type": "dot",
+  "x": 2523,
+  "y": 2794,
+  "cn": "五福堂",
+  "en": "Wufutang",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M557": {
+  "type": "dot",
+  "x": 2544,
+  "y": 2708,
+  "cn": "吉庆庄",
+  "en": "Jiqingzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M558": {
+  "type": "dot",
+  "x": 2713,
+  "y": 2708,
+  "cn": "南海子",
+  "en": "Nanhaizi",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M578": {
+  "type": "dot",
+  "x": 2839,
+  "y": 2753,
+  "cn": "荣京西街",
+  "en": "Rongjing West St",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M570": {
+  "type": "dot",
+  "x": 2628,
+  "y": 2708,
+  "cn": "旧宫南",
+  "en": "Jiugong South",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M573": {
+  "type": "dot",
+  "x": 2768,
+  "y": 2730,
+  "cn": "鹿圈",
+  "en": "Lujuan",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M585": {
+  "type": "tsf",
+  "x": 2600,
+  "y": 2861,
+  "cn": "德茂",
+  "en": "Demao",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2.95,
+   "y": 10.76
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": 2.35,
+    "dy": 12.48
+   },
+   {
+    "lineId": "M23",
+    "dx": 2.34,
+    "dy": 0.1
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M599": {
+  "type": "dot",
+  "x": 2657,
+  "y": 2928,
+  "cn": "瀛海",
+  "en": "Yinghai",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M607": {
+     "type": "dot",
+     "x": 2802,
+     "y": 2967,
+     "cn": "海宴庄",
+     "en": "Haiyanzhuang",
+     "align": "top",
+     "sameNameGroup": "D35",
+     "offset": { "x": 0, "y": -2 },
+     "hideLabel": true
+ },
+ "M460": {
+  "type": "dot",
+  "x": 2215,
+  "y": 2160,
+  "cn": "陶然桥",
+  "en": "Taoranqiao",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M465": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 2171,
+  "cn": "蒲黄榆",
+  "en": "Puhuangyu",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M14",
+    "dx": 10.88,
+    "dy": -10.88
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M498": {
+  "type": "tsf",
+  "x": 2608,
+  "y": 2395,
+  "cn": "宋家庄",
+  "en": "Songjiazhuang",
+  "align": "bottom-left",
+  "offset": {
+   "x": 7.11,
+   "y": 15.1
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 6.28,
+    "dy": 0.22
+   },
+   {
+    "lineId": "M5",
+    "dx": 6.48,
+    "dy": 17.16
+   },
+   {
+    "lineId": "M24",
+    "dx": 6.28,
+    "dy": 17.35
+   }
+  ],
+  "transferEdges": [
+      [0, 2]
+  ]
+ },
+ "M499": {
+  "type": "dot",
+  "x": 2727,
+  "y": 2395,
+  "cn": "成寿寺",
+  "en": "Chengshousi",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M521": {
+  "type": "dot",
+  "x": 2669,
+  "y": 2468,
+  "cn": "肖村",
+  "en": "Xiaocun",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M541": {
+  "type": "dot",
+  "x": 2764,
+  "y": 2563,
+  "cn": "旧宫",
+  "en": "Jiugong",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M547": {
+  "type": "dot",
+  "x": 2808,
+  "y": 2606,
+  "cn": "亦庄桥",
+  "en": "Yizhuangqiao",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M552": {
+  "type": "dot",
+  "x": 2851,
+  "y": 2650,
+  "cn": "亦庄文化园",
+  "en": "Yizhuang Culture Park",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M556": {
+  "type": "dot",
+  "x": 2895,
+  "y": 2693,
+  "cn": "万源街",
+  "en": "Wanyuan St",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M551": {
+  "type": "dot",
+  "x": 3064,
+  "y": 2641,
+  "cn": "碱庄",
+  "en": "Jianzhuang",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M540": {
+  "type": "dot",
+  "x": 3151,
+  "y": 2554,
+  "cn": "北神树南",
+  "en": "Beishenshu South",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M548": {
+  "type": "dot",
+  "x": 3202,
+  "y": 2584,
+  "cn": "定海园",
+  "en": "Dinghaiyuan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M555": {
+  "type": "dot",
+  "x": 3149,
+  "y": 2636,
+  "cn": "定海园西",
+  "en": "Dinghaiyuan West",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M593": {
+  "type": "dot",
+  "x": 2964,
+  "y": 2841,
+  "cn": "亦庄同仁",
+  "en": "Yizhuang Tongren",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M594": {
+  "type": "dot",
+  "x": 2964,
+  "y": 2875,
+  "cn": "鹿圈东",
+  "en": "Lujuan East",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M606": {
+  "type": "dot",
+  "x": 2964,
+  "y": 2940,
+  "cn": "泰河路",
+  "en": "Taihe Rd",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M600": {
+  "type": "dot",
+  "x": 2964,
+  "y": 2908,
+  "cn": "九号村·奔驰北",
+  "en": "Jiuhaocun-Benz North",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M614": {
+  "type": "dot",
+  "x": 2964,
+  "y": 2973,
+  "cn": "四海庄",
+  "en": "Sihaizhuang",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M618": {
+  "type": "dot",
+  "x": 2964,
+  "y": 3006,
+  "cn": "太和桥北",
+  "en": "Taiheqiao North",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M627": {
+  "type": "dot",
+  "x": 2964,
+  "y": 3039,
+  "cn": "瑞合庄",
+  "en": "Ruihezhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M630": {
+  "type": "dot",
+  "x": 2964,
+  "y": 3071,
+  "cn": "融兴街",
+  "en": "Rongxing St",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M640": {
+  "type": "dot",
+  "x": 2964,
+  "y": 3104,
+  "cn": "屈庄·奔驰南",
+  "en": "Quzhuang-Benz South",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M646": {
+  "type": "dot",
+  "x": 2964,
+  "y": 3137,
+  "cn": "老观里",
+  "en": "Laoguanli",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M565": {
+  "type": "dot",
+  "x": 3104,
+  "y": 2681,
+  "cn": "经海一路·京东方",
+  "en": "Jinghai No.1 Rd-BOE",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M568": {
+  "type": "tsf",
+  "x": 2930,
+  "y": 2751,
+  "cn": "荣京东街",
+  "en": "Rongjing East St",
+  "align": "top-left",
+  "offset": {
+   "x": -1.52,
+   "y": 1.68
+  },
+  "transferNodes": [
+   {
+    "lineId": "M23",
+    "dx": 11.85,
+    "dy": 11.85
+   },
+   {
+    "lineId": "M31",
+    "dx": -7.62,
+    "dy": 0.75
+   },
+   {
+    "lineId": "M24",
+    "dx": 11.86,
+    "dy": -11.86
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M581": {
+  "type": "tsf",
+  "x": 2994,
+  "y": 2791,
+  "cn": "荣昌东街",
+  "en": "Rongchang East St",
+  "align": "right",
+  "offset": {
+   "x": 2.69,
+   "y": 9.71
+  },
+  "transferNodes": [
+   {
+    "lineId": "YZ_T1",
+    "dx": 25.01,
+    "dy": -24.97
+   },
+   {
+    "lineId": "M24",
+    "dx": 24.99,
+    "dy": -7.95
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M582": {
+  "type": "dot",
+  "x": 3120,
+  "y": 2783,
+  "cn": "同济南路",
+  "en": "Tongji South Rd",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M583": {
+  "type": "dot",
+  "x": 3192,
+  "y": 2783,
+  "cn": "经海路",
+  "en": "Jinghai Rd",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M575": {
+  "type": "dot",
+  "x": 3315,
+  "y": 2739,
+  "cn": "次渠南",
+  "en": "Ciqu South",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M572": {
+  "type": "dot",
+  "x": 3059,
+  "y": 2726,
+  "cn": "亦创会展中心",
+  "en": "Etrong Exhibition & Convention Center",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M543": {
+  "type": "dot",
+  "x": 2723,
+  "y": 2522,
+  "cn": "小红门",
+  "en": "Xiaohongmen",
+  "align": "bottom-left",
+  "sameNameGroup": "D26",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M513": {
+  "type": "dot",
+  "x": 2882,
+  "y": 2395,
+  "cn": "分钟寺",
+  "en": "Fenzhongsi",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M466": {
+  "type": "tsf",
+  "x": 2951,
+  "y": 2171,
+  "cn": "十里河",
+  "en": "Shilihe",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": -11.24,
+    "dy": 0.09
+   },
+   {
+    "lineId": "M14",
+    "dx": -0.09,
+    "dy": -10.64
+   },
+   {
+    "lineId": "M17",
+    "dx": -0.09,
+    "dy": 0.09
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "M434": {
+  "type": "tsf",
+  "x": 2940,
+  "y": 2105,
+  "cn": "潘家园",
+  "en": "Panjiayuan",
+  "align": "bottom-right",
+  "offset": {
+   "x": 2,
+   "y": -23
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 23
+   },
+   {
+    "lineId": "M11",
+    "dx": 11.09,
+    "dy": 11.09
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M474": {
+  "type": "dot",
+  "x": 3039,
+  "y": 2259,
+  "cn": "周家庄",
+  "en": "Zhoujiazhuang",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M497": {
+  "type": "dot",
+  "x": 3152,
+  "y": 2372,
+  "cn": "十八里店",
+  "en": "Shibalidian",
+  "align": "right",
+  "sameNameGroup": "D11",
+  "offset": {
+   "x": -0.9,
+   "y": -12.23
+  }
+ },
+ "M523": {
+  "type": "tsf",
+  "x": 3235,
+  "y": 2455,
+  "cn": "北神树",
+  "en": "Beishenshu",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M17",
+    "dx": -0.02,
+    "dy": 0
+   },
+   {
+    "lineId": "M23",
+    "dx": 7.17,
+    "dy": 7.19
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M554": {
+  "type": "tsf",
+  "x": 3410,
+  "y": 2637,
+  "cn": "次渠",
+  "en": "Ciqu",
+  "align": "left",
+  "offset": {
+   "x": 23.43,
+   "y": -29.51
+  },
+  "transferNodes": [
+   {
+    "lineId": "M17",
+    "dx": 22.18,
+    "dy": 14.71
+   },
+   {
+    "lineId": "M37",
+    "dx": 22.18,
+    "dy": -0.17
+   },
+   {
+    "lineId": "M24",
+    "dx": 22.18,
+    "dy": -16.1
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M567": {
+  "type": "dot",
+  "x": 3488,
+  "y": 2708,
+  "cn": "嘉会湖",
+  "en": "Jiahuihu",
+  "align": "left",
+  "sameNameGroup": "D18",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M542": {
+  "type": "tsf",
+  "x": 3499,
+  "y": 2571,
+  "cn": "亦庄火车站",
+  "en": "Yizhuang Rwy. Sta.",
+  "align": "top-left",
+  "offset": {
+   "x": -7.3,
+   "y": -6.34
+  },
+  "transferNodes": [
+   {
+    "lineId": "M37",
+    "dx": 7.68,
+    "dy": 7.68
+   },
+   {
+    "lineId": "M24",
+    "dx": -7.93,
+    "dy": -7.93
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M527": {
+  "type": "dot",
+  "x": 3514,
+  "y": 2474,
+  "cn": "台湖西",
+  "en": "Taihu West",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M531": {
+  "type": "dot",
+  "x": 3674,
+  "y": 2464,
+  "cn": "台湖演艺小镇",
+  "en": "Taihu Performance Town",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M517": {
+  "type": "dot",
+  "x": 3747,
+  "y": 2464,
+  "cn": "台湖",
+  "en": "Taihu",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M532": {
+  "type": "dot",
+  "x": 3820,
+  "y": 2464,
+  "cn": "台湖东",
+  "en": "Taihu East",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M536": {
+  "type": "dot",
+  "x": 3315,
+  "y": 2535,
+  "cn": "次渠北",
+  "en": "Ciqu North",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M435": {
+  "type": "tsf",
+  "x": 3114,
+  "y": 2105,
+  "cn": "北工大西门",
+  "en": "Beijing Univ. of Technology West Gate",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M11",
+    "dx": 11.1,
+    "dy": 11.09
+   },
+   {
+    "lineId": "M14",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M413": {
+  "type": "dot",
+  "x": 2940,
+  "y": 2048,
+  "cn": "劲松",
+  "en": "Jingsong",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M433": {
+  "type": "tsf",
+  "x": 2848,
+  "y": 2127,
+  "cn": "潘家园西",
+  "en": "Panjiayuan West",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -13.92
+  },
+  "transferNodes": [
+   {
+    "lineId": "M11",
+    "dx": 0,
+    "dy": -11.07
+   },
+   {
+    "lineId": "M17",
+    "dx": 0,
+    "dy": 11.11
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M439": {
+  "type": "dot",
+  "x": 2703,
+  "y": 2160,
+  "cn": "方庄",
+  "en": "Fangzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M464": {
+  "type": "dot",
+  "x": 2421,
+  "y": 2160,
+  "cn": "景泰",
+  "en": "Jingtai",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M514": {
+  "type": "dot",
+  "x": 2447,
+  "y": 2395,
+  "cn": "石榴庄",
+  "en": "Shiliuzhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M479": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 2282,
+  "cn": "刘家窑",
+  "en": "Liujiayao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M11",
+    "dx": 11.6,
+    "dy": -11.6
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M480": {
+  "type": "dot",
+  "x": 2703,
+  "y": 2223,
+  "cn": "方庄南",
+  "en": "Fangzhuang South",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M423": {
+  "type": "dot",
+  "x": 2522,
+  "y": 2066,
+  "cn": "天坛东门",
+  "en": "Temple of Heaven East Gate",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M365": {
+  "type": "tsf",
+  "x": 2629,
+  "y": 1857,
+  "cn": "北京站",
+  "en": "Beijing Rwy. Sta.",
+  "align": "top-left",
+  "offset": {
+   "x": -6.74,
+   "y": -5.2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": -8.08,
+    "dy": -8.19
+   },
+   {
+    "lineId": "M20",
+    "dx": 8.77,
+    "dy": 8.66
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M360": {
+  "type": "tsf",
+  "x": 2299,
+  "y": 1866,
+  "cn": "前门",
+  "en": "Qianmen",
+  "align": "top-left",
+  "offset": {
+   "x": 9.67,
+   "y": 0.17
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 20,
+    "dy": -0.02
+   },
+   {
+    "lineId": "M8",
+    "dx": 9.59,
+    "dy": -9.6
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M288": {
+  "type": "tsf",
+  "x": 1927,
+  "y": 1651,
+  "cn": "阜成门",
+  "en": "Fuchengmen",
+  "align": "left",
+  "offset": {
+   "x": -0.96,
+   "y": 5.2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "M3",
+    "dx": 10.92,
+    "dy": -10.92
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M229": {
+  "type": "tsf",
+  "x": 2112,
+  "y": 1533,
+  "cn": "平安里",
+  "en": "Ping’anli",
+  "align": "top-right",
+  "offset": {
+   "x": 10.97,
+   "y": 43.18
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 0,
+    "dy": -11.66
+   },
+   {
+    "lineId": "M4",
+    "dx": 10.91,
+    "dy": 0.14
+   },
+   {
+    "lineId": "M6",
+    "dx": 0,
+    "dy": 11.05
+   },
+   {
+    "lineId": "M19",
+    "dx": -11.27,
+    "dy": -0.22
+   }
+  ],
+  "transferEdges": [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+      [0, 3]
+  ]
+ },
+ "M222": {
+  "type": "tsf",
+  "x": 1927,
+  "y": 1446,
+  "cn": "西直门",
+  "en": "Xizhimen",
+  "align": "bottom-right",
+  "offset": {
+   "x": 0.52,
+   "y": -0.06
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 0.17,
+    "dy": -22.16
+   },
+   {
+    "lineId": "M4",
+    "dx": 0.16,
+    "dy": 0.16
+   },
+   {
+    "lineId": "M18",
+    "dx": -21.83,
+    "dy": -22.16
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M338": {
+  "type": "tsf",
+  "x": 1576,
+  "y": 1767,
+  "cn": "军事博物馆",
+  "en": "Military Museum",
+  "align": "bottom-left",
+  "offset": {
+   "x": -0.79,
+   "y": 13.02
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": -22.39,
+    "dy": 11.16
+   },
+   {
+    "lineId": "M7",
+    "dx": -0.1,
+    "dy": 11.16
+   },
+   {
+    "lineId": "M9",
+    "dx": 0.08,
+    "dy": -11.65
+   },
+   {
+    "lineId": "M21",
+    "dx": 22.22,
+    "dy": 11.16
+   },
+   {
+    "lineId": "R1",
+    "dx": 22.21,
+    "dy": -11.65
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ]
+  ]
+ },
+ "M279": {
+  "type": "dot",
+  "x": 2123,
+  "y": 1640,
+  "cn": "西四",
+  "en": "Xisi",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M297": {
+  "type": "tsf",
+  "x": 2123,
+  "y": 1700,
+  "cn": "灵境胡同",
+  "en": "Lingjing Hutong",
+  "align": "left",
+  "offset": {
+   "x": -0.29,
+   "y": 27.53
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": -0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "M25",
+    "dx": -11.28,
+    "dy": 11.27
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M249": {
+  "type": "tsf",
+  "x": 2356,
+  "y": 1533,
+  "cn": "南锣鼓巷",
+  "en": "Nanluoguxiang Alley",
+  "align": "bottom-left",
+  "offset": {
+   "x": -6.24,
+   "y": 12.01
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": -12,
+    "dy": -11.14
+   },
+   {
+    "lineId": "M6",
+    "dx": -11.83,
+    "dy": 10.71
+   },
+   {
+    "lineId": "M8",
+    "dx": -22.4,
+    "dy": -0.73
+   }
+  ],
+  "transferEdges": [
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "M273": {
+  "type": "dot",
+  "x": 2398,
+  "y": 1598,
+  "cn": "中国美术馆",
+  "en": "National Art Museum",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M291": {
+  "type": "dot",
+  "x": 2446,
+  "y": 1673,
+  "cn": "金鱼胡同",
+  "en": "Jinyu Hutong",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M228": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 1532,
+  "cn": "张自忠路",
+  "en": "Zhangzizhong Rd",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 10.58,
+    "dy": -10.58
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M253": {
+  "type": "dot",
+  "x": 2214,
+  "y": 1544,
+  "cn": "北海北",
+  "en": "Beihai North",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M314": {
+  "type": "dot",
+  "x": 1885,
+  "y": 1711,
+  "cn": "月坛",
+  "en": "Temple of Moon",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M268": {
+  "type": "dot",
+  "x": 1808,
+  "y": 1640,
+  "cn": "展览路",
+  "en": "Zhanlan Rd",
+  "align": "top-right",
+  "offset": {
+   "x": -11.79,
+   "y": -0.31
+  }
+ },
+ "M093": {
+  "type": "dot",
+  "x": 1963,
+  "y": 796,
+  "cn": "朱房北",
+  "en": "Zhufang North",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M102": {
+  "type": "dot",
+  "x": 2023,
+  "y": 894,
+  "cn": "学知园",
+  "en": "Xuezhiyuan",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M084": {
+  "type": "tsf",
+  "x": 1894,
+  "y": 805,
+  "cn": "清河站",
+  "en": "Qinghe Rwy. Sta.",
+  "align": "bottom-right",
+  "offset": {
+   "x": 12,
+   "y": -4
+  },
+  "transferNodes": [
+   {
+    "lineId": "M18",
+    "dx": 10.98,
+    "dy": 12.04
+   },
+   {
+    "lineId": "M27",
+    "dx": 10.99,
+    "dy": -8.7
+   },
+   {
+    "lineId": "M33",
+    "dx": -10.16,
+    "dy": 12.04
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M073": {
+  "type": "tsf",
+  "x": 1894,
+  "y": 711,
+  "cn": "西二旗",
+  "en": "Xi’erqi",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M18",
+    "dx": 11.2,
+    "dy": 0
+   },
+   {
+    "lineId": "M27",
+    "dx": -11.31,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M078": {
+  "type": "dot",
+  "x": 2023,
+  "y": 744,
+  "cn": "西三旗",
+  "en": "Xisanqi",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M095": {
+  "type": "dot",
+  "x": 2082,
+  "y": 852,
+  "cn": "上清桥南",
+  "en": "Shangqingqiao South",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M086": {
+  "type": "tsf",
+  "x": 2023,
+  "y": 809,
+  "cn": "清河小营桥",
+  "en": "Qinghe Xiaoyingqiao",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M19",
+    "dx": 7.59,
+    "dy": -7.58
+   },
+   {
+    "lineId": "M27",
+    "dx": -8.2,
+    "dy": 8.2
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M035": {
+  "type": "dot",
+  "x": 2522,
+  "y": 530,
+  "cn": "天通苑北",
+  "en": "Tiantongyuan North",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M045": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 575,
+  "cn": "天通苑",
+  "en": "Tiantongyuan",
+  "align": "top-left",
+  "offset": {
+   "x": -1.57,
+   "y": 9.86
+  },
+  "transferNodes": [
+   {
+    "lineId": "M18",
+    "dx": 11.08,
+    "dy": 11.08
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M061": {
+  "type": "tsf",
+  "x": 2629,
+  "y": 661,
+  "cn": "北苑",
+  "en": "Beiyuan",
+  "align": "top-left",
+  "sameNameGroup": "D10",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M13",
+    "dx": 0,
+    "dy": 11.19
+   },
+   {
+    "lineId": "M21",
+    "dx": 11.36,
+    "dy": -0.18
+   },
+   {
+    "lineId": "M32",
+    "dx": 11.36,
+    "dy": -10.31
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M057": {
+  "type": "dot",
+  "x": 2522,
+  "y": 631,
+  "cn": "天通苑南",
+  "en": "Tiantongyuan South",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M051": {
+  "type": "dot",
+  "x": 2662,
+  "y": 616,
+  "cn": "清河营",
+  "en": "Qingheying",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M016": {
+  "type": "dot",
+  "x": 2641,
+  "y": 409,
+  "cn": "定泗路",
+  "en": "Dingsi Rd",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M026": {
+  "type": "dot",
+  "x": 2641,
+  "y": 456,
+  "cn": "海䴖落",
+  "en": "Haijingluo",
+  "align": "left",
+  "sameNameGroup": "D34",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M011": {
+  "type": "dot",
+  "x": 2641,
+  "y": 363,
+  "cn": "北七家",
+  "en": "Beiqijia",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M091": {
+  "type": "dot",
+  "x": 2662,
+  "y": 815,
+  "cn": "红军营",
+  "en": "Hongjunying",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M083": {
+  "type": "dot",
+  "x": 2522,
+  "y": 769,
+  "cn": "立水桥南",
+  "en": "Lishuiqiao South",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M130": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 1077,
+  "cn": "惠新西街北口",
+  "en": "Huixin West St North Crossing",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M33",
+    "dx": 11.14,
+    "dy": -11.14
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M145": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 1178,
+  "cn": "惠新西街南口",
+  "en": "Huixin West St South Crossing",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 11.72,
+    "dy": -11.72
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M167": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 1273,
+  "cn": "和平西桥",
+  "en": "Heping Xiqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 11.49,
+    "dy": -11.49
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M178": {
+  "type": "dot",
+  "x": 2522,
+  "y": 1328,
+  "cn": "和平里北街",
+  "en": "Hepingli North St",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M096": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 855,
+  "cn": "北苑路北",
+  "en": "Beiyuan Rd North",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": -5
+  },
+  "transferNodes": [
+   {
+    "lineId": "M21",
+    "dx": 15.62,
+    "dy": -4.93
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": -4.94
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M117": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 959,
+  "cn": "大屯路东",
+  "en": "Datun Rd East",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": 11.44,
+    "dy": -11.44
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M046": {
+  "type": "tsf",
+  "x": 2652,
+  "y": 575,
+  "cn": "天通苑东",
+  "en": "Tiantongyuan East",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M17",
+    "dx": 10.57,
+    "dy": 0
+   },
+   {
+    "lineId": "M18",
+    "dx": -11.28,
+    "dy": 11.08
+   },
+   {
+    "lineId": "M21",
+    "dx": -11.28,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "M012": {
+  "type": "dot",
+  "x": 2766,
+  "y": 363,
+  "cn": "未来科学城北",
+  "en": "Future Science City North",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M025": {
+  "type": "dot",
+  "x": 2756,
+  "y": 453,
+  "cn": "未来科学城",
+  "en": "Future Science City",
+  "align": "right",
+  "sameNameGroup": "D31",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M109": {
+  "type": "tsf",
+  "x": 2696,
+  "y": 960,
+  "cn": "望京西",
+  "en": "Wangjing West",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M13",
+    "dx": -11.21,
+    "dy": 0.01
+   },
+   {
+    "lineId": "M15",
+    "dx": -0.01,
+    "dy": -11.6
+   },
+   {
+    "lineId": "M17",
+    "dx": -0.01,
+    "dy": 0.01
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "M094": {
+  "type": "dot",
+  "x": 2861,
+  "y": 830,
+  "cn": "来广营",
+  "en": "Laiguangying",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M097": {
+  "type": "dot",
+  "x": 2886,
+  "y": 893,
+  "cn": "东湖渠",
+  "en": "Donghuqu",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M106": {
+  "type": "tsf",
+  "x": 2933,
+  "y": 948,
+  "cn": "望京",
+  "en": "Wangjing",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M14",
+    "dx": 4.23,
+    "dy": -4.17
+   },
+   {
+    "lineId": "M15",
+    "dx": 0,
+    "dy": 0.06
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M104": {
+  "type": "dot",
+  "x": 3082,
+  "y": 894,
+  "cn": "望京东",
+  "en": "Wangjing East",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M092": {
+  "type": "tsf",
+  "x": 3170,
+  "y": 821,
+  "cn": "崔各庄",
+  "en": "Cuigezhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": -7.76,
+    "dy": -7.76
+   },
+   {
+    "lineId": "M32",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M039": {
+  "type": "dot",
+  "x": 3440,
+  "y": 536,
+  "cn": "花梨坎",
+  "en": "Hualikan",
+  "align": "right",
+  "sameNameGroup": "D46",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M074": {
+  "type": "dot",
+  "x": 3233,
+  "y": 743,
+  "cn": "马泉营",
+  "en": "Maquanying",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M072": {
+  "type": "dot",
+  "x": 3290,
+  "y": 686,
+  "cn": "孙河",
+  "en": "Sunhe",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M021": {
+  "type": "dot",
+  "x": 3551,
+  "y": 461,
+  "cn": "后沙峪",
+  "en": "Houshayu",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M022": {
+  "type": "dot",
+  "x": 3657,
+  "y": 461,
+  "cn": "南法信",
+  "en": "Nanfaxin",
+  "align": "top",
+  "sameNameGroup": "D13",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M076": {
+  "type": "dot",
+  "x": 3861,
+  "y": 719,
+  "cn": "中德产业园",
+  "en": "China-Germany Industrial Park",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M027": {
+  "type": "tsf",
+  "x": 3927,
+  "y": 472,
+  "cn": "顺义",
+  "en": "Shunyi",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": 11.05,
+    "dy": -11.06
+   },
+   {
+    "lineId": "M20",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M037": {
+  "type": "dot",
+  "x": 3927,
+  "y": 543,
+  "cn": "燕京桥",
+  "en": "Yanjingqiao",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M015": {
+  "type": "dot",
+  "x": 3927,
+  "y": 407,
+  "cn": "马坡",
+  "en": "Mapo",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M019": {
+  "type": "dot",
+  "x": 4059,
+  "y": 461,
+  "cn": "俸伯",
+  "en": "Fengbo",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M020": {
+  "type": "dot",
+  "x": 4200,
+  "y": 461,
+  "cn": "南彩",
+  "en": "Nancai",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M029": {
+  "type": "dot",
+  "x": 3767,
+  "y": 461,
+  "cn": "石门",
+  "en": "Shimen",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M120": {
+  "type": "dot",
+  "x": 3025,
+  "y": 1031,
+  "cn": "阜通",
+  "en": "Futong",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M134": {
+  "type": "tsf",
+  "x": 3090,
+  "y": 1112,
+  "cn": "望京南",
+  "en": "Wangjing South",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M14",
+    "dx": 7.93,
+    "dy": -7.88
+   },
+   {
+    "lineId": "M34",
+    "dx": 0.05,
+    "dy": -0.01
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M116": {
+  "type": "tsf",
+  "x": 2427,
+  "y": 948,
+  "cn": "安立路",
+  "en": "Anli Rd",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": 0,
+    "dy": -0.36
+   },
+   {
+    "lineId": "M21",
+    "dx": 6.19,
+    "dy": 6.19
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M066": {
+  "type": "tsf",
+  "x": 2511,
+  "y": 672,
+  "cn": "立水桥",
+  "en": "Lishuiqiao",
+  "align": "top-left",
+  "sameNameGroup": "D41",
+  "offset": {
+   "x": 9,
+   "y": 54
+  },
+  "transferNodes": [
+   {
+    "lineId": "M13",
+    "dx": 0,
+    "dy": 0.01
+   },
+   {
+    "lineId": "M5",
+    "dx": 10.91,
+    "dy": 11.09
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M007": {
+  "type": "dot",
+  "x": 1910,
+  "y": 244,
+  "cn": "北邵洼",
+  "en": "Beishaowa",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M006": {
+  "type": "dot",
+  "x": 1801,
+  "y": 244,
+  "cn": "昌平东关",
+  "en": "Changping Dongguan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M005": {
+  "type": "dot",
+  "x": 1675,
+  "y": 244,
+  "cn": "昌平",
+  "en": "Changping",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M008": {
+  "type": "dot",
+  "x": 1533,
+  "y": 217,
+  "cn": "十三陵景区",
+  "en": "Ming Tombs",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M003": {
+  "type": "dot",
+  "x": 1464,
+  "y": 187,
+  "cn": "昌平西山口",
+  "en": "Changping Xishankou",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M002": {
+  "type": "dot",
+  "x": 1377,
+  "y": 187,
+  "cn": "辛立庄",
+  "en": "Xinlizhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M001": {
+  "type": "dot",
+  "x": 1289,
+  "y": 187,
+  "cn": "南口南",
+  "en": "Nankou South",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M004": {
+  "type": "dot",
+  "x": 1202,
+  "y": 187,
+  "cn": "南口站",
+  "en": "Nankou Railway Station",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M065": {
+  "type": "dot",
+  "x": 1528,
+  "y": 642,
+  "cn": "航天城",
+  "en": "Aerospace Town",
+  "align": "right",
+  "sameNameGroup": "D42",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M038": {
+  "type": "dot",
+  "x": 1528,
+  "y": 547,
+  "cn": "故宫北院",
+  "en": "Palace Museum North Branch",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M030": {
+  "type": "dot",
+  "x": 1528,
+  "y": 496,
+  "cn": "上庄",
+  "en": "Shangzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M052": {
+  "type": "dot",
+  "x": 1097,
+  "y": 643,
+  "cn": "北安河",
+  "en": "Beianhe",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M053": {
+  "type": "dot",
+  "x": 1190,
+  "y": 643,
+  "cn": "温阳路",
+  "en": "Wenyang Rd",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M054": {
+  "type": "dot",
+  "x": 1276,
+  "y": 643,
+  "cn": "稻香湖路",
+  "en": "Daoxianghu Rd",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M055": {
+  "type": "dot",
+  "x": 1362,
+  "y": 643,
+  "cn": "屯佃",
+  "en": "Tundian",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M069": {
+  "type": "dot",
+  "x": 1431,
+  "y": 643,
+  "cn": "永丰",
+  "en": "Yongfeng",
+  "align": "bottom",
+  "sameNameGroup": "D33",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M070": {
+  "type": "dot",
+  "x": 1506,
+  "y": 692,
+  "cn": "永丰南",
+  "en": "Yongfeng South",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M013": {
+  "type": "dot",
+  "x": 1813,
+  "y": 376,
+  "cn": "沙河大桥",
+  "en": "Shahe Bridge",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M018": {
+  "type": "dot",
+  "x": 1813,
+  "y": 479,
+  "cn": "生命谷",
+  "en": "Life Valley",
+  "align": "top-left",
+  "sameNameGroup": "D38",
+  "offset": {
+   "x": 0.59,
+   "y": 14.17
+  }
+ },
+ "M048": {
+  "type": "dot",
+  "x": 1926,
+  "y": 611,
+  "cn": "生命科学园南",
+  "en": "Life Science Park South",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M056": {
+  "type": "tsf",
+  "x": 1999,
+  "y": 661,
+  "cn": "龙泽西",
+  "en": "Longze West",
+  "align": "top",
+  "sameNameGroup": "D60",
+  "offset": {
+   "x": 9.37,
+   "y": -13.9
+  },
+  "transferNodes": [
+   {
+    "lineId": "M13",
+    "dx": 9,
+    "dy": 11.33
+   },
+   {
+    "lineId": "M18",
+    "dx": 9,
+    "dy": -11.6
+   },
+   {
+    "lineId": "M19",
+    "dx": -11.76,
+    "dy": 11.33
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M044": {
+  "type": "dot",
+  "x": 1926,
+  "y": 548,
+  "cn": "生命科学园",
+  "en": "Life Science Park",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M033": {
+  "type": "tsf",
+  "x": 1978,
+  "y": 500,
+  "cn": "朱辛庄",
+  "en": "Zhuxinzhuang",
+  "align": "left",
+  "sameNameGroup": "D32",
+  "offset": {
+   "x": -13.26,
+   "y": -4.68
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": 10.07,
+    "dy": -0.01
+   },
+   {
+    "lineId": "M27",
+    "dx": -11.3,
+    "dy": -0.01
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M031": {
+     "type": "dot",
+     "x": 1850,
+     "y": 493,
+     "cn": "史各庄",
+     "en": "Shigezhuang",
+     "align": "right",
+     "sameNameGroup": "D16",
+     "offset": { "x": 2, "y": 0 },
+     "hideLabel": true
+ },
+ "M017": {
+  "type": "dot",
+  "x": 1967,
+  "y": 429,
+  "cn": "巩华城",
+  "en": "Gonghuacheng",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M014": {
+  "type": "dot",
+  "x": 1967,
+  "y": 380,
+  "cn": "沙河",
+  "en": "Shahe",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M010": {
+  "type": "tsf",
+  "x": 1956,
+  "y": 331,
+  "cn": "沙河高教园",
+  "en": "Shahe Univ. Park",
+  "align": "right",
+  "offset": {
+   "x": 13.07,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M19",
+    "dx": -10.88,
+    "dy": 0.03
+   },
+   {
+    "lineId": "M27",
+    "dx": 11.04,
+    "dy": 0.03
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M009": {
+  "type": "dot",
+  "x": 1967,
+  "y": 283,
+  "cn": "南邵",
+  "en": "Nanshao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M034": {
+  "type": "dot",
+  "x": 2110,
+  "y": 500,
+  "cn": "育知路",
+  "en": "Yuzhi Rd",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M032": {
+  "type": "dot",
+  "x": 2214,
+  "y": 500,
+  "cn": "平西府",
+  "en": "Pingxifu",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M042": {
+  "type": "dot",
+  "x": 2199,
+  "y": 586,
+  "cn": "文华路",
+  "en": "Wenhua Rd",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M041": {
+  "type": "dot",
+  "x": 2116,
+  "y": 586,
+  "cn": "回龙观西大街",
+  "en": "Huilongguan West St",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M043": {
+  "type": "dot",
+  "x": 2393,
+  "y": 586,
+  "cn": "霍营东",
+  "en": "Huoying East",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M040": {
+  "type": "dot",
+  "x": 2581,
+  "y": 586,
+  "cn": "太平庄",
+  "en": "Taipingzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M062": {
+  "type": "dot",
+  "x": 2393,
+  "y": 672,
+  "cn": "东小口",
+  "en": "Dongxiaokou",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M050": {
+  "type": "tsf",
+  "x": 2275,
+  "y": 597,
+  "cn": "回龙观东大街",
+  "en": "Huilongguan East St",
+  "align": "right",
+  "offset": {
+   "x": -9.85,
+   "y": -28.45
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": -11.31,
+    "dy": 0.01
+   },
+   {
+    "lineId": "M18",
+    "dx": 0,
+    "dy": -11.29
+   },
+   {
+    "lineId": "M22",
+    "dx": 11,
+    "dy": 0.31
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M075": {
+  "type": "dot",
+  "x": 2264,
+  "y": 726,
+  "cn": "育新",
+  "en": "Yuxin",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M059": {
+  "type": "tsf",
+  "x": 2264,
+  "y": 672,
+  "cn": "霍营",
+  "en": "Huoying",
+  "align": "top-left",
+  "sameNameGroup": "D55",
+  "offset": {
+   "x": -0.77,
+   "y": -0.77
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": -0.03,
+    "dy": 9.83
+   },
+   {
+    "lineId": "M13",
+    "dx": 10.95,
+    "dy": 0.01
+   },
+   {
+    "lineId": "M22",
+    "dx": 21.83,
+    "dy": 10.13
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M082": {
+  "type": "dot",
+  "x": 2264,
+  "y": 765,
+  "cn": "西小口",
+  "en": "Xixiaokou",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M088": {
+  "type": "dot",
+  "x": 2264,
+  "y": 803,
+  "cn": "永泰庄",
+  "en": "Yongtaizhuang",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M098": {
+  "type": "dot",
+  "x": 2308,
+  "y": 879,
+  "cn": "林萃桥",
+  "en": "Lincuiqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M087": {
+  "type": "dot",
+  "x": 2286,
+  "y": 785,
+  "cn": "东升科技园",
+  "en": "Dongsheng Science Park",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M103": {
+  "type": "dot",
+  "x": 2308,
+  "y": 912,
+  "cn": "森林公园南门",
+  "en": "Forest Park South Gate",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M128": {
+  "type": "tsf",
+  "x": 2297,
+  "y": 1055,
+  "cn": "奥体中心",
+  "en": "Olympic Sports Center",
+  "align": "bottom-right",
+  "offset": {
+   "x": 11.53,
+   "y": 11.53
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": 10.98,
+    "dy": -0.07
+   },
+   {
+    "lineId": "M21",
+    "dx": 0,
+    "dy": -11.05
+   },
+   {
+    "lineId": "M22",
+    "dx": -11.24,
+    "dy": 0
+   },
+   {
+    "lineId": "M33",
+    "dx": 0,
+    "dy": 10.91
+   }
+  ],
+  "transferEdges": [
+      [0, 3],
+      [0, 1],
+      [3, 2],
+      [1, 2]
+  ]
+ },
+ "M152": {
+  "type": "tsf",
+  "x": 2319,
+  "y": 1156,
+  "cn": "北土城",
+  "en": "Beitucheng",
+  "align": "bottom-right",
+  "offset": {
+   "x": -9,
+   "y": 12.39
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": -10.9,
+    "dy": 0.09
+   },
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 10.99
+   },
+   {
+    "lineId": "M22",
+    "dx": 0,
+    "dy": -11.62
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "M136": {
+  "type": "tsf",
+  "x": 2112,
+  "y": 1155,
+  "cn": "牡丹园",
+  "en": "Mudanyuan",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 11.34
+   },
+   {
+    "lineId": "M19",
+    "dx": -11.31,
+    "dy": 0.03
+   },
+   {
+    "lineId": "M22",
+    "dx": 0,
+    "dy": -11.28
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M151": {
+  "type": "tsf",
+  "x": 2023,
+  "y": 1178,
+  "cn": "西土城",
+  "en": "Xitucheng",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 11.16,
+    "dy": -11.16
+   },
+   {
+    "lineId": "M27",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M114": {
+  "type": "tsf",
+  "x": 2023,
+  "y": 959,
+  "cn": "六道口",
+  "en": "Liudaokou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": 10.96,
+    "dy": -10.96
+   },
+   {
+    "lineId": "M27",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M105": {
+  "type": "tsf",
+  "x": 2112,
+  "y": 959,
+  "cn": "北沙滩",
+  "en": "Beishatan",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": -0.09,
+    "dy": -10.96
+   },
+   {
+    "lineId": "M19",
+    "dx": -11.31,
+    "dy": 0.09
+   },
+   {
+    "lineId": "M33",
+    "dx": -0.09,
+    "dy": 0.09
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "M129": {
+  "type": "dot",
+  "x": 2023,
+  "y": 1085,
+  "cn": "学院桥",
+  "en": "Xueyuanqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M111": {
+  "type": "tsf",
+  "x": 1894,
+  "y": 937,
+  "cn": "清华东路西口",
+  "en": "Qinghua East Rd. West Crossing",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": 0,
+    "dy": 11.02
+   },
+   {
+    "lineId": "M18",
+    "dx": 11.24,
+    "dy": -0.22
+   },
+   {
+    "lineId": "M22",
+    "dx": -10.9,
+    "dy": 0.12
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M165": {
+  "type": "tsf",
+  "x": 2308,
+  "y": 1273,
+  "cn": "安华桥",
+  "en": "Anhuaqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": -0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "M12",
+    "dx": 11.48,
+    "dy": -11.49
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M166": {
+  "type": "tsf",
+  "x": 2413,
+  "y": 1273,
+  "cn": "安贞桥",
+  "en": "Anzhenqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 11.52,
+    "dy": -11.49
+   },
+   {
+    "lineId": "M22",
+    "dx": 0.02,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M168": {
+  "type": "tsf",
+  "x": 2685,
+  "y": 1273,
+  "cn": "光熙门",
+  "en": "Guangximen",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 11.42,
+    "dy": -11.49
+   },
+   {
+    "lineId": "M13",
+    "dx": -0.06,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M184": {
+  "type": "dot",
+  "x": 2684,
+  "y": 1356,
+  "cn": "柳芳",
+  "en": "Liufang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M169": {
+  "type": "tsf",
+  "x": 2801,
+  "y": 1273,
+  "cn": "西坝河",
+  "en": "Xibahe",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 11.48,
+    "dy": -11.49
+   },
+   {
+    "lineId": "M17",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M159": {
+  "type": "dot",
+  "x": 3044,
+  "y": 1262,
+  "cn": "将台西",
+  "en": "Jiangtai West",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M180": {
+  "type": "dot",
+  "x": 2308,
+  "y": 1339,
+  "cn": "安德里北街",
+  "en": "Andeli North St",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M216": {
+  "type": "dot",
+  "x": 2308,
+  "y": 1458,
+  "cn": "什刹海",
+  "en": "Shichahai",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M127": {
+  "type": "tsf",
+  "x": 2185,
+  "y": 1044,
+  "cn": "健翔桥",
+  "en": "Jianxiangqiao",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M21",
+    "dx": 0,
+    "dy": 0.36
+   },
+   {
+    "lineId": "M33",
+    "dx": 5.32,
+    "dy": -5.32
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M115": {
+  "type": "tsf",
+  "x": 2297,
+  "y": 959,
+  "cn": "奥林匹克公园",
+  "en": "Olympic Park",
+  "align": "left",
+  "offset": {
+   "x": -13.12,
+   "y": 7.62
+  },
+  "transferNodes": [
+   {
+    "lineId": "M8",
+    "dx": 11.22,
+    "dy": 0.16
+   },
+   {
+    "lineId": "M15",
+    "dx": 0,
+    "dy": -11.06
+   },
+   {
+    "lineId": "M22",
+    "dx": -11,
+    "dy": -0.06
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M099": {
+  "type": "dot",
+  "x": 1905,
+  "y": 882,
+  "cn": "上地",
+  "en": "Shangdi",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M326": {
+  "type": "tsf",
+  "x": 4026,
+  "y": 1755,
+  "cn": "运河商务区",
+  "en": "Canal Business District",
+  "align": "left",
+  "offset": {
+   "x": -2.2,
+   "y": 23.91
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": -2.62,
+    "dy": 9.62
+   },
+   {
+    "lineId": "M22",
+    "dx": 7,
+    "dy": -0.66
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M325": {
+  "type": "tsf",
+  "x": 4157,
+  "y": 1774,
+  "cn": "芙蓉西路",
+  "en": "Furong West Rd.",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M22",
+    "dx": -8.29,
+    "dy": 8.34
+   },
+   {
+    "lineId": "M38",
+    "dx": 0.05,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M304": {
+  "type": "tsf",
+  "x": 4224,
+  "y": 1690,
+  "cn": "武夷西",
+  "en": "Wuyi West",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M36",
+    "dx": 0.05,
+    "dy": 0
+   },
+   {
+    "lineId": "M38",
+    "dx": 8.31,
+    "dy": 8.26
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M363": {
+  "type": "tsf",
+  "x": 4083,
+  "y": 1823,
+  "cn": "通运门",
+  "en": "Tongyunmen",
+  "align": "top-right",
+  "sameNameGroup": "D52",
+  "offset": {
+   "x": -17.83,
+   "y": -13.5
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": -20.65,
+    "dy": -22.39
+   },
+   {
+    "lineId": "M38",
+    "dx": -20.65,
+    "dy": -8.47
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M315": {
+  "type": "dot",
+  "x": 4271,
+  "y": 1737,
+  "cn": "三元村",
+  "en": "Sanyuancun",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M368": {
+  "type": "dot",
+  "x": 4146,
+  "y": 1844,
+  "cn": "北运河西",
+  "en": "North Canal West",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M287": {
+  "type": "tsf",
+  "x": 3898,
+  "y": 1689,
+  "cn": "北关桥",
+  "en": "Beiguanqiao",
+  "align": "top-left",
+  "offset": {
+   "x": 9.91,
+   "y": 33.29
+  },
+  "transferNodes": [
+   {
+    "lineId": "M37",
+    "dx": 11.05,
+    "dy": -11.05
+   },
+   {
+    "lineId": "R1",
+    "dx": 0,
+    "dy": -0.01
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M312": {
+  "type": "dot",
+  "x": 3909,
+  "y": 1735,
+  "cn": "永顺东",
+  "en": "Yongshun East",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M263": {
+  "type": "dot",
+  "x": 3974,
+  "y": 1580,
+  "cn": "西潞苑南",
+  "en": "Xiluyuan South",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M226": {
+  "type": "dot",
+  "x": 3974,
+  "y": 1449,
+  "cn": "西潞苑",
+  "en": "Xiluyuan",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M201": {
+  "type": "dot",
+  "x": 4047,
+  "y": 1449,
+  "cn": "东潞苑",
+  "en": "Dongluyuan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M223": {
+  "type": "dot",
+  "x": 4105,
+  "y": 1449,
+  "cn": "疃里西",
+  "en": "Tuanli West",
+  "align": "bottom-left",
+  "sameNameGroup": "D39",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M248": {
+  "type": "dot",
+  "x": 4047,
+  "y": 1580,
+  "cn": "通州会议中心",
+  "en": "Tongzhou Meeting Center",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M272": {
+  "type": "tsf",
+  "x": 4158,
+  "y": 1624,
+  "cn": "龙旺庄",
+  "en": "Longwangzhuang",
+  "align": "right",
+  "sameNameGroup": "D59",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M36",
+    "dx": -19.47,
+    "dy": -19.5
+   },
+   {
+    "lineId": "R1",
+    "dx": -19.48,
+    "dy": 4.32
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ],
+  "hideLabel": true
+ },
+ "M255": {
+  "type": "dot",
+  "x": 4308,
+  "y": 1548,
+  "cn": "宋庄南",
+  "en": "Songzhuang South",
+  "align": "bottom-left",
+  "sameNameGroup": "D25",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M283": {
+  "type": "dot",
+  "x": 4298,
+  "y": 1669,
+  "cn": "武夷",
+  "en": "Wuyi",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M284": {
+  "type": "tsf",
+  "x": 4367,
+  "y": 1680,
+  "cn": "三惠",
+  "en": "Sanhui",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M38",
+    "dx": 22.54,
+    "dy": -11.09
+   },
+   {
+    "lineId": "M39",
+    "dx": 0,
+    "dy": 11.44
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M202": {
+  "type": "dot",
+  "x": 4194,
+  "y": 1449,
+  "cn": "疃里",
+  "en": "Tuanli",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M203": {
+  "type": "dot",
+  "x": 4267,
+  "y": 1449,
+  "cn": "宋庄西",
+  "en": "Songzhuang West",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M024": {
+  "type": "dot",
+  "x": 4843,
+  "y": 461,
+  "cn": "平谷东",
+  "en": "Pinggu East",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M141": {
+  "type": "dot",
+  "x": 4688,
+  "y": 1174,
+  "cn": "潮白大街",
+  "en": "Chaobai St",
+  "align": "right",
+  "sameNameGroup": "D36",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M121": {
+  "type": "dot",
+  "x": 4688,
+  "y": 1012,
+  "cn": "齐心庄",
+  "en": "Qixinzhuang",
+  "align": "right",
+  "sameNameGroup": "D58",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M085": {
+  "type": "dot",
+  "x": 4688,
+  "y": 773,
+  "cn": "马坊物流港",
+  "en": "Mafang Logistics Hub",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M049": {
+  "type": "dot",
+  "x": 3927,
+  "y": 602,
+  "cn": "临河",
+  "en": "Linhe",
+  "align": "left",
+  "sameNameGroup": "D06",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M036": {
+  "type": "dot",
+  "x": 4688,
+  "y": 537,
+  "cn": "马昌营",
+  "en": "Machangying",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M023": {
+  "type": "dot",
+  "x": 4719,
+  "y": 461,
+  "cn": "国农港",
+  "en": "Agricultural Innovation Port",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M028": {
+  "type": "dot",
+  "x": 4780,
+  "y": 461,
+  "cn": "平谷",
+  "en": "Pinggu",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M131": {
+  "type": "dot",
+  "x": 4688,
+  "y": 1093,
+  "cn": "高楼",
+  "en": "Gaolou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M206": {
+  "type": "dot",
+  "x": 4598,
+  "y": 1449,
+  "cn": "燕顺路",
+  "en": "Yanshun Rd",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M204": {
+  "type": "dot",
+  "x": 4355,
+  "y": 1449,
+  "cn": "小堡",
+  "en": "Xiaopu",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M318": {
+  "type": "dot",
+  "x": 4405,
+  "y": 1778,
+  "cn": "潞源",
+  "en": "Luyuan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M349": {
+  "type": "dot",
+  "x": 4405,
+  "y": 1844,
+  "cn": "郝家府",
+  "en": "Haojiafu",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M302": {
+  "type": "dot",
+  "x": 4628,
+  "y": 1669,
+  "cn": "师姑庄",
+  "en": "Shiguzhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M420": {
+  "type": "dot",
+  "x": 4662,
+  "y": 2030,
+  "cn": "银枫秋实",
+  "en": "Yinfeng Qiushi",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M369": {
+  "type": "tsf",
+  "x": 4494,
+  "y": 1855,
+  "cn": "东夏园",
+  "en": "Dongxiayuan",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 11.13,
+    "dy": -11.14
+   },
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M351": {
+  "type": "tsf",
+  "x": 4578,
+  "y": 1855,
+  "cn": "潞城",
+  "en": "Lucheng",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 11.14,
+    "dy": -11.14
+   },
+   {
+    "lineId": "R1",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M397": {
+  "type": "dot",
+  "x": 4578,
+  "y": 1995,
+  "cn": "黎辛庄",
+  "en": "Lixinzhuang",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M376": {
+  "type": "dot",
+  "x": 4361,
+  "y": 1930,
+  "cn": "郝家府南",
+  "en": "Haojiafu South",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M391": {
+  "type": "dot",
+  "x": 4494,
+  "y": 1948,
+  "cn": "留庄",
+  "en": "Liuzhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M417": {
+  "type": "tsf",
+  "x": 4383,
+  "y": 2042,
+  "cn": "艺术中心",
+  "en": "Performing Arts Center",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M36",
+    "dx": -0.04,
+    "dy": 0
+   },
+   {
+    "lineId": "M39",
+    "dx": 11.42,
+    "dy": -11.45
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M449": {
+  "type": "dot",
+  "x": 4383,
+  "y": 2163,
+  "cn": "体育中心",
+  "en": "Sports Center",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M482": {
+  "type": "dot",
+  "x": 4383,
+  "y": 2269,
+  "cn": "张家湾西",
+  "en": "Zhangjiawan West",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M505": {
+  "type": "dot",
+  "x": 4293,
+  "y": 2353,
+  "cn": "张湾镇",
+  "en": "Zhangwanzhen",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M491": {
+  "type": "dot",
+  "x": 4190,
+  "y": 2353,
+  "cn": "施园",
+  "en": "Shiyuan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M506": {
+  "type": "dot",
+  "x": 3975,
+  "y": 2353,
+  "cn": "田家府南",
+  "en": "Tianjiafu South",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M509": {
+  "type": "tsf",
+  "x": 4415,
+  "y": 2365,
+  "cn": "张家湾",
+  "en": "Zhangjiawan",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M36",
+    "dx": 0,
+    "dy": 11.07
+   },
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": -11.39
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M494": {
+  "type": "dot",
+  "x": 4561,
+  "y": 2376,
+  "cn": "小甘棠",
+  "en": "Xiaogantang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M495": {
+  "type": "dot",
+  "x": 4707,
+  "y": 2376,
+  "cn": "潮白新城",
+  "en": "Chaobai Newtown",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M510": {
+  "type": "dot",
+  "x": 4488,
+  "y": 2376,
+  "cn": "张家湾东",
+  "en": "Zhangjiawan East",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M511": {
+  "type": "dot",
+  "x": 4634,
+  "y": 2376,
+  "cn": "东刘庄",
+  "en": "Dongliuzhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M375": {
+  "type": "dot",
+  "x": 4289,
+  "y": 1907,
+  "cn": "杨坨南",
+  "en": "Yangtuo South",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M483": {
+  "type": "tsf",
+  "x": 4494,
+  "y": 2259,
+  "cn": "城市绿心",
+  "en": "Central Green Park",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M37",
+    "dx": -0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "R1",
+    "dx": 1.03,
+    "dy": -11.62
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M404": {
+  "type": "tsf",
+  "x": 4494,
+  "y": 2042,
+  "cn": "会展中心",
+  "en": "Exhibition Center",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M39",
+    "dx": 11.44,
+    "dy": -11.45
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M386": {
+  "type": "dot",
+  "x": 4662,
+  "y": 1937,
+  "cn": "潞阳",
+  "en": "Luyang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M370": {
+  "type": "tsf",
+  "x": 4303,
+  "y": 1844,
+  "cn": "北运河东",
+  "en": "North Canal East",
+  "align": "bottom-right",
+  "offset": {
+   "x": 14.04,
+   "y": 1.88
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 35.37,
+    "dy": 0.41
+   },
+   {
+    "lineId": "M22",
+    "dx": 35.38,
+    "dy": -44.87
+   },
+   {
+    "lineId": "M36",
+    "dx": 12.74,
+    "dy": -21.88
+   },
+   {
+    "lineId": "M39",
+    "dx": 35.44,
+    "dy": -21.9
+   }
+  ],
+  "transferEdges": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ]
+ },
+ "M322": {
+  "type": "tsf",
+  "x": 4494,
+  "y": 1789,
+  "cn": "潞源东",
+  "en": "Luyuan East",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M22",
+    "dx": 12.38,
+    "dy": -12.39
+   },
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M299": {
+  "type": "tsf",
+  "x": 4494,
+  "y": 1680,
+  "cn": "召里",
+  "en": "Zhaoli",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M38",
+    "dx": 11.08,
+    "dy": -11.09
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M285": {
+  "type": "dot",
+  "x": 4688,
+  "y": 1654,
+  "cn": "燕郊",
+  "en": "Yanjiao",
+  "align": "right",
+  "sameNameGroup": "D37",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M225": {
+  "type": "tsf",
+  "x": 4688,
+  "y": 1460,
+  "cn": "神威大街",
+  "en": "Shenwei St",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M22",
+    "dx": 0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "M37",
+    "dx": -11.05,
+    "dy": -11.06
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M242": {
+  "type": "tsf",
+  "x": 4494,
+  "y": 1559,
+  "cn": "邢各庄",
+  "en": "Xinggezhuang",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "R1",
+    "dx": 11.07,
+    "dy": -11.08
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M227": {
+  "type": "dot",
+  "x": 4494,
+  "y": 1496,
+  "cn": "宋庄东",
+  "en": "Songzhuang East",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M200": {
+  "type": "dot",
+  "x": 4434,
+  "y": 1449,
+  "cn": "宋庄",
+  "en": "Songzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M266": {
+  "type": "dot",
+  "x": 4494,
+  "y": 1620,
+  "cn": "丁各庄",
+  "en": "Dinggezhuang",
+  "align": "left",
+  "sameNameGroup": "D01",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M300": {
+  "type": "tsf",
+  "x": 4578,
+  "y": 1680,
+  "cn": "邓各庄",
+  "en": "Denggezhuang",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M38",
+    "dx": 11.09,
+    "dy": -11.09
+   },
+   {
+    "lineId": "R1",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M324": {
+  "type": "dot",
+  "x": 3036,
+  "y": 1755,
+  "cn": "景辉街",
+  "en": "Jinghui St",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M307": {
+  "type": "tsf",
+  "x": 3025,
+  "y": 1717,
+  "cn": "光华路",
+  "en": "Guanghua Rd",
+  "align": "left",
+  "sameNameGroup": "D09",
+  "offset": {
+   "x": -4.9,
+   "y": -6.84
+  },
+  "transferNodes": [
+   {
+    "lineId": "M20",
+    "dx": -5.98,
+    "dy": 6.07
+   },
+   {
+    "lineId": "M28",
+    "dx": 10.94,
+    "dy": 6.07
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M331": {
+  "type": "tsf",
+  "x": 2951,
+  "y": 1767,
+  "cn": "国贸",
+  "en": "China WTC",
+  "align": "bottom-right",
+  "offset": {
+   "x": -11.91,
+   "y": 11.05
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 0,
+    "dy": 10.97
+   },
+   {
+    "lineId": "M10",
+    "dx": -11.24,
+    "dy": -0.27
+   },
+   {
+    "lineId": "R1",
+    "dx": 0,
+    "dy": -11.51
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M330": {
+  "type": "tsf",
+  "x": 2779,
+  "y": 1767,
+  "cn": "永安里",
+  "en": "Yonganli",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 12.5
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 0.11,
+    "dy": 10.96
+   },
+   {
+    "lineId": "M17",
+    "dx": 22.23,
+    "dy": -11.55
+   },
+   {
+    "lineId": "M20",
+    "dx": 0.11,
+    "dy": -32.94
+   },
+   {
+    "lineId": "R1",
+    "dx": 0.11,
+    "dy": -11.55
+   }
+  ],
+  "transferEdges": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ]
+ },
+ "M346": {
+  "type": "dot",
+  "x": 2345,
+  "y": 1778,
+  "cn": "天安门东",
+  "en": "Tian’anmen East",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M345": {
+  "type": "dot",
+  "x": 2244,
+  "y": 1778,
+  "cn": "天安门西",
+  "en": "Tian’anmen West",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M309": {
+  "type": "tsf",
+  "x": 2446,
+  "y": 1778,
+  "cn": "王府井",
+  "en": "Wangfujing",
+  "align": "top-left",
+  "offset": {
+   "x": -0.1,
+   "y": 32.87
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": -11.01,
+    "dy": -0.62
+   },
+   {
+    "lineId": "M8",
+    "dx": -0.01,
+    "dy": -11.62
+   },
+   {
+    "lineId": "R1",
+    "dx": -11.01,
+    "dy": -22.62
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M342": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 1789,
+  "cn": "东单",
+  "en": "Dongdan",
+  "align": "left",
+  "offset": {
+   "x": -1,
+   "y": 6
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 11.13,
+    "dy": -11.13
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M343": {
+  "type": "tsf",
+  "x": 2662,
+  "y": 1789,
+  "cn": "建国门",
+  "en": "Jianguomen",
+  "align": "left",
+  "offset": {
+   "x": -0.48,
+   "y": 4.93
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 11.14,
+    "dy": -11.13
+   },
+   {
+    "lineId": "M2",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M274": {
+  "type": "tsf",
+  "x": 2662,
+  "y": 1625,
+  "cn": "朝阳门",
+  "en": "Chaoyangmen",
+  "align": "left",
+  "offset": {
+   "x": -0.57,
+   "y": 4.29
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M6",
+    "dx": 12.02,
+    "dy": -12.01
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M230": {
+  "type": "tsf",
+  "x": 2662,
+  "y": 1532,
+  "cn": "东四十条",
+  "en": "Dongsi Shitiao St",
+  "align": "top-right",
+  "offset": {
+   "x": 0.92,
+   "y": -11.02
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M3",
+    "dx": 10.59,
+    "dy": -10.58
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M243": {
+  "type": "dot",
+  "x": 2779,
+  "y": 1534,
+  "cn": "工体西路",
+  "en": "Gongti West Rd",
+  "align": "left",
+  "offset": {
+   "x": -0.85,
+   "y": 3.45
+  }
+ },
+ "M244": {
+  "type": "tsf",
+  "x": 2801,
+  "y": 1532,
+  "cn": "工人体育场",
+  "en": "Workers’ Stadium",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 5.94
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": -10.81,
+    "dy": -10.01
+   },
+   {
+    "lineId": "M17",
+    "dx": 0.01,
+    "dy": 2
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M210": {
+  "type": "dot",
+  "x": 2801,
+  "y": 1436,
+  "cn": "左家庄",
+  "en": "Zuojiazhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M245": {
+  "type": "tsf",
+  "x": 2940,
+  "y": 1532,
+  "cn": "团结湖",
+  "en": "Tuanjiehu",
+  "align": "right",
+  "offset": {
+   "x": 0.65,
+   "y": -27.67
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 10.58,
+    "dy": -10.58
+   },
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M208": {
+  "type": "dot",
+  "x": 2940,
+  "y": 1435,
+  "cn": "农业展览馆",
+  "en": "Agricultural Exhibition Center",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M182": {
+  "type": "dot",
+  "x": 2940,
+  "y": 1348,
+  "cn": "亮马桥",
+  "en": "Liangmaqiao",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M171": {
+  "type": "tsf",
+  "x": 2951,
+  "y": 1251,
+  "cn": "三元桥",
+  "en": "Sanyuanqiao",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": -11.24,
+    "dy": -0.02
+   },
+   {
+    "lineId": "M12",
+    "dx": -0.03,
+    "dy": 10.67
+   },
+   {
+    "lineId": "M34",
+    "dx": -0.02,
+    "dy": -0.03
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "M160": {
+  "type": "tsf",
+  "x": 3114,
+  "y": 1273,
+  "cn": "高家园",
+  "en": "Gaojiayuan",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 11.5,
+    "dy": -11.49
+   },
+   {
+    "lineId": "M14",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M181": {
+  "type": "dot",
+  "x": 3114,
+  "y": 1343,
+  "cn": "将台",
+  "en": "Jiangtai",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M172": {
+  "type": "dot",
+  "x": 3258,
+  "y": 1262,
+  "cn": "驼房营",
+  "en": "Tuofangying",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M137": {
+  "type": "tsf",
+  "x": 2790,
+  "y": 1156,
+  "cn": "太阳宫",
+  "en": "Taiyanggong",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0.11,
+    "dy": 10.88
+   },
+   {
+    "lineId": "M17",
+    "dx": 11.27,
+    "dy": -0.11
+   },
+   {
+    "lineId": "M33",
+    "dx": 0.1,
+    "dy": -0.1
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "M146": {
+  "type": "tsf",
+  "x": 2685,
+  "y": 1178,
+  "cn": "芍药居",
+  "en": "Shaoyaoju",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 11.65,
+    "dy": -11.72
+   },
+   {
+    "lineId": "M13",
+    "dx": -0.06,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M125": {
+  "type": "tsf",
+  "x": 2685,
+  "y": 1077,
+  "cn": "望和桥",
+  "en": "Wangheqiao",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M13",
+    "dx": -0.06,
+    "dy": 0
+   },
+   {
+    "lineId": "M33",
+    "dx": 11.07,
+    "dy": -11.14
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M144": {
+  "type": "tsf",
+  "x": 2413,
+  "y": 1178,
+  "cn": "安贞门",
+  "en": "Anzhenmen",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 11.75,
+    "dy": -11.72
+   },
+   {
+    "lineId": "M22",
+    "dx": 0.02,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M147": {
+  "type": "dot",
+  "x": 2204,
+  "y": 1167,
+  "cn": "健德门",
+  "en": "Jiandemen",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M124": {
+  "type": "dot",
+  "x": 2413,
+  "y": 1066,
+  "cn": "安慧桥",
+  "en": "Anhuiqiao",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M170": {
+  "type": "dot",
+  "x": 2204,
+  "y": 1262,
+  "cn": "马甸桥",
+  "en": "Madianqiao",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M150": {
+  "type": "dot",
+  "x": 1788,
+  "y": 1167,
+  "cn": "知春里",
+  "en": "Zhichunli",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M148": {
+  "type": "tsf",
+  "x": 1894,
+  "y": 1156,
+  "cn": "知春路",
+  "en": "Zhichun Rd",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 11.09
+   },
+   {
+    "lineId": "M18",
+    "dx": 11.24,
+    "dy": -0.15
+   },
+   {
+    "lineId": "M22",
+    "dx": 0,
+    "dy": -11.39
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M110": {
+  "type": "dot",
+  "x": 1739,
+  "y": 948,
+  "cn": "清华大学",
+  "en": "Tsinghua Univ.",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M080": {
+  "type": "tsf",
+  "x": 1778,
+  "y": 789,
+  "cn": "上地软件园东",
+  "en": "Shangdi Software Park East",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M22",
+    "dx": 0.22,
+    "dy": 10.36
+   },
+   {
+    "lineId": "M33",
+    "dx": 22,
+    "dy": -11.42
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M196": {
+  "type": "tsf",
+  "x": 2662,
+  "y": 1436,
+  "cn": "东直门",
+  "en": "Dongzhimen",
+  "align": "top-right",
+  "offset": {
+   "x": 23.78,
+   "y": -4.81
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": -0.53,
+    "dy": -20.67
+   },
+   {
+    "lineId": "M13",
+    "dx": 22.11,
+    "dy": -20.67
+   },
+   {
+    "lineId": "M22",
+    "dx": -22.62,
+    "dy": -20.67
+   },
+   {
+    "lineId": "M28",
+    "dx": 22.11,
+    "dy": 22.18
+   },
+   {
+    "lineId": "M34",
+    "dx": 22.11,
+    "dy": 0.7
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    1,
+    4
+   ]
+  ]
+ },
+ "M183": {
+  "type": "tsf",
+  "x": 2511,
+  "y": 1383,
+  "cn": "雍和宫",
+  "en": "Lama Temple",
+  "align": "top-left",
+  "offset": {
+   "x": 10.49,
+   "y": 44.51
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 0,
+    "dy": 11.16
+   },
+   {
+    "lineId": "M22",
+    "dx": 0,
+    "dy": -12.13
+   },
+   {
+    "lineId": "M5",
+    "dx": 11.28,
+    "dy": -0.13
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "M209": {
+  "type": "tsf",
+  "x": 2533,
+  "y": 1436,
+  "cn": "北新桥",
+  "en": "Beixinqiao",
+  "align": "left",
+  "offset": {
+   "x": -11.83,
+   "y": -0.21
+  },
+  "transferNodes": [
+   {
+    "lineId": "M34",
+    "dx": 9.02,
+    "dy": 1.03
+   },
+   {
+    "lineId": "M5",
+    "dx": -11.08,
+    "dy": 1.03
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M261": {
+  "type": "tsf",
+  "x": 2522,
+  "y": 1625,
+  "cn": "东四",
+  "en": "Dongsi",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -29
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 12.01,
+    "dy": -12.01
+   },
+   {
+    "lineId": "M5",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M295": {
+  "type": "dot",
+  "x": 2522,
+  "y": 1686,
+  "cn": "灯市口",
+  "en": "Dengshikou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M188": {
+  "type": "tsf",
+  "x": 2308,
+  "y": 1405,
+  "cn": "鼓楼大街",
+  "en": "Gulou St",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 11.12,
+    "dy": -11.09
+   },
+   {
+    "lineId": "M8",
+    "dx": 0.03,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M198": {
+  "type": "tsf",
+  "x": 2100,
+  "y": 1405,
+  "cn": "积水潭",
+  "en": "Jishuitan",
+  "align": "right",
+  "offset": {
+   "x": 0.35,
+   "y": -28.09
+  },
+  "transferNodes": [
+   {
+    "lineId": "M2",
+    "dx": 11.08,
+    "dy": -11.09
+   },
+   {
+    "lineId": "M19",
+    "dx": -0.02,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M101": {
+  "type": "dot",
+  "x": 1281,
+  "y": 893,
+  "cn": "安河桥北",
+  "en": "Anheqiao North",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": 0
+  }
+ },
+ "M113": {
+  "type": "tsf",
+  "x": 1506,
+  "y": 971,
+  "cn": "西苑",
+  "en": "Xiyuan",
+  "align": "top-left",
+  "offset": {
+   "x": 0.02,
+   "y": -1.47
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": 11.25,
+    "dy": 0.51
+   },
+   {
+    "lineId": "M15",
+    "dx": 11.25,
+    "dy": -23.06
+   },
+   {
+    "lineId": "M16",
+    "dx": 0.96,
+    "dy": -11.26
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M090": {
+  "type": "tsf",
+  "x": 1506,
+  "y": 819,
+  "cn": "马连洼",
+  "en": "Malianwa",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M13",
+    "dx": 11.33,
+    "dy": -11.24
+   },
+   {
+    "lineId": "M16",
+    "dx": 0.08,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M060": {
+  "type": "dot",
+  "x": 1799,
+  "y": 672,
+  "cn": "东北旺",
+  "en": "Dongbeiwang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M063": {
+  "type": "dot",
+  "x": 2092,
+  "y": 672,
+  "cn": "龙泽",
+  "en": "Longze",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M064": {
+  "type": "dot",
+  "x": 2164,
+  "y": 672,
+  "cn": "回龙观",
+  "en": "Huilongguan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M081": {
+  "type": "dot",
+  "x": 1604,
+  "y": 778,
+  "cn": "上地软件园西",
+  "en": "Shangdi Software Park West",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M089": {
+  "type": "tsf",
+  "x": 1679,
+  "y": 778,
+  "cn": "上地软件园",
+  "en": "Shangdi Software Park",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M13",
+    "dx": -5.26,
+    "dy": -5.26
+   },
+   {
+    "lineId": "M33",
+    "dx": 0,
+    "dy": -0.54
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M079": {
+  "type": "tsf",
+  "x": 1517,
+  "y": 748,
+  "cn": "西北旺",
+  "en": "Xibeiwang",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M16",
+    "dx": -10.94,
+    "dy": 0
+   },
+   {
+    "lineId": "M33",
+    "dx": 10.99,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M100": {
+  "type": "dot",
+  "x": 1506,
+  "y": 888,
+  "cn": "农大南路",
+  "en": "Nongda South Rd",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M132": {
+  "type": "dot",
+  "x": 1506,
+  "y": 1093,
+  "cn": "万泉河桥",
+  "en": "Wanquanheqiao",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M112": {
+  "type": "dot",
+  "x": 1391,
+  "y": 971,
+  "cn": "北宫门",
+  "en": "Beigongmen",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M122": {
+  "type": "dot",
+  "x": 1670,
+  "y": 1031,
+  "cn": "北京大学东门",
+  "en": "Peking Univ. East Gate",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M133": {
+  "type": "dot",
+  "x": 1670,
+  "y": 1093,
+  "cn": "中关村",
+  "en": "Zhongguancun",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M138": {
+  "type": "tsf",
+  "x": 1681,
+  "y": 1178,
+  "cn": "海淀黄庄",
+  "en": "Haidian Huangzhuang",
+  "align": "top-left",
+  "offset": {
+   "x": -12.93,
+   "y": 21.35
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": -11.25,
+    "dy": 0
+   },
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": -11.25
+   },
+   {
+    "lineId": "M21",
+    "dx": 11.45,
+    "dy": 0.2
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M164": {
+  "type": "tsf",
+  "x": 1670,
+  "y": 1273,
+  "cn": "人民大学",
+  "en": "Renmin Univ. of China",
+  "align": "left",
+  "offset": {
+   "x": -2.22,
+   "y": 5.55
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": 0.02,
+    "dy": 0
+   },
+   {
+    "lineId": "M12",
+    "dx": 10.9,
+    "dy": -10.89
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M185": {
+  "type": "dot",
+  "x": 1670,
+  "y": 1358,
+  "cn": "魏公村",
+  "en": "Weigongcun",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M205": {
+  "type": "tsf",
+  "x": 1692,
+  "y": 1446,
+  "cn": "国家图书馆",
+  "en": "National Library",
+  "align": "bottom-left",
+  "offset": {
+   "x": 21.83,
+   "y": 23.17
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": -0.05,
+    "dy": 0.79
+   },
+   {
+    "lineId": "M9",
+    "dx": -0.05,
+    "dy": -23
+   },
+   {
+    "lineId": "M16",
+    "dx": -0.05,
+    "dy": 22.63
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "M156": {
+  "type": "tsf",
+  "x": 1905,
+  "y": 1273,
+  "cn": "大钟寺",
+  "en": "Dazhongsi",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 11.49,
+    "dy": -11.49
+   },
+   {
+    "lineId": "M18",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M186": {
+  "type": "tsf",
+  "x": 1894,
+  "y": 1344,
+  "cn": "四道口",
+  "en": "Sidaokou",
+  "align": "bottom-left",
+  "offset": {
+   "x": 9,
+   "y": -45
+  },
+  "transferNodes": [
+   {
+    "lineId": "M9",
+    "dx": -0.68,
+    "dy": -11.65
+   },
+   {
+    "lineId": "M18",
+    "dx": 11.24,
+    "dy": 0.27
+   },
+   {
+    "lineId": "M27",
+    "dx": 23.57,
+    "dy": -11.38
+   }
+  ],
+  "transferEdges": [
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M126": {
+  "type": "tsf",
+  "x": 1894,
+  "y": 1054,
+  "cn": "保福寺",
+  "en": "Baofusi",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M18",
+    "dx": 10.88,
+    "dy": 0
+   },
+   {
+    "lineId": "M21",
+    "dx": 0,
+    "dy": -10.16
+   },
+   {
+    "lineId": "M22",
+    "dx": -11.26,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M118": {
+  "type": "dot",
+  "x": 1905,
+  "y": 992,
+  "cn": "五道口",
+  "en": "Wudaokou",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M157": {
+  "type": "tsf",
+  "x": 2023,
+  "y": 1273,
+  "cn": "蓟门桥",
+  "en": "Jimenqiao",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 11.49,
+    "dy": -11.49
+   },
+   {
+    "lineId": "M27",
+    "dx": -0.01,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M158": {
+  "type": "tsf",
+  "x": 2100,
+  "y": 1273,
+  "cn": "北太平庄",
+  "en": "Beitaipingzhuang",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M12",
+    "dx": 11.48,
+    "dy": -11.49
+   },
+   {
+    "lineId": "M19",
+    "dx": -0.02,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M220": {
+  "type": "dot",
+  "x": 1824,
+  "y": 1446,
+  "cn": "动物园",
+  "en": "Beijing Zoo",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M176": {
+  "type": "dot",
+  "x": 1800,
+  "y": 1332,
+  "cn": "皂君庙",
+  "en": "Zaojunmiao",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M221": {
+  "type": "dot",
+  "x": 2059,
+  "y": 1446,
+  "cn": "新街口",
+  "en": "Xinjiekou",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M107": {
+  "type": "tsf",
+  "x": 1623,
+  "y": 959,
+  "cn": "圆明园",
+  "en": "Yuanmingyuan Park",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -14
+  },
+  "transferNodes": [
+   {
+    "lineId": "M4",
+    "dx": 0,
+    "dy": 12.05
+   },
+   {
+    "lineId": "M15",
+    "dx": 0,
+    "dy": -11.44
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M197": {
+  "type": "dot",
+  "x": 2413,
+  "y": 1394,
+  "cn": "安定门",
+  "en": "Andingmen",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M108": {
+  "type": "dot",
+  "x": 2605,
+  "y": 948,
+  "cn": "关庄",
+  "en": "Guanzhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M071": {
+  "type": "tsf",
+  "x": 2860,
+  "y": 740,
+  "cn": "善各庄",
+  "en": "Shangezhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M14",
+    "dx": -0.07,
+    "dy": 10.12
+   },
+   {
+    "lineId": "M32",
+    "dx": 21.53,
+    "dy": -11.49
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M067": {
+  "type": "dot",
+  "x": 2752,
+  "y": 687,
+  "cn": "望京北",
+  "en": "Wangjing North",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M323": {
+  "type": "tsf",
+  "x": 3103,
+  "y": 1800,
+  "cn": "大望路",
+  "en": "Dawang Rd",
+  "align": "top-right",
+  "offset": {
+   "x": 11.01,
+   "y": -22.91
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 32.06,
+    "dy": -22.23
+   },
+   {
+    "lineId": "M14",
+    "dx": 11.22,
+    "dy": -0.42
+   },
+   {
+    "lineId": "M28",
+    "dx": 32.06,
+    "dy": 20.74
+   },
+   {
+    "lineId": "R1",
+    "dx": 32.06,
+    "dy": -0.41
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ]
+  ]
+ },
+ "M257": {
+  "type": "tsf",
+  "x": 2940,
+  "y": 1602,
+  "cn": "呼家楼",
+  "en": "Hujialou",
+  "align": "top-right",
+  "offset": {
+   "x": -0.15,
+   "y": 43.15
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 10.99,
+    "dy": 10.99
+   },
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M276": {
+  "type": "tsf",
+  "x": 2801,
+  "y": 1602,
+  "cn": "东大桥",
+  "en": "Dongdaqiao",
+  "align": "bottom-left",
+  "offset": {
+   "x": -6.44,
+   "y": 25.26
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 7.35,
+    "dy": 11.49
+   },
+   {
+    "lineId": "M17",
+    "dx": -0.16,
+    "dy": 19.33
+   },
+   {
+    "lineId": "M22",
+    "dx": 14.89,
+    "dy": 3.46
+   },
+   {
+    "lineId": "M28",
+    "dx": -7.84,
+    "dy": 27.33
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ]
+ },
+ "M047": {
+  "type": "tsf",
+  "x": 3385,
+  "y": 606,
+  "cn": "首国展",
+  "en": "Capital Int’l Exhibition Center",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": -7.74,
+    "dy": -7.74
+   },
+   {
+    "lineId": "M34",
+    "dx": 7.71,
+    "dy": 7.71
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M068": {
+  "type": "tsf",
+  "x": 3352,
+  "y": 639,
+  "cn": "国展",
+  "en": "China Int’l Exhibition Center",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M15",
+    "dx": -7.76,
+    "dy": -7.76
+   },
+   {
+    "lineId": "M34",
+    "dx": 7.69,
+    "dy": 7.69
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M058": {
+  "type": "dot",
+  "x": 3568,
+  "y": 609,
+  "cn": "二号航站楼",
+  "en": "Terminal 2",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M077": {
+  "type": "tsf",
+  "x": 3800,
+  "y": 766,
+  "cn": "三号航站楼",
+  "en": "Terminal 3",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M20",
+    "dx": 7.85,
+    "dy": 7.97
+   },
+   {
+    "lineId": "M34",
+    "dx": -8.16,
+    "dy": -8.03
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M258": {
+  "type": "tsf",
+  "x": 3114,
+  "y": 1602,
+  "cn": "金台路",
+  "en": "Jintai Rd",
+  "align": "top-left",
+  "offset": {
+   "x": -1.08,
+   "y": 10.13
+  },
+  "transferNodes": [
+   {
+    "lineId": "M6",
+    "dx": 11,
+    "dy": 10.99
+   },
+   {
+    "lineId": "M14",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M246": {
+  "type": "tsf",
+  "x": 3114,
+  "y": 1532,
+  "cn": "朝阳公园",
+  "en": "Sun Park",
+  "align": "left",
+  "offset": {
+   "x": -0.67,
+   "y": 5.5
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 10.59,
+    "dy": -10.58
+   },
+   {
+    "lineId": "M14",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M194": {
+  "type": "dot",
+  "x": 3114,
+  "y": 1403,
+  "cn": "东风北桥",
+  "en": "Dongfeng Beiqiao",
+  "align": "left",
+  "sameNameGroup": "D04",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M217": {
+  "type": "dot",
+  "x": 3114,
+  "y": 1462,
+  "cn": "枣营",
+  "en": "Zaoying",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M415": {
+  "type": "dot",
+  "x": 3114,
+  "y": 2048,
+  "cn": "平乐园",
+  "en": "Pingleyuan",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M214": {
+  "type": "dot",
+  "x": 3371,
+  "y": 1474,
+  "cn": "姚家园",
+  "en": "Yaojiayuan",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M195": {
+  "type": "dot",
+  "x": 3412,
+  "y": 1433,
+  "cn": "东坝南",
+  "en": "Dongba South",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M187": {
+  "type": "dot",
+  "x": 3453,
+  "y": 1392,
+  "cn": "东坝",
+  "en": "Dongba",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M153": {
+  "type": "dot",
+  "x": 3612,
+  "y": 1201,
+  "cn": "金盏南",
+  "en": "Jinzhan South",
+  "align": "left",
+  "sameNameGroup": "D54",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M281": {
+  "type": "tsf",
+  "x": 3103,
+  "y": 1678,
+  "cn": "红庙",
+  "en": "Hongmiao",
+  "align": "top-left",
+  "offset": {
+   "x": 9.72,
+   "y": -13.51
+  },
+  "transferNodes": [
+   {
+    "lineId": "M14",
+    "dx": 11.25,
+    "dy": -0.22
+   },
+   {
+    "lineId": "M20",
+    "dx": 0,
+    "dy": 12.12
+   },
+   {
+    "lineId": "M22",
+    "dx": 0,
+    "dy": -11.46
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M319": {
+     "type": "dot",
+     "x": 3226,
+     "y": 1778,
+     "cn": "四惠",
+     "en": "Sihui",
+     "align": "top",
+     "sameNameGroup": "D19",
+     "offset": { "x": 0, "y": -2 },
+     "hideLabel": true
+ },
+ "M303": {
+  "type": "dot",
+  "x": 3423,
+  "y": 1711,
+  "cn": "大黄庄",
+  "en": "Dahuangzhuang",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M275": {
+  "type": "dot",
+  "x": 3240,
+  "y": 1613,
+  "cn": "十里堡",
+  "en": "Shilipu",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M247": {
+  "type": "dot",
+  "x": 3200,
+  "y": 1522,
+  "cn": "石佛营",
+  "en": "Shifoying",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M224": {
+  "type": "tsf",
+  "x": 3258,
+  "y": 1510,
+  "cn": "朝阳站",
+  "en": "Chaoyang Rwy. Sta.",
+  "align": "top-left",
+  "offset": {
+   "x": 19.33,
+   "y": -11.11
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 0,
+    "dy": 11.54
+   },
+   {
+    "lineId": "M20",
+    "dx": 0,
+    "dy": -10.4
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M174": {
+  "type": "tsf",
+  "x": 3521,
+  "y": 1348,
+  "cn": "东坝北",
+  "en": "Dongba North",
+  "align": "top-left",
+  "offset": {
+   "x": -1.33,
+   "y": -22.93
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": -11.65,
+    "dy": -0.45
+   },
+   {
+    "lineId": "M12",
+    "dx": -11.84,
+    "dy": -21.46
+   },
+   {
+    "lineId": "M32",
+    "dx": -0.02,
+    "dy": -10.63
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M241": {
+  "type": "tsf",
+  "x": 3521,
+  "y": 1508,
+  "cn": "驹子房南",
+  "en": "Juzifang South",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M20",
+    "dx": 8.09,
+    "dy": -8.12
+   },
+   {
+    "lineId": "M32",
+    "dx": -0.02,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M207": {
+  "type": "dot",
+  "x": 3521,
+  "y": 1433,
+  "cn": "驹子房",
+  "en": "Juzifang",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M142": {
+  "type": "dot",
+  "x": 3497,
+  "y": 1147,
+  "cn": "金盏",
+  "en": "Jinzhan",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M123": {
+  "type": "dot",
+  "x": 3411,
+  "y": 1062,
+  "cn": "金盏北",
+  "en": "Jinzhan North",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M119": {
+  "type": "dot",
+  "x": 3326,
+  "y": 977,
+  "cn": "北皋",
+  "en": "Beigao",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M190": {
+  "type": "tsf",
+  "x": 3612,
+  "y": 1359,
+  "cn": "东坝东",
+  "en": "Dongba East",
+  "align": "left",
+  "offset": {
+   "x": -1.48,
+   "y": 4.9
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 11.08,
+    "dy": -11.07
+   },
+   {
+    "lineId": "M20",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M211": {
+  "type": "dot",
+  "x": 3887,
+  "y": 1449,
+  "cn": "通州商务园",
+  "en": "Tongzhou Commercial Park",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M232": {
+  "type": "tsf",
+  "x": 3898,
+  "y": 1512,
+  "cn": "通州西站",
+  "en": "Tongzhouxi Rwy. Sta.",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M36",
+    "dx": -11.06,
+    "dy": 0
+   },
+   {
+    "lineId": "M37",
+    "dx": 11.05,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M175": {
+  "type": "dot",
+  "x": 3365,
+  "y": 1293,
+  "cn": "东坝西",
+  "en": "Dongba West",
+  "align": "bottom-left",
+  "sameNameGroup": "D03",
+  "offset": {
+   "x": 1.66,
+   "y": -3.86
+  }
+ },
+ "M173": {
+  "type": "dot",
+  "x": 3567,
+  "y": 1327,
+  "cn": "北小河南",
+  "en": "Beixiaohe South",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M189": {
+  "type": "dot",
+  "x": 3684,
+  "y": 1348,
+  "cn": "楼梓庄西",
+  "en": "Louzizhuang West",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M177": {
+  "type": "dot",
+  "x": 3755,
+  "y": 1348,
+  "cn": "楼梓庄",
+  "en": "Louzizhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M193": {
+  "type": "tsf",
+  "x": 3826,
+  "y": 1359,
+  "cn": "曹各庄",
+  "en": "Caogezhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0.64,
+   "y": 14.07
+  },
+  "transferNodes": [
+   {
+    "lineId": "M3",
+    "dx": 0.04,
+    "dy": -11.07
+   },
+   {
+    "lineId": "M36",
+    "dx": 0.04,
+    "dy": 12.04
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M162": {
+     "type": "dot",
+     "x": 3892,
+     "y": 1245,
+     "cn": "曹各庄北",
+     "en": "Caogezhuang North",
+     "align": "right",
+     "sameNameGroup": "D29",
+     "offset": { "x": 2, "y": 0 },
+     "hideLabel": true
+ },
+ "M256": {
+  "type": "dot",
+  "x": 3351,
+  "y": 1613,
+  "cn": "青年路",
+  "en": "Qingnian Rd",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M277": {
+  "type": "dot",
+  "x": 3612,
+  "y": 1614,
+  "cn": "黄渠",
+  "en": "Huangqu",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M259": {
+  "type": "dot",
+  "x": 3684,
+  "y": 1614,
+  "cn": "常营",
+  "en": "Changying",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M278": {
+  "type": "dot",
+  "x": 3755,
+  "y": 1614,
+  "cn": "草房",
+  "en": "Caofang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M260": {
+  "type": "dot",
+  "x": 3827,
+  "y": 1614,
+  "cn": "物资学院路",
+  "en": "Wuzixueyuan Rd",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M262": {
+  "type": "tsf",
+  "x": 3510,
+  "y": 1624,
+  "cn": "褡裢坡",
+  "en": "Dalianpo",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 0,
+    "dy": -0.01
+   },
+   {
+    "lineId": "M6",
+    "dx": -0.01,
+    "dy": -11.09
+   },
+   {
+    "lineId": "M32",
+    "dx": 11.23,
+    "dy": -0.01
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "M289": {
+  "type": "tsf",
+  "x": 3533,
+  "y": 1700,
+  "cn": "定福庄",
+  "en": "Dingfuzhuang",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M22",
+    "dx": 0.42,
+    "dy": -0.42
+   },
+   {
+    "lineId": "M32",
+    "dx": -11.29,
+    "dy": 0
+   },
+   {
+    "lineId": "R1",
+    "dx": 0,
+    "dy": -10.89
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M298": {
+  "type": "dot",
+  "x": 3181,
+  "y": 1667,
+  "cn": "慈云寺桥",
+  "en": "Ciyunsiqiao",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M280": {
+  "type": "dot",
+  "x": 3392,
+  "y": 1667,
+  "cn": "甘露园",
+  "en": "Ganluyuan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M320": {
+  "type": "dot",
+  "x": 3310,
+  "y": 1778,
+  "cn": "四惠东",
+  "en": "Sihui East",
+  "align": "left",
+  "sameNameGroup": "D20",
+  "offset": {
+   "x": 13,
+   "y": -16.04
+  }
+ },
+ "M333": {
+  "type": "dot",
+  "x": 3415,
+  "y": 1778,
+  "cn": "高碑店",
+  "en": "Gaobeidian",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M321": {
+  "type": "dot",
+  "x": 3468,
+  "y": 1778,
+  "cn": "传媒大学",
+  "en": "Communication Univ. of China",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M348": {
+  "type": "dot",
+  "x": 3564,
+  "y": 1778,
+  "cn": "双桥",
+  "en": "Shuangqiao",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M344": {
+  "type": "tsf",
+  "x": 3720,
+  "y": 1781,
+  "cn": "八里桥",
+  "en": "Baliqiao",
+  "align": "bottom-left",
+  "offset": {
+   "x": -8,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": -8.18,
+    "dy": 8.09
+   },
+   {
+    "lineId": "M38",
+    "dx": 7.76,
+    "dy": -7.86
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M356": {
+  "type": "dot",
+  "x": 3837,
+  "y": 1815,
+  "cn": "新华西",
+  "en": "Xinhua West",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M310": {
+  "type": "dot",
+  "x": 3804,
+  "y": 1755,
+  "cn": "永顺",
+  "en": "Yongshun",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M329": {
+  "type": "tsf",
+  "x": 3758,
+  "y": 1819,
+  "cn": "通州北苑",
+  "en": "Tongzhou Beiyuan",
+  "align": "top-right",
+  "offset": {
+   "x": 4,
+   "y": -6
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": -7.99,
+    "dy": 8.2
+   },
+   {
+    "lineId": "M38",
+    "dx": 7.76,
+    "dy": -7.55
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M389": {
+  "type": "dot",
+  "x": 3837,
+  "y": 1915,
+  "cn": "果园",
+  "en": "Guoyuan",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M410": {
+  "type": "dot",
+  "x": 3980,
+  "y": 2058,
+  "cn": "梨园",
+  "en": "Liyuan",
+  "align": "top-right",
+  "offset": {
+   "x": -2,
+   "y": 2
+  }
+ },
+ "M366": {
+  "type": "dot",
+  "x": 3909,
+  "y": 1872,
+  "cn": "中仓",
+  "en": "Zhongcang",
+  "align": "left",
+  "sameNameGroup": "D05",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M355": {
+  "type": "tsf",
+  "x": 3909,
+  "y": 1826,
+  "cn": "新华",
+  "en": "Xinhua",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M38",
+    "dx": 11.08,
+    "dy": -11.07
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M446": {
+  "type": "tsf",
+  "x": 4046,
+  "y": 2123,
+  "cn": "临河里",
+  "en": "Linheli",
+  "align": "bottom-left",
+  "offset": {
+   "x": 9.19,
+   "y": 4.61
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 7,
+    "dy": 7
+   },
+   {
+    "lineId": "M39",
+    "dx": 7,
+    "dy": -7.39
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M458": {
+  "type": "dot",
+  "x": 4088,
+  "y": 2165,
+  "cn": "土桥",
+  "en": "Tuqiao",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  }
+ },
+ "M486": {
+     "type": "tsf",
+     "x": 4101,
+     "y": 2280,
+     "cn": "花庄",
+     "en": "Huazhuang",
+     "align": "left",
+     "sameNameGroup": "D45",
+     "offset": { "x": -2, "y": 0 },
+     "transferNodes": [{ "lineId": "M1", "dx": 11.06, "dy": 0 }, { "lineId": "M7", "dx": -11.24, "dy": 0 }],
+     "transferEdges": [[0, 1]],
+     "hideLabel": true
+ },
+ "M490": {
+  "type": "tsf",
+  "x": 4090,
+  "y": 2353,
+  "cn": "环球度假区",
+  "en": "Universal Resort",
+  "align": "bottom",
+  "offset": {
+   "x": 10.78,
+   "y": 0.96
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": 22.14,
+    "dy": -12.61
+   },
+   {
+    "lineId": "M7",
+    "dx": -0.08,
+    "dy": -13.04
+   },
+   {
+    "lineId": "M37",
+    "dx": 10.92,
+    "dy": -0.49
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "M468": {
+  "type": "tsf",
+  "x": 3909,
+  "y": 2218,
+  "cn": "万盛东",
+  "en": "Wansheng East",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 11.3,
+    "dy": -11.29
+   },
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M421": {
+  "type": "dot",
+  "x": 3909,
+  "y": 2060,
+  "cn": "云景北",
+  "en": "Yunjing North",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M444": {
+  "type": "tsf",
+  "x": 3909,
+  "y": 2127,
+  "cn": "云景南",
+  "en": "Yunjing South",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M37",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "M39",
+    "dx": 11.08,
+    "dy": -11.07
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M471": {
+  "type": "dot",
+  "x": 3703.5,
+  "y": 2206,
+  "cn": "黑庄户",
+  "en": "Heizhuanghu",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M428": {
+  "type": "dot",
+  "x": 3645,
+  "y": 2116,
+  "cn": "豆各庄",
+  "en": "Dougezhuang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M429": {
+  "type": "dot",
+  "x": 3777,
+  "y": 2116,
+  "cn": "怡乐中路",
+  "en": "Yile Middle Rd",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M432": {
+  "type": "dot",
+  "x": 3830,
+  "y": 2116,
+  "cn": "京洲",
+  "en": "Jingzhou",
+  "align": "right",
+  "sameNameGroup": "D08",
+  "offset": {
+   "x": -11,
+   "y": -17
+  }
+ },
+ "M445": {
+  "type": "dot",
+  "x": 3711,
+  "y": 2116,
+  "cn": "双桥南",
+  "en": "Shuangqiao South",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M350": {
+  "type": "dot",
+  "x": 3521,
+  "y": 1822,
+  "cn": "茶家坟",
+  "en": "Chajiafen",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M470": {
+  "type": "dot",
+  "x": 3526,
+  "y": 2207,
+  "cn": "黄厂",
+  "en": "Huangchang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M496": {
+  "type": "dot",
+  "x": 3526,
+  "y": 2333,
+  "cn": "郎各庄",
+  "en": "Langgezhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M451": {
+  "type": "dot",
+  "x": 3471,
+  "y": 2207,
+  "cn": "焦化厂",
+  "en": "Jiaohuachang",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M447": {
+  "type": "dot",
+  "x": 3447,
+  "y": 2116,
+  "cn": "王四营",
+  "en": "Wangsiying",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M469": {
+  "type": "dot",
+  "x": 3413,
+  "y": 2207,
+  "cn": "双合",
+  "en": "Shuanghe",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M452": {
+  "type": "dot",
+  "x": 3353,
+  "y": 2207,
+  "cn": "垡头",
+  "en": "Fatou",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M442": {
+  "type": "tsf",
+  "x": 3304,
+  "y": 2105,
+  "cn": "南楼梓庄",
+  "en": "Nanlouzizhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": -0.12,
+    "dy": 0
+   },
+   {
+    "lineId": "M11",
+    "dx": 10.77,
+    "dy": 10.89
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M412": {
+  "type": "dot",
+  "x": 3304,
+  "y": 2042,
+  "cn": "化工",
+  "en": "Huagong",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M401": {
+  "type": "tsf",
+  "x": 3114,
+  "y": 1992,
+  "cn": "九龙山",
+  "en": "Jiulongshan",
+  "align": "right",
+  "offset": {
+   "x": -2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 11.46,
+    "dy": -11.45
+   },
+   {
+    "lineId": "M14",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M394": {
+  "type": "tsf",
+  "x": 2940,
+  "y": 1992,
+  "cn": "双井",
+  "en": "Shuangjing",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 11.45,
+    "dy": -11.45
+   },
+   {
+    "lineId": "M10",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M393": {
+  "type": "dot",
+  "x": 2665,
+  "y": 1979,
+  "cn": "广渠门内",
+  "en": "Inner Guangqumen",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M392": {
+  "type": "dot",
+  "x": 2421,
+  "y": 1979,
+  "cn": "桥湾",
+  "en": "Qiaowan",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M405": {
+  "type": "tsf",
+  "x": 2801,
+  "y": 1992,
+  "cn": "广渠门外",
+  "en": "Outer Guangqumen",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 11.44,
+    "dy": -11.45
+   },
+   {
+    "lineId": "M17",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M403": {
+  "type": "dot",
+  "x": 3261,
+  "y": 1980,
+  "cn": "百子湾",
+  "en": "Baiziwan",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M381": {
+  "type": "dot",
+  "x": 3304,
+  "y": 1957,
+  "cn": "广渠路",
+  "en": "Guangqu Rd",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M424": {
+  "type": "dot",
+  "x": 3392,
+  "y": 2042,
+  "cn": "广渠东路",
+  "en": "Guangqu East Rd",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M400": {
+  "type": "dot",
+  "x": 2215,
+  "y": 1979,
+  "cn": "虎坊桥",
+  "en": "Hufangqiao",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M398": {
+  "type": "dot",
+  "x": 1892,
+  "y": 1979,
+  "cn": "广安门内",
+  "en": "Inner Guang’anmen",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M436": {
+  "type": "dot",
+  "x": 1837,
+  "y": 2138,
+  "cn": "大观园",
+  "en": "Grand View Garden",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M463": {
+  "type": "dot",
+  "x": 1881,
+  "y": 2160,
+  "cn": "西铁营",
+  "en": "Xitieying",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M416": {
+  "type": "dot",
+  "x": 1809,
+  "y": 2029,
+  "cn": "白纸坊",
+  "en": "Baizhifang",
+  "align": "bottom-right",
+  "offset": {
+   "x": -2,
+   "y": -2
+  }
+ },
+ "M379": {
+  "type": "dot",
+  "x": 1834,
+  "y": 1930,
+  "cn": "广安门",
+  "en": "Guang’anmen",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M390": {
+  "type": "dot",
+  "x": 1621,
+  "y": 1946,
+  "cn": "湾子",
+  "en": "Wanzi",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M377": {
+  "type": "tsf",
+  "x": 1588,
+  "y": 1911,
+  "cn": "北京西站",
+  "en": "Beijingxi Rwy. Sta.",
+  "align": "right",
+  "offset": {
+   "x": 35.36,
+   "y": 0.29
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 33.18,
+    "dy": 0.19
+   },
+   {
+    "lineId": "M9",
+    "dx": -13.18,
+    "dy": 0.19
+   },
+   {
+    "lineId": "M11",
+    "dx": -37.01,
+    "dy": 0.19
+   },
+   {
+    "lineId": "M21",
+    "dx": 11.21,
+    "dy": 0.19
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    3
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ]
+ },
+ "M409": {
+  "type": "dot",
+  "x": 1526,
+  "y": 1962,
+  "cn": "六里桥东",
+  "en": "Liuliqiao East",
+  "align": "top-left",
+  "offset": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "M408": {
+  "type": "tsf",
+  "x": 1462,
+  "y": 2016,
+  "cn": "六里桥",
+  "en": "Liuliqiao",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": -4.28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M9",
+    "dx": 14.66,
+    "dy": -5.17
+   },
+   {
+    "lineId": "M10",
+    "dx": -0.02,
+    "dy": -5.17
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M441": {
+  "type": "tsf",
+  "x": 1462,
+  "y": 2171,
+  "cn": "西局",
+  "en": "Xiju",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": -0.01,
+    "dy": 0
+   },
+   {
+    "lineId": "M14",
+    "dx": 10.91,
+    "dy": -10.92
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M438": {
+  "type": "dot",
+  "x": 1274,
+  "y": 2160,
+  "cn": "大井",
+  "en": "Dajing",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M467": {
+  "type": "dot",
+  "x": 1082,
+  "y": 2160,
+  "cn": "大瓦窑",
+  "en": "Dawayao",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M440": {
+  "type": "dot",
+  "x": 941,
+  "y": 2160,
+  "cn": "园博园",
+  "en": "Garden Expo Park",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M418": {
+  "type": "dot",
+  "x": 1576,
+  "y": 2057,
+  "cn": "马连道",
+  "en": "Maliandao",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M461": {
+  "type": "tsf",
+  "x": 1587,
+  "y": 2171,
+  "cn": "东管头",
+  "en": "Dongguantou",
+  "align": "left",
+  "offset": {
+   "x": -11.29,
+   "y": 4.53
+  },
+  "transferNodes": [
+   {
+    "lineId": "M14",
+    "dx": 0,
+    "dy": -11.08
+   },
+   {
+    "lineId": "M21",
+    "dx": 11.81,
+    "dy": 0
+   },
+   {
+    "lineId": "M25",
+    "dx": -11.24,
+    "dy": 0.16
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M402": {
+  "type": "tsf",
+  "x": 3204,
+  "y": 1968,
+  "cn": "大郊亭",
+  "en": "Dajiaoting",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 14
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 0,
+    "dy": 11.71
+   },
+   {
+    "lineId": "M28",
+    "dx": 0,
+    "dy": -10.87
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M378": {
+  "type": "dot",
+  "x": 3176,
+  "y": 1911,
+  "cn": "北京东站",
+  "en": "Beijingdong Rwy. Sta.",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M450": {
+  "type": "dot",
+  "x": 3304,
+  "y": 2168,
+  "cn": "欢乐谷景区",
+  "en": "Happy Valley",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M454": {
+  "type": "dot",
+  "x": 3830,
+  "y": 2206,
+  "cn": "万盛西",
+  "en": "Wansheng West",
+  "align": "right",
+  "sameNameGroup": "D02",
+  "offset": {
+   "x": -11,
+   "y": -17
+  }
+ },
+ "M453": {
+  "type": "tsf",
+  "x": 3579,
+  "y": 2218,
+  "cn": "郎辛庄",
+  "en": "Langxinzhuang",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": -28
+  },
+  "transferNodes": [
+   {
+    "lineId": "M7",
+    "dx": 11.26,
+    "dy": -11.29
+   },
+   {
+    "lineId": "M23",
+    "dx": -0.03,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M448": {
+  "type": "tsf",
+  "x": 3568,
+  "y": 2116,
+  "cn": "白鹿司",
+  "en": "Bailusi",
+  "align": "bottom-left",
+  "offset": {
+   "x": 2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "M11",
+    "dx": -10.96,
+    "dy": -0.19
+   },
+   {
+    "lineId": "M23",
+    "dx": 11.25,
+    "dy": 22.33
+   },
+   {
+    "lineId": "M32",
+    "dx": 11.25,
+    "dy": -22.35
+   },
+   {
+    "lineId": "M39",
+    "dx": 11.25,
+    "dy": -0.19
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    1
+   ]
+  ]
+ },
+ "M488": {
+  "type": "dot",
+  "x": 3909,
+  "y": 2296,
+  "cn": "田家府",
+  "en": "Tianjiafu",
+  "align": "left",
+  "offset": {
+   "x": -2,
+   "y": 0
+  }
+ },
+ "M473": {
+  "type": "dot",
+  "x": 4052,
+  "y": 2206,
+  "cn": "高楼金",
+  "en": "Gaoloujin",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M472": {
+  "type": "dot",
+  "x": 3983,
+  "y": 2206,
+  "cn": "群芳",
+  "en": "Qunfang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M430": {
+  "type": "dot",
+  "x": 3983,
+  "y": 2116,
+  "cn": "云景东",
+  "en": "Yunjing East",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 2
+  }
+ },
+ "M431": {
+  "type": "dot",
+  "x": 4096,
+  "y": 2116,
+  "cn": "梨园东",
+  "en": "Liyuan East",
+  "align": "top",
+  "offset": {
+   "x": 0,
+   "y": -2
+  }
+ },
+ "M426": {
+  "type": "dot",
+  "x": 4171,
+  "y": 2063,
+  "cn": "净水斜街",
+  "en": "Jingshui Byway",
+  "align": "right",
+  "offset": {
+   "x": 2,
+   "y": 0
+  }
+ },
+ "M396": {
+  "type": "tsf",
+  "x": 3909,
+  "y": 1975,
+  "cn": "九棵树",
+  "en": "Jiukeshu",
+  "align": "right",
+  "sameNameGroup": "D07",
+  "offset": {
+   "x": 1,
+   "y": -3.67
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": -15.37,
+    "dy": -3.88
+   },
+   {
+    "lineId": "M37",
+    "dx": 0.19,
+    "dy": -3.88
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "M306": {
+  "type": "tsf",
+  "x": 3635,
+  "y": 1755,
+  "cn": "管庄",
+  "en": "Goanzhuang",
+  "align": "bottom",
+  "offset": {
+   "x": 0,
+   "y": 24
+  },
+  "transferNodes": [
+   {
+    "lineId": "M1",
+    "dx": -0.09,
+    "dy": 22.14
+   },
+   {
+    "lineId": "M22",
+    "dx": -0.09,
+    "dy": -1.02
+   },
+   {
+    "lineId": "M38",
+    "dx": -0.09,
+    "dy": -22.86
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "M282": {
+  "type": "tsf",
+  "x": 2940,
+  "y": 1666,
+  "cn": "金台夕照",
+  "en": "Jintai Xizhao",
+  "align": "top-right",
+  "offset": {
+   "x": -0.51,
+   "y": -0.04
+  },
+  "transferNodes": [
+   {
+    "lineId": "M10",
+    "dx": 0.19,
+    "dy": 11.46
+   },
+   {
+    "lineId": "M22",
+    "dx": 12.73,
+    "dy": -0.04
+   },
+   {
+    "lineId": "M28",
+    "dx": 12.73,
+    "dy": 22.42
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "S086": {
+  "type": "dot",
+  "x": 4512,
+  "y": 1637,
+  "cn": "丁各庄",
+  "en": "Dinggezhuang",
+  "align": "top-right",
+  "suburbanCodes": [
+   "S"
+  ],
+  "sameNameGroup": "D01",
+  "metroTransferCandidate": "丁各庄",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S071": {
+  "type": "dot",
+  "x": 314,
+  "y": 1415,
+  "cn": "丁家滩",
+  "en": "Dingjiatan",
+  "align": "top-left",
+  "suburbanCodes": [
+   "D"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_D",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S167": {
+  "type": "dot",
+  "x": 3154,
+  "y": 3217,
+  "cn": "万庄",
+  "en": "Wanzhuang",
+  "align": "bottom",
+  "suburbanCodes": [
+   "G"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S111": {
+     "type": "dot",
+     "x": 3818,
+     "y": 2188,
+     "cn": "万盛西",
+     "en": "Wanshengxi",
+     "align": "right",
+     "suburbanCodes": ["C"],
+     "sameNameGroup": "D02",
+     "metroTransferCandidate": "万盛西",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 2, "y": 0 },
+     "transferNodes": [{ "lineId": "S_C", "dx": 0.23, "dy": 29.67 }],
+     "hideLabel": true
+ },
+ "S077": {
+  "type": "dot",
+  "x": 524,
+  "y": 1475,
+  "cn": "三家店",
+  "en": "Sanjiadian",
+  "align": "top-right",
+  "suburbanCodes": [
+   "M"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_M",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S059": {
+  "type": "dot",
+  "x": 4855,
+  "y": 1041,
+  "cn": "三河",
+  "en": "Sanhe",
+  "align": "top",
+  "suburbanCodes": [
+   "S"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S056": {
+  "type": "dot",
+  "x": 4833,
+  "y": 954,
+  "cn": "三河北",
+  "en": "Sanhebei",
+  "align": "top",
+  "suburbanCodes": [
+   "P"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_P",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S055": {
+  "type": "dot",
+  "x": 4751,
+  "y": 954,
+  "cn": "三河西",
+  "en": "Sanhexi",
+  "align": "top",
+  "suburbanCodes": [
+   "P"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_P",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S067": {
+     "type": "dot",
+     "x": 3391,
+     "y": 1293,
+     "cn": "东坝西",
+     "en": "Dongbaxi",
+     "align": "right",
+     "suburbanCodes": ["P"],
+     "sameNameGroup": "D03",
+     "metroTransferCandidate": "东坝西",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 2, "y": 0 },
+     "transferNodes": [{ "lineId": "S_P", "dx": 0, "dy": 0 }],
+     "hideLabel": true
+ },
+ "S070": {
+     "type": "dot",
+     "x": 3136,
+     "y": 1403,
+     "cn": "东风北桥",
+     "en": "Dongfeng Beiqiao",
+     "align": "top-right",
+     "suburbanCodes": ["P"],
+     "sameNameGroup": "D04",
+     "metroTransferCandidate": "东风北桥",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": 2 },
+     "transferNodes": [{ "lineId": "S_P", "dx": 0, "dy": 0 }],
+     "hideLabel": true
+ },
+ "S102": {
+  "type": "dot",
+  "x": 3896,
+  "y": 1888,
+  "cn": "中仓",
+  "en": "Zhongcang",
+  "align": "bottom-left",
+  "suburbanCodes": [
+   "S"
+  ],
+  "sameNameGroup": "D05",
+  "metroTransferCandidate": "中仓",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S040": {
+  "type": "dot",
+  "x": 3319,
+  "y": 517,
+  "cn": "中粮小镇",
+  "en": "Zhongliang Xiaozhen",
+  "align": "top",
+  "suburbanCodes": [
+   "N"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S122": {
+  "type": "dot",
+  "x": 1028,
+  "y": 2532,
+  "cn": "丰台西",
+  "en": "Fengtaixi",
+  "align": "left",
+  "suburbanCodes": [
+   "R"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_R",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S042": {
+  "type": "dot",
+  "x": 3947,
+  "y": 602,
+  "cn": "临河",
+  "en": "Linhe",
+  "align": "right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "sameNameGroup": "D06",
+  "metroTransferCandidate": "临河",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S045": {
+  "type": "dot",
+  "x": 3905,
+  "y": 637,
+  "cn": "临河西",
+  "en": "Linhexi",
+  "align": "left",
+  "suburbanCodes": [
+   "T"
+  ],
+  "metroTransferCandidate": "临河",
+  "metroTransferConfidence": "中",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S104": {
+     "type": "dot",
+     "x": 3872,
+     "y": 1976,
+     "cn": "九棵树",
+     "en": "Jiukeshu",
+     "align": "top-left",
+     "suburbanCodes": ["C"],
+     "sameNameGroup": "D07",
+     "metroTransferCandidate": "九棵树",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 2, "y": 2 },
+     "transferNodes": [{ "lineId": "S_C", "dx": 4.78, "dy": -4.86 }],
+     "hideLabel": true
+ },
+ "S151": {
+  "type": "dot",
+  "x": 241,
+  "y": 3185,
+  "cn": "云居寺",
+  "en": "Yunjusi",
+  "align": "right",
+  "suburbanCodes": [
+   "F"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_F",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S018": {
+  "type": "dot",
+  "x": 4552,
+  "y": 267,
+  "cn": "云西",
+  "en": "Yunxi",
+  "align": "top",
+  "suburbanCodes": [
+   "T"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S124": {
+  "type": "dot",
+  "x": 3534,
+  "y": 2588,
+  "cn": "亦庄",
+  "en": "Yizhuang",
+  "align": "right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "metroTransferCandidate": "亦庄火车站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S109": {
+     "type": "dot",
+     "x": 3818,
+     "y": 2130,
+     "cn": "京洲",
+     "en": "Jingzhou",
+     "align": "left",
+     "suburbanCodes": ["C"],
+     "sameNameGroup": "D08",
+     "metroTransferCandidate": "京洲",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": 0 },
+     "transferNodes": [{ "lineId": "S_C", "dx": 0, "dy": -2 }],
+     "hideLabel": true
+ },
+ "S089": {
+     "type": "dot",
+     "x": 3050,
+     "y": 1711,
+     "cn": "光华路",
+     "en": "Guanghualu",
+     "align": "bottom-right",
+     "suburbanCodes": ["E"],
+     "sameNameGroup": "D09",
+     "metroTransferCandidate": "光华路",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": -2 },
+     "transferNodes": [{ "lineId": "S_E", "dx": 3, "dy": 11.39 }],
+     "hideLabel": true
+ },
+ "S010": {
+  "type": "dot",
+  "x": 925,
+  "y": 166,
+  "cn": "八达岭",
+  "en": "Badaling",
+  "align": "top",
+  "suburbanCodes": [
+   "Y"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_Y",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S005": {
+  "type": "dot",
+  "x": 2641,
+  "y": 153,
+  "cn": "兴寿",
+  "en": "Xingshou",
+  "align": "top",
+  "suburbanCodes": [
+   "H"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S032": {
+  "type": "dot",
+  "x": 2522,
+  "y": 478,
+  "cn": "北七家西",
+  "en": "Beiqijiaxi",
+  "align": "top",
+  "suburbanCodes": [
+   "N"
+  ],
+  "metroTransferCandidate": "北七家",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S097": {
+  "type": "dot",
+  "x": 2649,
+  "y": 1888,
+  "cn": "北京",
+  "en": "Beijing",
+  "align": "bottom",
+  "suburbanCodes": [
+   "S"
+  ],
+  "metroTransferCandidate": "北京站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -11.52,
+   "y": 1.26
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": -11.22,
+    "dy": 0
+   }
+  ]
+ },
+ "S103": {
+  "type": "tsf",
+  "x": 3146,
+  "y": 1877,
+  "cn": "北京东",
+  "en": "Beijingdong",
+  "align": "bottom",
+  "suburbanCodes": [
+   "E",
+   "G",
+   "S",
+   "T"
+  ],
+  "metroTransferCandidate": "北京东站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": -33.24
+   },
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": -11.08
+   },
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 11.08
+   },
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 33.24
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ },
+ "S113": {
+     "type": "tsf",
+     "x": 1413,
+     "y": 2335,
+     "cn": "北京丰台",
+     "en": "Beijing Fengtai",
+     "align": "top",
+     "suburbanCodes": ["F", "G"],
+     "metroTransferCandidate": "丰台站",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 7, "y": -12.63 },
+     "transferNodes": [{ "lineId": "S_G", "dx": 6.94, "dy": -11.04 }, { "lineId": "S_F", "dx": 6.94, "dy": 12.01 }],
+     "transferEdges": [[0, 1]]
+ },
+ "S072": {
+  "type": "dot",
+  "x": 1948,
+  "y": 1422,
+  "cn": "北京北",
+  "en": "Beijingbei",
+  "align": "right",
+  "suburbanCodes": [
+   "H"
+  ],
+  "metroTransferCandidate": "西直门",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 1.81,
+   "y": 1.16
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 1.84
+   }
+  ]
+ },
+ "S108": {
+  "type": "dot",
+  "x": 2107,
+  "y": 2127,
+  "cn": "北京南",
+  "en": "Beijingnan",
+  "align": "top-left",
+  "suburbanCodes": [
+   "G"
+  ],
+  "metroTransferCandidate": "北京南站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": -6,
+    "dy": 11.61
+   }
+  ],
+  "hideLabel": true
+ },
+ "S081": {
+  "type": "tsf",
+  "x": 3288,
+  "y": 1539,
+  "cn": "北京朝阳",
+  "en": "Beijing Chaoyang",
+  "align": "right",
+  "suburbanCodes": [
+   "E",
+   "R"
+  ],
+  "metroTransferCandidate": "朝阳站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 12.78,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": -11.12,
+    "dy": 0
+   },
+   {
+    "lineId": "S_R",
+    "dx": 11.16,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S095": {
+     "type": "dot",
+     "x": 1550,
+     "y": 1888,
+     "cn": "北京西",
+     "en": "Beijingxi",
+     "align": "top",
+     "suburbanCodes": ["S"],
+     "metroTransferCandidate": "北京西站",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": -2 },
+     "transferNodes": [{ "lineId": "S_S", "dx": 0.84, "dy": 0 }]
+ },
+ "S093": {
+  "type": "tsf",
+  "x": 4287,
+  "y": 1792,
+  "cn": "北京通州",
+  "en": "Beijing Tongzhou",
+  "align": "top-left",
+  "suburbanCodes": [
+   "A",
+   "S"
+  ],
+  "metroTransferCandidate": "通州站",
+  "metroTransferConfidence": "中",
+  "offset": {
+   "x": -5,
+   "y": -5
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": -7.32,
+    "dy": -7.32
+   },
+   {
+    "lineId": "S_S",
+    "dx": 7.28,
+    "dy": 7.28
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S020": {
+  "type": "dot",
+  "x": 4051,
+  "y": 267,
+  "cn": "北房西桥",
+  "en": "Beifang Xiqiao",
+  "align": "bottom",
+  "suburbanCodes": [
+   "T"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S049": {
+  "type": "dot",
+  "x": 2612,
+  "y": 693,
+  "cn": "北苑",
+  "en": "Beiyuan",
+  "align": "bottom",
+  "suburbanCodes": [
+   "E"
+  ],
+  "sameNameGroup": "D10",
+  "metroTransferCandidate": "北苑",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S161": {
+  "type": "dot",
+  "x": 4735,
+  "y": 3234,
+  "cn": "北辰",
+  "en": "Beichen",
+  "align": "top",
+  "suburbanCodes": [
+   "NW"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_NW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S160": {
+  "type": "dot",
+  "x": 4574,
+  "y": 3234,
+  "cn": "北辰活力区",
+  "en": "Beichen Huoliqu",
+  "align": "top",
+  "suburbanCodes": [
+   "NW"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_NW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S159": {
+  "type": "dot",
+  "x": 4412,
+  "y": 3234,
+  "cn": "北辰科技园北",
+  "en": "Beichen Kejiyuanbei",
+  "align": "top",
+  "suburbanCodes": [
+   "JW"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S116": {
+     "type": "dot",
+     "x": 3130,
+     "y": 2372,
+     "cn": "十八里店",
+     "en": "Shibalidian",
+     "align": "top-left",
+     "suburbanCodes": ["R"],
+     "sameNameGroup": "D11",
+     "metroTransferCandidate": "十八里店",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 2, "y": 2 },
+     "transferNodes": [{ "lineId": "S_R", "dx": 0, "dy": 0 }],
+     "hideLabel": true
+ },
+ "S164": {
+  "type": "dot",
+  "x": 241,
+  "y": 3225,
+  "cn": "十渡",
+  "en": "Shidu",
+  "align": "right",
+  "suburbanCodes": [
+   "F"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_F",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S123": {
+  "type": "dot",
+  "x": 1196,
+  "y": 2556,
+  "cn": "南信号",
+  "en": "Nanxinhao",
+  "align": "left",
+  "suburbanCodes": [
+   "G"
+  ],
+  "sameNameGroup": "D12",
+  "metroTransferCandidate": "南信号",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "hideLabel": true
+ },
+ "S012": {
+  "type": "tsf",
+  "x": 1202,
+  "y": 166,
+  "cn": "南口",
+  "en": "Nankou",
+  "align": "top",
+  "suburbanCodes": [
+   "E",
+   "Y"
+  ],
+  "metroTransferCandidate": "南口站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_Y",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 41.8
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S038": {
+  "type": "dot",
+  "x": 3675,
+  "y": 482,
+  "cn": "南法信",
+  "en": "Nanfaxin",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "A"
+  ],
+  "sameNameGroup": "D13",
+  "metroTransferCandidate": "南法信",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S158": {
+  "type": "dot",
+  "x": 4251,
+  "y": 3234,
+  "cn": "南湖",
+  "en": "Nanhu",
+  "align": "top",
+  "suburbanCodes": [
+   "JW"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S126": {
+  "type": "dot",
+  "x": 2263,
+  "y": 2729,
+  "cn": "南苑",
+  "en": "Nanyuan",
+  "align": "left",
+  "suburbanCodes": [
+   "E"
+  ],
+  "sameNameGroup": "D14",
+  "metroTransferCandidate": "南苑",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 5,
+    "dy": 7.6
+   }
+  ],
+  "hideLabel": true
+ },
+ "S131": {
+  "type": "dot",
+  "x": 2263,
+  "y": 2883,
+  "cn": "南苑南",
+  "en": "Nanyuannan",
+  "align": "left",
+  "suburbanCodes": [
+   "E"
+  ],
+  "sameNameGroup": "D15",
+  "metroTransferCandidate": "南苑南",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 4.83,
+    "dy": -3.41
+   }
+  ],
+  "hideLabel": true
+ },
+ "S156": {
+  "type": "dot",
+  "x": 3928,
+  "y": 3234,
+  "cn": "南蔡村",
+  "en": "Nancaicun",
+  "align": "top",
+  "suburbanCodes": [
+   "JW"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S129": {
+  "type": "dot",
+  "x": 241,
+  "y": 2811,
+  "cn": "南观村",
+  "en": "Nanguancun",
+  "align": "right",
+  "suburbanCodes": [
+   "F"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_F",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S007": {
+  "type": "dot",
+  "x": 4850,
+  "y": 153,
+  "cn": "古北口",
+  "en": "Gubeikou",
+  "align": "top",
+  "suburbanCodes": [
+   "H"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S034": {
+  "type": "dot",
+  "x": 1866,
+  "y": 478,
+  "cn": "史各庄",
+  "en": "Shigezhuang",
+  "align": "top-right",
+  "suburbanCodes": [
+   "N"
+  ],
+  "sameNameGroup": "D16",
+  "metroTransferCandidate": "史各庄",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -15.68,
+   "y": -0.28
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": -3,
+    "dy": 0
+   }
+  ]
+ },
+ "S114": {
+  "type": "dot",
+  "x": 833,
+  "y": 2330,
+  "cn": "后吕村",
+  "en": "Houlvcun",
+  "align": "left",
+  "suburbanCodes": [
+   "S"
+  ],
+  "sameNameGroup": "D17",
+  "metroTransferCandidate": "后吕村",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S127": {
+  "type": "tsf",
+  "x": 3512,
+  "y": 2732,
+  "cn": "嘉会湖",
+  "en": "Jiahuihu",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "A",
+   "C",
+   "JW"
+  ],
+  "sameNameGroup": "D18",
+  "metroTransferCandidate": "嘉会湖",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": -7.36,
+    "dy": -7.34
+   },
+   {
+    "lineId": "S_A",
+    "dx": 7.28,
+    "dy": 7.3
+   },
+   {
+    "lineId": "S_JW",
+    "dx": 7.28,
+    "dy": 31.12
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "S090": {
+  "type": "dot",
+  "x": 3226,
+  "y": 1711,
+  "cn": "四惠",
+  "en": "Sihui",
+  "align": "top",
+  "suburbanCodes": [
+   "E"
+  ],
+  "sameNameGroup": "D19",
+  "metroTransferCandidate": "四惠",
+  "metroTransferConfidence": "中",
+  "offset": {
+   "x": 0,
+   "y": 39
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 41
+   }
+  ]
+ },
+ "S088": {
+     "type": "tsf",
+     "x": 3300,
+     "y": 1736,
+     "cn": "四惠东",
+     "en": "Sihuidong",
+     "align": "bottom-left",
+     "suburbanCodes": ["E", "R"],
+     "sameNameGroup": "D20",
+     "metroTransferCandidate": "四惠东",
+     "metroTransferConfidence": "中",
+     "offset": { "x": -6.17, "y": 6 },
+     "transferNodes": [{ "lineId": "S_R", "dx": 43.57, "dy": 52.23 }, { "lineId": "S_E", "dx": 22.81, "dy": 52.23 }],
+     "transferEdges": [[0, 1]],
+     "hideLabel": true
+ },
+ "S169": {
+  "type": "dot",
+  "x": 2048,
+  "y": 3240,
+  "cn": "固安",
+  "en": "Gu’an",
+  "align": "left",
+  "suburbanCodes": [
+   "G"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S130": {
+  "type": "dot",
+  "x": 286,
+  "y": 2865,
+  "cn": "坨里",
+  "en": "Tuoli",
+  "align": "top",
+  "suburbanCodes": [
+   "L"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_L",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S155": {
+  "type": "dot",
+  "x": 3767,
+  "y": 3234,
+  "cn": "城关工业区",
+  "en": "Chengguan Gongyequ",
+  "align": "top",
+  "suburbanCodes": [
+   "JW"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S100": {
+  "type": "dot",
+  "x": 3658,
+  "y": 1888,
+  "cn": "塔营",
+  "en": "Taying",
+  "align": "bottom",
+  "suburbanCodes": [
+   "S"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S137": {
+  "type": "dot",
+  "x": 2182,
+  "y": 2990,
+  "cn": "大兴新城",
+  "en": "Daxing Xincheng",
+  "align": "top-right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "sameNameGroup": "D21",
+  "metroTransferCandidate": "大兴新城",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S139": {
+  "type": "dot",
+  "x": 2305,
+  "y": 2990,
+  "cn": "大兴新城东",
+  "en": "Daxing Xinchengdong",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "sameNameGroup": "D22",
+  "metroTransferCandidate": "大兴新城东",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S153": {
+  "type": "dot",
+  "x": 2210,
+  "y": 3207,
+  "cn": "大兴机场",
+  "en": "Daxing Airport",
+  "align": "right",
+  "suburbanCodes": [
+   "A"
+  ],
+  "sameNameGroup": "D23",
+  "metroTransferCandidate": "大兴机场",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S170": {
+  "type": "dot",
+  "x": 2210,
+  "y": 3247,
+  "cn": "大兴机场南",
+  "en": "Daxing Airport South",
+  "align": "right",
+  "suburbanCodes": [
+   "A"
+  ],
+  "sameNameGroup": "D24",
+  "metroTransferCandidate": "大兴机场南",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S135": {
+  "type": "dot",
+  "x": 1327,
+  "y": 2990,
+  "cn": "大兴西",
+  "en": "Daxingxi",
+  "align": "top",
+  "suburbanCodes": [
+   "C"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S115": {
+  "type": "tsf",
+  "x": 4842,
+  "y": 2337,
+  "cn": "大厂",
+  "en": "Dachang",
+  "align": "left",
+  "suburbanCodes": [
+   "LF",
+   "S"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_LF",
+    "dx": -12.12,
+    "dy": 0
+   },
+   {
+    "lineId": "S_S",
+    "dx": 12.12,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S075": {
+  "type": "dot",
+  "x": 271,
+  "y": 1458,
+  "cn": "大台",
+  "en": "Datai",
+  "align": "top-left",
+  "suburbanCodes": [
+   "D"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_D",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S107": {
+  "type": "dot",
+  "x": 730,
+  "y": 2111,
+  "cn": "大灰厂",
+  "en": "Dahuichang",
+  "align": "top-left",
+  "suburbanCodes": [
+   "F"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_F",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S165": {
+  "type": "dot",
+  "x": 3664,
+  "y": 3215,
+  "cn": "大王古庄",
+  "en": "Dawangguzhuang",
+  "align": "left",
+  "suburbanCodes": [
+   "JW"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S182": {
+  "type": "dot",
+  "x": 4655,
+  "y": 3341,
+  "cn": "天津西",
+  "en": "Tianjinxi",
+  "align": "right",
+  "suburbanCodes": [
+   "JL"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JL",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S166": {
+  "type": "dot",
+  "x": 3011,
+  "y": 3217,
+  "cn": "安定",
+  "en": "Anding",
+  "align": "bottom",
+  "suburbanCodes": [
+   "G"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S080": {
+  "type": "dot",
+  "x": 4327,
+  "y": 1528,
+  "cn": "宋庄南",
+  "en": "Songzhuangnan",
+  "align": "right",
+  "suburbanCodes": [
+   "A"
+  ],
+  "sameNameGroup": "D25",
+  "metroTransferCandidate": "宋庄南",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S031": {
+  "type": "dot",
+  "x": 2286,
+  "y": 478,
+  "cn": "宏福",
+  "en": "Hongfu",
+  "align": "top",
+  "suburbanCodes": [
+   "N"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S019": {
+  "type": "dot",
+  "x": 4697,
+  "y": 267,
+  "cn": "密云北",
+  "en": "Miyunbei",
+  "align": "top",
+  "suburbanCodes": [
+   "T"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S120": {
+  "type": "dot",
+  "x": 2739,
+  "y": 2505,
+  "cn": "小红门",
+  "en": "Xiaohongmen",
+  "align": "top",
+  "suburbanCodes": [
+   "R"
+  ],
+  "sameNameGroup": "D26",
+  "metroTransferCandidate": "小红门",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_R",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S098": {
+  "type": "dot",
+  "x": 3485,
+  "y": 1888,
+  "cn": "小郊亭",
+  "en": "Xiaojiaoting",
+  "align": "bottom",
+  "suburbanCodes": [
+   "S"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S011": {
+  "type": "dot",
+  "x": 1061,
+  "y": 166,
+  "cn": "居庸关",
+  "en": "Juyongguan",
+  "align": "top",
+  "suburbanCodes": [
+   "Y"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_Y",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S099": {
+  "type": "tsf",
+  "x": 3572,
+  "y": 1877,
+  "cn": "市郊双桥",
+  "en": "BJSR Shuangqiao",
+  "align": "bottom",
+  "suburbanCodes": [
+   "S",
+   "T"
+  ],
+  "metroTransferCandidate": "双桥",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 0,
+   "y": 12.5
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": -11.08
+   },
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 11.08
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S121": {
+  "type": "dot",
+  "x": 2140,
+  "y": 2505,
+  "cn": "市郊大红门",
+  "en": "BJSR Dahongmen",
+  "align": "bottom",
+  "suburbanCodes": [
+   "R"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_R",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S021": {
+  "type": "tsf",
+  "x": 1604,
+  "y": 338,
+  "cn": "市郊昌平",
+  "en": "BJSR Changping",
+  "align": "top-right",
+  "suburbanCodes": [
+   "E",
+   "H"
+  ],
+  "metroTransferCandidate": "昌平",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 8.42,
+   "y": -6.93
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 8.16,
+    "dy": -8.12
+   },
+   {
+    "lineId": "S_H",
+    "dx": -8.12,
+    "dy": 8.16
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S053": {
+  "type": "dot",
+  "x": 2902,
+  "y": 770,
+  "cn": "市郊望京",
+  "en": "BJSR Wangjing",
+  "align": "bottom",
+  "suburbanCodes": [
+   "E"
+  ],
+  "metroTransferCandidate": "望京",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S027": {
+  "type": "dot",
+  "x": 1697,
+  "y": 415,
+  "cn": "市郊沙河",
+  "en": "BJSR Shahe",
+  "align": "top-right",
+  "suburbanCodes": [
+   "E"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S132": {
+  "type": "dot",
+  "x": 241,
+  "y": 2920,
+  "cn": "市郊燕山",
+  "en": "BJSR Yanshan",
+  "align": "right",
+  "suburbanCodes": [
+   "F"
+  ],
+  "metroTransferCandidate": "燕山",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_F",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S106": {
+  "type": "dot",
+  "x": 3412,
+  "y": 2079,
+  "cn": "市郊百子湾",
+  "en": "BJSR Baiziwan",
+  "align": "right",
+  "suburbanCodes": [
+   "R"
+  ],
+  "metroTransferCandidate": "百子湾",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_R",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S035": {
+  "type": "dot",
+  "x": 3788,
+  "y": 479,
+  "cn": "市郊顺义",
+  "en": "BJSR Shunyi",
+  "align": "right",
+  "suburbanCodes": [
+   "T"
+  ],
+  "metroTransferCandidate": "顺义",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S179": {
+  "type": "dot",
+  "x": 3384,
+  "y": 3289,
+  "cn": "广阳",
+  "en": "Guangyang",
+  "align": "bottom",
+  "suburbanCodes": [
+   "G"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S142": {
+     "type": "dot",
+     "x": 1171,
+     "y": 2990,
+     "cn": "广阳城",
+     "en": "Guangyangcheng",
+     "align": "bottom",
+     "suburbanCodes": ["C"],
+     "sameNameGroup": "D27",
+     "metroTransferCandidate": "广阳城",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": 2 },
+     "transferNodes": [{ "lineId": "S_C", "dx": 0, "dy": 0 }],
+     "hideLabel": true
+ },
+ "S022": {
+  "type": "dot",
+  "x": 3705,
+  "y": 307,
+  "cn": "庙城",
+  "en": "Miaocheng",
+  "align": "bottom",
+  "suburbanCodes": [
+   "H"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S009": {
+  "type": "dot",
+  "x": 529,
+  "y": 166,
+  "cn": "康庄",
+  "en": "Kangzhuang",
+  "align": "top",
+  "suburbanCodes": [
+   "Y"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_Y",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S168": {
+  "type": "tsf",
+  "x": 3319,
+  "y": 3210,
+  "cn": "廊坊北",
+  "en": "Langfangbei",
+  "align": "bottom",
+  "suburbanCodes": [
+   "A",
+   "JL",
+   "LF"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 7.6,
+    "dy": -14.32
+   },
+   {
+    "lineId": "S_LF",
+    "dx": -15.24,
+    "dy": 7.16
+   },
+   {
+    "lineId": "S_JL",
+    "dx": 7.6,
+    "dy": 7.16
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "S148": {
+  "type": "dot",
+  "x": 3597,
+  "y": 3147,
+  "cn": "廊坊开发区",
+  "en": "Langfang Kaifaqu",
+  "align": "left",
+  "suburbanCodes": [
+   "JW"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S171": {
+  "type": "dot",
+  "x": 3082,
+  "y": 3269,
+  "cn": "廊坊西",
+  "en": "Langfangxi",
+  "align": "top",
+  "suburbanCodes": [
+   "A"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S001": {
+  "type": "dot",
+  "x": 716,
+  "y": 136,
+  "cn": "延庆",
+  "en": "Yanqing",
+  "align": "top",
+  "suburbanCodes": [
+   "Y"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_Y",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S062": {
+  "type": "tsf",
+  "x": 4109,
+  "y": 1224,
+  "cn": "徐辛庄",
+  "en": "Xuxinzhuang",
+  "align": "top-left",
+  "suburbanCodes": [
+   "A",
+   "C",
+   "P",
+   "T"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_P",
+    "dx": -33.36,
+    "dy": 0
+   },
+   {
+    "lineId": "S_T",
+    "dx": -11.08,
+    "dy": 0
+   },
+   {
+    "lineId": "S_C",
+    "dx": 11.24,
+    "dy": 0
+   },
+   {
+    "lineId": "S_A",
+    "dx": 33.2,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ },
+ "S023": {
+  "type": "tsf",
+  "x": 3788,
+  "y": 307,
+  "cn": "怀柔",
+  "en": "Huairou",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "A",
+   "H",
+   "T"
+  ],
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": -21.36,
+    "dy": 0
+   },
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "lineId": "S_H",
+    "dx": 21.32,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "S003": {
+  "type": "tsf",
+  "x": 4066,
+  "y": 152,
+  "cn": "怀柔北",
+  "en": "Huairoubei",
+  "align": "top-right",
+  "suburbanCodes": [
+   "H",
+   "T"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0.32
+   },
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 22.24
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S015": {
+  "type": "dot",
+  "x": 4004,
+  "y": 204,
+  "cn": "怀柔科学城",
+  "en": "Huairou Kexuecheng",
+  "align": "right",
+  "suburbanCodes": [
+   "H"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S024": {
+  "type": "dot",
+  "x": 3963,
+  "y": 307,
+  "cn": "怀柔科学城南",
+  "en": "Huairou Kexuechengnan",
+  "align": "bottom",
+  "suburbanCodes": [
+   "H"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S133": {
+  "type": "tsf",
+  "x": 921,
+  "y": 2926,
+  "cn": "房山东",
+  "en": "Fangshandong",
+  "align": "left",
+  "suburbanCodes": [
+   "G",
+   "S"
+  ],
+  "metroTransferCandidate": "房山东站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -12.93,
+   "y": -0.58
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": -11.2,
+    "dy": 0
+   },
+   {
+    "lineId": "S_G",
+    "dx": 11.2,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S068": {
+  "type": "dot",
+  "x": 1950,
+  "y": 1348,
+  "cn": "文慧园",
+  "en": "Wenhuiyuan",
+  "align": "right",
+  "suburbanCodes": [
+   "E"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S069": {
+  "type": "dot",
+  "x": 334,
+  "y": 1395,
+  "cn": "斜河涧",
+  "en": "Xiehejian",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "D"
+  ],
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_D",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S119": {
+  "type": "dot",
+  "x": 1991,
+  "y": 2505,
+  "cn": "新发地",
+  "en": "Xinfadi",
+  "align": "top",
+  "suburbanCodes": [
+   "R"
+  ],
+  "sameNameGroup": "D28",
+  "metroTransferCandidate": "新发地",
+  "metroTransferConfidence": "中",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_R",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S079": {
+  "type": "dot",
+  "x": 3931,
+  "y": 1512,
+  "cn": "新通州西",
+  "en": "Tongzhouxi (New)",
+  "align": "right",
+  "suburbanCodes": [
+   "T"
+  ],
+  "metroTransferCandidate": "通州西站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S094": {
+  "type": "dot",
+  "x": 3708,
+  "y": 1822,
+  "cn": "旧通州西",
+  "en": "Tongzhouxi (Old)",
+  "align": "left",
+  "suburbanCodes": [
+   "T"
+  ],
+  "offset": {
+   "x": 4,
+   "y": -4
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 3.82,
+    "dy": 5.2
+   }
+  ]
+ },
+ "S004": {
+  "type": "dot",
+  "x": 1675,
+  "y": 153,
+  "cn": "昌平北",
+  "en": "Changpingbei",
+  "align": "top",
+  "suburbanCodes": [
+   "H"
+  ],
+  "metroTransferCandidate": "昌平",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S063": {
+  "type": "dot",
+  "x": 3892,
+  "y": 1224,
+  "cn": "曹各庄北",
+  "en": "Caogezhuangbei",
+  "align": "top",
+  "suburbanCodes": [
+   "P"
+  ],
+  "sameNameGroup": "D29",
+  "metroTransferCandidate": "曹各庄北",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_P",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S078": {
+  "type": "dot",
+  "x": 251,
+  "y": 1478,
+  "cn": "木城涧",
+  "en": "Muchengjian",
+  "align": "bottom",
+  "suburbanCodes": [
+   "D"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_D",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S092": {
+  "type": "dot",
+  "x": 1740,
+  "y": 1799,
+  "cn": "木樨地",
+  "en": "Muxidi",
+  "align": "right",
+  "suburbanCodes": [
+   "E"
+  ],
+  "sameNameGroup": "D30",
+  "metroTransferCandidate": "木樨地",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 1.17,
+   "y": -5.5
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": -11.04
+   }
+  ],
+  "hideLabel": true
+ },
+ "S037": {
+  "type": "dot",
+  "x": 2761,
+  "y": 478,
+  "cn": "未来科学城",
+  "en": "Weilaikexuecheng",
+  "align": "bottom",
+  "suburbanCodes": [
+   "N"
+  ],
+  "sameNameGroup": "D31",
+  "metroTransferCandidate": "未来科学城",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S030": {
+     "type": "dot",
+     "x": 2002,
+     "y": 478,
+     "cn": "朱辛庄",
+     "en": "Zhuxinzhuang",
+     "align": "top-right",
+     "suburbanCodes": ["N"],
+     "sameNameGroup": "D32",
+     "metroTransferCandidate": "朱辛庄",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": -2 },
+     "transferNodes": [{ "lineId": "S_N", "dx": -13.93, "dy": 0.17 }],
+     "hideLabel": true
+ },
+ "S052": {
+  "type": "dot",
+  "x": 4094,
+  "y": 797,
+  "cn": "李桥",
+  "en": "Liqiao",
+  "align": "top-right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S180": {
+  "type": "dot",
+  "x": 4332,
+  "y": 3341,
+  "cn": "杨村",
+  "en": "Yangcun",
+  "align": "top",
+  "suburbanCodes": [
+   "JL"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JL",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S016": {
+  "type": "dot",
+  "x": 4004,
+  "y": 247,
+  "cn": "杨雁路",
+  "en": "Yangyanlu",
+  "align": "right",
+  "suburbanCodes": [
+   "H"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S150": {
+  "type": "dot",
+  "x": 2048,
+  "y": 3178,
+  "cn": "榆垡北",
+  "en": "Yufabei",
+  "align": "left",
+  "suburbanCodes": [
+   "G"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S154": {
+  "type": "dot",
+  "x": 2048,
+  "y": 3209,
+  "cn": "榆垡南",
+  "en": "Yufanan",
+  "align": "left",
+  "suburbanCodes": [
+   "G"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S043": {
+  "type": "dot",
+  "x": 1431,
+  "y": 624,
+  "cn": "永丰",
+  "en": "Yongfeng",
+  "align": "top",
+  "suburbanCodes": [
+   "N"
+  ],
+  "sameNameGroup": "D33",
+  "metroTransferCandidate": "永丰",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S177": {
+  "type": "dot",
+  "x": 2376,
+  "y": 3289,
+  "cn": "永清北",
+  "en": "Yongqingbei",
+  "align": "top",
+  "suburbanCodes": [
+   "LF"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_LF",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S176": {
+  "type": "dot",
+  "x": 2109,
+  "y": 3289,
+  "cn": "永清西",
+  "en": "Yongqingxi",
+  "align": "top",
+  "suburbanCodes": [
+   "LF"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_LF",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S008": {
+  "type": "dot",
+  "x": 241,
+  "y": 166,
+  "cn": "沙城",
+  "en": "Shacheng",
+  "align": "top",
+  "suburbanCodes": [
+   "Y"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_Y",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S036": {
+  "type": "dot",
+  "x": 2613,
+  "y": 478,
+  "cn": "海䴖落",
+  "en": "Haijingluo",
+  "align": "bottom",
+  "suburbanCodes": [
+   "N"
+  ],
+  "sameNameGroup": "D34",
+  "metroTransferCandidate": "海䴖落",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S141": {
+  "type": "dot",
+  "x": 2802,
+  "y": 2990,
+  "cn": "海宴庄",
+  "en": "Haiyanzhuang",
+  "align": "bottom",
+  "suburbanCodes": [
+   "C"
+  ],
+  "sameNameGroup": "D35",
+  "metroTransferCandidate": "海宴庄",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S172": {
+  "type": "dot",
+  "x": 798,
+  "y": 3234,
+  "cn": "涿州",
+  "en": "Zhuozhou",
+  "align": "bottom",
+  "suburbanCodes": [
+   "S"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S162": {
+  "type": "dot",
+  "x": 4853,
+  "y": 3234,
+  "cn": "淮淀",
+  "en": "Huaidian",
+  "align": "top",
+  "suburbanCodes": [
+   "NW"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_NW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S060": {
+  "type": "dot",
+  "x": 1950,
+  "y": 1114,
+  "cn": "清华园",
+  "en": "Qinghuayuan",
+  "align": "right",
+  "suburbanCodes": [
+   "E"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S054": {
+  "type": "tsf",
+  "x": 1850,
+  "y": 817,
+  "cn": "清河",
+  "en": "Qinghe",
+  "align": "left",
+  "suburbanCodes": [
+   "E",
+   "H"
+  ],
+  "metroTransferCandidate": "清河站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -11,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": -10.56,
+    "dy": 0.04
+   },
+   {
+    "lineId": "S_E",
+    "dx": 10.6,
+    "dy": 0.04
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ],
+  "hideLabel": true
+ },
+ "S061": {
+  "type": "dot",
+  "x": 4666,
+  "y": 1174,
+  "cn": "潮白大街",
+  "en": "Chaobai Dajie",
+  "align": "left",
+  "suburbanCodes": [
+   "P"
+  ],
+  "sameNameGroup": "D36",
+  "metroTransferCandidate": "潮白大街",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_P",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S140": {
+  "type": "dot",
+  "x": 2483,
+  "y": 2990,
+  "cn": "瀛海南",
+  "en": "Yinghainan",
+  "align": "bottom",
+  "suburbanCodes": [
+   "C"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S178": {
+  "type": "dot",
+  "x": 2519,
+  "y": 3289,
+  "cn": "炊庄",
+  "en": "Chuizhuang",
+  "align": "top",
+  "suburbanCodes": [
+   "LF"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_LF",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S064": {
+  "type": "dot",
+  "x": 4598,
+  "y": 1224,
+  "cn": "燕灵路",
+  "en": "Yanlinglu",
+  "align": "bottom",
+  "suburbanCodes": [
+   "P"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_P",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S087": {
+  "type": "tsf",
+  "x": 4743,
+  "y": 1648,
+  "cn": "市郊燕郊",
+  "en": "BJSR Yanjiao",
+  "align": "top",
+  "suburbanCodes": [
+   "LF",
+   "S"
+  ],
+  "sameNameGroup": "D37",
+  "metroTransferCandidate": "燕郊",
+  "metroTransferConfidence": "中",
+  "offset": {
+   "x": 0,
+   "y": -12.98
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0.19,
+    "dy": -11.55
+   },
+   {
+    "lineId": "S_LF",
+    "dx": 0.18,
+    "dy": 11.04
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S026": {
+  "type": "tsf",
+  "x": 3777,
+  "y": 364,
+  "cn": "牛栏山",
+  "en": "Niulanshan",
+  "align": "right",
+  "suburbanCodes": [
+   "A",
+   "T"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": -10.68,
+    "dy": 0
+   },
+   {
+    "lineId": "S_T",
+    "dx": 10.68,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S175": {
+  "type": "dot",
+  "x": 2048,
+  "y": 3271,
+  "cn": "牛驼",
+  "en": "Niutuo",
+  "align": "right",
+  "suburbanCodes": [
+   "G"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S073": {
+  "type": "dot",
+  "x": 292,
+  "y": 1437,
+  "cn": "王平",
+  "en": "Wangping",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "D"
+  ],
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_D",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S163": {
+  "type": "dot",
+  "x": 825,
+  "y": 3208,
+  "cn": "琉璃河",
+  "en": "Liulihe",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "S"
+  ],
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S076": {
+  "type": "dot",
+  "x": 411,
+  "y": 1452,
+  "cn": "琉璃渠",
+  "en": "Liuliqu",
+  "align": "left",
+  "suburbanCodes": [
+   "D"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_D",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S029": {
+     "type": "tsf",
+     "x": 1786,
+     "y": 486,
+     "cn": "生命谷",
+     "en": "Shengminggu",
+     "align": "top",
+     "suburbanCodes": ["E", "N"],
+     "sameNameGroup": "D38",
+     "metroTransferCandidate": "生命谷",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": -2 },
+     "transferNodes": [{ "lineId": "S_N", "dx": 27.03, "dy": 19.33 }, { "lineId": "S_E", "dx": 2.48, "dy": 19.38 }],
+     "transferEdges": [[0, 1]],
+     "hideLabel": true
+ },
+ "S074": {
+  "type": "dot",
+  "x": 4121,
+  "y": 1432,
+  "cn": "疃里西",
+  "en": "Tuanlixi",
+  "align": "right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "sameNameGroup": "D39",
+  "metroTransferCandidate": "疃里西",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S083": {
+  "type": "tsf",
+  "x": 3288,
+  "y": 1580,
+  "cn": "石佛营东",
+  "en": "Shifoyingdong",
+  "align": "right",
+  "suburbanCodes": [
+   "E",
+   "R"
+  ],
+  "metroTransferCandidate": "石佛营",
+  "metroTransferConfidence": "低",
+  "offset": {
+   "x": 12.78,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": -11.12,
+    "dy": 0
+   },
+   {
+    "lineId": "S_R",
+    "dx": 11.16,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S149": {
+  "type": "dot",
+  "x": 2230,
+  "y": 3156,
+  "cn": "礼贤",
+  "en": "Lixian",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "A"
+  ],
+  "sameNameGroup": "D40",
+  "metroTransferCandidate": "礼贤",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S152": {
+  "type": "dot",
+  "x": 852,
+  "y": 3180,
+  "cn": "窦店",
+  "en": "Doudian",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "S"
+  ],
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S048": {
+     "type": "dot",
+     "x": 2511,
+     "y": 693,
+     "cn": "立水桥",
+     "en": "Lishuiqiao",
+     "align": "bottom",
+     "suburbanCodes": ["E"],
+     "sameNameGroup": "D41",
+     "metroTransferCandidate": "立水桥",
+     "metroTransferConfidence": "中",
+     "offset": { "x": 0, "y": 2 },
+     "transferNodes": [{ "lineId": "S_E", "dx": 0, "dy": 0 }],
+     "hideLabel": true
+ },
+ "S017": {
+  "type": "dot",
+  "x": 4407,
+  "y": 267,
+  "cn": "统军庄",
+  "en": "Tongjunzhuang",
+  "align": "top",
+  "suburbanCodes": [
+   "T"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S157": {
+  "type": "dot",
+  "x": 4090,
+  "y": 3234,
+  "cn": "翠亨路",
+  "en": "Cuihenglu",
+  "align": "top",
+  "suburbanCodes": [
+   "JW"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_JW",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S044": {
+  "type": "dot",
+  "x": 1512,
+  "y": 624,
+  "cn": "航天城",
+  "en": "Hangtiancheng",
+  "align": "top-left",
+  "suburbanCodes": [
+   "N"
+  ],
+  "sameNameGroup": "D42",
+  "metroTransferCandidate": "航天城",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S138": {
+  "type": "tsf",
+  "x": 932,
+  "y": 2989,
+  "cn": "良乡",
+  "en": "Liangxiang",
+  "align": "left",
+  "suburbanCodes": [
+   "C",
+   "G",
+   "L",
+   "S"
+  ],
+  "metroTransferCandidate": "良乡火车站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -23.28,
+   "y": -0.29
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0.13,
+    "dy": -19
+   },
+   {
+    "lineId": "S_S",
+    "dx": -22.4,
+    "dy": 0
+   },
+   {
+    "lineId": "S_C",
+    "dx": 0.13,
+    "dy": 0
+   },
+   {
+    "lineId": "S_L",
+    "dx": 0.13,
+    "dy": 19.05
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ },
+ "S145": {
+     "type": "tsf",
+     "x": 921,
+     "y": 3042,
+     "cn": "良乡南关",
+     "en": "Liangxiang Nanguan",
+     "align": "left",
+     "suburbanCodes": ["L", "S"],
+     "sameNameGroup": "D43",
+     "metroTransferCandidate": "良乡南关",
+     "metroTransferConfidence": "中",
+     "offset": { "x": -13.22, "y": 0 },
+     "transferNodes": [{ "lineId": "S_S", "dx": -11.2, "dy": 0 }, { "lineId": "S_L", "dx": 11.2, "dy": 0 }],
+     "transferEdges": [[0, 1]],
+     "hideLabel": true
+ },
+ "S136": {
+  "type": "dot",
+  "x": 1502,
+  "y": 2990,
+  "cn": "芦求路",
+  "en": "Luqiulu",
+  "align": "top-right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "sameNameGroup": "D44",
+  "metroTransferCandidate": "芦求路",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S112": {
+  "type": "dot",
+  "x": 4134,
+  "y": 2280,
+  "cn": "花庄",
+  "en": "Huazhuang",
+  "align": "right",
+  "suburbanCodes": [
+   "A"
+  ],
+  "sameNameGroup": "D45",
+  "metroTransferCandidate": "花庄",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S039": {
+  "type": "dot",
+  "x": 3440,
+  "y": 517,
+  "cn": "花梨坎",
+  "en": "Hualikan",
+  "align": "top",
+  "suburbanCodes": [
+   "N"
+  ],
+  "sameNameGroup": "D46",
+  "metroTransferCandidate": "花梨坎",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S058": {
+  "type": "dot",
+  "x": 3277,
+  "y": 1018,
+  "cn": "草场地",
+  "en": "Caochangdi",
+  "align": "left",
+  "suburbanCodes": [
+   "E"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S117": {
+  "type": "dot",
+  "x": 1966,
+  "y": 2379,
+  "cn": "草桥",
+  "en": "Caoqiao",
+  "align": "top-right",
+  "suburbanCodes": [
+   "E"
+  ],
+  "sameNameGroup": "D47",
+  "metroTransferCandidate": "草桥",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S110": {
+  "type": "dot",
+  "x": 1789,
+  "y": 2176,
+  "cn": "菜户营",
+  "en": "Caihuying",
+  "align": "left",
+  "suburbanCodes": [
+   "E"
+  ],
+  "sameNameGroup": "D48",
+  "metroTransferCandidate": "菜户营",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S033": {
+  "type": "dot",
+  "x": 3175,
+  "y": 478,
+  "cn": "董各庄",
+  "en": "Donggezhuang",
+  "align": "top",
+  "suburbanCodes": [
+   "N"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S105": {
+  "type": "tsf",
+  "x": 971,
+  "y": 1943,
+  "cn": "衙门口东",
+  "en": "Yamenkoudong",
+  "align": "bottom",
+  "suburbanCodes": [
+   "M",
+   "S"
+  ],
+  "sameNameGroup": "D49",
+  "metroTransferCandidate": "衙门口东",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": -10.36
+   },
+   {
+    "lineId": "S_M",
+    "dx": 0,
+    "dy": 10.32
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ],
+  "hideLabel": true
+ },
+ "S096": {
+  "type": "dot",
+  "x": 878,
+  "y": 1893,
+  "cn": "衙门口西",
+  "en": "Yamenkouxi",
+  "align": "top-right",
+  "suburbanCodes": [
+   "R"
+  ],
+  "sameNameGroup": "D50",
+  "metroTransferCandidate": "衙门口西",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_R",
+    "dx": 2.83,
+    "dy": 4.43
+   }
+  ],
+  "hideLabel": true
+ },
+ "S025": {
+  "type": "dot",
+  "x": 1656,
+  "y": 373,
+  "cn": "踩河",
+  "en": "Caihe",
+  "align": "top-right",
+  "suburbanCodes": [
+   "E"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S101": {
+  "type": "dot",
+  "x": 3745,
+  "y": 1888,
+  "cn": "通州杨庄",
+  "en": "Tongzhou Yangzhuang",
+  "align": "bottom",
+  "suburbanCodes": [
+   "S"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_S",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S091": {
+  "type": "dot",
+  "x": 4064,
+  "y": 1784,
+  "cn": "通运门",
+  "en": "Tongyunmen",
+  "align": "right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "sameNameGroup": "D52",
+  "metroTransferCandidate": "通运门",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": -1.65,
+    "dy": 2
+   }
+  ],
+  "hideLabel": true
+ },
+ "S065": {
+  "type": "dot",
+  "x": 3277,
+  "y": 1243,
+  "cn": "酒仙桥",
+  "en": "Jiuxianqiao",
+  "align": "right",
+  "suburbanCodes": [
+   "E"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_E",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S147": {
+  "type": "tsf",
+  "x": 3520,
+  "y": 3048,
+  "cn": "采育",
+  "en": "Caiyu",
+  "align": "right",
+  "suburbanCodes": [
+   "A",
+   "JW"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": -20.72,
+    "dy": 0
+   },
+   {
+    "lineId": "S_JW",
+    "dx": 0,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S173": {
+  "type": "dot",
+  "x": 241,
+  "y": 3264,
+  "cn": "野三坡",
+  "en": "Yesanpo",
+  "align": "right",
+  "suburbanCodes": [
+   "F"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_F",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S084": {
+  "type": "dot",
+  "x": 621,
+  "y": 1600,
+  "cn": "金安桥",
+  "en": "Jin’anqiao",
+  "align": "top",
+  "suburbanCodes": [
+   "M"
+  ],
+  "sameNameGroup": "D53",
+  "metroTransferCandidate": "金安桥",
+  "metroTransferConfidence": "中",
+  "offset": {
+   "x": 48.06,
+   "y": 81.84
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_M",
+    "dx": 44.11,
+    "dy": 44.04
+   }
+  ],
+  "hideLabel": true
+ },
+ "S066": {
+  "type": "dot",
+  "x": 3629,
+  "y": 1224,
+  "cn": "金盏南",
+  "en": "Jinzhannan",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "P"
+  ],
+  "sameNameGroup": "D54",
+  "metroTransferCandidate": "金盏南",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_P",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S125": {
+  "type": "dot",
+  "x": 933,
+  "y": 2641,
+  "cn": "长辛店",
+  "en": "Changxindian",
+  "align": "right",
+  "suburbanCodes": [
+   "G"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S082": {
+  "type": "tsf",
+  "x": 419,
+  "y": 1552,
+  "cn": "门头沟",
+  "en": "Mentougou",
+  "align": "bottom",
+  "suburbanCodes": [
+   "D",
+   "M"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_D",
+    "dx": -8.6,
+    "dy": 0
+   },
+   {
+    "lineId": "S_M",
+    "dx": 8.6,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S002": {
+  "type": "dot",
+  "x": 3942,
+  "y": 130,
+  "cn": "雁栖会都",
+  "en": "Yanqi Huidu",
+  "align": "left",
+  "suburbanCodes": [
+   "H"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S014": {
+  "type": "dot",
+  "x": 3898,
+  "y": 175,
+  "cn": "雁栖小镇",
+  "en": "Yanqi Xiaozhen",
+  "align": "bottom",
+  "suburbanCodes": [
+   "T"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S013": {
+  "type": "tsf",
+  "x": 3831,
+  "y": 164,
+  "cn": "雁栖湖",
+  "en": "Yanqihu",
+  "align": "bottom",
+  "suburbanCodes": [
+   "H",
+   "T"
+  ],
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": -10.96
+   },
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 10.96
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S050": {
+     "type": "dot",
+     "x": 2302,
+     "y": 693,
+     "cn": "霍营",
+     "en": "Huoying",
+     "align": "bottom",
+     "suburbanCodes": ["E"],
+     "sameNameGroup": "D55",
+     "metroTransferCandidate": "霍营",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": 2 },
+     "transferNodes": [{ "lineId": "S_E", "dx": -27.16, "dy": 0.12 }],
+     "hideLabel": true
+ },
+ "S181": {
+  "type": "dot",
+  "x": 1955,
+  "y": 3329,
+  "cn": "霸州",
+  "en": "Bazhou",
+  "align": "left",
+  "suburbanCodes": [
+   "LF"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_LF",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S174": {
+  "type": "dot",
+  "x": 2015,
+  "y": 3289,
+  "cn": "霸州北",
+  "en": "Bazhoubei",
+  "align": "top",
+  "suburbanCodes": [
+   "LF"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_LF",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S051": {
+  "type": "dot",
+  "x": 3834,
+  "y": 770,
+  "cn": "首都机场",
+  "en": "Capital Airport",
+  "align": "top-right",
+  "suburbanCodes": [
+   "A"
+  ],
+  "metroTransferCandidate": "三号航站楼",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S046": {
+  "type": "dot",
+  "x": 3735,
+  "y": 672,
+  "cn": "首都机场北",
+  "en": "Capital Airport North",
+  "align": "top-right",
+  "suburbanCodes": [
+   "A"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_A",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S041": {
+  "type": "dot",
+  "x": 3589,
+  "y": 556,
+  "cn": "首都机场西",
+  "en": "Capital Airport West",
+  "align": "left",
+  "suburbanCodes": [
+   "N"
+  ],
+  "metroTransferCandidate": "二号航站楼",
+  "metroTransferConfidence": "中",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_N",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S118": {
+  "type": "tsf",
+  "x": 4842,
+  "y": 2465,
+  "cn": "香河",
+  "en": "Xianghe",
+  "align": "left",
+  "suburbanCodes": [
+   "LF",
+   "S"
+  ],
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_LF",
+    "dx": -12.12,
+    "dy": 0
+   },
+   {
+    "lineId": "S_S",
+    "dx": 12.12,
+    "dy": 0
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S028": {
+  "type": "dot",
+  "x": 3788,
+  "y": 422,
+  "cn": "马坡西",
+  "en": "Mapoxi",
+  "align": "right",
+  "suburbanCodes": [
+   "T"
+  ],
+  "offset": {
+   "x": 2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_T",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S134": {
+  "type": "dot",
+  "x": 3319,
+  "y": 2911,
+  "cn": "马驹桥",
+  "en": "Majuqiao",
+  "align": "bottom-right",
+  "suburbanCodes": [
+   "C"
+  ],
+  "offset": {
+   "x": -2,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S128": {
+  "type": "dot",
+  "x": 1670,
+  "y": 2752,
+  "cn": "高立庄",
+  "en": "Gaolizhuang",
+  "align": "bottom",
+  "suburbanCodes": [
+   "R"
+  ],
+  "sameNameGroup": "D56",
+  "metroTransferCandidate": "高立庄",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": 2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_R",
+    "dx": -0.03,
+    "dy": 0
+   }
+  ],
+  "hideLabel": true
+ },
+ "S146": {
+  "type": "dot",
+  "x": 2247,
+  "y": 3063,
+  "cn": "魏善庄",
+  "en": "Weishanzhuang",
+  "align": "top",
+  "suburbanCodes": [
+   "G"
+  ],
+  "sameNameGroup": "D57",
+  "metroTransferCandidate": "魏善庄",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S143": {
+  "type": "tsf",
+  "x": 1862,
+  "y": 3001,
+  "cn": "黄村",
+  "en": "Huangcun",
+  "align": "top",
+  "suburbanCodes": [
+   "C",
+   "G"
+  ],
+  "metroTransferCandidate": "黄村火车站",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": 0,
+   "y": -13.24
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": -11.04
+   },
+   {
+    "lineId": "S_G",
+    "dx": 0,
+    "dy": 11.08
+   }
+  ],
+  "transferEdges": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "S006": {
+  "type": "dot",
+  "x": 4552,
+  "y": 153,
+  "cn": "黑山寺",
+  "en": "Heishansi",
+  "align": "top",
+  "suburbanCodes": [
+   "H"
+  ],
+  "offset": {
+   "x": 0,
+   "y": -2
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_H",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S057": {
+  "type": "dot",
+  "x": 4666,
+  "y": 1012,
+  "cn": "齐心庄",
+  "en": "Qixinzhuang",
+  "align": "left",
+  "suburbanCodes": [
+   "P"
+  ],
+  "sameNameGroup": "D58",
+  "metroTransferCandidate": "齐心庄",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_P",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S085": {
+  "type": "dot",
+  "x": 4121,
+  "y": 1617,
+  "cn": "龙旺庄",
+  "en": "Longwangzhuang",
+  "align": "left",
+  "suburbanCodes": [
+   "C"
+  ],
+  "sameNameGroup": "D59",
+  "metroTransferCandidate": "龙旺庄",
+  "metroTransferConfidence": "高",
+  "offset": {
+   "x": -2,
+   "y": 0
+  },
+  "transferNodes": [
+   {
+    "lineId": "S_C",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "S047": {
+     "type": "dot",
+     "x": 1992,
+     "y": 693,
+     "cn": "龙泽西",
+     "en": "Longzexi",
+     "align": "bottom",
+     "suburbanCodes": ["E"],
+     "sameNameGroup": "D60",
+     "metroTransferCandidate": "龙泽西",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": 2 },
+     "transferNodes": [{ "lineId": "S_E", "dx": -4.77, "dy": 0 }],
+     "hideLabel": true
+ }
 };
-
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = stationsData;
-}
