@@ -36,7 +36,7 @@ const NOT_OPEN_LINES = [
             },
         ]
     },
-    { // 3号线
+    { // 3号线南延（长影世纪城→文远大路，0355–0357）：2026-12-27 开通，到点由 data_opening.js 撤销
         lineId: "CCM03",
         points: [
             {

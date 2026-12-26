@@ -8,6 +8,7 @@
  *       idPrefix: "dalian",
  *       dataGlobals: ["DALIAN_STATION_EXITS"],
  *       facilityGlobals: ["DALIAN_STATION_FACILITIES"],   // 可选：把该口的扶梯 / 电梯挂到出口下
+ *       bearingAsTitle: true,       // 可选：标题用「方位 + 口」（如「西北口」），desc 下移为一行
  *       sourceNote: "以上内容摘自大连公共交通建设投资集团官网，与现场可能不一致"
  *   });
  *
@@ -15,8 +16,9 @@
  * 仍放不下的在 onMounted 里按实测宽度横向压扁，不把正方形撑成长方形。
  *
  * 数据由各城的离线抓取脚本生成（tools/facilities/，开发期工具、不入版本库），结构见生成文件头部：
- * 每条出口含 name（出口编号）、lines（所属线路，可选）、buses（公交线路，可选）、
- * desc（出口描述：维基「出口指示」原文，维基没给则以相对所属线路站厅的方位填空，如「西北口」）、
+ * 每条出口含 name（出口编号）、lines（所属线路，可选）、buses（公交线路，可选）、bearing（相对
+ * 所属线路车站的方位，8 向，如「西北」）、desc（出口描述：维基「出口指示」原文，维基没给则以
+ * 相对所属线路站厅的方位填空，如「西北口」）、
  * geoDesc（高德逆地理的「最近路口方位」，**只留档不渲染**）、roads（最近道路侧向，可选）、
  * landmarks（周边地标，可选）、closed（是否暂停使用，可选）；缺哪个字段就不渲染哪一行。
  * 各源出入口的坐标（pos）并不齐全，没有坐标的口不会在小地图上标点，其余信息照常呈现。
@@ -544,6 +546,15 @@
      */
     function exitHtml(exit, verticals = [], facilities = null, ctx = {}) {
         const rows = [];
+        // 标题：默认用 desc（出口指示原文）；城市启用 bearingAsTitle 时改用「方位 + 口」，
+        // 原来的 desc 下移为正文第一行（desc 本身就是方位填报时不再重复显示）。
+        const bearingTitle = ctx.bearingAsTitle && exit.bearing ? `${exit.bearing}口` : "";
+        if (bearingTitle && exit.desc && exit.desc !== bearingTitle) {
+            rows.push(`<div class="cgo-exit-row">
+                <cgo-icon name="location" size="13"></cgo-icon>
+                <span>${escapeHtml(exit.desc)}</span>
+            </div>`);
+        }
         if (exit.lines?.length) {
             rows.push(`<div class="cgo-exit-row">
                 <cgo-icon name="route" size="13"></cgo-icon>
@@ -565,10 +576,12 @@
         const verticalHtml = verticals.length && window.CGoExitVertical?.rowHtml
             ? verticals.map((item) => window.CGoExitVertical.rowHtml(item)).join("")
             : "";
-        // 标题：`desc`（维基「出口指示」原文，或相对所属线路站厅的方位填空，如「朝阳街路东」「西北口」）
-        // 本身就作为出口的**正经标题**展示；只有没有 desc 的口才回落成「A 口 / 1 号口」这样的编号文案
-        // ——编号已由左侧方形徽标承载，标题里不再重复一遍。
-        const titleText = exit.desc || `${exit.name}${/^\d/.test(String(exit.name ?? "")) ? " 号口" : " 口"}`;
+        // 标题：启用 bearingAsTitle 且该口有 bearing 时用「方位 + 口」；否则用 `desc`（维基「出口指示」原文，
+        // 或相对所属线路站厅的方位填空，如「朝阳街路东」「西北口」）作为标题；只有没有 desc 的口才回落成
+        // 「A 口 / 1 号口」这样的编号文案——编号已由左侧方形徽标承载，标题里不再重复一遍。
+        const titleText = bearingTitle
+            || exit.desc
+            || `${exit.name}${/^\d/.test(String(exit.name ?? "")) ? " 号口" : " 口"}`;
         // 兜底方位：仅在没有 desc 时才显示「最近道路的侧向」（roads），
         // 免得同一个方位在标题与副行里各说一遍。
         const position = exit.desc ? "" : (exit.roads?.length ? exit.roads.join("/") : "");
@@ -679,7 +692,11 @@
                             const normCode = String(exit.name ?? "").trim().toUpperCase().replace(/号(?:[口门])?$/, "");
                             const verts = verticals.get(exit.name) || verticals.get(normCode) || [];
                             const facTypes = typesByExit.get(exit.name) || typesByExit.get(normCode);
-                            return exitHtml(exit, verts, facTypes, { stationId: station?.id, stationCn: station?.cn });
+                            return exitHtml(exit, verts, facTypes, {
+                                stationId: station?.id,
+                                stationCn: station?.cn,
+                                bearingAsTitle: Boolean(config.bearingAsTitle)
+                            });
                         }).join("")}</div>
                         ${config.sourceNote ? `<div class="cgo-exit-source">
                             <cgo-icon name="info" size="12"></cgo-icon>

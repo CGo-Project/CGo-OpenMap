@@ -274,7 +274,7 @@
          * ⚠️ 计价口径的已知偏差：本表按**站距**（data_lines.js 的 distances）套费率，
          * 而票价实际按**计价里程**分档结算 —— 两者不是同一套数，**档位分界点附近的站对
          * 可能错一档**（同一段路在临界处差 1 元）。本城站距取自长春轨道交通官网「行程
-         * 查询」接口下发的实测站间距，来源较可靠；仅 1 号线南延、3 号线南延等未开通段
+         * 查询」接口下发的实测站间距，来源较可靠；仅 3 号线已拆除辽宁路（0323）相关两段
          * 为 "?" 占位（该段走坐标兜底）。福州已改用官网抓取的站间票价表
          * （city/fuzhou/data_official_fare.js，10302 组）消除该误差，本城暂维持按费率
          * 推算。若要完全对齐，需拿到本城官网的分站票价表。
@@ -470,7 +470,7 @@
 
     function loadStationBoardModules() {
         if (typeof document === "undefined" || typeof document.write !== "function") return;
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261226.000039";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261226.233855";
         // 公共栅格化零件（沿革视频导出与分享卡海报共用；本城导出层先于 poster.js 加载，故置于最前）
         document.write(`<script src="./core/shared/base/svg-raster.js?v=${version}"><\/script>`);
         // 开通沿革时间线（发展史动态演示的数据源，约定全局 CGO_OPENING_HISTORY）
