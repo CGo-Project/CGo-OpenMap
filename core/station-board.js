@@ -761,6 +761,29 @@
                     stopsHtml += createRow(lineInfo.nextLabel || "下一站", lineInfo.next);
                 }
             }
+            const TIER_META = {
+                1: { label: "已通车", bg: "#c3ebc8", fg: "#006837" },
+                2: { label: "建设中", bg: "#ffefc2", fg: "#e5a800" },
+                3: { label: "即将建设", bg: "#ebd5c5", fg: "#dc4701" },
+                4: { label: "规划稳定", bg: "#c3ebe6", fg: "#004b68" },
+                5: { label: "理应设站", bg: "#5f6b73", fg: "#ffffff" },
+                6: { label: "希望渺茫", bg: "#e3e7ea", fg: "#4a555d" },
+                7: { label: "一厢情愿", bg: "#1e242b", fg: "#ffffff" },
+                0: { label: "永久搁置", bg: "#c92a2a", fg: "#ffffff" }
+            };
+            const stObj = context.station || {};
+            const tierMap = stObj.lineTiers
+                || (typeof stationsData !== 'undefined' && stationsData[stObj.id] && stationsData[stObj.id].lineTiers)
+                || null;
+            const lineKey = lineInfo.id || context.tabId;
+            if (tierMap && lineKey && Object.prototype.hasOwnProperty.call(tierMap, lineKey)) {
+                const tNum = Number(tierMap[lineKey]);
+                const meta = TIER_META[tNum];
+                if (meta && (tNum === 0 || Number.isInteger(tNum))) {
+                    const badge = `<span class="tier-badge tier-badge-${tNum}" data-tier="${tNum}" style="background:${meta.bg};color:${meta.fg};">${meta.label}</span>`;
+                    stopsHtml += createRow("状态", badge);
+                }
+            }
             if (isSuburbanStation) {
                 stopsHtml += `<div style="font-size:10px; color:var(--text-light); margin-bottom:10px; font-weight:bold;">乘坐市郊铁路请参考线路的列车时刻表出行</div>`;
             }

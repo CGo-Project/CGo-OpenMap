@@ -78,7 +78,8 @@
                 ids,
                 distances: line['distances-' + key.replace(/^stationIds-/, '')] || [],
                 idsKey: key,
-                distKey: 'distances-' + key.replace(/^stationIds-/, '')
+                distKey: 'distances-' + key.replace(/^stationIds-/, ''),
+                isLoop: Array.isArray(line.loopWays) && line.loopWays.indexOf(wayKey) !== -1
             });
         });
         if (out.length) return out;
@@ -156,7 +157,10 @@
                 const ids = w.ids || [];
                 const idx = ids.indexOf(stationId);
                 if (idx < 0) return;
-                const tgt = idx + step;
+                let tgt = idx + step;
+                if (w.isLoop && ids.length > 1) {
+                    tgt = ((tgt % ids.length) + ids.length) % ids.length;
+                }
                 if (tgt < 0 || tgt >= ids.length) return;
                 const dists = w.distances || [];
                 const distance = step < 0 ? dists[idx - 1] : dists[idx];
@@ -335,6 +339,24 @@
     function plan(line, stationId, stations) {
         const routeWays = ways(line);
         const allWayKeys = routeWays.map((w) => w.key);
+        if (line && line.highlightTogether) {
+            const allWays = new Set(allWayKeys);
+            const allStations = new Set(allStationIds(line));
+            const allSegs = new Set();
+            segments(line, stations).forEach((seg) => {
+                allSegs.add(seg.key);
+                (seg.aliases || []).forEach((alias) => allSegs.add(alias));
+            });
+            return {
+                allLit: true,
+                litWays: allWays,
+                dimWays: new Set(),
+                litSegKeys: allSegs,
+                dimSegKeys: new Set(),
+                litStationIds: allStations,
+                dimStationIds: []
+            };
+        }
         const owners = stationId ? routeWays.filter((w) => w.ids.includes(stationId)).map((w) => w.key) : [];
         // 车站不属于任何交路（如 isPointOnly 或数据缺站序）⇒ 不做局部高亮，整条亮起
         const litWays = new Set(owners.length ? owners : allWayKeys);

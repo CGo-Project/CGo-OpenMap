@@ -10,6 +10,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M334": {
@@ -40,7 +43,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M30": 4
+  }
  },
  "M364": {
   "type": "dot",
@@ -52,6 +59,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M30": 5
   }
  },
  "M372": {
@@ -63,8 +73,8 @@ const stationsData = {
   "align": "top-left",
   "sameNameGroup": "D50",
   "offset": {
-   "x": 11.5,
-   "y": 0.49
+   "x": 9.34,
+   "y": -1.51
   },
   "transferNodes": [
    {
@@ -83,7 +93,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 2,
+   "M11": 3
+  }
  },
  "M371": {
   "type": "dot",
@@ -95,6 +109,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M387": {
@@ -107,6 +124,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M388": {
@@ -119,6 +139,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M383": {
@@ -131,6 +154,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M384": {
@@ -143,6 +169,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M382": {
@@ -153,8 +182,8 @@ const stationsData = {
   "en": "Xiaowayao",
   "align": "right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 1.67,
+   "y": 6.33
   },
   "transferNodes": [
    {
@@ -165,7 +194,7 @@ const stationsData = {
    {
     "lineId": "M30",
     "dx": 0.02,
-    "dy": 0
+    "dy": -22
    }
   ],
   "transferEdges": [
@@ -173,7 +202,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M11": 3,
+   "M30": 4
+  }
  },
  "M373": {
   "type": "dot",
@@ -186,6 +219,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M425": {
@@ -198,6 +234,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M481": {
@@ -210,6 +249,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M508": {
@@ -222,6 +264,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M520": {
@@ -234,6 +279,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M519": {
@@ -246,6 +294,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M533": {
@@ -258,6 +309,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M492": {
@@ -271,6 +325,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M367": {
@@ -283,6 +340,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M352": {
@@ -295,6 +355,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M327": {
@@ -306,7 +369,7 @@ const stationsData = {
   "align": "right",
   "offset": {
    "x": 2,
-   "y": 0
+   "y": -28
   },
   "transferNodes": [
    {
@@ -325,7 +388,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M11": 1,
+   "R1": 5
+  }
  },
  "M308": {
   "type": "dot",
@@ -337,6 +404,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M11": 1
   }
  },
  "M293": {
@@ -345,10 +415,13 @@ const stationsData = {
   "y": 1656,
   "cn": "桥户营",
   "en": "Qiaohuying",
-  "align": "bottom",
+  "align": "top",
   "offset": {
    "x": 0,
-   "y": 2
+   "y": -2
+  },
+  "lineTiers": {
+   "M26": 1
   }
  },
  "M294": {
@@ -357,10 +430,13 @@ const stationsData = {
   "y": 1656,
   "cn": "四道桥",
   "en": "Sidaoqiao",
-  "align": "bottom",
+  "align": "top",
   "offset": {
    "x": 0,
-   "y": 2
+   "y": -2
+  },
+  "lineTiers": {
+   "M26": 1
   }
  },
  "M311": {
@@ -373,18 +449,24 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "R1": 5
   }
  },
  "M328": {
   "type": "dot",
-  "x": 602,
+  "x": 616,
   "y": 1757,
   "cn": "新首钢西",
   "en": "Shougang Park West",
   "align": "bottom-left",
   "offset": {
-   "x": 2,
-   "y": -2
+   "x": 9.05,
+   "y": 0.49
+  },
+  "lineTiers": {
+   "R1": 5
   }
  },
  "M313": {
@@ -393,10 +475,10 @@ const stationsData = {
   "y": 1768,
   "cn": "上岸",
   "en": "Shang’an",
-  "align": "top-right",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -415,7 +497,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M26": 1,
+   "R1": 5
+  }
  },
  "M353": {
   "type": "dot",
@@ -427,6 +513,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M26": 1
   }
  },
  "M374": {
@@ -439,6 +528,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M26": 1
   }
  },
  "M362": {
@@ -451,6 +543,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M26": 1
   }
  },
  "M264": {
@@ -490,7 +585,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M6": 1,
+   "M26": 1
+  }
  },
  "M265": {
   "type": "dot",
@@ -502,6 +602,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M251": {
@@ -514,6 +617,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M231": {
@@ -526,6 +632,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M30": 5
   }
  },
  "M212": {
@@ -538,6 +647,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M30": 5
   }
  },
  "M213": {
@@ -550,6 +662,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M30": 5
   }
  },
  "M233": {
@@ -562,6 +677,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M250": {
@@ -584,7 +702,7 @@ const stationsData = {
    {
     "lineId": "M12",
     "dx": 0.2,
-    "dy": -11.99
+    "dy": -2.99
    }
   ],
   "transferEdges": [
@@ -592,7 +710,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M12": 4
+  }
  },
  "M240": {
   "type": "dot",
@@ -604,6 +726,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M1": 2
   }
  },
  "M332": {
@@ -616,6 +741,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M317": {
@@ -628,6 +756,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M354": {
@@ -640,6 +771,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "R1": 5
   }
  },
  "M252": {
@@ -679,7 +813,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 0,
+   "M6": 1,
+   "M30": 4
+  }
  },
  "M290": {
   "type": "dot",
@@ -691,6 +830,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M3": 0
   }
  },
  "M269": {
@@ -721,7 +863,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 0,
+   "M10": 1
+  }
  },
  "M301": {
   "type": "dot",
@@ -733,6 +879,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M30": 5
   }
  },
  "M235": {
@@ -763,7 +912,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M10": 1
+  }
  },
  "M219": {
   "type": "dot",
@@ -775,6 +928,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M12": 1
   }
  },
  "M286": {
@@ -805,7 +961,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 0,
+   "M7": 3
+  }
  },
  "M236": {
   "type": "tsf",
@@ -835,7 +995,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M7": 3
+  }
  },
  "M199": {
   "type": "tsf",
@@ -865,7 +1029,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 3,
+   "M16": 1
+  }
  },
  "M154": {
   "type": "tsf",
@@ -875,19 +1043,19 @@ const stationsData = {
   "en": "Bagou",
   "align": "left",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -2.24,
+   "y": 6.19
   },
   "transferNodes": [
    {
     "lineId": "M10",
-    "dx": 0,
-    "dy": 0
+    "dx": -1,
+    "dy": -11.05
    },
    {
     "lineId": "M29",
-    "dx": -11.1,
-    "dy": -11.1
+    "dx": -15.1,
+    "dy": -11.05
    }
   ],
   "transferEdges": [
@@ -895,7 +1063,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M29": 1
+  }
  },
  "M149": {
   "type": "tsf",
@@ -903,20 +1075,20 @@ const stationsData = {
   "y": 1178,
   "cn": "苏州街",
   "en": "Suzhou St",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
     "lineId": "M10",
-    "dx": 11.11,
+    "dx": 12.11,
     "dy": -11.04
    },
    {
     "lineId": "M16",
-    "dx": 0.07,
+    "dx": 1.07,
     "dy": 0
    }
   ],
@@ -925,7 +1097,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M16": 1
+  }
  },
  "M161": {
   "type": "tsf",
@@ -933,20 +1109,20 @@ const stationsData = {
   "y": 1273,
   "cn": "苏州桥",
   "en": "Suzhouqiao",
-  "align": "top-right",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
     "lineId": "M12",
-    "dx": 10.96,
+    "dx": 11.96,
     "dy": -10.89
    },
    {
     "lineId": "M16",
-    "dx": 0.07,
+    "dx": 1.07,
     "dy": 0
    }
   ],
@@ -955,11 +1131,15 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M12": 1,
+   "M16": 1
+  }
  },
  "M163": {
   "type": "dot",
-  "x": 1393,
+  "x": 1392,
   "y": 1275,
   "cn": "火器营",
   "en": "Huoqiying",
@@ -967,6 +1147,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M140": {
@@ -979,6 +1162,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M29": 1
   }
  },
  "M139": {
@@ -991,6 +1177,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M29": 1
   }
  },
  "M155": {
@@ -1003,6 +1192,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M29": 1
   }
  },
  "M143": {
@@ -1015,6 +1207,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M29": 1
   }
  },
  "M135": {
@@ -1027,6 +1222,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M29": 1
   }
  },
  "M179": {
@@ -1038,18 +1236,18 @@ const stationsData = {
   "align": "left",
   "offset": {
    "x": -2,
-   "y": 0
+   "y": 0.38
   },
   "transferNodes": [
    {
     "lineId": "M10",
-    "dx": 0,
-    "dy": 0
+    "dx": -1,
+    "dy": -2.88
    },
    {
     "lineId": "M12",
-    "dx": 5.23,
-    "dy": 5.24
+    "dx": 13.23,
+    "dy": -2.88
    }
   ],
   "transferEdges": [
@@ -1057,11 +1255,15 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M12": 1
+  }
  },
  "M215": {
   "type": "dot",
-  "x": 1393,
+  "x": 1392,
   "y": 1455,
   "cn": "车道沟",
   "en": "Chedaogou",
@@ -1069,6 +1271,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M192": {
@@ -1081,6 +1286,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M12": 1
   }
  },
  "M237": {
@@ -1120,7 +1328,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M9": 1,
+   "M21": 4
+  }
  },
  "M270": {
   "type": "tsf",
@@ -1150,7 +1363,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 0,
+   "M9": 1
+  }
  },
  "M271": {
   "type": "tsf",
@@ -1180,7 +1397,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 0,
+   "M16": 1
+  }
  },
  "M305": {
   "type": "dot",
@@ -1192,6 +1413,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M238": {
@@ -1222,7 +1446,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M16": 1
+  }
  },
  "M254": {
   "type": "dot",
@@ -1234,6 +1462,9 @@ const stationsData = {
   "offset": {
    "x": -12.07,
    "y": 0.24
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M267": {
@@ -1246,6 +1477,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M3": 0
   }
  },
  "M335": {
@@ -1276,7 +1510,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "R1": 5
+  }
  },
  "M336": {
   "type": "dot",
@@ -1288,6 +1526,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M337": {
@@ -1318,7 +1559,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M10": 1
+  }
  },
  "M385": {
   "type": "tsf",
@@ -1348,7 +1593,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M11": 3
+  }
  },
  "M340": {
   "type": "tsf",
@@ -1378,7 +1627,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M25": 3
+  }
  },
  "M341": {
   "type": "tsf",
@@ -1417,7 +1670,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M4": 1,
+   "R1": 5
+  }
  },
  "M339": {
   "type": "tsf",
@@ -1457,7 +1715,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M16": 1,
+   "R1": 5
+  }
  },
  "M292": {
   "type": "tsf",
@@ -1497,7 +1760,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M11": 1,
+   "M26": 1
+  }
  },
  "M239": {
   "type": "dot",
@@ -1505,10 +1773,13 @@ const stationsData = {
   "y": 1523,
   "cn": "模式口",
   "en": "Moshikou",
-  "align": "left",
+  "align": "top",
   "offset": {
-   "x": -2,
+   "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M11": 1
   }
  },
  "M191": {
@@ -1521,6 +1792,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M30": 4
   }
  },
  "M218": {
@@ -1533,6 +1807,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M30": 4
   }
  },
  "M525": {
@@ -1545,6 +1822,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M512": {
@@ -1575,7 +1855,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M9": 1,
+   "M16": 1
+  }
  },
  "M546": {
   "type": "tsf",
@@ -1605,7 +1889,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M9": 1,
+   "M30": 4
+  }
  },
  "M566": {
   "type": "dot",
@@ -1617,6 +1905,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M596": {
@@ -1627,8 +1918,8 @@ const stationsData = {
   "en": "Daotian",
   "align": "bottom-right",
   "offset": {
-   "x": -2,
-   "y": -2
+   "x": 6.84,
+   "y": 5.55
   },
   "transferNodes": [
    {
@@ -1647,7 +1938,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M21": 4,
+   "M25": 1
+  }
  },
  "M605": {
   "type": "dot",
@@ -1659,6 +1954,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M629": {
@@ -1671,6 +1969,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M633": {
@@ -1683,6 +1984,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M626": {
@@ -1713,7 +2017,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M21": 6,
+   "M25": 1
+  }
  },
  "M644": {
   "type": "dot",
@@ -1725,6 +2033,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M21": 6
   }
  },
  "M601": {
@@ -1737,19 +2048,25 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M637": {
   "type": "dot",
-  "x": 892,
+  "x": 896,
   "y": 3060,
   "cn": "良乡南关",
   "en": "Liangxiang Nanguan",
-  "align": "bottom-left",
+  "align": "top-left",
   "sameNameGroup": "D43",
   "offset": {
-   "x": 18.98,
-   "y": 0.27
+   "x": 12.43,
+   "y": -1.11
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M625": {
@@ -1762,6 +2079,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M624": {
@@ -1774,6 +2094,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M622": {
@@ -1786,6 +2109,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M621": {
@@ -1798,6 +2124,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M620": {
@@ -1810,6 +2139,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M641": {
@@ -1822,6 +2154,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 0
   }
  },
  "M647": {
@@ -1834,6 +2169,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 0
   }
  },
  "M615": {
@@ -1846,30 +2184,39 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M608": {
   "type": "dot",
-  "x": 305,
-  "y": 2975,
+  "x": 304,
+  "y": 2974,
   "cn": "燕山",
   "en": "Yanshan",
   "align": "top",
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M650": {
   "type": "dot",
-  "x": 305,
-  "y": 3145,
+  "x": 304,
+  "y": 3146,
   "cn": "顾册",
   "en": "Guce",
   "align": "bottom",
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 0
   }
  },
  "M636": {
@@ -1882,6 +2229,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M635": {
@@ -1894,6 +2244,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M634": {
@@ -1906,6 +2259,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M603": {
@@ -1918,6 +2274,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M21": 4
   }
  },
  "M613": {
@@ -1930,6 +2289,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M21": 4
   }
  },
  "M564": {
@@ -1960,7 +2322,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M9": 1,
+   "M25": 1
+  }
  },
  "M559": {
   "type": "tsf",
@@ -1991,7 +2357,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M9": 5,
+   "M31": 4
+  }
  },
  "M550": {
   "type": "tsf",
@@ -2030,7 +2400,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M25": 1,
+   "M30": 4,
+   "M31": 4
+  }
  },
  "M526": {
   "type": "dot",
@@ -2042,6 +2417,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M529": {
@@ -2054,6 +2432,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M9": 1
   }
  },
  "M501": {
@@ -2093,11 +2474,16 @@ const stationsData = {
     0,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M16": 1,
+   "M21": 4
+  }
  },
  "M475": {
   "type": "dot",
-  "x": 1375,
+  "x": 1374,
   "y": 2245,
   "cn": "丰台东大街",
   "en": "Fengtai East St",
@@ -2105,6 +2491,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M9": 1
   }
  },
  "M457": {
@@ -2115,18 +2504,18 @@ const stationsData = {
   "en": "Qilizhuang",
   "align": "right",
   "offset": {
-   "x": 2,
+   "x": 1,
    "y": -28
   },
   "transferNodes": [
    {
     "lineId": "M9",
-    "dx": -0.05,
+    "dx": -1.05,
     "dy": 0
    },
    {
     "lineId": "M14",
-    "dx": 10.88,
+    "dx": 9.88,
     "dy": -10.92
    }
   ],
@@ -2135,7 +2524,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M9": 1,
+   "M14": 1
+  }
  },
  "M427": {
   "type": "tsf",
@@ -2192,7 +2585,14 @@ const stationsData = {
     2,
     3
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M11": 3,
+   "M14": 1,
+   "M16": 1,
+   "M25": 3,
+   "M35": 2
+  }
  },
  "M347": {
   "type": "tsf",
@@ -2252,19 +2652,26 @@ const stationsData = {
      "y": -42.72
     }
    }
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M2": 1,
+   "M19": 1,
+   "R1": 5
+  }
  },
  "M462": {
-  "type": "dot",
-  "x": 1806,
-  "y": 2160,
-  "cn": "菜户营",
-  "en": "Caihuying",
-  "align": "bottom-right",
-  "sameNameGroup": "D48",
-  "offset": {
-   "x": -2,
-   "y": -2
+     "type": "dot",
+     "x": 1801,
+     "y": 2160,
+     "cn": "菜户营",
+     "en": "Caihuying",
+     "align": "bottom-right",
+     "sameNameGroup": "D48",
+     "offset": { "x": -2, "y": -2 },
+     "hideLabel": true,
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M456": {
@@ -2275,8 +2682,8 @@ const stationsData = {
   "en": "Jingfengmen",
   "align": "right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 1.17,
+   "y": 6.5
   },
   "transferNodes": [
    {
@@ -2287,7 +2694,7 @@ const stationsData = {
    {
     "lineId": "M19",
     "dx": -0.02,
-    "dy": 0
+    "dy": -21
    }
   ],
   "transferEdges": [
@@ -2295,7 +2702,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M14": 1,
+   "M19": 1
+  }
  },
  "M419": {
   "type": "dot",
@@ -2307,18 +2718,24 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M539": {
   "type": "dot",
   "x": 1442,
-  "y": 2540,
+  "y": 2539,
   "cn": "四合庄",
   "en": "Sihezhuang",
   "align": "bottom",
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M30": 4
   }
  },
  "M538": {
@@ -2327,10 +2744,10 @@ const stationsData = {
   "y": 2551,
   "cn": "总部基地",
   "en": "Advanced Business Park",
-  "align": "top-right",
+  "align": "right",
   "offset": {
-   "x": 0.23,
-   "y": -11.11
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -2349,19 +2766,26 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M21": 4,
+   "M30": 4
+  }
  },
  "M537": {
   "type": "dot",
-  "x": 1212,
-  "y": 2540,
+  "x": 1208,
+  "y": 2539,
   "cn": "南信号",
   "en": "Nanxinhao",
   "align": "top-right",
   "sameNameGroup": "D12",
   "offset": {
-   "x": -17.11,
+   "x": -11.8,
    "y": 0.16
+  },
+  "lineTiers": {
+   "M30": 4
   }
  },
  "M534": {
@@ -2374,6 +2798,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M518": {
@@ -2386,6 +2813,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M535": {
@@ -2398,6 +2828,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M522": {
@@ -2428,7 +2861,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M16": 1,
+   "M30": 4
+  }
  },
  "M507": {
   "type": "dot",
@@ -2440,30 +2877,39 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M30": 4
   }
  },
  "M489": {
   "type": "dot",
   "x": 1174,
-  "y": 2303,
+  "y": 2283,
   "cn": "程庄子",
   "en": "Chengzhuangzi",
   "align": "right",
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M30": 4
   }
  },
  "M477": {
   "type": "dot",
   "x": 1174,
-  "y": 2247,
+  "y": 2230,
   "cn": "五里店",
   "en": "Wulidian",
   "align": "right",
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M30": 4
   }
  },
  "M411": {
@@ -2476,6 +2922,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M30": 4
   }
  },
  "M455": {
@@ -2506,7 +2955,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M14": 1,
+   "M30": 4
+  }
  },
  "M459": {
   "type": "tsf",
@@ -2516,19 +2969,19 @@ const stationsData = {
   "en": "Zhangguozhuang",
   "align": "right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 1.52,
+   "y": 5.72
   },
   "transferNodes": [
    {
     "lineId": "M1",
     "dx": 0.06,
-    "dy": 0
+    "dy": -12.18
    },
    {
     "lineId": "M14",
-    "dx": 0.92,
-    "dy": -11.36
+    "dx": 15.92,
+    "dy": -12.18
    }
   ],
   "transferEdges": [
@@ -2536,7 +2989,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 2,
+   "M14": 1
+  }
  },
  "M476": {
   "type": "dot",
@@ -2548,6 +3005,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M502": {
@@ -2578,7 +3038,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M25": 1
+  }
  },
  "M484": {
   "type": "tsf",
@@ -2594,13 +3058,13 @@ const stationsData = {
   "transferNodes": [
    {
     "lineId": "M16",
-    "dx": -13.28,
-    "dy": 2.86
+    "dx": -14.28,
+    "dy": 3.86
    },
    {
     "lineId": "M25",
     "dx": -0.33,
-    "dy": 2.87
+    "dy": 3.87
    }
   ],
   "transferEdges": [
@@ -2608,7 +3072,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M16": 1,
+   "M25": 1
+  }
  },
  "M515": {
   "type": "dot",
@@ -2616,51 +3084,32 @@ const stationsData = {
   "y": 2395,
   "cn": "纪家庙",
   "en": "Jijiamiao",
-  "align": "bottom",
+  "align": "top",
   "offset": {
    "x": 0,
-   "y": 2
+   "y": -2
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M516": {
-  "type": "tsf",
-  "x": 1939,
-  "y": 2406,
-  "cn": "草桥",
-  "en": "Caoqiao",
-  "align": "left",
-  "sameNameGroup": "D47",
-  "offset": {
-   "x": -2,
-   "y": 0
-  },
-  "transferNodes": [
-   {
-    "lineId": "M10",
-    "dx": 0,
-    "dy": -11.14
-   },
-   {
-    "lineId": "M19",
-    "dx": 10.85,
-    "dy": -0.29
-   },
-   {
-    "lineId": "M35",
-    "dx": -11.51,
-    "dy": 0.37
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ],
-   [
-    0,
-    2
-   ]
-  ]
+     "type": "tsf",
+     "x": 1939,
+     "y": 2406,
+     "cn": "草桥",
+     "en": "Caoqiao",
+     "align": "left",
+     "sameNameGroup": "D47",
+     "offset": { "x": -2, "y": 0 },
+     "transferNodes": [{ "lineId": "M10", "dx": 0, "dy": -11.14 }, { "lineId": "M19", "dx": 11.06, "dy": -23.2 }, { "lineId": "M35", "dx": -11.51, "dy": 0.37 }],
+     "transferEdges": [[0, 1], [0, 2]],
+     "hideLabel": true,
+  "lineTiers": {
+   "M10": 1,
+   "M19": 1,
+   "M35": 1
+  }
  },
  "M234": {
   "type": "tsf",
@@ -2699,7 +3148,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M6": 1,
+   "M18": 2
+  }
  },
  "M296": {
   "type": "dot",
@@ -2711,6 +3165,9 @@ const stationsData = {
   "offset": {
    "x": -10,
    "y": 0
+  },
+  "lineTiers": {
+   "M25": 3
   }
  },
  "M357": {
@@ -2723,6 +3180,9 @@ const stationsData = {
   "offset": {
    "x": -11.08,
    "y": -0.56
+  },
+  "lineTiers": {
+   "M2": 1
   }
  },
  "M380": {
@@ -2735,6 +3195,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 1
   }
  },
  "M358": {
@@ -2747,6 +3210,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M2": 1
   }
  },
  "M361": {
@@ -2777,7 +3243,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M4": 1
+  }
  },
  "M399": {
   "type": "tsf",
@@ -2807,7 +3277,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M7": 1
+  }
  },
  "M406": {
   "type": "tsf",
@@ -2837,7 +3311,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M16": 1
+  }
  },
  "M422": {
   "type": "dot",
@@ -2849,6 +3327,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M487": {
@@ -2861,6 +3342,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M503": {
@@ -2891,7 +3375,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M10": 1
+  }
  },
  "M500": {
   "type": "tsf",
@@ -2901,19 +3389,19 @@ const stationsData = {
   "en": "Jiaomen East",
   "align": "top-right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": -16.36,
+   "y": -1.47
   },
   "transferNodes": [
    {
     "lineId": "M10",
-    "dx": 0,
+    "dx": 3.17,
     "dy": 0
    },
    {
     "lineId": "M20",
-    "dx": -5.65,
-    "dy": 5.64
+    "dx": 3.18,
+    "dy": 13.64
    }
   ],
   "transferEdges": [
@@ -2921,7 +3409,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M20": 4
+  }
  },
  "M530": {
   "type": "dot",
@@ -2933,6 +3425,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M544": {
@@ -2963,7 +3458,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M19": 1
+  }
  },
  "M549": {
   "type": "dot",
@@ -2975,19 +3474,23 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M19": 3
   }
  },
  "M524": {
-  "type": "dot",
-  "x": 1950,
-  "y": 2468,
-  "cn": "新发地",
-  "en": "Xinfadi",
-  "align": "right",
-  "sameNameGroup": "D28",
-  "offset": {
-   "x": 2,
-   "y": 0
+     "type": "dot",
+     "x": 1950,
+     "y": 2517,
+     "cn": "新发地",
+     "en": "Xinfadi",
+     "align": "right",
+     "sameNameGroup": "D28",
+     "offset": { "x": 2, "y": 0 },
+     "hideLabel": true,
+  "lineTiers": {
+   "M19": 1
   }
  },
  "M561": {
@@ -2998,18 +3501,18 @@ const stationsData = {
   "en": "Nanyuan West",
   "align": "top-right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": -15.5,
+   "y": -1.83
   },
   "transferNodes": [
    {
     "lineId": "M19",
-    "dx": -5.74,
-    "dy": 5.75
+    "dx": 3.13,
+    "dy": 13.75
    },
    {
     "lineId": "M31",
-    "dx": 0,
+    "dx": 3.13,
     "dy": 0
    }
   ],
@@ -3018,7 +3521,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M19": 5,
+   "M31": 4
+  }
  },
  "M577": {
   "type": "dot",
@@ -3030,6 +3537,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 3
   }
  },
  "M598": {
@@ -3042,6 +3552,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 3
   }
  },
  "M610": {
@@ -3054,18 +3567,24 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 3
   }
  },
  "M616": {
   "type": "dot",
   "x": 2096,
-  "y": 3014,
+  "y": 3025,
   "cn": "海子角",
   "en": "Haizijiao",
-  "align": "left",
+  "align": "bottom",
   "offset": {
-   "x": -2,
+   "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 3
   }
  },
  "M592": {
@@ -3077,7 +3596,7 @@ const stationsData = {
   "align": "left",
   "offset": {
    "x": -2,
-   "y": 0
+   "y": -6
   },
   "transferNodes": [
    {
@@ -3086,7 +3605,7 @@ const stationsData = {
     "dy": 0
    },
    {
-    "lineId": "M23",
+    "lineId": "M20",
     "dx": 11.18,
     "dy": 11.19
    }
@@ -3096,7 +3615,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M19": 3,
+   "M20": 3
+  }
  },
  "M560": {
   "type": "tsf",
@@ -3127,47 +3650,57 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M20": 4,
+   "M31": 4
+  }
  },
  "M584": {
-  "type": "tsf",
-  "x": 2297,
-  "y": 2872,
-  "cn": "南苑南",
-  "en": "Nanyuan South",
-  "align": "top-right",
-  "sameNameGroup": "D15",
-  "offset": {
-   "x": -11.67,
-   "y": -10.67
+ "type": "tsf",
+ "x": 2297,
+ "y": 2872,
+ "cn": "南苑南",
+ "en": "Nanyuan South",
+ "align": "top-right",
+ "sameNameGroup": "D15",
+ "offset": {
+  "x": -10.31,
+  "y": -13.7
+ },
+ "transferNodes": [
+  {
+   "lineId": "M19",
+   "dx": -1.11,
+   "dy": -0.75
   },
-  "transferNodes": [
-   {
-    "lineId": "M19",
-    "dx": -11.11,
-    "dy": -10.78
-   },
-   {
-    "lineId": "M20",
-    "dx": -11.1,
-    "dy": 8.07
-   },
-   {
-    "lineId": "M23",
-    "dx": 8,
-    "dy": -10.79
-   }
+  {
+   "lineId": "M20",
+   "dx": -11.1,
+   "dy": 9.24
+  },
+  {
+   "lineId": "M23",
+   "dx": 8,
+   "dy": -10.79,
+   "pending": true
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
   ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ],
-   [
-    0,
-    2
-   ]
+  [
+   0,
+   2
   ]
+ ],
+  "lineTiers": {
+   "M19": 5,
+   "M20": 4,
+   "M23": 7
+  }
  },
  "M587": {
   "type": "dot",
@@ -3179,10 +3712,13 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M20": 5
   }
  },
  "M588": {
-  "type": "dot",
+  "type": "no",
   "x": 2438,
   "y": 2861,
   "cn": "医药创新公园",
@@ -3191,10 +3727,13 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M23": 7
   }
  },
  "M589": {
-  "type": "dot",
+  "type": "no",
   "x": 2721,
   "y": 2861,
   "cn": "黄亦路",
@@ -3203,10 +3742,13 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M23": 7
   }
  },
  "M590": {
-  "type": "dot",
+  "type": "no",
   "x": 2819,
   "y": 2861,
   "cn": "博兴",
@@ -3215,6 +3757,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M23": 7
   }
  },
  "M579": {
@@ -3227,6 +3772,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M562": {
@@ -3239,6 +3787,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M31": 5
   }
  },
  "M571": {
@@ -3251,6 +3802,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M31": 5
   }
  },
  "M563": {
@@ -3263,6 +3817,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M31": 4
   }
  },
  "M591": {
@@ -3283,7 +3840,7 @@ const stationsData = {
     "dy": 0
    },
    {
-    "lineId": "M23",
+    "lineId": "M20",
     "dx": 11.24,
     "dy": 11.19
    }
@@ -3293,7 +3850,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M20": 3
+  }
  },
  "M597": {
   "type": "dot",
@@ -3305,6 +3866,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M595": {
@@ -3317,6 +3881,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M20": 3
   }
  },
  "M580": {
@@ -3329,19 +3896,25 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M21": 5
   }
  },
  "M619": {
   "type": "dot",
   "x": 1486,
-  "y": 3015,
+  "y": 3002,
   "cn": "芦求路",
   "en": "Luqiu Rd",
   "align": "right",
   "sameNameGroup": "D44",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 1.26,
+   "y": -29
+  },
+  "lineTiers": {
+   "M20": 3
   }
  },
  "M631": {
@@ -3354,6 +3927,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M20": 3
   }
  },
  "M645": {
@@ -3362,10 +3938,13 @@ const stationsData = {
   "y": 3133,
   "cn": "北臧村",
   "en": "Beizangcun",
-  "align": "right",
+  "align": "bottom",
   "offset": {
-   "x": 2,
+   "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M20": 3
   }
  },
  "M604": {
@@ -3376,7 +3955,7 @@ const stationsData = {
   "en": "Qingyuan West Rd",
   "align": "right",
   "offset": {
-   "x": 2,
+   "x": 13,
    "y": 0
   },
   "transferNodes": [
@@ -3386,7 +3965,7 @@ const stationsData = {
     "dy": -0.1
    },
    {
-    "lineId": "M23",
+    "lineId": "M20",
     "dx": 11.09,
     "dy": -0.11
    }
@@ -3396,12 +3975,16 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M20": 3,
+   "M21": 5
+  }
  },
  "M609": {
   "type": "dot",
-  "x": 1157,
-  "y": 2974,
+  "x": 1155,
+  "y": 2976,
   "cn": "广阳城",
   "en": "Guangyangcheng",
   "align": "top-left",
@@ -3409,6 +3992,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M25": 1
   }
  },
  "M602": {
@@ -3421,6 +4007,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M623": {
@@ -3433,6 +4022,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M20": 4
   }
  },
  "M638": {
@@ -3445,19 +4037,23 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M20": 5
   }
  },
  "M643": {
-  "type": "dot",
-  "x": 2214,
-  "y": 3140,
-  "cn": "礼贤",
-  "en": "Lixian",
-  "align": "top-left",
-  "sameNameGroup": "D40",
-  "offset": {
-   "x": 2,
-   "y": 2
+     "type": "dot",
+     "x": 2214,
+     "y": 3140,
+     "cn": "礼贤",
+     "en": "Lixian",
+     "align": "top-left",
+     "sameNameGroup": "D40",
+     "offset": { "x": 2, "y": 2 },
+     "hideLabel": true,
+  "lineTiers": {
+   "M20": 4
   }
  },
  "M649": {
@@ -3470,117 +4066,93 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 5
   }
  },
  "M639": {
   "type": "dot",
-  "x": 2272,
-  "y": 3082,
+  "x": 2275,
+  "y": 3079,
   "cn": "魏善庄",
   "en": "Weishanzhuang",
-  "align": "right",
+  "align": "bottom-right",
   "sameNameGroup": "D57",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": -2,
+   "y": -2
+  },
+  "lineTiers": {
+   "M20": 5
   }
  },
  "M617": {
   "type": "dot",
   "x": 2165,
-  "y": 3014,
+  "y": 3002,
   "cn": "大兴新城",
   "en": "Daxing Xincheng",
-  "align": "right",
+  "align": "left",
   "sameNameGroup": "D21",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": -2,
+   "y": 6
+  },
+  "lineTiers": {
+   "M35": 1
   }
  },
  "M612": {
   "type": "dot",
   "x": 2286,
-  "y": 2963,
+  "y": 2978,
   "cn": "大兴新城东",
   "en": "Daxing Xincheng East",
-  "align": "right",
+  "align": "left",
   "sameNameGroup": "D22",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": -2,
+   "y": -6
+  },
+  "lineTiers": {
+   "M20": 4
   }
  },
  "M651": {
-  "type": "tsf",
-  "x": 2176,
-  "y": 3207,
-  "cn": "大兴机场",
-  "en": "Daxing Airport",
-  "align": "left",
-  "sameNameGroup": "D23",
-  "offset": {
-   "x": -2,
-   "y": 0
-  },
-  "transferNodes": [
-   {
-    "lineId": "M20",
-    "dx": 11.37,
-    "dy": 0
-   },
-   {
-    "lineId": "M35",
-    "dx": -10.91,
-    "dy": 0
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ]
-  ]
+     "type": "tsf",
+     "x": 2176,
+     "y": 3207,
+     "cn": "大兴机场",
+     "en": "Daxing Airport",
+     "align": "left",
+     "sameNameGroup": "D23",
+     "offset": { "x": -13, "y": 0 },
+     "transferNodes": [{ "lineId": "M20", "dx": 11.87, "dy": 0.06 }, { "lineId": "M35", "dx": -10.91, "dy": 0.06 }],
+     "transferEdges": [[0, 1]],
+     "hideLabel": true,
+  "lineTiers": {
+   "M20": 4,
+   "M35": 1
+  }
  },
  "M652": {
-  "type": "tsf",
-  "x": 2176,
-  "y": 3247,
-  "cn": "大兴机场南",
-  "en": "Daxing Airport South",
-  "align": "left",
-  "sameNameGroup": "D24",
-  "offset": {
-   "x": -2,
-   "y": 0
-  },
-  "transferNodes": [
-   {
-    "lineId": "M20",
-    "dx": 11.37,
-    "dy": 0
-   },
-   {
-    "lineId": "M35",
-    "dx": -10.91,
-    "dy": 0
-   },
-   {
-    "lineId": "X",
-    "dx": -10.91,
-    "dy": 21.53
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ],
-   [
-    1,
-    2
-   ]
-  ]
+     "type": "tsf",
+     "x": 2176,
+     "y": 3247,
+     "cn": "大兴机场南",
+     "en": "Daxing Airport South",
+     "align": "left",
+     "sameNameGroup": "D24",
+     "offset": { "x": -13, "y": 0 },
+     "transferNodes": [{ "lineId": "M20", "dx": 12.04, "dy": 0.11 }, { "lineId": "M35", "dx": -10.91, "dy": 0.11 }, { "lineId": "X", "dx": -10.91, "dy": 0.09 }],
+     "transferEdges": [[0, 1], [1, 2]],
+     "hideLabel": true,
+  "lineTiers": {
+   "M20": 4,
+   "M35": 4,
+   "X": 4
+  }
  },
  "M665": {
   "type": "dot",
@@ -3599,11 +4171,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 2
+  }
  },
  "M664": {
   "type": "dot",
-  "x": 1658,
+  "x": 1583,
   "y": 3341,
   "cn": "雄安站",
   "en": "Xiongan Rwy. Sta.",
@@ -3618,11 +4193,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 2
+  }
  },
  "M667": {
   "type": "dot",
-  "x": 1760,
+  "x": 1683,
   "y": 3341,
   "cn": "昝岗",
   "en": "Zangang",
@@ -3637,11 +4215,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 2
+  }
  },
  "M662": {
   "type": "dot",
-  "x": 1448,
+  "x": 1383,
   "y": 3341,
   "cn": "大学",
   "en": "University",
@@ -3656,11 +4237,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 2
+  }
  },
  "M660": {
   "type": "dot",
-  "x": 1237,
+  "x": 1183,
   "y": 3341,
   "cn": "雄安城际",
   "en": "Xiongan Intercity",
@@ -3675,11 +4259,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 2
+  }
  },
  "M658": {
   "type": "dot",
-  "x": 1027,
+  "x": 983,
   "y": 3341,
   "cn": "政务中心",
   "en": "Government Center",
@@ -3694,11 +4281,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 4
+  }
  },
  "M656": {
   "type": "dot",
-  "x": 816,
+  "x": 783,
   "y": 3341,
   "cn": "小里西",
   "en": "Xiaoli West",
@@ -3713,11 +4303,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 4
+  }
  },
  "M655": {
   "type": "dot",
-  "x": 711,
+  "x": 683,
   "y": 3341,
   "cn": "寨里",
   "en": "Zhaili",
@@ -3732,7 +4325,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 4
+  }
  },
  "M653": {
   "type": "dot",
@@ -3751,18 +4347,21 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 4
+  }
  },
  "M663": {
   "type": "dot",
-  "x": 1553,
+  "x": 1483,
   "y": 3341,
   "cn": "雄州",
   "en": "Xiongzhou",
   "align": "top",
   "offset": {
    "x": 0,
-   "y": -2
+   "y": -4.35
   },
   "transferNodes": [
    {
@@ -3770,11 +4369,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 2
+  }
  },
  "M661": {
   "type": "dot",
-  "x": 1342,
+  "x": 1283,
   "y": 3341,
   "cn": "金融岛",
   "en": "Financial Island",
@@ -3789,11 +4391,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 2
+  }
  },
  "M659": {
   "type": "dot",
-  "x": 1132,
+  "x": 1083,
   "y": 3341,
   "cn": "中央方城",
   "en": "Central Square City",
@@ -3808,11 +4413,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 4
+  }
  },
  "M657": {
   "type": "dot",
-  "x": 921,
+  "x": 883,
   "y": 3341,
   "cn": "小里北",
   "en": "Xiaoli North",
@@ -3827,7 +4435,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 4
+  }
  },
  "M654": {
   "type": "dot",
@@ -3846,7 +4457,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 4
+  }
  },
  "M666": {
   "type": "dot",
@@ -3865,7 +4479,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "X": 2
+  }
  },
  "M611": {
   "type": "dot",
@@ -3877,6 +4494,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M628": {
@@ -3889,6 +4509,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M632": {
@@ -3901,6 +4524,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M642": {
@@ -3913,6 +4539,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M648": {
@@ -3925,6 +4554,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M574": {
@@ -3964,7 +4596,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M9": 4,
+   "M31": 4
+  }
  },
  "M586": {
   "type": "dot",
@@ -3976,6 +4613,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M20": 3
   }
  },
  "M437": {
@@ -4024,7 +4664,13 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M11": 4,
+   "M14": 1,
+   "M20": 4
+  }
  },
  "M359": {
   "type": "tsf",
@@ -4054,7 +4700,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M5": 1
+  }
  },
  "M407": {
   "type": "tsf",
@@ -4093,7 +4743,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M7": 1,
+   "M20": 4
+  }
  },
  "M395": {
   "type": "tsf",
@@ -4123,7 +4778,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M8": 1
+  }
  },
  "M414": {
   "type": "tsf",
@@ -4153,7 +4812,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M20": 4
+  }
  },
  "M443": {
   "type": "tsf",
@@ -4183,7 +4846,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M14": 1
+  }
  },
  "M478": {
   "type": "tsf",
@@ -4213,7 +4880,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M11": 4
+  }
  },
  "M485": {
   "type": "dot",
@@ -4225,6 +4896,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M11": 4
   }
  },
  "M493": {
@@ -4237,6 +4911,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M504": {
@@ -4267,7 +4944,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M10": 1
+  }
  },
  "M528": {
   "type": "dot",
@@ -4279,6 +4960,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M545": {
@@ -4309,7 +4993,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M20": 4
+  }
  },
  "M553": {
   "type": "dot",
@@ -4321,6 +5009,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M569": {
@@ -4337,12 +5028,12 @@ const stationsData = {
   "transferNodes": [
    {
     "lineId": "M8",
-    "dx": 2.28,
-    "dy": 13.59
+    "dx": 0.28,
+    "dy": 11.59
    },
    {
     "lineId": "M31",
-    "dx": 2.29,
+    "dx": 11.29,
     "dy": -0.28
    }
   ],
@@ -4351,7 +5042,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M31": 4
+  }
  },
  "M576": {
   "type": "dot",
@@ -4363,6 +5058,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M557": {
@@ -4375,6 +5073,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M31": 5
   }
  },
  "M558": {
@@ -4387,6 +5088,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M31": 4
   }
  },
  "M578": {
@@ -4399,6 +5103,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M31": 4
   }
  },
  "M570": {
@@ -4411,6 +5118,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M31": 4
   }
  },
  "M573": {
@@ -4423,37 +5133,45 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M31": 4
   }
  },
  "M585": {
-  "type": "tsf",
-  "x": 2600,
-  "y": 2861,
-  "cn": "德茂",
-  "en": "Demao",
-  "align": "bottom-left",
-  "offset": {
-   "x": 2.95,
-   "y": 10.76
+ "type": "tsf",
+ "x": 2600,
+ "y": 2861,
+ "cn": "德茂",
+ "en": "Demao",
+ "align": "bottom-left",
+ "offset": {
+  "x": 2.95,
+  "y": 10.76
+ },
+ "transferNodes": [
+  {
+   "lineId": "M8",
+   "dx": 3.35,
+   "dy": 13.48
   },
-  "transferNodes": [
-   {
-    "lineId": "M8",
-    "dx": 2.35,
-    "dy": 12.48
-   },
-   {
-    "lineId": "M23",
-    "dx": 2.34,
-    "dy": 0.1
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ]
+  {
+   "lineId": "M23",
+   "dx": 3.34,
+   "dy": 0.1,
+   "pending": true
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M8": 1,
+   "M23": 7
+  }
  },
  "M599": {
   "type": "dot",
@@ -4465,6 +5183,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M607": {
@@ -4476,7 +5197,10 @@ const stationsData = {
      "align": "top",
      "sameNameGroup": "D35",
      "offset": { "x": 0, "y": -2 },
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "M8": 4
+  }
  },
  "M460": {
   "type": "dot",
@@ -4488,6 +5212,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M14": 4
   }
  },
  "M465": {
@@ -4518,7 +5245,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M14": 1
+  }
  },
  "M498": {
   "type": "tsf",
@@ -4534,23 +5265,28 @@ const stationsData = {
   "transferNodes": [
    {
     "lineId": "M10",
-    "dx": 6.28,
+    "dx": 5.28,
     "dy": 0.22
    },
    {
     "lineId": "M5",
-    "dx": 6.48,
-    "dy": 17.16
+    "dx": 5.48,
+    "dy": 16.16
    },
    {
     "lineId": "M24",
-    "dx": 6.28,
-    "dy": 17.35
+    "dx": 5.28,
+    "dy": 16.35
    }
   ],
   "transferEdges": [
       [0, 2]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M10": 1,
+   "M24": 1
+  }
  },
  "M499": {
   "type": "dot",
@@ -4562,6 +5298,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M521": {
@@ -4574,6 +5313,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M541": {
@@ -4586,6 +5328,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M547": {
@@ -4598,6 +5343,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M552": {
@@ -4610,6 +5358,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M556": {
@@ -4622,6 +5373,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M551": {
@@ -4634,6 +5388,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M31": 4
   }
  },
  "M540": {
@@ -4646,6 +5403,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M31": 5
   }
  },
  "M548": {
@@ -4658,6 +5418,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M555": {
@@ -4670,6 +5433,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M593": {
@@ -4682,6 +5448,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M594": {
@@ -4694,6 +5463,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M606": {
@@ -4706,6 +5478,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M600": {
@@ -4718,6 +5493,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M614": {
@@ -4730,6 +5508,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M618": {
@@ -4742,6 +5523,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M627": {
@@ -4754,6 +5538,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M630": {
@@ -4766,6 +5553,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M640": {
@@ -4778,6 +5568,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M646": {
@@ -4790,6 +5583,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "YZ_T1": 0
   }
  },
  "M565": {
@@ -4802,6 +5598,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M568": {
@@ -4817,13 +5616,13 @@ const stationsData = {
   },
   "transferNodes": [
    {
-    "lineId": "M23",
+    "lineId": "M23", "pending": true,
     "dx": 11.85,
     "dy": 11.85
    },
    {
     "lineId": "M31",
-    "dx": -7.62,
+    "dx": 0.38,
     "dy": 0.75
    },
    {
@@ -4841,7 +5640,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M23": 7,
+   "M24": 1,
+   "M31": 4
+  }
  },
  "M581": {
   "type": "tsf",
@@ -4871,7 +5675,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M24": 1,
+   "YZ_T1": 1
+  }
  },
  "M582": {
   "type": "dot",
@@ -4883,6 +5691,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M583": {
@@ -4895,6 +5706,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M575": {
@@ -4907,6 +5721,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M572": {
@@ -4919,12 +5736,15 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "YZ_T1": 1
   }
  },
  "M543": {
   "type": "dot",
-  "x": 2723,
-  "y": 2522,
+  "x": 2720,
+  "y": 2519,
   "cn": "小红门",
   "en": "Xiaohongmen",
   "align": "bottom-left",
@@ -4932,6 +5752,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M24": 1
   }
  },
  "M513": {
@@ -4944,6 +5767,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M466": {
@@ -4954,24 +5780,24 @@ const stationsData = {
   "en": "Shilihe",
   "align": "left",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -13.43,
+   "y": 5.24
   },
   "transferNodes": [
    {
     "lineId": "M10",
     "dx": -11.24,
-    "dy": 0.09
+    "dy": 11.28
    },
    {
     "lineId": "M14",
-    "dx": -0.09,
-    "dy": -10.64
+    "dx": 10.91,
+    "dy": -10.87
    },
    {
     "lineId": "M17",
     "dx": -0.09,
-    "dy": 0.09
+    "dy": 0.13
    }
   ],
   "transferEdges": [
@@ -4983,7 +5809,12 @@ const stationsData = {
     2,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M14": 1,
+   "M17": 1
+  }
  },
  "M434": {
   "type": "tsf",
@@ -5013,7 +5844,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M11": 4
+  }
  },
  "M474": {
   "type": "dot",
@@ -5025,6 +5860,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M497": {
@@ -5038,6 +5876,9 @@ const stationsData = {
   "offset": {
    "x": -0.9,
    "y": -12.23
+  },
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M523": {
@@ -5048,8 +5889,8 @@ const stationsData = {
   "en": "Beishenshu",
   "align": "left",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -1.78,
+   "y": 7.56
   },
   "transferNodes": [
    {
@@ -5058,9 +5899,9 @@ const stationsData = {
     "dy": 0
    },
    {
-    "lineId": "M23",
-    "dx": 7.17,
-    "dy": 7.19
+    "lineId": "M31",
+    "dx": 0.17,
+    "dy": 15.19
    }
   ],
   "transferEdges": [
@@ -5068,7 +5909,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M17": 1,
+   "M31": 4
+  }
  },
  "M554": {
   "type": "tsf",
@@ -5107,19 +5952,25 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M17": 1,
+   "M24": 1,
+   "M37": 4
+  }
  },
  "M567": {
-  "type": "dot",
-  "x": 3488,
-  "y": 2708,
-  "cn": "嘉会湖",
-  "en": "Jiahuihu",
-  "align": "left",
-  "sameNameGroup": "D18",
-  "offset": {
-   "x": -2,
-   "y": 0
+     "type": "dot",
+     "x": 3491,
+     "y": 2711,
+     "cn": "嘉会湖",
+     "en": "Jiahuihu",
+     "align": "left",
+     "sameNameGroup": "D18",
+     "offset": { "x": -2, "y": 0 },
+     "hideLabel": true,
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M542": {
@@ -5150,11 +6001,15 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M24": 1,
+   "M37": 4
+  }
  },
  "M527": {
   "type": "dot",
-  "x": 3514,
+  "x": 3503,
   "y": 2474,
   "cn": "台湖西",
   "en": "Taihu West",
@@ -5162,6 +6017,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M24": 2
   }
  },
  "M531": {
@@ -5174,6 +6032,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M517": {
@@ -5186,6 +6047,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M532": {
@@ -5198,6 +6062,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M536": {
@@ -5210,6 +6077,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M435": {
@@ -5240,7 +6110,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M11": 4,
+   "M14": 1
+  }
  },
  "M413": {
   "type": "dot",
@@ -5252,6 +6126,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M433": {
@@ -5282,7 +6159,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M11": 4,
+   "M17": 1
+  }
  },
  "M439": {
   "type": "dot",
@@ -5294,6 +6175,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M464": {
@@ -5306,6 +6190,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M514": {
@@ -5318,6 +6205,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M479": {
@@ -5348,7 +6238,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M11": 4
+  }
  },
  "M480": {
   "type": "dot",
@@ -5360,6 +6254,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M11": 5
   }
  },
  "M423": {
@@ -5372,6 +6269,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M5": 1
   }
  },
  "M365": {
@@ -5402,7 +6302,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M20": 4
+  }
  },
  "M360": {
   "type": "tsf",
@@ -5432,7 +6336,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M8": 1
+  }
  },
  "M288": {
   "type": "tsf",
@@ -5462,7 +6370,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M3": 0
+  }
  },
  "M229": {
   "type": "tsf",
@@ -5502,7 +6414,13 @@ const stationsData = {
       [1, 2],
       [2, 3],
       [0, 3]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 0,
+   "M4": 1,
+   "M6": 1,
+   "M19": 1
+  }
  },
  "M222": {
   "type": "tsf",
@@ -5541,7 +6459,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M4": 1,
+   "M18": 1
+  }
  },
  "M338": {
   "type": "tsf",
@@ -5598,7 +6521,14 @@ const stationsData = {
     1,
     4
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M7": 3,
+   "M9": 1,
+   "M21": 4,
+   "R1": 5
+  }
  },
  "M279": {
   "type": "dot",
@@ -5610,6 +6540,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M297": {
@@ -5618,21 +6551,21 @@ const stationsData = {
   "y": 1700,
   "cn": "灵境胡同",
   "en": "Lingjing Hutong",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -0.29,
-   "y": 27.53
+   "x": 2.03,
+   "y": 11.54
   },
   "transferNodes": [
    {
     "lineId": "M4",
     "dx": -0.01,
-    "dy": 0
+    "dy": 11.13
    },
    {
     "lineId": "M25",
-    "dx": -11.28,
-    "dy": 11.27
+    "dx": -14.28,
+    "dy": 11.14
    }
   ],
   "transferEdges": [
@@ -5640,7 +6573,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M25": 3
+  }
  },
  "M249": {
   "type": "tsf",
@@ -5661,7 +6598,7 @@ const stationsData = {
    },
    {
     "lineId": "M6",
-    "dx": -11.83,
+    "dx": -32.83,
     "dy": 10.71
    },
    {
@@ -5679,7 +6616,12 @@ const stationsData = {
     0,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 0,
+   "M6": 1,
+   "M8": 1
+  }
  },
  "M273": {
   "type": "dot",
@@ -5691,6 +6633,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M291": {
@@ -5703,6 +6648,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M228": {
@@ -5733,7 +6681,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 0,
+   "M5": 1
+  }
  },
  "M253": {
   "type": "dot",
@@ -5745,6 +6697,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M314": {
@@ -5757,6 +6712,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 3
   }
  },
  "M268": {
@@ -5769,6 +6727,9 @@ const stationsData = {
   "offset": {
    "x": -11.79,
    "y": -0.31
+  },
+  "lineTiers": {
+   "M3": 0
   }
  },
  "M093": {
@@ -5781,6 +6742,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M102": {
@@ -5793,46 +6757,54 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M084": {
-  "type": "tsf",
-  "x": 1894,
-  "y": 805,
-  "cn": "清河站",
-  "en": "Qinghe Rwy. Sta.",
-  "align": "bottom-right",
-  "offset": {
-   "x": 12,
-   "y": -4
+ "type": "tsf",
+ "x": 1894,
+ "y": 805,
+ "cn": "清河站",
+ "en": "Qinghe Rwy. Sta.",
+ "align": "bottom-right",
+ "offset": {
+  "x": 12,
+  "y": -4
+ },
+ "transferNodes": [
+  {
+   "lineId": "M18",
+   "dx": 10.98,
+   "dy": 12.04
   },
-  "transferNodes": [
-   {
-    "lineId": "M18",
-    "dx": 10.98,
-    "dy": 12.04
-   },
-   {
-    "lineId": "M27",
-    "dx": 10.99,
-    "dy": -8.7
-   },
-   {
-    "lineId": "M33",
-    "dx": -10.16,
-    "dy": 12.04
-   }
+  {
+   "lineId": "M27",
+   "dx": 10.99,
+   "dy": -8.7
+  },
+  {
+   "lineId": "M19",
+   "dx": -10.16,
+   "dy": 12.04
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   2
   ],
-  "transferEdges": [
-   [
-    0,
-    2
-   ],
-   [
-    0,
-    1
-   ]
+  [
+   0,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M18": 1,
+   "M19": 2,
+   "M27": 1
+  }
  },
  "M073": {
   "type": "tsf",
@@ -5842,7 +6814,7 @@ const stationsData = {
   "en": "Xi’erqi",
   "align": "right",
   "offset": {
-   "x": 2,
+   "x": 13,
    "y": 0
   },
   "transferNodes": [
@@ -5862,7 +6834,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M18": 1,
+   "M27": 1
+  }
  },
  "M078": {
   "type": "dot",
@@ -5874,18 +6850,24 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 2
   }
  },
  "M095": {
   "type": "dot",
-  "x": 2082,
-  "y": 852,
+  "x": 2084,
+  "y": 854,
   "cn": "上清桥南",
   "en": "Shangqingqiao South",
   "align": "top-right",
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M19": 2
   }
  },
  "M086": {
@@ -5896,8 +6878,8 @@ const stationsData = {
   "en": "Qinghe Xiaoyingqiao",
   "align": "top-right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 5.7,
+   "y": -6.59
   },
   "transferNodes": [
    {
@@ -5916,7 +6898,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M19": 2,
+   "M27": 1
+  }
  },
  "M035": {
   "type": "dot",
@@ -5928,6 +6914,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M5": 1
   }
  },
  "M045": {
@@ -5958,7 +6947,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M18": 1
+  }
  },
  "M061": {
   "type": "tsf",
@@ -5969,24 +6962,24 @@ const stationsData = {
   "align": "top-left",
   "sameNameGroup": "D10",
   "offset": {
-   "x": 2,
-   "y": 2
+   "x": 11.33,
+   "y": 5.67
   },
   "transferNodes": [
    {
     "lineId": "M13",
-    "dx": 0,
-    "dy": 11.19
+    "dx": 1,
+    "dy": 11.09
    },
    {
     "lineId": "M21",
     "dx": 11.36,
-    "dy": -0.18
+    "dy": 0.76
    },
    {
     "lineId": "M32",
-    "dx": 11.36,
-    "dy": -10.31
+    "dx": 22.36,
+    "dy": -10.25
    }
   ],
   "transferEdges": [
@@ -5998,7 +6991,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M13": 1,
+   "M21": 4,
+   "M32": 4
+  }
  },
  "M057": {
   "type": "dot",
@@ -6010,6 +7008,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M5": 1
   }
  },
  "M051": {
@@ -6022,31 +7023,40 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M016": {
   "type": "dot",
   "x": 2641,
-  "y": 409,
+  "y": 424,
   "cn": "定泗路",
   "en": "Dingsi Rd",
   "align": "left",
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M21": 3
   }
  },
  "M026": {
   "type": "dot",
   "x": 2641,
-  "y": 456,
+  "y": 490,
   "cn": "海䴖落",
   "en": "Haijingluo",
-  "align": "left",
+  "align": "top-right",
   "sameNameGroup": "D34",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 0.5,
+   "y": -12.83
+  },
+  "lineTiers": {
+   "M21": 3
   }
  },
  "M011": {
@@ -6055,10 +7065,13 @@ const stationsData = {
   "y": 363,
   "cn": "北七家",
   "en": "Beiqijia",
-  "align": "left",
+  "align": "top",
   "offset": {
-   "x": -2,
+   "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M21": 3
   }
  },
  "M091": {
@@ -6071,6 +7084,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M083": {
@@ -6083,37 +7099,45 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M5": 1
   }
  },
  "M130": {
-  "type": "tsf",
-  "x": 2522,
-  "y": 1077,
-  "cn": "惠新西街北口",
-  "en": "Huixin West St North Crossing",
-  "align": "right",
-  "offset": {
-   "x": 2,
-   "y": -28
+ "type": "tsf",
+ "x": 2522,
+ "y": 1077,
+ "cn": "惠新西街北口",
+ "en": "Huixin West St North Crossing",
+ "align": "right",
+ "offset": {
+  "x": 2,
+  "y": -28
+ },
+ "transferNodes": [
+  {
+   "lineId": "M33",
+   "dx": 11.14,
+   "dy": -11.14,
+   "pending": true
   },
-  "transferNodes": [
-   {
-    "lineId": "M33",
-    "dx": 11.14,
-    "dy": -11.14
-   },
-   {
-    "lineId": "M5",
-    "dx": 0,
-    "dy": 0
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ]
+  {
+   "lineId": "M5",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M5": 1,
+   "M33": 7
+  }
  },
  "M145": {
   "type": "tsf",
@@ -6143,7 +7167,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M10": 1
+  }
  },
  "M167": {
   "type": "tsf",
@@ -6173,7 +7201,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M12": 1
+  }
  },
  "M178": {
   "type": "dot",
@@ -6185,6 +7217,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M5": 1
   }
  },
  "M096": {
@@ -6215,7 +7250,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M21": 4
+  }
  },
  "M117": {
   "type": "tsf",
@@ -6245,46 +7284,55 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M15": 1
+  }
  },
  "M046": {
   "type": "tsf",
   "x": 2652,
-  "y": 575,
+  "y": 574,
   "cn": "天通苑东",
   "en": "Tiantongyuan East",
   "align": "right",
   "offset": {
-   "x": 2,
+   "x": 12,
    "y": 0
   },
   "transferNodes": [
    {
     "lineId": "M17",
     "dx": 10.57,
-    "dy": 0
+    "dy": 1
    },
    {
     "lineId": "M18",
-    "dx": -11.28,
-    "dy": 11.08
+    "dx": -0.28,
+    "dy": 12.08
    },
    {
     "lineId": "M21",
     "dx": -11.28,
-    "dy": 0
+    "dy": 1
    }
   ],
   "transferEdges": [
    [
-    0,
-    2
-   ],
-   [
     2,
     1
+   ],
+   [
+    0,
+    1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M17": 1,
+   "M18": 1,
+   "M21": 3
+  }
  },
  "M012": {
   "type": "dot",
@@ -6292,23 +7340,29 @@ const stationsData = {
   "y": 363,
   "cn": "未来科学城北",
   "en": "Future Science City North",
-  "align": "right",
+  "align": "top",
   "offset": {
-   "x": 2,
+   "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M025": {
   "type": "dot",
-  "x": 2756,
-  "y": 453,
+  "x": 2747,
+  "y": 462,
   "cn": "未来科学城",
   "en": "Future Science City",
-  "align": "right",
+  "align": "bottom-right",
   "sameNameGroup": "D31",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": -21.35,
+   "y": 16.33
+  },
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M109": {
@@ -6319,24 +7373,24 @@ const stationsData = {
   "en": "Wangjing West",
   "align": "top-right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": -10.92,
+   "y": -13.63
   },
   "transferNodes": [
    {
     "lineId": "M13",
-    "dx": -11.21,
-    "dy": 0.01
+    "dx": -12.21,
+    "dy": 9.01
    },
    {
     "lineId": "M15",
-    "dx": -0.01,
-    "dy": -11.6
+    "dx": 7.99,
+    "dy": -11.79
    },
    {
     "lineId": "M17",
-    "dx": -0.01,
-    "dy": 0.01
+    "dx": -2.01,
+    "dy": -1.8
    }
   ],
   "transferEdges": [
@@ -6348,7 +7402,12 @@ const stationsData = {
     2,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M13": 1,
+   "M15": 1,
+   "M17": 1
+  }
  },
  "M094": {
   "type": "dot",
@@ -6360,6 +7419,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M097": {
@@ -6372,6 +7434,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M106": {
@@ -6380,20 +7445,20 @@ const stationsData = {
   "y": 948,
   "cn": "望京",
   "en": "Wangjing",
-  "align": "top-right",
+  "align": "top",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 22.83,
+   "y": -2.32
   },
   "transferNodes": [
    {
     "lineId": "M14",
-    "dx": 4.23,
-    "dy": -4.17
+    "dx": 23.11,
+    "dy": 14.83
    },
    {
     "lineId": "M15",
-    "dx": 0,
+    "dx": 23.12,
     "dy": 0.06
    }
   ],
@@ -6402,7 +7467,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M14": 1,
+   "M15": 1
+  }
  },
  "M104": {
   "type": "dot",
@@ -6414,6 +7483,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M092": {
@@ -6424,19 +7496,19 @@ const stationsData = {
   "en": "Cuigezhuang",
   "align": "right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 2.83,
+   "y": -7.46
   },
   "transferNodes": [
    {
     "lineId": "M15",
-    "dx": -7.76,
-    "dy": -7.76
+    "dx": 1.12,
+    "dy": -16.76
    },
    {
     "lineId": "M32",
-    "dx": 0,
-    "dy": 0
+    "dx": 1.12,
+    "dy": 1
    }
   ],
   "transferEdges": [
@@ -6444,19 +7516,24 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M15": 1,
+   "M32": 4
+  }
  },
  "M039": {
-  "type": "dot",
-  "x": 3440,
-  "y": 536,
-  "cn": "花梨坎",
-  "en": "Hualikan",
-  "align": "right",
-  "sameNameGroup": "D46",
-  "offset": {
-   "x": 2,
-   "y": 0
+     "type": "dot",
+     "x": 3442,
+     "y": 534,
+     "cn": "花梨坎",
+     "en": "Hualikan",
+     "align": "right",
+     "sameNameGroup": "D46",
+     "offset": { "x": 2, "y": 0 },
+     "hideLabel": true,
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M074": {
@@ -6469,6 +7546,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M072": {
@@ -6481,6 +7561,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M021": {
@@ -6493,11 +7576,14 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M022": {
   "type": "dot",
-  "x": 3657,
+  "x": 3678,
   "y": 461,
   "cn": "南法信",
   "en": "Nanfaxin",
@@ -6506,6 +7592,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M076": {
@@ -6514,10 +7603,13 @@ const stationsData = {
   "y": 719,
   "cn": "中德产业园",
   "en": "China-Germany Industrial Park",
-  "align": "right",
+  "align": "bottom-right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": -2,
+   "y": -2
+  },
+  "lineTiers": {
+   "M20": 2
   }
  },
  "M027": {
@@ -6526,10 +7618,10 @@ const stationsData = {
   "y": 472,
   "cn": "顺义",
   "en": "Shunyi",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -6548,7 +7640,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M15": 1,
+   "M20": 4
+  }
  },
  "M037": {
   "type": "dot",
@@ -6560,6 +7656,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M20": 2
   }
  },
  "M015": {
@@ -6568,10 +7667,13 @@ const stationsData = {
   "y": 407,
   "cn": "马坡",
   "en": "Mapo",
-  "align": "left",
+  "align": "top",
   "offset": {
-   "x": -2,
+   "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M20": 5
   }
  },
  "M019": {
@@ -6584,6 +7686,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M020": {
@@ -6596,18 +7701,24 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M15": 3
   }
  },
  "M029": {
   "type": "dot",
-  "x": 3767,
+  "x": 3775,
   "y": 461,
   "cn": "石门",
   "en": "Shimen",
-  "align": "bottom",
+  "align": "top-left",
   "offset": {
-   "x": 0,
-   "y": 2
+   "x": 13.02,
+   "y": -1.41
+  },
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M120": {
@@ -6620,6 +7731,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M134": {
@@ -6630,18 +7744,18 @@ const stationsData = {
   "en": "Wangjing South",
   "align": "left",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -1.33,
+   "y": -8
   },
   "transferNodes": [
    {
     "lineId": "M14",
-    "dx": 7.93,
-    "dy": -7.88
+    "dx": -0.01,
+    "dy": -16.88
    },
    {
     "lineId": "M34",
-    "dx": 0.05,
+    "dx": -0.01,
     "dy": -0.01
    }
   ],
@@ -6650,7 +7764,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M14": 1,
+   "M34": 2
+  }
  },
  "M116": {
   "type": "tsf",
@@ -6658,7 +7776,7 @@ const stationsData = {
   "y": 948,
   "cn": "安立路",
   "en": "Anli Rd",
-  "align": "bottom-right",
+  "align": "top",
   "offset": {
    "x": -2,
    "y": -2
@@ -6666,13 +7784,13 @@ const stationsData = {
   "transferNodes": [
    {
     "lineId": "M15",
-    "dx": 0,
+    "dx": -1.91,
     "dy": -0.36
    },
    {
     "lineId": "M21",
-    "dx": 6.19,
-    "dy": 6.19
+    "dx": -1.9,
+    "dy": 14.19
    }
   ],
   "transferEdges": [
@@ -6680,7 +7798,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M15": 1,
+   "M21": 4
+  }
  },
  "M066": {
   "type": "tsf",
@@ -6711,7 +7833,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M13": 1
+  }
  },
  "M007": {
   "type": "dot",
@@ -6723,6 +7849,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M006": {
@@ -6735,6 +7864,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M005": {
@@ -6747,6 +7879,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M008": {
@@ -6755,15 +7890,18 @@ const stationsData = {
   "y": 217,
   "cn": "十三陵景区",
   "en": "Ming Tombs",
-  "align": "left",
+  "align": "bottom-left",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2,
+   "y": -2
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M003": {
   "type": "dot",
-  "x": 1464,
+  "x": 1409,
   "y": 187,
   "cn": "昌平西山口",
   "en": "Changping Xishankou",
@@ -6771,55 +7909,25 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
-  }
- },
- "M002": {
-  "type": "dot",
-  "x": 1377,
-  "y": 187,
-  "cn": "辛立庄",
-  "en": "Xinlizhuang",
-  "align": "top",
-  "offset": {
-   "x": 0,
-   "y": -2
-  }
- },
- "M001": {
-  "type": "dot",
-  "x": 1289,
-  "y": 187,
-  "cn": "南口南",
-  "en": "Nankou South",
-  "align": "top",
-  "offset": {
-   "x": 0,
-   "y": -2
-  }
- },
- "M004": {
-  "type": "dot",
-  "x": 1202,
-  "y": 187,
-  "cn": "南口站",
-  "en": "Nankou Railway Station",
-  "align": "left",
-  "offset": {
-   "x": -2,
-   "y": 0
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M065": {
   "type": "dot",
   "x": 1528,
-  "y": 642,
+  "y": 636,
   "cn": "航天城",
   "en": "Aerospace Town",
   "align": "right",
   "sameNameGroup": "D42",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 1.5,
+   "y": -28.5
+  },
+  "lineTiers": {
+   "M19": 5
   }
  },
  "M038": {
@@ -6832,6 +7940,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 4
   }
  },
  "M030": {
@@ -6844,6 +7955,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 4
   }
  },
  "M052": {
@@ -6856,6 +7970,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M053": {
@@ -6868,6 +7985,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M054": {
@@ -6880,6 +8000,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M055": {
@@ -6892,24 +8015,28 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M069": {
-  "type": "dot",
-  "x": 1431,
-  "y": 643,
-  "cn": "永丰",
-  "en": "Yongfeng",
-  "align": "bottom",
-  "sameNameGroup": "D33",
-  "offset": {
-   "x": 0,
-   "y": 2
+     "type": "dot",
+     "x": 1431,
+     "y": 643,
+     "cn": "永丰",
+     "en": "Yongfeng",
+     "align": "bottom",
+     "sameNameGroup": "D33",
+     "offset": { "x": 0, "y": 2 },
+     "hideLabel": true,
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M070": {
   "type": "dot",
-  "x": 1506,
+  "x": 1507,
   "y": 692,
   "cn": "永丰南",
   "en": "Yongfeng South",
@@ -6917,11 +8044,14 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M013": {
   "type": "dot",
-  "x": 1813,
+  "x": 1823,
   "y": 376,
   "cn": "沙河大桥",
   "en": "Shahe Bridge",
@@ -6929,19 +8059,25 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M19": 5
   }
  },
  "M018": {
   "type": "dot",
-  "x": 1813,
-  "y": 479,
+  "x": 1831,
+  "y": 515,
   "cn": "生命谷",
   "en": "Life Valley",
-  "align": "top-left",
+  "align": "right",
   "sameNameGroup": "D38",
   "offset": {
-   "x": 0.59,
-   "y": 14.17
+   "x": 0.36,
+   "y": -7.6
+  },
+  "lineTiers": {
+   "M19": 2
   }
  },
  "M048": {
@@ -6954,6 +8090,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M19": 2
   }
  },
  "M056": {
@@ -6994,7 +8133,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M13": 2,
+   "M18": 1,
+   "M19": 2
+  }
  },
  "M044": {
   "type": "dot",
@@ -7006,6 +8150,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M033": {
@@ -7037,18 +8184,25 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M27": 1
+  }
  },
  "M031": {
      "type": "dot",
-     "x": 1850,
-     "y": 493,
+     "x": 1880,
+     "y": 490,
      "cn": "史各庄",
      "en": "Shigezhuang",
      "align": "right",
      "sameNameGroup": "D16",
      "offset": { "x": 2, "y": 0 },
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "M19": 5
+  }
  },
  "M017": {
   "type": "dot",
@@ -7060,6 +8214,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M014": {
@@ -7072,6 +8229,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M010": {
@@ -7088,7 +8248,7 @@ const stationsData = {
   "transferNodes": [
    {
     "lineId": "M19",
-    "dx": -10.88,
+    "dx": -6.88,
     "dy": 0.03
    },
    {
@@ -7102,7 +8262,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M19": 4,
+   "M27": 1
+  }
  },
  "M009": {
   "type": "dot",
@@ -7114,6 +8278,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M034": {
@@ -7126,6 +8293,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M032": {
@@ -7138,6 +8308,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M042": {
@@ -7150,6 +8323,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M18": 1
   }
  },
  "M041": {
@@ -7162,6 +8338,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M18": 1
   }
  },
  "M043": {
@@ -7174,6 +8353,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M18": 1
   }
  },
  "M040": {
@@ -7186,6 +8368,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M18": 1
   }
  },
  "M062": {
@@ -7198,6 +8383,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M13": 2
   }
  },
  "M050": {
@@ -7237,7 +8425,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M18": 1,
+   "M22": 5
+  }
  },
  "M075": {
   "type": "dot",
@@ -7249,6 +8442,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M059": {
@@ -7289,7 +8485,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M13": 1,
+   "M22": 5
+  }
  },
  "M082": {
   "type": "dot",
@@ -7301,6 +8502,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M088": {
@@ -7313,6 +8517,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M098": {
@@ -7325,6 +8532,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M087": {
@@ -7337,6 +8547,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M22": 5
   }
  },
  "M103": {
@@ -7349,47 +8562,69 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M128": {
-  "type": "tsf",
-  "x": 2297,
-  "y": 1055,
-  "cn": "奥体中心",
-  "en": "Olympic Sports Center",
-  "align": "bottom-right",
-  "offset": {
-   "x": 11.53,
-   "y": 11.53
+ "type": "tsf",
+ "x": 2297,
+ "y": 1055,
+ "cn": "奥体中心",
+ "en": "Olympic Sports Center",
+ "align": "bottom-right",
+ "offset": {
+  "x": 11.53,
+  "y": 11.53
+ },
+ "transferNodes": [
+  {
+   "lineId": "M8",
+   "dx": 10.98,
+   "dy": -0.07
   },
-  "transferNodes": [
-   {
-    "lineId": "M8",
-    "dx": 10.98,
-    "dy": -0.07
-   },
-   {
-    "lineId": "M21",
-    "dx": 0,
-    "dy": -11.05
-   },
-   {
-    "lineId": "M22",
-    "dx": -11.24,
-    "dy": 0
-   },
-   {
-    "lineId": "M33",
-    "dx": 0,
-    "dy": 10.91
-   }
+  {
+   "lineId": "M21",
+   "dx": 0,
+   "dy": -11.05
+  },
+  {
+   "lineId": "M22",
+   "dx": -11.24,
+   "dy": 0
+  },
+  {
+   "lineId": "M33",
+   "dx": 0,
+   "dy": 10.91,
+   "pending": true
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   3
   ],
-  "transferEdges": [
-      [0, 3],
-      [0, 1],
-      [3, 2],
-      [1, 2]
+  [
+   0,
+   1
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   1,
+   2
   ]
+ ],
+  "lineTiers": {
+   "M8": 1,
+   "M21": 4,
+   "M22": 5,
+   "M33": 7
+  }
  },
  "M152": {
   "type": "tsf",
@@ -7428,7 +8663,12 @@ const stationsData = {
     0,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M10": 1,
+   "M22": 4
+  }
  },
  "M136": {
   "type": "tsf",
@@ -7438,8 +8678,8 @@ const stationsData = {
   "en": "Mudanyuan",
   "align": "top-right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": -9.73,
+   "y": -13.12
   },
   "transferNodes": [
    {
@@ -7467,7 +8707,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M19": 1,
+   "M22": 4
+  }
  },
  "M151": {
   "type": "tsf",
@@ -7475,10 +8720,10 @@ const stationsData = {
   "y": 1178,
   "cn": "西土城",
   "en": "Xitucheng",
-  "align": "right",
+  "align": "left",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": -2,
+   "y": 6
   },
   "transferNodes": [
    {
@@ -7497,7 +8742,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M27": 1
+  }
  },
  "M114": {
   "type": "tsf",
@@ -7508,7 +8757,7 @@ const stationsData = {
   "align": "right",
   "offset": {
    "x": 2,
-   "y": 0
+   "y": -28
   },
   "transferNodes": [
    {
@@ -7527,46 +8776,56 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M15": 1,
+   "M27": 1
+  }
  },
  "M105": {
-  "type": "tsf",
-  "x": 2112,
-  "y": 959,
-  "cn": "北沙滩",
-  "en": "Beishatan",
-  "align": "top-right",
-  "offset": {
-   "x": -2,
-   "y": 2
+ "type": "tsf",
+ "x": 2112,
+ "y": 959,
+ "cn": "北沙滩",
+ "en": "Beishatan",
+ "align": "top-right",
+ "offset": {
+  "x": -10,
+  "y": -12
+ },
+ "transferNodes": [
+  {
+   "lineId": "M15",
+   "dx": 8.91,
+   "dy": -10.94
   },
-  "transferNodes": [
-   {
-    "lineId": "M15",
-    "dx": -0.09,
-    "dy": -10.96
-   },
-   {
-    "lineId": "M19",
-    "dx": -11.31,
-    "dy": 0.09
-   },
-   {
-    "lineId": "M33",
-    "dx": -0.09,
-    "dy": 0.09
-   }
+  {
+   "lineId": "M19",
+   "dx": -12.31,
+   "dy": 10.09
+  },
+  {
+   "lineId": "M33",
+   "dx": -1.09,
+   "dy": -0.93,
+   "pending": true
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   2
   ],
-  "transferEdges": [
-   [
-    0,
-    2
-   ],
-   [
-    2,
-    1
-   ]
+  [
+   2,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M15": 1,
+   "M19": 2,
+   "M33": 7
+  }
  },
  "M129": {
   "type": "dot",
@@ -7578,6 +8837,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M27": 1
   }
  },
  "M111": {
@@ -7588,8 +8850,8 @@ const stationsData = {
   "en": "Qinghua East Rd. West Crossing",
   "align": "right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 13,
+   "y": -5.95
   },
   "transferNodes": [
    {
@@ -7617,7 +8879,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M15": 1,
+   "M18": 2,
+   "M22": 4
+  }
  },
  "M165": {
   "type": "tsf",
@@ -7647,7 +8914,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M12": 1
+  }
  },
  "M166": {
   "type": "tsf",
@@ -7677,7 +8948,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M12": 1,
+   "M22": 4
+  }
  },
  "M168": {
   "type": "tsf",
@@ -7688,7 +8963,7 @@ const stationsData = {
   "align": "right",
   "offset": {
    "x": 2,
-   "y": 0
+   "y": -28
   },
   "transferNodes": [
    {
@@ -7707,7 +8982,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M12": 1,
+   "M13": 1
+  }
  },
  "M184": {
   "type": "dot",
@@ -7719,6 +8998,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M13": 1
   }
  },
  "M169": {
@@ -7730,7 +9012,7 @@ const stationsData = {
   "align": "right",
   "offset": {
    "x": 2,
-   "y": 0
+   "y": -28
   },
   "transferNodes": [
    {
@@ -7749,7 +9031,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M12": 1,
+   "M17": 1
+  }
  },
  "M159": {
   "type": "dot",
@@ -7761,6 +9047,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M12": 1
   }
  },
  "M180": {
@@ -7773,6 +9062,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M216": {
@@ -7785,37 +9077,45 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M8": 1
   }
  },
  "M127": {
-  "type": "tsf",
-  "x": 2185,
-  "y": 1044,
-  "cn": "健翔桥",
-  "en": "Jianxiangqiao",
-  "align": "bottom-left",
-  "offset": {
-   "x": 2,
-   "y": -2
+ "type": "tsf",
+ "x": 2185,
+ "y": 1044,
+ "cn": "健翔桥",
+ "en": "Jianxiangqiao",
+ "align": "bottom-left",
+ "offset": {
+  "x": 16.91,
+  "y": 1.13
+ },
+ "transferNodes": [
+  {
+   "lineId": "M21",
+   "dx": -3.84,
+   "dy": 0.36
   },
-  "transferNodes": [
-   {
-    "lineId": "M21",
-    "dx": 0,
-    "dy": 0.36
-   },
-   {
-    "lineId": "M33",
-    "dx": 5.32,
-    "dy": -5.32
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ]
+  {
+   "lineId": "M33",
+   "dx": -3.84,
+   "dy": -14.32,
+   "pending": true
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M21": 5,
+   "M33": 7
+  }
  },
  "M115": {
   "type": "tsf",
@@ -7854,7 +9154,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M8": 1,
+   "M15": 1,
+   "M22": 5
+  }
  },
  "M099": {
   "type": "dot",
@@ -7866,6 +9171,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M18": 1
   }
  },
  "M326": {
@@ -7896,7 +9204,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M22": 1
+  }
  },
  "M325": {
   "type": "tsf",
@@ -7906,18 +9218,18 @@ const stationsData = {
   "en": "Furong West Rd.",
   "align": "right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 0.41,
+   "y": 7.71
   },
   "transferNodes": [
    {
     "lineId": "M22",
-    "dx": -8.29,
-    "dy": 8.34
+    "dx": -0.12,
+    "dy": 16.34
    },
    {
     "lineId": "M38",
-    "dx": 0.05,
+    "dx": -0.12,
     "dy": 0
    }
   ],
@@ -7926,7 +9238,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M22": 1,
+   "M38": 4
+  }
  },
  "M304": {
   "type": "tsf",
@@ -7936,19 +9252,19 @@ const stationsData = {
   "en": "Wuyi West",
   "align": "left",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -1.38,
+   "y": 7.46
   },
   "transferNodes": [
    {
     "lineId": "M36",
-    "dx": 0.05,
+    "dx": 0.18,
     "dy": 0
    },
    {
     "lineId": "M38",
-    "dx": 8.31,
-    "dy": 8.26
+    "dx": 0.18,
+    "dy": 16.26
    }
   ],
   "transferEdges": [
@@ -7956,7 +9272,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M36": 2,
+   "M38": 4
+  }
  },
  "M363": {
   "type": "tsf",
@@ -7987,7 +9307,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M38": 4
+  }
  },
  "M315": {
   "type": "dot",
@@ -7999,6 +9323,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M36": 2
   }
  },
  "M368": {
@@ -8011,6 +9338,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M287": {
@@ -8041,7 +9371,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M37": 4,
+   "R1": 5
+  }
  },
  "M312": {
   "type": "dot",
@@ -8053,6 +9387,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M263": {
@@ -8065,6 +9402,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M36": 2
   }
  },
  "M226": {
@@ -8077,6 +9417,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M201": {
@@ -8089,19 +9432,25 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M223": {
   "type": "dot",
-  "x": 4105,
+  "x": 4111,
   "y": 1449,
   "cn": "疃里西",
   "en": "Tuanli West",
   "align": "bottom-left",
   "sameNameGroup": "D39",
   "offset": {
-   "x": 2,
-   "y": -2
+   "x": 9,
+   "y": 1.17
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M248": {
@@ -8114,6 +9463,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M36": 2
   }
  },
  "M272": {
@@ -8131,13 +9483,13 @@ const stationsData = {
   "transferNodes": [
    {
     "lineId": "M36",
-    "dx": -19.47,
-    "dy": -19.5
+    "dx": -25.47,
+    "dy": -25.5
    },
    {
     "lineId": "R1",
-    "dx": -19.48,
-    "dy": 4.32
+    "dx": -25.48,
+    "dy": -1.68
    }
   ],
   "transferEdges": [
@@ -8146,19 +9498,26 @@ const stationsData = {
     1
    ]
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "M36": 2,
+   "R1": 5
+  }
  },
  "M255": {
   "type": "dot",
-  "x": 4308,
+  "x": 4315,
   "y": 1548,
   "cn": "宋庄南",
   "en": "Songzhuang South",
   "align": "bottom-left",
   "sameNameGroup": "D25",
   "offset": {
-   "x": 2,
-   "y": -2
+   "x": 10.51,
+   "y": 1.35
+  },
+  "lineTiers": {
+   "R1": 5
   }
  },
  "M283": {
@@ -8171,6 +9530,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M38": 4
   }
  },
  "M284": {
@@ -8182,18 +9544,18 @@ const stationsData = {
   "align": "top",
   "offset": {
    "x": 0,
-   "y": -2
+   "y": -13
   },
   "transferNodes": [
    {
     "lineId": "M38",
-    "dx": 22.54,
+    "dx": -0.23,
     "dy": -11.09
    },
    {
     "lineId": "M39",
-    "dx": 0,
-    "dy": 11.44
+    "dx": -0.23,
+    "dy": 4.44
    }
   ],
   "transferEdges": [
@@ -8201,7 +9563,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M38": 4,
+   "M39": 4
+  }
  },
  "M202": {
   "type": "dot",
@@ -8213,6 +9579,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M203": {
@@ -8225,6 +9594,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M024": {
@@ -8237,6 +9609,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M22": 4
   }
  },
  "M141": {
@@ -8250,19 +9625,23 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M121": {
-  "type": "dot",
-  "x": 4688,
-  "y": 1012,
-  "cn": "齐心庄",
-  "en": "Qixinzhuang",
-  "align": "right",
-  "sameNameGroup": "D58",
-  "offset": {
-   "x": 2,
-   "y": 0
+     "type": "dot",
+     "x": 4688,
+     "y": 1012,
+     "cn": "齐心庄",
+     "en": "Qixinzhuang",
+     "align": "right",
+     "sameNameGroup": "D58",
+     "offset": { "x": 2, "y": 0 },
+     "hideLabel": true,
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M085": {
@@ -8275,19 +9654,23 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M049": {
-  "type": "dot",
-  "x": 3927,
-  "y": 602,
-  "cn": "临河",
-  "en": "Linhe",
-  "align": "left",
-  "sameNameGroup": "D06",
-  "offset": {
-   "x": -2,
-   "y": 0
+     "type": "dot",
+     "x": 3927,
+     "y": 602,
+     "cn": "临河",
+     "en": "Linhe",
+     "align": "left",
+     "sameNameGroup": "D06",
+     "offset": { "x": -2, "y": 0 },
+     "hideLabel": true,
+  "lineTiers": {
+   "M20": 2
   }
  },
  "M036": {
@@ -8300,6 +9683,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M023": {
@@ -8307,11 +9693,14 @@ const stationsData = {
   "x": 4719,
   "y": 461,
   "cn": "国农港",
-  "en": "Agricultural Innovation Port",
+  "en": "Agricultural Innovation Hub",
   "align": "top",
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M028": {
@@ -8324,6 +9713,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M131": {
@@ -8336,6 +9728,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M206": {
@@ -8348,6 +9743,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M37": 5
   }
  },
  "M204": {
@@ -8360,18 +9758,24 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M318": {
   "type": "dot",
   "x": 4405,
-  "y": 1778,
+  "y": 1777,
   "cn": "潞源",
   "en": "Luyuan",
   "align": "top",
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M349": {
@@ -8384,6 +9788,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M302": {
@@ -8396,6 +9803,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M38": 4
   }
  },
  "M420": {
@@ -8408,6 +9818,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M369": {
@@ -8438,7 +9851,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M37": 4
+  }
  },
  "M351": {
   "type": "tsf",
@@ -8468,7 +9885,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "R1": 5
+  }
  },
  "M397": {
   "type": "dot",
@@ -8476,10 +9897,13 @@ const stationsData = {
   "y": 1995,
   "cn": "黎辛庄",
   "en": "Lixinzhuang",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -2,
+   "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "R1": 5
   }
  },
  "M376": {
@@ -8492,6 +9916,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M36": 2
   }
  },
  "M391": {
@@ -8504,6 +9931,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M417": {
@@ -8512,10 +9942,10 @@ const stationsData = {
   "y": 2042,
   "cn": "艺术中心",
   "en": "Performing Arts Center",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -8534,7 +9964,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M36": 2,
+   "M39": 4
+  }
  },
  "M449": {
   "type": "dot",
@@ -8546,6 +9980,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M36": 2
   }
  },
  "M482": {
@@ -8558,6 +9995,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M36": 2
   }
  },
  "M505": {
@@ -8570,6 +10010,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M491": {
@@ -8582,6 +10025,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M506": {
@@ -8594,6 +10040,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M509": {
@@ -8605,7 +10054,7 @@ const stationsData = {
   "align": "bottom",
   "offset": {
    "x": 0,
-   "y": 2
+   "y": 13
   },
   "transferNodes": [
    {
@@ -8624,7 +10073,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M36": 2,
+   "M37": 4
+  }
  },
  "M494": {
   "type": "dot",
@@ -8636,6 +10089,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M36": 4
   }
  },
  "M495": {
@@ -8648,6 +10104,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M36": 4
   }
  },
  "M510": {
@@ -8660,6 +10119,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M36": 4
   }
  },
  "M511": {
@@ -8672,6 +10134,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M36": 4
   }
  },
  "M375": {
@@ -8684,6 +10149,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M483": {
@@ -8694,19 +10162,19 @@ const stationsData = {
   "en": "Central Green Park",
   "align": "right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 1.08,
+   "y": 5.8
   },
   "transferNodes": [
    {
     "lineId": "M37",
-    "dx": -0.01,
-    "dy": 0
+    "dx": 0.16,
+    "dy": -11.56
    },
    {
     "lineId": "R1",
-    "dx": 1.03,
-    "dy": -11.62
+    "dx": 13.2,
+    "dy": -11.56
    }
   ],
   "transferEdges": [
@@ -8714,7 +10182,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M37": 4,
+   "R1": 5
+  }
  },
  "M404": {
   "type": "tsf",
@@ -8722,10 +10194,10 @@ const stationsData = {
   "y": 2042,
   "cn": "会展中心",
   "en": "Exhibition Center",
-  "align": "top-left",
+  "align": "right",
   "offset": {
    "x": 2,
-   "y": 2
+   "y": -28
   },
   "transferNodes": [
    {
@@ -8744,7 +10216,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M37": 4,
+   "M39": 4
+  }
  },
  "M386": {
   "type": "dot",
@@ -8756,6 +10232,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M370": {
@@ -8804,7 +10283,13 @@ const stationsData = {
     0,
     3
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M22": 1,
+   "M36": 2,
+   "M39": 4
+  }
  },
  "M322": {
   "type": "tsf",
@@ -8834,7 +10319,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M22": 1,
+   "M37": 4
+  }
  },
  "M299": {
   "type": "tsf",
@@ -8845,7 +10334,7 @@ const stationsData = {
   "align": "left",
   "offset": {
    "x": -2,
-   "y": 0
+   "y": 6
   },
   "transferNodes": [
    {
@@ -8864,7 +10353,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M37": 4,
+   "M38": 4
+  }
  },
  "M285": {
   "type": "dot",
@@ -8877,6 +10370,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M225": {
@@ -8885,21 +10381,21 @@ const stationsData = {
   "y": 1460,
   "cn": "神威大街",
   "en": "Shenwei St",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2.95,
+   "y": -11.4
   },
   "transferNodes": [
    {
     "lineId": "M22",
     "dx": 0.01,
-    "dy": 0
+    "dy": -11.03
    },
    {
     "lineId": "M37",
-    "dx": -11.05,
-    "dy": -11.06
+    "dx": -16.05,
+    "dy": -11.03
    }
   ],
   "transferEdges": [
@@ -8907,7 +10403,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M22": 1,
+   "M37": 4
+  }
  },
  "M242": {
   "type": "tsf",
@@ -8915,10 +10415,10 @@ const stationsData = {
   "y": 1559,
   "cn": "邢各庄",
   "en": "Xinggezhuang",
-  "align": "top-right",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -8937,7 +10437,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M37": 4,
+   "R1": 5
+  }
  },
  "M227": {
   "type": "dot",
@@ -8949,6 +10453,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M200": {
@@ -8961,19 +10468,25 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M266": {
   "type": "dot",
   "x": 4494,
-  "y": 1620,
+  "y": 1626,
   "cn": "丁各庄",
   "en": "Dinggezhuang",
   "align": "left",
   "sameNameGroup": "D01",
   "offset": {
    "x": -2,
-   "y": 0
+   "y": -6
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M300": {
@@ -8982,10 +10495,10 @@ const stationsData = {
   "y": 1680,
   "cn": "邓各庄",
   "en": "Denggezhuang",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -9004,7 +10517,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M38": 4,
+   "R1": 5
+  }
  },
  "M324": {
   "type": "dot",
@@ -9016,6 +10533,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M28": 2
   }
  },
  "M307": {
@@ -9034,12 +10554,12 @@ const stationsData = {
    {
     "lineId": "M20",
     "dx": -5.98,
-    "dy": 6.07
+    "dy": 6.18
    },
    {
     "lineId": "M28",
     "dx": 10.94,
-    "dy": 6.07
+    "dy": 6.18
    }
   ],
   "transferEdges": [
@@ -9047,7 +10567,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M20": 4,
+   "M28": 2
+  }
  },
  "M331": {
   "type": "tsf",
@@ -9086,7 +10610,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M10": 1,
+   "R1": 5
+  }
  },
  "M330": {
   "type": "tsf",
@@ -9134,7 +10663,13 @@ const stationsData = {
     0,
     3
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M17": 1,
+   "M20": 4,
+   "R1": 5
+  }
  },
  "M346": {
   "type": "dot",
@@ -9146,6 +10681,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M345": {
@@ -9158,6 +10696,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M309": {
@@ -9197,7 +10738,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M8": 1,
+   "R1": 5
+  }
  },
  "M342": {
   "type": "tsf",
@@ -9227,7 +10773,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M5": 1
+  }
  },
  "M343": {
   "type": "tsf",
@@ -9257,7 +10807,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M2": 1
+  }
  },
  "M274": {
   "type": "tsf",
@@ -9287,7 +10841,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M6": 1
+  }
  },
  "M230": {
   "type": "tsf",
@@ -9317,7 +10875,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M3": 1
+  }
  },
  "M243": {
   "type": "dot",
@@ -9329,6 +10891,9 @@ const stationsData = {
   "offset": {
    "x": -0.85,
    "y": 3.45
+  },
+  "lineTiers": {
+   "M28": 4
   }
  },
  "M244": {
@@ -9359,7 +10924,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 1,
+   "M17": 1
+  }
  },
  "M210": {
   "type": "dot",
@@ -9371,6 +10940,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M17": 1
   }
  },
  "M245": {
@@ -9381,8 +10953,8 @@ const stationsData = {
   "en": "Tuanjiehu",
   "align": "right",
   "offset": {
-   "x": 0.65,
-   "y": -27.67
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -9401,7 +10973,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 1,
+   "M10": 1
+  }
  },
  "M208": {
   "type": "dot",
@@ -9413,6 +10989,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M182": {
@@ -9425,6 +11004,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M171": {
@@ -9435,24 +11017,24 @@ const stationsData = {
   "en": "Sanyuanqiao",
   "align": "bottom-right",
   "offset": {
-   "x": -2,
-   "y": -2
+   "x": -10.08,
+   "y": 11.27
   },
   "transferNodes": [
    {
     "lineId": "M10",
     "dx": -11.24,
-    "dy": -0.02
+    "dy": -11.27
    },
    {
     "lineId": "M12",
-    "dx": -0.03,
-    "dy": 10.67
+    "dx": 10.97,
+    "dy": 10.94
    },
    {
     "lineId": "M34",
     "dx": -0.02,
-    "dy": -0.03
+    "dy": -0.05
    }
   ],
   "transferEdges": [
@@ -9464,7 +11046,12 @@ const stationsData = {
     2,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M12": 1,
+   "M34": 1
+  }
  },
  "M160": {
   "type": "tsf",
@@ -9472,10 +11059,10 @@ const stationsData = {
   "y": 1273,
   "cn": "高家园",
   "en": "Gaojiayuan",
-  "align": "top-right",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -9494,7 +11081,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M12": 1,
+   "M14": 4
+  }
  },
  "M181": {
   "type": "dot",
@@ -9506,58 +11097,70 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M172": {
   "type": "dot",
-  "x": 3258,
+  "x": 3264,
   "y": 1262,
   "cn": "驼房营",
   "en": "Tuofangying",
   "align": "bottom-left",
   "offset": {
-   "x": 2,
-   "y": -2
+   "x": 11.96,
+   "y": 1.26
+  },
+  "lineTiers": {
+   "M12": 1
   }
  },
  "M137": {
-  "type": "tsf",
-  "x": 2790,
-  "y": 1156,
-  "cn": "太阳宫",
-  "en": "Taiyanggong",
-  "align": "right",
-  "offset": {
-   "x": 2,
-   "y": 0
+ "type": "tsf",
+ "x": 2790,
+ "y": 1156,
+ "cn": "太阳宫",
+ "en": "Taiyanggong",
+ "align": "right",
+ "offset": {
+  "x": 13,
+  "y": -6.5
+ },
+ "transferNodes": [
+  {
+   "lineId": "M10",
+   "dx": -9.89,
+   "dy": 10.88
   },
-  "transferNodes": [
-   {
-    "lineId": "M10",
-    "dx": 0.11,
-    "dy": 10.88
-   },
-   {
-    "lineId": "M17",
-    "dx": 11.27,
-    "dy": -0.11
-   },
-   {
-    "lineId": "M33",
-    "dx": 0.1,
-    "dy": -0.1
-   }
+  {
+   "lineId": "M17",
+   "dx": 11.27,
+   "dy": -10.11
+  },
+  {
+   "lineId": "M33",
+   "dx": 0.1,
+   "dy": -0.1,
+   "pending": true
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   2
   ],
-  "transferEdges": [
-   [
-    0,
-    2
-   ],
-   [
-    2,
-    1
-   ]
+  [
+   2,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M10": 1,
+   "M17": 1,
+   "M33": 7
+  }
  },
  "M146": {
   "type": "tsf",
@@ -9568,7 +11171,7 @@ const stationsData = {
   "align": "right",
   "offset": {
    "x": 2,
-   "y": 0
+   "y": -28
   },
   "transferNodes": [
    {
@@ -9587,37 +11190,47 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M13": 1
+  }
  },
  "M125": {
-  "type": "tsf",
-  "x": 2685,
-  "y": 1077,
-  "cn": "望和桥",
-  "en": "Wangheqiao",
-  "align": "top-right",
-  "offset": {
-   "x": -2,
-   "y": 2
+ "type": "tsf",
+ "x": 2685,
+ "y": 1077,
+ "cn": "望和桥",
+ "en": "Wangheqiao",
+ "align": "right",
+ "offset": {
+  "x": 2,
+  "y": -28
+ },
+ "transferNodes": [
+  {
+   "lineId": "M13",
+   "dx": -0.06,
+   "dy": 0,
+   "pending": true
   },
-  "transferNodes": [
-   {
-    "lineId": "M13",
-    "dx": -0.06,
-    "dy": 0
-   },
-   {
-    "lineId": "M33",
-    "dx": 11.07,
-    "dy": -11.14
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ]
+  {
+   "lineId": "M33",
+   "dx": 11.07,
+   "dy": -11.14,
+   "pending": true
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M13": 6,
+   "M33": 7
+  }
  },
  "M144": {
   "type": "tsf",
@@ -9647,7 +11260,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M22": 4
+  }
  },
  "M147": {
   "type": "dot",
@@ -9659,10 +11276,13 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M124": {
-  "type": "dot",
+  "type": "no",
   "x": 2413,
   "y": 1066,
   "cn": "安慧桥",
@@ -9671,6 +11291,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M33": 7
   }
  },
  "M170": {
@@ -9683,6 +11306,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M12": 1
   }
  },
  "M150": {
@@ -9691,10 +11317,13 @@ const stationsData = {
   "y": 1167,
   "cn": "知春里",
   "en": "Zhichunli",
-  "align": "bottom",
+  "align": "top",
   "offset": {
    "x": 0,
-   "y": 2
+   "y": -2
+  },
+  "lineTiers": {
+   "M10": 1
   }
  },
  "M148": {
@@ -9705,24 +11334,24 @@ const stationsData = {
   "en": "Zhichun Rd",
   "align": "bottom-left",
   "offset": {
-   "x": 2,
-   "y": -2
+   "x": 9.42,
+   "y": 11.78
   },
   "transferNodes": [
    {
     "lineId": "M10",
     "dx": 0,
-    "dy": 11.09
+    "dy": 10.26
    },
    {
     "lineId": "M18",
-    "dx": 11.24,
-    "dy": -0.15
+    "dx": 10.24,
+    "dy": 0.02
    },
    {
     "lineId": "M22",
-    "dx": 0,
-    "dy": -11.39
+    "dx": 22,
+    "dy": -11.74
    }
   ],
   "transferEdges": [
@@ -9734,7 +11363,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M18": 1,
+   "M22": 4
+  }
  },
  "M110": {
   "type": "dot",
@@ -9746,37 +11380,44 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M15": 5
   }
  },
  "M080": {
-  "type": "tsf",
-  "x": 1778,
-  "y": 789,
-  "cn": "上地软件园东",
-  "en": "Shangdi Software Park East",
-  "align": "top",
-  "offset": {
-   "x": 0,
-   "y": -2
+ "type": "tsf",
+ "x": 1778,
+ "y": 789,
+ "cn": "上地软件园东",
+ "en": "Shangdi Software Park East",
+ "align": "top",
+ "offset": {
+  "x": 0,
+  "y": -13
+ },
+ "transferNodes": [
+  {
+   "lineId": "M22",
+   "dx": 0.11,
+   "dy": 3.36
   },
-  "transferNodes": [
-   {
-    "lineId": "M22",
-    "dx": 0.22,
-    "dy": 10.36
-   },
-   {
-    "lineId": "M33",
-    "dx": 22,
-    "dy": -11.42
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ]
+  {
+   "lineId": "M19",
+   "dx": 0.11,
+   "dy": -12.42
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M19": 5,
+   "M22": 4
+  }
  },
  "M196": {
   "type": "tsf",
@@ -9833,7 +11474,14 @@ const stationsData = {
     1,
     4
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M13": 1,
+   "M22": 4,
+   "M28": 4,
+   "M34": 1
+  }
  },
  "M183": {
   "type": "tsf",
@@ -9872,7 +11520,12 @@ const stationsData = {
     2,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M5": 1,
+   "M22": 4
+  }
  },
  "M209": {
   "type": "tsf",
@@ -9902,7 +11555,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M34": 1
+  }
  },
  "M261": {
   "type": "tsf",
@@ -9932,7 +11589,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M5": 1,
+   "M6": 1
+  }
  },
  "M295": {
   "type": "dot",
@@ -9944,6 +11605,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M5": 1
   }
  },
  "M188": {
@@ -9974,7 +11638,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M8": 1
+  }
  },
  "M198": {
   "type": "tsf",
@@ -9984,8 +11652,8 @@ const stationsData = {
   "en": "Jishuitan",
   "align": "right",
   "offset": {
-   "x": 0.35,
-   "y": -28.09
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -10004,7 +11672,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M2": 1,
+   "M19": 1
+  }
  },
  "M101": {
   "type": "dot",
@@ -10016,6 +11688,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M113": {
@@ -10055,7 +11730,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M15": 4,
+   "M16": 1
+  }
  },
  "M090": {
   "type": "tsf",
@@ -10065,19 +11745,19 @@ const stationsData = {
   "en": "Malianwa",
   "align": "top-left",
   "offset": {
-   "x": 2,
-   "y": 2
+   "x": -2.33,
+   "y": 4.65
   },
   "transferNodes": [
    {
     "lineId": "M13",
-    "dx": 11.33,
-    "dy": -11.24
+    "dx": 16.33,
+    "dy": -12.12
    },
    {
     "lineId": "M16",
-    "dx": 0.08,
-    "dy": 0
+    "dx": 1.08,
+    "dy": -12.12
    }
   ],
   "transferEdges": [
@@ -10085,7 +11765,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M13": 1,
+   "M16": 1
+  }
  },
  "M060": {
   "type": "dot",
@@ -10097,6 +11781,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M13": 1
   }
  },
  "M063": {
@@ -10109,6 +11796,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M13": 1
   }
  },
  "M064": {
@@ -10121,83 +11811,97 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M13": 1
   }
  },
  "M081": {
   "type": "dot",
   "x": 1604,
-  "y": 778,
+  "y": 777,
   "cn": "上地软件园西",
   "en": "Shangdi Software Park West",
   "align": "top",
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M19": 5
   }
  },
  "M089": {
-  "type": "tsf",
-  "x": 1679,
-  "y": 778,
-  "cn": "上地软件园",
-  "en": "Shangdi Software Park",
-  "align": "bottom-right",
-  "offset": {
-   "x": -2,
-   "y": -2
+ "type": "tsf",
+ "x": 1679,
+ "y": 778,
+ "cn": "上地软件园",
+ "en": "Shangdi Software Park",
+ "align": "bottom-right",
+ "offset": {
+  "x": -17.83,
+  "y": 0.5
+ },
+ "transferNodes": [
+  {
+   "lineId": "M13",
+   "dx": 3.87,
+   "dy": -14.26
   },
-  "transferNodes": [
-   {
-    "lineId": "M13",
-    "dx": -5.26,
-    "dy": -5.26
-   },
-   {
-    "lineId": "M33",
-    "dx": 0,
-    "dy": -0.54
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ]
+  {
+   "lineId": "M19",
+   "dx": 3.87,
+   "dy": -1.54
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M13": 1,
+   "M19": 4
+  }
  },
  "M079": {
-  "type": "tsf",
-  "x": 1517,
-  "y": 748,
-  "cn": "西北旺",
-  "en": "Xibeiwang",
-  "align": "left",
-  "offset": {
-   "x": -2,
-   "y": 0
+ "type": "tsf",
+ "x": 1517,
+ "y": 748,
+ "cn": "西北旺",
+ "en": "Xibeiwang",
+ "align": "left",
+ "offset": {
+  "x": -13,
+  "y": 0
+ },
+ "transferNodes": [
+  {
+   "lineId": "M16",
+   "dx": -9.94,
+   "dy": 0
   },
-  "transferNodes": [
-   {
-    "lineId": "M16",
-    "dx": -10.94,
-    "dy": 0
-   },
-   {
-    "lineId": "M33",
-    "dx": 10.99,
-    "dy": 0
-   }
-  ],
-  "transferEdges": [
-   [
-    0,
-    1
-   ]
+  {
+   "lineId": "M19",
+   "dx": 10.99,
+   "dy": 0
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
   ]
+ ],
+  "lineTiers": {
+   "M16": 1,
+   "M19": 5
+  }
  },
  "M100": {
   "type": "dot",
-  "x": 1506,
+  "x": 1507,
   "y": 888,
   "cn": "农大南路",
   "en": "Nongda South Rd",
@@ -10205,11 +11909,14 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M132": {
   "type": "dot",
-  "x": 1506,
+  "x": 1507,
   "y": 1093,
   "cn": "万泉河桥",
   "en": "Wanquanheqiao",
@@ -10217,6 +11924,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M16": 1
   }
  },
  "M112": {
@@ -10229,6 +11939,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M122": {
@@ -10241,6 +11954,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M133": {
@@ -10253,6 +11969,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M138": {
@@ -10292,7 +12011,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M10": 1,
+   "M21": 4
+  }
  },
  "M164": {
   "type": "tsf",
@@ -10322,7 +12046,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M12": 1
+  }
  },
  "M185": {
   "type": "dot",
@@ -10334,6 +12062,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M205": {
@@ -10373,7 +12104,12 @@ const stationsData = {
     0,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M9": 1,
+   "M16": 1
+  }
  },
  "M156": {
   "type": "tsf",
@@ -10381,10 +12117,10 @@ const stationsData = {
   "y": 1273,
   "cn": "大钟寺",
   "en": "Dazhongsi",
-  "align": "top-left",
+  "align": "left",
   "offset": {
-   "x": 2,
-   "y": 2
+   "x": -2,
+   "y": 6
   },
   "transferNodes": [
    {
@@ -10403,7 +12139,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M12": 1,
+   "M18": 1
+  }
  },
  "M186": {
   "type": "tsf",
@@ -10442,7 +12182,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M9": 0,
+   "M18": 1,
+   "M27": 0
+  }
  },
  "M126": {
   "type": "tsf",
@@ -10452,8 +12197,8 @@ const stationsData = {
   "en": "Baofusi",
   "align": "left",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -13,
+   "y": 6
   },
   "transferNodes": [
    {
@@ -10481,7 +12226,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M18": 2,
+   "M21": 4,
+   "M22": 4
+  }
  },
  "M118": {
   "type": "dot",
@@ -10493,6 +12243,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M18": 1
   }
  },
  "M157": {
@@ -10501,10 +12254,10 @@ const stationsData = {
   "y": 1273,
   "cn": "蓟门桥",
   "en": "Jimenqiao",
-  "align": "top-left",
+  "align": "right",
   "offset": {
    "x": 2,
-   "y": 2
+   "y": -28
   },
   "transferNodes": [
    {
@@ -10523,7 +12276,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M12": 1,
+   "M27": 1
+  }
  },
  "M158": {
   "type": "tsf",
@@ -10531,10 +12288,10 @@ const stationsData = {
   "y": 1273,
   "cn": "北太平庄",
   "en": "Beitaipingzhuang",
-  "align": "top-right",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -10553,7 +12310,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M12": 1,
+   "M19": 1
+  }
  },
  "M220": {
   "type": "dot",
@@ -10565,6 +12326,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M176": {
@@ -10577,6 +12341,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M9": 0
   }
  },
  "M221": {
@@ -10589,6 +12356,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M4": 1
   }
  },
  "M107": {
@@ -10619,7 +12389,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M4": 1,
+   "M15": 4
+  }
  },
  "M197": {
   "type": "dot",
@@ -10631,6 +12405,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M2": 1
   }
  },
  "M108": {
@@ -10639,32 +12416,35 @@ const stationsData = {
   "y": 948,
   "cn": "关庄",
   "en": "Guanzhuang",
-  "align": "top",
+  "align": "bottom",
   "offset": {
    "x": 0,
-   "y": -2
+   "y": 2
+  },
+  "lineTiers": {
+   "M15": 1
   }
  },
  "M071": {
   "type": "tsf",
-  "x": 2860,
+  "x": 2860.5,
   "y": 740,
   "cn": "善各庄",
   "en": "Shangezhuang",
   "align": "top",
   "offset": {
    "x": 0,
-   "y": -2
+   "y": -14
   },
   "transferNodes": [
    {
     "lineId": "M14",
-    "dx": -0.07,
-    "dy": 10.12
+    "dx": -0.27,
+    "dy": 5.12
    },
    {
     "lineId": "M32",
-    "dx": 21.53,
+    "dx": -0.27,
     "dy": -11.49
    }
   ],
@@ -10673,7 +12453,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M14": 1,
+   "M32": 4
+  }
  },
  "M067": {
   "type": "dot",
@@ -10685,6 +12469,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M32": 5
   }
  },
  "M323": {
@@ -10733,7 +12520,13 @@ const stationsData = {
     3,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M14": 1,
+   "M28": 2,
+   "R1": 5
+  }
  },
  "M257": {
   "type": "tsf",
@@ -10741,10 +12534,10 @@ const stationsData = {
   "y": 1602,
   "cn": "呼家楼",
   "en": "Hujialou",
-  "align": "top-right",
+  "align": "right",
   "offset": {
-   "x": -0.15,
-   "y": 43.15
+   "x": 2.7,
+   "y": -7.66
   },
   "transferNodes": [
    {
@@ -10754,8 +12547,8 @@ const stationsData = {
    },
    {
     "lineId": "M10",
-    "dx": 0,
-    "dy": 0
+    "dx": -0.76,
+    "dy": 21.49
    }
   ],
   "transferEdges": [
@@ -10763,7 +12556,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M10": 1
+  }
  },
  "M276": {
   "type": "tsf",
@@ -10811,7 +12608,13 @@ const stationsData = {
     1,
     3
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M17": 1,
+   "M22": 2,
+   "M28": 2
+  }
  },
  "M047": {
   "type": "tsf",
@@ -10821,8 +12624,8 @@ const stationsData = {
   "en": "Capital Int’l Exhibition Center",
   "align": "top-left",
   "offset": {
-   "x": 2,
-   "y": 2
+   "x": -6.5,
+   "y": -6.24
   },
   "transferNodes": [
    {
@@ -10841,7 +12644,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M15": 2,
+   "M34": 4
+  }
  },
  "M068": {
   "type": "tsf",
@@ -10851,8 +12658,8 @@ const stationsData = {
   "en": "China Int’l Exhibition Center",
   "align": "bottom-right",
   "offset": {
-   "x": -2,
-   "y": -2
+   "x": 6.77,
+   "y": 5.97
   },
   "transferNodes": [
    {
@@ -10871,7 +12678,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M15": 1,
+   "M34": 4
+  }
  },
  "M058": {
   "type": "dot",
@@ -10883,6 +12694,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M34": 1
   }
  },
  "M077": {
@@ -10893,19 +12707,19 @@ const stationsData = {
   "en": "Terminal 3",
   "align": "top-left",
   "offset": {
-   "x": 2,
-   "y": 2
+   "x": -8.17,
+   "y": -4.01
   },
   "transferNodes": [
    {
     "lineId": "M20",
-    "dx": 7.85,
-    "dy": 7.97
+    "dx": 11.85,
+    "dy": 3.97
    },
    {
     "lineId": "M34",
-    "dx": -8.16,
-    "dy": -8.03
+    "dx": -5.16,
+    "dy": -12.03
    }
   ],
   "transferEdges": [
@@ -10913,7 +12727,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M20": 2,
+   "M34": 1
+  }
  },
  "M258": {
   "type": "tsf",
@@ -10943,7 +12761,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M6": 1,
+   "M14": 1
+  }
  },
  "M246": {
   "type": "tsf",
@@ -10973,7 +12795,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 1,
+   "M14": 1
+  }
  },
  "M194": {
   "type": "dot",
@@ -10986,6 +12812,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M217": {
@@ -10998,6 +12827,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M415": {
@@ -11010,6 +12842,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M214": {
@@ -11022,6 +12857,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M3": 1
   }
  },
  "M195": {
@@ -11034,6 +12872,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M3": 1
   }
  },
  "M187": {
@@ -11046,19 +12887,25 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M3": 1
   }
  },
  "M153": {
   "type": "dot",
   "x": 3612,
-  "y": 1201,
+  "y": 1235,
   "cn": "金盏南",
   "en": "Jinzhan South",
   "align": "left",
   "sameNameGroup": "D54",
   "offset": {
    "x": -2,
-   "y": 0
+   "y": 6
+  },
+  "lineTiers": {
+   "M20": 5
   }
  },
  "M281": {
@@ -11098,7 +12945,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M14": 1,
+   "M20": 4,
+   "M22": 1
+  }
  },
  "M319": {
      "type": "dot",
@@ -11109,7 +12961,10 @@ const stationsData = {
      "align": "top",
      "sameNameGroup": "D19",
      "offset": { "x": 0, "y": -2 },
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "M1": 1
+  }
  },
  "M303": {
   "type": "dot",
@@ -11121,6 +12976,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 4
   }
  },
  "M275": {
@@ -11133,6 +12991,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M247": {
@@ -11145,6 +13006,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M3": 1
   }
  },
  "M224": {
@@ -11175,7 +13039,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 1,
+   "M20": 4
+  }
  },
  "M174": {
   "type": "tsf",
@@ -11214,7 +13082,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 1,
+   "M12": 1,
+   "M32": 4
+  }
  },
  "M241": {
   "type": "tsf",
@@ -11222,21 +13095,21 @@ const stationsData = {
   "y": 1508,
   "cn": "驹子房南",
   "en": "Juzifang South",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2,
+   "y": -26
   },
   "transferNodes": [
    {
     "lineId": "M20",
-    "dx": 8.09,
+    "dx": 10.09,
     "dy": -8.12
    },
    {
     "lineId": "M32",
     "dx": -0.02,
-    "dy": 0
+    "dy": 2
    }
   ],
   "transferEdges": [
@@ -11244,7 +13117,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M20": 5,
+   "M32": 4
+  }
  },
  "M207": {
   "type": "dot",
@@ -11256,18 +13133,24 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M32": 5
   }
  },
  "M142": {
   "type": "dot",
   "x": 3497,
-  "y": 1147,
+  "y": 1148,
   "cn": "金盏",
   "en": "Jinzhan",
   "align": "bottom-left",
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M32": 4
   }
  },
  "M123": {
@@ -11280,6 +13163,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M32": 4
   }
  },
  "M119": {
@@ -11292,6 +13178,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M32": 4
   }
  },
  "M190": {
@@ -11300,10 +13189,10 @@ const stationsData = {
   "y": 1359,
   "cn": "东坝东",
   "en": "Dongba East",
-  "align": "left",
+  "align": "right",
   "offset": {
-   "x": -1.48,
-   "y": 4.9
+   "x": 2,
+   "y": -28
   },
   "transferNodes": [
    {
@@ -11322,7 +13211,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 2,
+   "M20": 2
+  }
  },
  "M211": {
   "type": "dot",
@@ -11334,6 +13227,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M36": 2
   }
  },
  "M232": {
@@ -11344,7 +13240,7 @@ const stationsData = {
   "en": "Tongzhouxi Rwy. Sta.",
   "align": "left",
   "offset": {
-   "x": -2,
+   "x": -13,
    "y": 0
   },
   "transferNodes": [
@@ -11364,19 +13260,26 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M36": 2,
+   "M37": 4
+  }
  },
  "M175": {
   "type": "dot",
-  "x": 3365,
-  "y": 1293,
+  "x": 3367,
+  "y": 1295,
   "cn": "东坝西",
   "en": "Dongba West",
   "align": "bottom-left",
   "sameNameGroup": "D03",
   "offset": {
-   "x": 1.66,
-   "y": -3.86
+   "x": -0.67,
+   "y": -6.36
+  },
+  "lineTiers": {
+   "M12": 1
   }
  },
  "M173": {
@@ -11389,6 +13292,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M12": 2
   }
  },
  "M189": {
@@ -11401,6 +13307,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M3": 2
   }
  },
  "M177": {
@@ -11413,6 +13322,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M3": 2
   }
  },
  "M193": {
@@ -11443,18 +13355,25 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M3": 2,
+   "M36": 4
+  }
  },
  "M162": {
      "type": "dot",
      "x": 3892,
-     "y": 1245,
+     "y": 1241,
      "cn": "曹各庄北",
      "en": "Caogezhuang North",
      "align": "right",
      "sameNameGroup": "D29",
      "offset": { "x": 2, "y": 0 },
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "M3": 3
+  }
  },
  "M256": {
   "type": "dot",
@@ -11466,6 +13385,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M277": {
@@ -11478,6 +13400,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M259": {
@@ -11490,6 +13415,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M278": {
@@ -11502,6 +13430,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M260": {
@@ -11514,6 +13445,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M6": 1
   }
  },
  "M262": {
@@ -11522,26 +13456,26 @@ const stationsData = {
   "y": 1624,
   "cn": "褡裢坡",
   "en": "Dalianpo",
-  "align": "top-right",
+  "align": "left",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 9.64,
+   "y": -29.48
   },
   "transferNodes": [
    {
     "lineId": "M1",
     "dx": 0,
-    "dy": -0.01
+    "dy": -0.13
    },
    {
     "lineId": "M6",
-    "dx": -0.01,
+    "dx": -11.01,
     "dy": -11.09
    },
    {
     "lineId": "M32",
     "dx": 11.23,
-    "dy": -0.01
+    "dy": 11.11
    }
   ],
   "transferEdges": [
@@ -11553,7 +13487,12 @@ const stationsData = {
     0,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 4,
+   "M6": 1,
+   "M32": 4
+  }
  },
  "M289": {
   "type": "tsf",
@@ -11563,24 +13502,24 @@ const stationsData = {
   "en": "Dingfuzhuang",
   "align": "top-right",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": -11.19,
+   "y": -12.78
   },
   "transferNodes": [
    {
     "lineId": "M22",
-    "dx": 0.42,
-    "dy": -0.42
+    "dx": -1.58,
+    "dy": -1.54
    },
    {
     "lineId": "M32",
-    "dx": -11.29,
-    "dy": 0
+    "dx": -12.29,
+    "dy": 9.17
    },
    {
     "lineId": "R1",
-    "dx": 0,
-    "dy": -10.89
+    "dx": 9,
+    "dy": -10.94
    }
   ],
   "transferEdges": [
@@ -11592,18 +13531,26 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M22": 1,
+   "M32": 4,
+   "R1": 5
+  }
  },
  "M298": {
   "type": "dot",
   "x": 3181,
   "y": 1667,
-  "cn": "慈云寺桥",
-  "en": "Ciyunsiqiao",
-  "align": "bottom",
+  "cn": "慈云寺",
+  "en": "Ciyunsi",
+  "align": "top",
   "offset": {
    "x": 0,
-   "y": 2
+   "y": -2
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M280": {
@@ -11616,6 +13563,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M320": {
@@ -11627,8 +13577,11 @@ const stationsData = {
   "align": "left",
   "sameNameGroup": "D20",
   "offset": {
-   "x": 13,
-   "y": -16.04
+   "x": 10.85,
+   "y": -17.11
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M333": {
@@ -11641,6 +13594,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M321": {
@@ -11653,6 +13609,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M348": {
@@ -11665,6 +13624,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M344": {
@@ -11695,7 +13657,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M38": 4
+  }
  },
  "M356": {
   "type": "dot",
@@ -11707,18 +13673,24 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M38": 4
   }
  },
  "M310": {
   "type": "dot",
   "x": 3804,
-  "y": 1755,
+  "y": 1754,
   "cn": "永顺",
   "en": "Yongshun",
   "align": "top",
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M22": 1
   }
  },
  "M329": {
@@ -11749,7 +13721,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M38": 4
+  }
  },
  "M389": {
   "type": "dot",
@@ -11761,31 +13737,40 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M410": {
   "type": "dot",
-  "x": 3980,
-  "y": 2058,
+  "x": 3978,
+  "y": 2055,
   "cn": "梨园",
   "en": "Liyuan",
   "align": "top-right",
   "offset": {
    "x": -2,
    "y": 2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M366": {
   "type": "dot",
   "x": 3909,
-  "y": 1872,
+  "y": 1899,
   "cn": "中仓",
   "en": "Zhongcang",
-  "align": "left",
+  "align": "top-right",
   "sameNameGroup": "D05",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2.16,
+   "y": -12.48
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M355": {
@@ -11797,7 +13782,7 @@ const stationsData = {
   "align": "right",
   "offset": {
    "x": 2,
-   "y": 0
+   "y": -28
   },
   "transferNodes": [
    {
@@ -11816,7 +13801,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M37": 4,
+   "M38": 4
+  }
  },
  "M446": {
   "type": "tsf",
@@ -11846,7 +13835,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M39": 4
+  }
  },
  "M458": {
   "type": "dot",
@@ -11858,6 +13851,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": -2
+  },
+  "lineTiers": {
+   "M1": 1
   }
  },
  "M486": {
@@ -11871,7 +13867,11 @@ const stationsData = {
      "offset": { "x": -2, "y": 0 },
      "transferNodes": [{ "lineId": "M1", "dx": 11.06, "dy": 0 }, { "lineId": "M7", "dx": -11.24, "dy": 0 }],
      "transferEdges": [[0, 1]],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "M1": 1,
+   "M7": 1
+  }
  },
  "M490": {
   "type": "tsf",
@@ -11910,7 +13910,12 @@ const stationsData = {
     2,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M7": 1,
+   "M37": 4
+  }
  },
  "M468": {
   "type": "tsf",
@@ -11940,18 +13945,25 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M37": 4
+  }
  },
  "M421": {
   "type": "dot",
   "x": 3909,
-  "y": 2060,
+  "y": 2055,
   "cn": "云景北",
   "en": "Yunjing North",
   "align": "left",
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M444": {
@@ -11982,7 +13994,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M37": 4,
+   "M39": 4
+  }
  },
  "M471": {
   "type": "dot",
@@ -11994,6 +14010,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M428": {
@@ -12006,6 +14025,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M429": {
@@ -12018,6 +14040,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M432": {
@@ -12031,6 +14056,9 @@ const stationsData = {
   "offset": {
    "x": -11,
    "y": -17
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M445": {
@@ -12043,6 +14071,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M350": {
@@ -12055,6 +14086,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M32": 4
   }
  },
  "M470": {
@@ -12067,6 +14101,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M496": {
@@ -12079,6 +14116,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M31": 5
   }
  },
  "M451": {
@@ -12091,6 +14131,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M447": {
@@ -12103,6 +14146,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M11": 5
   }
  },
  "M469": {
@@ -12115,6 +14161,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M452": {
@@ -12127,6 +14176,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M442": {
@@ -12157,7 +14209,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M11": 4
+  }
  },
  "M412": {
   "type": "dot",
@@ -12169,6 +14225,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M401": {
@@ -12179,7 +14238,7 @@ const stationsData = {
   "en": "Jiulongshan",
   "align": "right",
   "offset": {
-   "x": -2,
+   "x": 2,
    "y": -28
   },
   "transferNodes": [
@@ -12199,7 +14258,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M14": 1
+  }
  },
  "M394": {
   "type": "tsf",
@@ -12229,7 +14292,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M10": 1
+  }
  },
  "M393": {
   "type": "dot",
@@ -12241,6 +14308,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M392": {
@@ -12253,6 +14323,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M405": {
@@ -12283,7 +14356,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M17": 2
+  }
  },
  "M403": {
   "type": "dot",
@@ -12295,6 +14372,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M381": {
@@ -12307,6 +14387,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M28": 2
   }
  },
  "M424": {
@@ -12319,6 +14402,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M28": 2
   }
  },
  "M400": {
@@ -12331,6 +14417,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M398": {
@@ -12343,6 +14432,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M436": {
@@ -12355,6 +14447,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M11": 4
   }
  },
  "M463": {
@@ -12367,6 +14462,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M416": {
@@ -12379,6 +14477,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": -2
+  },
+  "lineTiers": {
+   "M25": 3
   }
  },
  "M379": {
@@ -12391,6 +14492,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M25": 3
   }
  },
  "M390": {
@@ -12403,6 +14507,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M377": {
@@ -12451,7 +14558,13 @@ const stationsData = {
     1,
     3
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M9": 1,
+   "M11": 3,
+   "M21": 4
+  }
  },
  "M409": {
   "type": "dot",
@@ -12463,6 +14576,9 @@ const stationsData = {
   "offset": {
    "x": 2,
    "y": 2
+  },
+  "lineTiers": {
+   "M9": 1
   }
  },
  "M408": {
@@ -12493,7 +14609,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M9": 1,
+   "M10": 1
+  }
  },
  "M441": {
   "type": "tsf",
@@ -12523,7 +14643,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M14": 1
+  }
  },
  "M438": {
   "type": "dot",
@@ -12535,6 +14659,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M467": {
@@ -12547,6 +14674,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M440": {
@@ -12559,6 +14689,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M14": 1
   }
  },
  "M418": {
@@ -12571,6 +14704,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M11": 3
   }
  },
  "M461": {
@@ -12610,7 +14746,12 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M14": 1,
+   "M21": 4,
+   "M25": 3
+  }
  },
  "M402": {
   "type": "tsf",
@@ -12621,7 +14762,7 @@ const stationsData = {
   "align": "bottom",
   "offset": {
    "x": 0,
-   "y": 14
+   "y": 13.5
   },
   "transferNodes": [
    {
@@ -12640,18 +14781,25 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M28": 2
+  }
  },
  "M378": {
   "type": "dot",
   "x": 3176,
   "y": 1911,
-  "cn": "北京东站",
-  "en": "Beijingdong Rwy. Sta.",
+  "cn": "茂兴西路",
+  "en": "Maoxing West Rd.",
   "align": "right",
   "offset": {
    "x": 2,
    "y": 0
+  },
+  "lineTiers": {
+   "M28": 2
   }
  },
  "M450": {
@@ -12664,6 +14812,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M454": {
@@ -12677,6 +14828,9 @@ const stationsData = {
   "offset": {
    "x": -11,
    "y": -17
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M453": {
@@ -12697,7 +14851,7 @@ const stationsData = {
     "dy": -11.29
    },
    {
-    "lineId": "M23",
+    "lineId": "M31",
     "dx": -0.03,
     "dy": 0
    }
@@ -12707,7 +14861,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M7": 1,
+   "M31": 4
+  }
  },
  "M448": {
   "type": "tsf",
@@ -12717,45 +14875,43 @@ const stationsData = {
   "en": "Bailusi",
   "align": "bottom-left",
   "offset": {
-   "x": 2,
-   "y": -2
+   "x": 8.65,
+   "y": 1.33
   },
   "transferNodes": [
    {
     "lineId": "M11",
-    "dx": -10.96,
+    "dx": -1.96,
     "dy": -0.19
    },
    {
-    "lineId": "M23",
+    "lineId": "M31",
     "dx": 11.25,
-    "dy": 22.33
+    "dy": 12.33
    },
    {
     "lineId": "M32",
     "dx": 11.25,
-    "dy": -22.35
+    "dy": -13.35
    },
    {
     "lineId": "M39",
-    "dx": 11.25,
+    "dx": 24.25,
     "dy": -0.19
    }
   ],
   "transferEdges": [
-   [
-    0,
-    3
-   ],
-   [
-    3,
-    2
-   ],
-   [
-    3,
-    1
-   ]
-  ]
+      [0, 2],
+      [2, 3],
+      [0, 1],
+      [1, 3]
+  ],
+  "lineTiers": {
+   "M11": 4,
+   "M31": 4,
+   "M32": 4,
+   "M39": 4
+  }
  },
  "M488": {
   "type": "dot",
@@ -12767,6 +14923,9 @@ const stationsData = {
   "offset": {
    "x": -2,
    "y": 0
+  },
+  "lineTiers": {
+   "M37": 4
   }
  },
  "M473": {
@@ -12779,6 +14938,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M472": {
@@ -12791,6 +14953,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M7": 1
   }
  },
  "M430": {
@@ -12803,6 +14968,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": 2
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M431": {
@@ -12815,6 +14983,9 @@ const stationsData = {
   "offset": {
    "x": 0,
    "y": -2
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M426": {
@@ -12823,10 +14994,13 @@ const stationsData = {
   "y": 2063,
   "cn": "净水斜街",
   "en": "Jingshui Byway",
-  "align": "right",
+  "align": "bottom-right",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": -2,
+   "y": -2
+  },
+  "lineTiers": {
+   "M39": 4
   }
  },
  "M396": {
@@ -12858,7 +15032,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M37": 4
+  }
  },
  "M306": {
   "type": "tsf",
@@ -12897,7 +15075,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M1": 1,
+   "M22": 1,
+   "M38": 4
+  }
  },
  "M282": {
   "type": "tsf",
@@ -12936,35 +15119,33 @@ const stationsData = {
     0,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "M10": 1,
+   "M22": 2,
+   "M28": 2
+  }
  },
  "S086": {
-  "type": "dot",
-  "x": 4512,
-  "y": 1637,
-  "cn": "丁各庄",
-  "en": "Dinggezhuang",
-  "align": "top-right",
-  "suburbanCodes": [
-   "S"
-  ],
-  "sameNameGroup": "D01",
-  "metroTransferCandidate": "丁各庄",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": 2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_S",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 4512,
+     "y": 1637,
+     "cn": "丁各庄",
+     "en": "Dinggezhuang",
+     "align": "top-right",
+     "suburbanCodes": ["S"],
+     "sameNameGroup": "D01",
+     "metroTransferCandidate": "丁各庄",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": 2 },
+     "transferNodes": [{ "lineId": "S_S", "dx": -7, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_S": 4
+  }
  },
  "S071": {
-  "type": "dot",
+  "type": "no",
   "x": 314,
   "y": 1415,
   "cn": "丁家滩",
@@ -12983,7 +15164,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_D": 6
+  }
  },
  "S167": {
   "type": "dot",
@@ -13005,7 +15189,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S111": {
      "type": "dot",
@@ -13020,7 +15207,10 @@ const stationsData = {
      "metroTransferConfidence": "高",
      "offset": { "x": 2, "y": 0 },
      "transferNodes": [{ "lineId": "S_C", "dx": 0.23, "dy": 29.67 }],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S077": {
   "type": "dot",
@@ -13042,7 +15232,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_M": 3
+  }
  },
  "S059": {
   "type": "dot",
@@ -13064,7 +15257,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 4
+  }
  },
  "S056": {
   "type": "dot",
@@ -13086,7 +15282,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S055": {
   "type": "dot",
@@ -13108,7 +15307,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S067": {
      "type": "dot",
@@ -13122,8 +15324,11 @@ const stationsData = {
      "metroTransferCandidate": "东坝西",
      "metroTransferConfidence": "高",
      "offset": { "x": 2, "y": 0 },
-     "transferNodes": [{ "lineId": "S_P", "dx": 0, "dy": 0 }],
-     "hideLabel": true
+     "transferNodes": [{ "lineId": "S_P", "dx": -2, "dy": 2 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S070": {
      "type": "dot",
@@ -13137,33 +15342,29 @@ const stationsData = {
      "metroTransferCandidate": "东风北桥",
      "metroTransferConfidence": "高",
      "offset": { "x": -2, "y": 2 },
-     "transferNodes": [{ "lineId": "S_P", "dx": 0, "dy": 0 }],
-     "hideLabel": true
+     "transferNodes": [{ "lineId": "S_P", "dx": -7, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S102": {
-  "type": "dot",
-  "x": 3896,
-  "y": 1888,
-  "cn": "中仓",
-  "en": "Zhongcang",
-  "align": "bottom-left",
-  "suburbanCodes": [
-   "S"
-  ],
-  "sameNameGroup": "D05",
-  "metroTransferCandidate": "中仓",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 2,
-   "y": -2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_S",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 3896,
+     "y": 1888,
+     "cn": "中仓",
+     "en": "Zhongcang",
+     "align": "bottom-left",
+     "suburbanCodes": ["S"],
+     "sameNameGroup": "D05",
+     "metroTransferCandidate": "中仓",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 2, "y": -2 },
+     "transferNodes": [{ "lineId": "S_S", "dx": 24, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_S": 1
+  }
  },
  "S040": {
   "type": "dot",
@@ -13185,7 +15386,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S122": {
   "type": "dot",
@@ -13207,7 +15411,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_R": 6
+  }
  },
  "S042": {
   "type": "dot",
@@ -13232,7 +15439,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S045": {
   "type": "dot",
@@ -13240,23 +15450,26 @@ const stationsData = {
   "y": 637,
   "cn": "临河西",
   "en": "Linhexi",
-  "align": "left",
+  "align": "bottom-left",
   "suburbanCodes": [
    "T"
   ],
   "metroTransferCandidate": "临河",
   "metroTransferConfidence": "中",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -5.63,
+   "y": -7.26
   },
   "transferNodes": [
    {
     "lineId": "S_T",
-    "dx": 0,
-    "dy": 0
+    "dx": -6.42,
+    "dy": -6.63
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 5
+  }
  },
  "S104": {
      "type": "dot",
@@ -13271,7 +15484,10 @@ const stationsData = {
      "metroTransferConfidence": "高",
      "offset": { "x": 2, "y": 2 },
      "transferNodes": [{ "lineId": "S_C", "dx": 4.78, "dy": -4.86 }],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S151": {
   "type": "dot",
@@ -13293,7 +15509,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_F": 5
+  }
  },
  "S018": {
   "type": "dot",
@@ -13315,7 +15534,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 4
+  }
  },
  "S124": {
   "type": "dot",
@@ -13330,16 +15552,19 @@ const stationsData = {
   "metroTransferCandidate": "亦庄火车站",
   "metroTransferConfidence": "高",
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": -8.86,
+   "y": 6.25
   },
   "transferNodes": [
    {
     "lineId": "S_C",
-    "dx": 0,
-    "dy": 0
+    "dx": -11,
+    "dy": 7
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S109": {
      "type": "dot",
@@ -13354,7 +15579,10 @@ const stationsData = {
      "metroTransferConfidence": "高",
      "offset": { "x": -2, "y": 0 },
      "transferNodes": [{ "lineId": "S_C", "dx": 0, "dy": -2 }],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S089": {
      "type": "dot",
@@ -13368,8 +15596,11 @@ const stationsData = {
      "metroTransferCandidate": "光华路",
      "metroTransferConfidence": "高",
      "offset": { "x": -2, "y": -2 },
-     "transferNodes": [{ "lineId": "S_E", "dx": 3, "dy": 11.39 }],
-     "hideLabel": true
+     "transferNodes": [{ "lineId": "S_E", "dx": 3, "dy": 12.18 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S010": {
   "type": "dot",
@@ -13391,7 +15622,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_Y": 1
+  }
  },
  "S005": {
   "type": "dot",
@@ -13413,7 +15647,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 6
+  }
  },
  "S032": {
   "type": "dot",
@@ -13437,7 +15674,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S097": {
   "type": "dot",
@@ -13461,11 +15701,14 @@ const stationsData = {
     "dx": -11.22,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 1
+  }
  },
  "S103": {
   "type": "tsf",
-  "x": 3146,
+  "x": 3145,
   "y": 1877,
   "cn": "北京东",
   "en": "Beijingdong",
@@ -13480,7 +15723,7 @@ const stationsData = {
   "metroTransferConfidence": "高",
   "offset": {
    "x": 0,
-   "y": 2
+   "y": 35
   },
   "transferNodes": [
    {
@@ -13501,7 +15744,7 @@ const stationsData = {
    {
     "lineId": "S_G",
     "dx": 0,
-    "dy": 33.24
+    "dy": 34
    }
   ],
   "transferEdges": [
@@ -13517,21 +15760,63 @@ const stationsData = {
     2,
     3
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 3,
+   "S_G": 6,
+   "S_S": 1,
+   "S_T": 4
+  }
  },
  "S113": {
-     "type": "tsf",
-     "x": 1413,
-     "y": 2335,
-     "cn": "北京丰台",
-     "en": "Beijing Fengtai",
-     "align": "top",
-     "suburbanCodes": ["F", "G"],
-     "metroTransferCandidate": "丰台站",
-     "metroTransferConfidence": "高",
-     "offset": { "x": 7, "y": -12.63 },
-     "transferNodes": [{ "lineId": "S_G", "dx": 6.94, "dy": -11.04 }, { "lineId": "S_F", "dx": 6.94, "dy": 12.01 }],
-     "transferEdges": [[0, 1]]
+ "type": "tsf",
+ "x": 1413,
+ "y": 2335,
+ "cn": "北京丰台",
+ "en": "Beijing Fengtai",
+ "align": "top",
+ "suburbanCodes": [
+  "F",
+  "G"
+ ],
+ "metroTransferCandidate": "丰台站",
+ "metroTransferConfidence": "高",
+ "offset": {
+  "x": 7,
+  "y": -38.35
+ },
+ "transferNodes": [
+  {
+   "lineId": "S_G",
+   "dx": 6.94,
+   "dy": -11.04
+  },
+  {
+   "lineId": "S_F",
+   "dx": 6.94,
+   "dy": 12.01
+  },
+  {
+   "lineId": "S_R",
+   "dx": 7,
+   "dy": -35
+  }
+ ],
+ "transferEdges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ]
+ ],
+  "lineTiers": {
+   "S_F": 5,
+   "S_G": 6,
+   "S_R": 6
+  }
  },
  "S072": {
   "type": "dot",
@@ -13555,7 +15840,10 @@ const stationsData = {
     "dx": 0,
     "dy": 1.84
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 1
+  }
  },
  "S108": {
   "type": "dot",
@@ -13580,7 +15868,10 @@ const stationsData = {
     "dy": 11.61
    }
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S081": {
   "type": "tsf",
@@ -13616,7 +15907,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2,
+   "S_R": 6
+  }
  },
  "S095": {
      "type": "dot",
@@ -13629,7 +15924,10 @@ const stationsData = {
      "metroTransferCandidate": "北京西站",
      "metroTransferConfidence": "高",
      "offset": { "x": 0, "y": -2 },
-     "transferNodes": [{ "lineId": "S_S", "dx": 0.84, "dy": 0 }]
+     "transferNodes": [{ "lineId": "S_S", "dx": 0.84, "dy": 0 }],
+  "lineTiers": {
+   "S_S": 1
+  }
  },
  "S093": {
   "type": "tsf",
@@ -13665,7 +15963,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5,
+   "S_S": 3
+  }
  },
  "S020": {
   "type": "dot",
@@ -13687,32 +15989,28 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 4
+  }
  },
  "S049": {
-  "type": "dot",
-  "x": 2612,
-  "y": 693,
-  "cn": "北苑",
-  "en": "Beiyuan",
-  "align": "bottom",
-  "suburbanCodes": [
-   "E"
-  ],
-  "sameNameGroup": "D10",
-  "metroTransferCandidate": "北苑",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 0,
-   "y": 2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_E",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 2612,
+     "y": 693,
+     "cn": "北苑",
+     "en": "Beiyuan",
+     "align": "bottom",
+     "suburbanCodes": ["E"],
+     "sameNameGroup": "D10",
+     "metroTransferCandidate": "北苑",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": 2 },
+     "transferNodes": [{ "lineId": "S_E", "dx": -3, "dy": 0.1 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S161": {
   "type": "dot",
@@ -13734,7 +16032,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_NW": 5
+  }
  },
  "S160": {
   "type": "dot",
@@ -13756,7 +16057,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_NW": 5
+  }
  },
  "S159": {
   "type": "dot",
@@ -13778,7 +16082,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JW": 5
+  }
  },
  "S116": {
      "type": "dot",
@@ -13793,7 +16100,10 @@ const stationsData = {
      "metroTransferConfidence": "高",
      "offset": { "x": 2, "y": 2 },
      "transferNodes": [{ "lineId": "S_R", "dx": 0, "dy": 0 }],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_R": 6
+  }
  },
  "S164": {
   "type": "dot",
@@ -13815,7 +16125,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_F": 5
+  }
  },
  "S123": {
   "type": "dot",
@@ -13838,10 +16151,13 @@ const stationsData = {
    {
     "lineId": "S_G",
     "dx": 0,
-    "dy": 0
+    "dy": -5
    }
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S012": {
   "type": "tsf",
@@ -13857,19 +16173,19 @@ const stationsData = {
   "metroTransferCandidate": "南口站",
   "metroTransferConfidence": "高",
   "offset": {
-   "x": 0,
-   "y": -2
+   "x": -7.35,
+   "y": -1.75
   },
   "transferNodes": [
    {
     "lineId": "S_Y",
-    "dx": 0,
-    "dy": 0
+    "dx": -15,
+    "dy": -0.1
    },
    {
     "lineId": "S_E",
     "dx": 0,
-    "dy": 41.8
+    "dy": -0.1
    }
   ],
   "transferEdges": [
@@ -13877,32 +16193,29 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2,
+   "S_Y": 1
+  }
  },
  "S038": {
-  "type": "dot",
-  "x": 3675,
-  "y": 482,
-  "cn": "南法信",
-  "en": "Nanfaxin",
-  "align": "bottom-right",
-  "suburbanCodes": [
-   "A"
-  ],
-  "sameNameGroup": "D13",
-  "metroTransferCandidate": "南法信",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": -2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_A",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 3675,
+     "y": 482,
+     "cn": "南法信",
+     "en": "Nanfaxin",
+     "align": "bottom-right",
+     "suburbanCodes": ["A"],
+     "sameNameGroup": "D13",
+     "metroTransferCandidate": "南法信",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": -2 },
+     "transferNodes": [{ "lineId": "S_A", "dx": 3, "dy": -4 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S158": {
   "type": "dot",
@@ -13924,7 +16237,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JW": 5
+  }
  },
  "S126": {
   "type": "dot",
@@ -13950,7 +16266,10 @@ const stationsData = {
     "dy": 7.6
    }
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_E": 6
+  }
  },
  "S131": {
   "type": "dot",
@@ -13972,11 +16291,14 @@ const stationsData = {
   "transferNodes": [
    {
     "lineId": "S_E",
-    "dx": 4.83,
-    "dy": -3.41
+    "dx": 4.35,
+    "dy": -1.76
    }
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_E": 6
+  }
  },
  "S156": {
   "type": "dot",
@@ -13998,7 +16320,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JW": 5
+  }
  },
  "S129": {
   "type": "dot",
@@ -14020,7 +16345,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_F": 5
+  }
  },
  "S007": {
   "type": "dot",
@@ -14042,11 +16370,14 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 1
+  }
  },
  "S034": {
   "type": "dot",
-  "x": 1866,
+  "x": 1889,
   "y": 478,
   "cn": "史各庄",
   "en": "Shigezhuang",
@@ -14058,41 +16389,37 @@ const stationsData = {
   "metroTransferCandidate": "史各庄",
   "metroTransferConfidence": "高",
   "offset": {
-   "x": -15.68,
-   "y": -0.28
+   "x": -9.61,
+   "y": -0.78
   },
   "transferNodes": [
    {
     "lineId": "S_N",
-    "dx": -3,
+    "dx": 3,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S114": {
-  "type": "dot",
-  "x": 833,
-  "y": 2330,
-  "cn": "后吕村",
-  "en": "Houlvcun",
-  "align": "left",
-  "suburbanCodes": [
-   "S"
-  ],
-  "sameNameGroup": "D17",
-  "metroTransferCandidate": "后吕村",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": 0
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_S",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 833,
+     "y": 2330,
+     "cn": "后吕村",
+     "en": "Houlvcun",
+     "align": "left",
+     "suburbanCodes": ["S"],
+     "sameNameGroup": "D17",
+     "metroTransferCandidate": "后吕村",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": 0 },
+     "transferNodes": [{ "lineId": "S_S", "dx": 0, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_S": 1
+  }
  },
  "S127": {
   "type": "tsf",
@@ -14110,8 +16437,8 @@ const stationsData = {
   "metroTransferCandidate": "嘉会湖",
   "metroTransferConfidence": "高",
   "offset": {
-   "x": -2,
-   "y": -2
+   "x": 7.35,
+   "y": 4.92
   },
   "transferNodes": [
    {
@@ -14139,7 +16466,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5,
+   "S_C": 4,
+   "S_JW": 5
+  }
  },
  "S090": {
   "type": "dot",
@@ -14164,7 +16496,10 @@ const stationsData = {
     "dx": 0,
     "dy": 41
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S088": {
      "type": "tsf",
@@ -14180,7 +16515,11 @@ const stationsData = {
      "offset": { "x": -6.17, "y": 6 },
      "transferNodes": [{ "lineId": "S_R", "dx": 43.57, "dy": 52.23 }, { "lineId": "S_E", "dx": 22.81, "dy": 52.23 }],
      "transferEdges": [[0, 1]],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_E": 3,
+   "S_R": 6
+  }
  },
  "S169": {
   "type": "dot",
@@ -14202,7 +16541,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S130": {
   "type": "dot",
@@ -14224,7 +16566,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_L": 6
+  }
  },
  "S155": {
   "type": "dot",
@@ -14246,7 +16591,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JW": 5
+  }
  },
  "S100": {
   "type": "dot",
@@ -14268,57 +16616,46 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 5
+  }
  },
  "S137": {
-  "type": "dot",
-  "x": 2182,
-  "y": 2990,
-  "cn": "大兴新城",
-  "en": "Daxing Xincheng",
-  "align": "top-right",
-  "suburbanCodes": [
-   "C"
-  ],
-  "sameNameGroup": "D21",
-  "metroTransferCandidate": "大兴新城",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": 2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_C",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 2182,
+     "y": 2990,
+     "cn": "大兴新城",
+     "en": "Daxing Xincheng",
+     "align": "top-right",
+     "suburbanCodes": ["C"],
+     "sameNameGroup": "D21",
+     "metroTransferCandidate": "大兴新城",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -15.68, "y": -1.73 },
+     "transferNodes": [{ "lineId": "S_C", "dx": -5, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S139": {
-  "type": "dot",
-  "x": 2305,
-  "y": 2990,
-  "cn": "大兴新城东",
-  "en": "Daxing Xinchengdong",
-  "align": "bottom-right",
-  "suburbanCodes": [
-   "C"
-  ],
-  "sameNameGroup": "D22",
-  "metroTransferCandidate": "大兴新城东",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": -2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_C",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 2305,
+     "y": 2990,
+     "cn": "大兴新城东",
+     "en": "Daxing Xinchengdong",
+     "align": "bottom-right",
+     "suburbanCodes": ["C"],
+     "sameNameGroup": "D22",
+     "metroTransferCandidate": "大兴新城东",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": -2 },
+     "transferNodes": [{ "lineId": "S_C", "dx": -7, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_C": 5
+  }
  },
  "S153": {
   "type": "dot",
@@ -14341,9 +16678,12 @@ const stationsData = {
    {
     "lineId": "S_A",
     "dx": 0,
-    "dy": 0
+    "dy": 0.06
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S170": {
   "type": "dot",
@@ -14366,9 +16706,12 @@ const stationsData = {
    {
     "lineId": "S_A",
     "dx": 0,
-    "dy": 0
+    "dy": 0.11
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S135": {
   "type": "dot",
@@ -14390,7 +16733,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 5
+  }
  },
  "S115": {
   "type": "tsf",
@@ -14404,7 +16750,7 @@ const stationsData = {
    "S"
   ],
   "offset": {
-   "x": -2,
+   "x": -13,
    "y": 0
   },
   "transferNodes": [
@@ -14424,10 +16770,14 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_LF": 7,
+   "S_S": 4
+  }
  },
  "S075": {
-  "type": "dot",
+  "type": "no",
   "x": 271,
   "y": 1458,
   "cn": "大台",
@@ -14446,7 +16796,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_D": 6
+  }
  },
  "S107": {
   "type": "dot",
@@ -14468,7 +16821,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_F": 5
+  }
  },
  "S165": {
   "type": "dot",
@@ -14476,13 +16832,13 @@ const stationsData = {
   "y": 3215,
   "cn": "大王古庄",
   "en": "Dawangguzhuang",
-  "align": "left",
+  "align": "bottom-left",
   "suburbanCodes": [
    "JW"
   ],
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2,
+   "y": -2
   },
   "transferNodes": [
    {
@@ -14490,7 +16846,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JW": 5
+  }
  },
  "S182": {
   "type": "dot",
@@ -14512,7 +16871,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JL": 7
+  }
  },
  "S166": {
   "type": "dot",
@@ -14534,32 +16896,28 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S080": {
-  "type": "dot",
-  "x": 4327,
-  "y": 1528,
-  "cn": "宋庄南",
-  "en": "Songzhuangnan",
-  "align": "right",
-  "suburbanCodes": [
-   "A"
-  ],
-  "sameNameGroup": "D25",
-  "metroTransferCandidate": "宋庄南",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 2,
-   "y": 0
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_A",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 4327,
+     "y": 1528,
+     "cn": "宋庄南",
+     "en": "Songzhuangnan",
+     "align": "right",
+     "suburbanCodes": ["A"],
+     "sameNameGroup": "D25",
+     "metroTransferCandidate": "宋庄南",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 2, "y": 0 },
+     "transferNodes": [{ "lineId": "S_A", "dx": 0, "dy": 9 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S031": {
   "type": "dot",
@@ -14581,7 +16939,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S019": {
   "type": "dot",
@@ -14603,32 +16964,28 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 1
+  }
  },
  "S120": {
-  "type": "dot",
-  "x": 2739,
-  "y": 2505,
-  "cn": "小红门",
-  "en": "Xiaohongmen",
-  "align": "top",
-  "suburbanCodes": [
-   "R"
-  ],
-  "sameNameGroup": "D26",
-  "metroTransferCandidate": "小红门",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 0,
-   "y": -2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_R",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 2739,
+     "y": 2505,
+     "cn": "小红门",
+     "en": "Xiaohongmen",
+     "align": "top",
+     "suburbanCodes": ["R"],
+     "sameNameGroup": "D26",
+     "metroTransferCandidate": "小红门",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": -2 },
+     "transferNodes": [{ "lineId": "S_R", "dx": -19, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_R": 6
+  }
  },
  "S098": {
   "type": "dot",
@@ -14650,7 +17007,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 5
+  }
  },
  "S011": {
   "type": "dot",
@@ -14672,7 +17032,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_Y": 4
+  }
  },
  "S099": {
   "type": "tsf",
@@ -14708,7 +17071,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 5,
+   "S_T": 4
+  }
  },
  "S121": {
   "type": "dot",
@@ -14730,7 +17097,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_R": 6
+  }
  },
  "S021": {
   "type": "tsf",
@@ -14766,7 +17136,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2,
+   "S_H": 4
+  }
  },
  "S053": {
   "type": "dot",
@@ -14790,7 +17164,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S027": {
   "type": "dot",
@@ -14812,7 +17189,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S132": {
   "type": "dot",
@@ -14836,7 +17216,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_F": 5
+  }
  },
  "S106": {
   "type": "dot",
@@ -14860,7 +17243,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_R": 6
+  }
  },
  "S035": {
   "type": "dot",
@@ -14882,9 +17268,12 @@ const stationsData = {
    {
     "lineId": "S_T",
     "dx": 0,
-    "dy": 0
+    "dy": -5
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 1
+  }
  },
  "S179": {
   "type": "dot",
@@ -14906,7 +17295,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S142": {
      "type": "dot",
@@ -14920,8 +17312,11 @@ const stationsData = {
      "metroTransferCandidate": "广阳城",
      "metroTransferConfidence": "高",
      "offset": { "x": 0, "y": 2 },
-     "transferNodes": [{ "lineId": "S_C", "dx": 0, "dy": 0 }],
-     "hideLabel": true
+     "transferNodes": [{ "lineId": "S_C", "dx": -16, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_C": 5
+  }
  },
  "S022": {
   "type": "dot",
@@ -14943,7 +17338,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 6
+  }
  },
  "S009": {
   "type": "dot",
@@ -14965,7 +17363,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_Y": 1
+  }
  },
  "S168": {
   "type": "tsf",
@@ -14980,19 +17381,19 @@ const stationsData = {
    "LF"
   ],
   "offset": {
-   "x": 0,
-   "y": 2
+   "x": -13.39,
+   "y": -46.6
   },
   "transferNodes": [
    {
     "lineId": "S_A",
-    "dx": 7.6,
+    "dx": -13.4,
     "dy": -14.32
    },
    {
     "lineId": "S_LF",
-    "dx": -15.24,
-    "dy": 7.16
+    "dx": -3.24,
+    "dy": -3.84
    },
    {
     "lineId": "S_JL",
@@ -15002,14 +17403,19 @@ const stationsData = {
   ],
   "transferEdges": [
    [
-    0,
-    2
-   ],
-   [
     2,
     1
+   ],
+   [
+    0,
+    1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5,
+   "S_JL": 7,
+   "S_LF": 7
+  }
  },
  "S148": {
   "type": "dot",
@@ -15017,13 +17423,13 @@ const stationsData = {
   "y": 3147,
   "cn": "廊坊开发区",
   "en": "Langfang Kaifaqu",
-  "align": "left",
+  "align": "bottom-left",
   "suburbanCodes": [
    "JW"
   ],
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 2,
+   "y": -2
   },
   "transferNodes": [
    {
@@ -15031,7 +17437,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JW": 5
+  }
  },
  "S171": {
   "type": "dot",
@@ -15053,7 +17462,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S001": {
   "type": "dot",
@@ -15075,7 +17487,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_Y": 1
+  }
  },
  "S062": {
   "type": "tsf",
@@ -15091,8 +17506,8 @@ const stationsData = {
    "T"
   ],
   "offset": {
-   "x": 2,
-   "y": 2
+   "x": -12.67,
+   "y": -1.16
   },
   "transferNodes": [
    {
@@ -15129,7 +17544,13 @@ const stationsData = {
     2,
     3
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5,
+   "S_C": 4,
+   "S_P": 5,
+   "S_T": 4
+  }
  },
  "S023": {
   "type": "tsf",
@@ -15144,24 +17565,24 @@ const stationsData = {
    "T"
   ],
   "offset": {
-   "x": -2,
-   "y": -2
+   "x": 1.33,
+   "y": 1.11
   },
   "transferNodes": [
    {
     "lineId": "S_A",
-    "dx": -21.36,
-    "dy": 0
+    "dx": -21.96,
+    "dy": 10
    },
    {
     "lineId": "S_T",
-    "dx": 0,
+    "dx": -11,
     "dy": 0
    },
    {
     "lineId": "S_H",
-    "dx": 21.32,
-    "dy": 0
+    "dx": -0.68,
+    "dy": 10
    }
   ],
   "transferEdges": [
@@ -15173,7 +17594,12 @@ const stationsData = {
     1,
     2
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5,
+   "S_H": 6,
+   "S_T": 1
+  }
  },
  "S003": {
   "type": "tsf",
@@ -15187,8 +17613,8 @@ const stationsData = {
    "T"
   ],
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 2.29,
+   "y": 38.44
   },
   "transferNodes": [
    {
@@ -15207,7 +17633,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 1,
+   "S_T": 1
+  }
  },
  "S015": {
   "type": "dot",
@@ -15229,7 +17659,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 6
+  }
  },
  "S024": {
   "type": "dot",
@@ -15251,7 +17684,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 6
+  }
  },
  "S133": {
   "type": "tsf",
@@ -15287,7 +17723,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6,
+   "S_S": 1
+  }
  },
  "S068": {
   "type": "dot",
@@ -15309,10 +17749,13 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 6
+  }
  },
  "S069": {
-  "type": "dot",
+  "type": "no",
   "x": 334,
   "y": 1395,
   "cn": "斜河涧",
@@ -15331,7 +17774,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_D": 6
+  }
  },
  "S119": {
   "type": "dot",
@@ -15339,7 +17785,7 @@ const stationsData = {
   "y": 2505,
   "cn": "新发地",
   "en": "Xinfadi",
-  "align": "top",
+  "align": "top-right",
   "suburbanCodes": [
    "R"
   ],
@@ -15347,16 +17793,19 @@ const stationsData = {
   "metroTransferCandidate": "新发地",
   "metroTransferConfidence": "中",
   "offset": {
-   "x": 0,
-   "y": -2
+   "x": -40.33,
+   "y": -1
   },
   "transferNodes": [
    {
     "lineId": "S_R",
-    "dx": 0,
+    "dx": -29,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_R": 6
+  }
  },
  "S079": {
   "type": "dot",
@@ -15380,7 +17829,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 2
+  }
  },
  "S094": {
   "type": "dot",
@@ -15402,7 +17854,10 @@ const stationsData = {
     "dx": 3.82,
     "dy": 5.2
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 1
+  }
  },
  "S004": {
   "type": "dot",
@@ -15426,7 +17881,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 1
+  }
  },
  "S063": {
   "type": "dot",
@@ -15451,10 +17909,13 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S078": {
-  "type": "dot",
+  "type": "no",
   "x": 251,
   "y": 1478,
   "cn": "木城涧",
@@ -15473,7 +17934,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_D": 6
+  }
  },
  "S092": {
   "type": "dot",
@@ -15499,32 +17963,28 @@ const stationsData = {
     "dy": -11.04
    }
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_E": 6
+  }
  },
  "S037": {
-  "type": "dot",
-  "x": 2761,
-  "y": 478,
-  "cn": "未来科学城",
-  "en": "Weilaikexuecheng",
-  "align": "bottom",
-  "suburbanCodes": [
-   "N"
-  ],
-  "sameNameGroup": "D31",
-  "metroTransferCandidate": "未来科学城",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 0,
-   "y": 2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_N",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 2761,
+     "y": 478,
+     "cn": "未来科学城",
+     "en": "Weilaikexuecheng",
+     "align": "bottom",
+     "suburbanCodes": ["N"],
+     "sameNameGroup": "D31",
+     "metroTransferCandidate": "未来科学城",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": 2 },
+     "transferNodes": [{ "lineId": "S_N", "dx": -14, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S030": {
      "type": "dot",
@@ -15539,7 +17999,10 @@ const stationsData = {
      "metroTransferConfidence": "高",
      "offset": { "x": 0, "y": -2 },
      "transferNodes": [{ "lineId": "S_N", "dx": -13.93, "dy": 0.17 }],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S052": {
   "type": "dot",
@@ -15561,7 +18024,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S180": {
   "type": "dot",
@@ -15583,7 +18049,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JL": 7
+  }
  },
  "S016": {
   "type": "dot",
@@ -15605,7 +18074,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 6
+  }
  },
  "S150": {
   "type": "dot",
@@ -15627,7 +18099,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S154": {
   "type": "dot",
@@ -15649,7 +18124,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S043": {
   "type": "dot",
@@ -15666,7 +18144,7 @@ const stationsData = {
   "metroTransferConfidence": "高",
   "offset": {
    "x": 0,
-   "y": -2
+   "y": -3
   },
   "transferNodes": [
    {
@@ -15674,7 +18152,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S177": {
   "type": "dot",
@@ -15696,7 +18177,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_LF": 7
+  }
  },
  "S176": {
   "type": "dot",
@@ -15718,7 +18202,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_LF": 7
+  }
  },
  "S008": {
   "type": "dot",
@@ -15740,32 +18227,28 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_Y": 1
+  }
  },
  "S036": {
-  "type": "dot",
-  "x": 2613,
-  "y": 478,
-  "cn": "海䴖落",
-  "en": "Haijingluo",
-  "align": "bottom",
-  "suburbanCodes": [
-   "N"
-  ],
-  "sameNameGroup": "D34",
-  "metroTransferCandidate": "海䴖落",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 0,
-   "y": 2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_N",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 2613,
+     "y": 478,
+     "cn": "海䴖落",
+     "en": "Haijingluo",
+     "align": "bottom",
+     "suburbanCodes": ["N"],
+     "sameNameGroup": "D34",
+     "metroTransferCandidate": "海䴖落",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": 2 },
+     "transferNodes": [{ "lineId": "S_N", "dx": 39, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S141": {
   "type": "dot",
@@ -15790,7 +18273,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 5
+  }
  },
  "S172": {
   "type": "dot",
@@ -15812,7 +18298,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 4
+  }
  },
  "S162": {
   "type": "dot",
@@ -15834,7 +18323,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_NW": 5
+  }
  },
  "S060": {
   "type": "dot",
@@ -15856,7 +18348,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 6
+  }
  },
  "S054": {
   "type": "tsf",
@@ -15893,32 +18388,29 @@ const stationsData = {
     1
    ]
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_E": 6,
+   "S_H": 1
+  }
  },
  "S061": {
-  "type": "dot",
-  "x": 4666,
-  "y": 1174,
-  "cn": "潮白大街",
-  "en": "Chaobai Dajie",
-  "align": "left",
-  "suburbanCodes": [
-   "P"
-  ],
-  "sameNameGroup": "D36",
-  "metroTransferCandidate": "潮白大街",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": 0
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_P",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 4666,
+     "y": 1174,
+     "cn": "潮白大街",
+     "en": "Chaobai Dajie",
+     "align": "left",
+     "suburbanCodes": ["P"],
+     "sameNameGroup": "D36",
+     "metroTransferCandidate": "潮白大街",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": 0 },
+     "transferNodes": [{ "lineId": "S_P", "dx": 0, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S140": {
   "type": "dot",
@@ -15940,7 +18432,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 5
+  }
  },
  "S178": {
   "type": "dot",
@@ -15962,7 +18457,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_LF": 7
+  }
  },
  "S064": {
   "type": "dot",
@@ -15984,7 +18482,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S087": {
   "type": "tsf",
@@ -16021,7 +18522,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_LF": 7,
+   "S_S": 4
+  }
  },
  "S026": {
   "type": "tsf",
@@ -16035,7 +18540,7 @@ const stationsData = {
    "T"
   ],
   "offset": {
-   "x": 2,
+   "x": 13,
    "y": 0
   },
   "transferNodes": [
@@ -16055,7 +18560,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5,
+   "S_T": 1
+  }
  },
  "S175": {
   "type": "dot",
@@ -16077,10 +18586,13 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S073": {
-  "type": "dot",
+  "type": "no",
   "x": 292,
   "y": 1437,
   "cn": "王平",
@@ -16099,7 +18611,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_D": 6
+  }
  },
  "S163": {
   "type": "dot",
@@ -16107,13 +18622,13 @@ const stationsData = {
   "y": 3208,
   "cn": "琉璃河",
   "en": "Liulihe",
-  "align": "bottom-right",
+  "align": "top-left",
   "suburbanCodes": [
    "S"
   ],
   "offset": {
-   "x": -2,
-   "y": -2
+   "x": 2,
+   "y": 2
   },
   "transferNodes": [
    {
@@ -16121,10 +18636,13 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 4
+  }
  },
  "S076": {
-  "type": "dot",
+  "type": "no",
   "x": 411,
   "y": 1452,
   "cn": "琉璃渠",
@@ -16143,7 +18661,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_D": 6
+  }
  },
  "S029": {
      "type": "tsf",
@@ -16157,34 +18678,31 @@ const stationsData = {
      "metroTransferCandidate": "生命谷",
      "metroTransferConfidence": "高",
      "offset": { "x": 0, "y": -2 },
-     "transferNodes": [{ "lineId": "S_N", "dx": 27.03, "dy": 19.33 }, { "lineId": "S_E", "dx": 2.48, "dy": 19.38 }],
+     "transferNodes": [{ "lineId": "S_N", "dx": 27.18, "dy": 29 }, { "lineId": "S_E", "dx": 27.17, "dy": 44.55 }],
      "transferEdges": [[0, 1]],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_E": 2,
+   "S_N": 5
+  }
  },
  "S074": {
-  "type": "dot",
-  "x": 4121,
-  "y": 1432,
-  "cn": "疃里西",
-  "en": "Tuanlixi",
-  "align": "right",
-  "suburbanCodes": [
-   "C"
-  ],
-  "sameNameGroup": "D39",
-  "metroTransferCandidate": "疃里西",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 2,
-   "y": 0
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_C",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 4121,
+     "y": 1432,
+     "cn": "疃里西",
+     "en": "Tuanlixi",
+     "align": "right",
+     "suburbanCodes": ["C"],
+     "sameNameGroup": "D39",
+     "metroTransferCandidate": "疃里西",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 2, "y": 0 },
+     "transferNodes": [{ "lineId": "S_C", "dx": 0, "dy": 7 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S083": {
   "type": "tsf",
@@ -16220,7 +18738,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2,
+   "S_R": 6
+  }
  },
  "S149": {
   "type": "dot",
@@ -16245,7 +18767,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S152": {
   "type": "dot",
@@ -16267,7 +18792,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 4
+  }
  },
  "S048": {
      "type": "dot",
@@ -16282,7 +18810,10 @@ const stationsData = {
      "metroTransferConfidence": "中",
      "offset": { "x": 0, "y": 2 },
      "transferNodes": [{ "lineId": "S_E", "dx": 0, "dy": 0 }],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S017": {
   "type": "dot",
@@ -16304,7 +18835,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 4
+  }
  },
  "S157": {
   "type": "dot",
@@ -16326,32 +18860,28 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_JW": 5
+  }
  },
  "S044": {
-  "type": "dot",
-  "x": 1512,
-  "y": 624,
-  "cn": "航天城",
-  "en": "Hangtiancheng",
-  "align": "top-left",
-  "suburbanCodes": [
-   "N"
-  ],
-  "sameNameGroup": "D42",
-  "metroTransferCandidate": "航天城",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 2,
-   "y": 2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_N",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 1512,
+     "y": 624,
+     "cn": "航天城",
+     "en": "Hangtiancheng",
+     "align": "top-left",
+     "suburbanCodes": ["N"],
+     "sameNameGroup": "D42",
+     "metroTransferCandidate": "航天城",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 2, "y": 2 },
+     "transferNodes": [{ "lineId": "S_N", "dx": 29, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S138": {
   "type": "tsf",
@@ -16407,12 +18937,18 @@ const stationsData = {
     2,
     3
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 5,
+   "S_G": 6,
+   "S_L": 6,
+   "S_S": 1
+  }
  },
  "S145": {
      "type": "tsf",
      "x": 921,
-     "y": 3042,
+     "y": 3072,
      "cn": "良乡南关",
      "en": "Liangxiang Nanguan",
      "align": "left",
@@ -16421,34 +18957,31 @@ const stationsData = {
      "metroTransferCandidate": "良乡南关",
      "metroTransferConfidence": "中",
      "offset": { "x": -13.22, "y": 0 },
-     "transferNodes": [{ "lineId": "S_S", "dx": -11.2, "dy": 0 }, { "lineId": "S_L", "dx": 11.2, "dy": 0 }],
+     "transferNodes": [{ "lineId": "S_S", "dx": -11.2, "dy": 0 }, { "lineId": "S_L", "dx": 12.2, "dy": 0 }],
      "transferEdges": [[0, 1]],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_L": 6,
+   "S_S": 3
+  }
  },
  "S136": {
-  "type": "dot",
-  "x": 1502,
-  "y": 2990,
-  "cn": "芦求路",
-  "en": "Luqiulu",
-  "align": "top-right",
-  "suburbanCodes": [
-   "C"
-  ],
-  "sameNameGroup": "D44",
-  "metroTransferCandidate": "芦求路",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": 2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_C",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 1502,
+     "y": 2990,
+     "cn": "芦求路",
+     "en": "Luqiulu",
+     "align": "top-right",
+     "suburbanCodes": ["C"],
+     "sameNameGroup": "D44",
+     "metroTransferCandidate": "芦求路",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": 2 },
+     "transferNodes": [{ "lineId": "S_C", "dx": -4, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_C": 5
+  }
  },
  "S112": {
   "type": "dot",
@@ -16473,7 +19006,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S039": {
   "type": "dot",
@@ -16489,16 +19025,19 @@ const stationsData = {
   "metroTransferCandidate": "花梨坎",
   "metroTransferConfidence": "高",
   "offset": {
-   "x": 0,
+   "x": 2,
    "y": -2
   },
   "transferNodes": [
    {
     "lineId": "S_N",
-    "dx": 0,
+    "dx": 2,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S058": {
   "type": "dot",
@@ -16520,7 +19059,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S117": {
   "type": "dot",
@@ -16536,16 +19078,19 @@ const stationsData = {
   "metroTransferCandidate": "草桥",
   "metroTransferConfidence": "高",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": -6.67,
+   "y": -6.17
   },
   "transferNodes": [
    {
     "lineId": "S_E",
-    "dx": 0,
-    "dy": 0
+    "dx": -5,
+    "dy": -8
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 6
+  }
  },
  "S110": {
   "type": "dot",
@@ -16568,9 +19113,12 @@ const stationsData = {
    {
     "lineId": "S_E",
     "dx": 0,
-    "dy": 0
+    "dy": -5
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 6
+  }
  },
  "S033": {
   "type": "dot",
@@ -16592,7 +19140,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S105": {
   "type": "tsf",
@@ -16630,33 +19181,11 @@ const stationsData = {
     1
    ]
   ],
-  "hideLabel": true
- },
- "S096": {
-  "type": "dot",
-  "x": 878,
-  "y": 1893,
-  "cn": "衙门口西",
-  "en": "Yamenkouxi",
-  "align": "top-right",
-  "suburbanCodes": [
-   "R"
-  ],
-  "sameNameGroup": "D50",
-  "metroTransferCandidate": "衙门口西",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": 2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_R",
-    "dx": 2.83,
-    "dy": 4.43
-   }
-  ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_M": 3,
+   "S_S": 1
+  }
  },
  "S025": {
   "type": "dot",
@@ -16678,7 +19207,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S101": {
   "type": "dot",
@@ -16700,7 +19232,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_S": 5
+  }
  },
  "S091": {
   "type": "dot",
@@ -16726,7 +19261,10 @@ const stationsData = {
     "dy": 2
    }
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S065": {
   "type": "dot",
@@ -16739,16 +19277,19 @@ const stationsData = {
    "E"
   ],
   "offset": {
-   "x": 2,
-   "y": 0
+   "x": 1.52,
+   "y": 1.87
   },
   "transferNodes": [
    {
     "lineId": "S_E",
     "dx": 0,
-    "dy": 0
+    "dy": 7
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S147": {
   "type": "tsf",
@@ -16773,7 +19314,7 @@ const stationsData = {
    },
    {
     "lineId": "S_JW",
-    "dx": 0,
+    "dx": -1,
     "dy": 0
    }
   ],
@@ -16782,7 +19323,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5,
+   "S_JW": 5
+  }
  },
  "S173": {
   "type": "dot",
@@ -16804,7 +19349,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_F": 5
+  }
  },
  "S084": {
   "type": "dot",
@@ -16830,32 +19378,28 @@ const stationsData = {
     "dy": 44.04
    }
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_M": 3
+  }
  },
  "S066": {
-  "type": "dot",
-  "x": 3629,
-  "y": 1224,
-  "cn": "金盏南",
-  "en": "Jinzhannan",
-  "align": "bottom-right",
-  "suburbanCodes": [
-   "P"
-  ],
-  "sameNameGroup": "D54",
-  "metroTransferCandidate": "金盏南",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": -2,
-   "y": -2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_P",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 3629,
+     "y": 1224,
+     "cn": "金盏南",
+     "en": "Jinzhannan",
+     "align": "bottom-right",
+     "suburbanCodes": ["P"],
+     "sameNameGroup": "D54",
+     "metroTransferCandidate": "金盏南",
+     "metroTransferConfidence": "高",
+     "offset": { "x": -2, "y": -2 },
+     "transferNodes": [{ "lineId": "S_P", "dx": -5, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S125": {
   "type": "dot",
@@ -16877,7 +19421,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S082": {
   "type": "tsf",
@@ -16897,7 +19444,7 @@ const stationsData = {
   "transferNodes": [
    {
     "lineId": "S_D",
-    "dx": -8.6,
+    "dx": -7.6,
     "dy": 0
    },
    {
@@ -16911,7 +19458,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_D": 6,
+   "S_M": 3
+  }
  },
  "S002": {
   "type": "dot",
@@ -16933,7 +19484,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 6
+  }
  },
  "S014": {
   "type": "dot",
@@ -16955,7 +19509,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 4
+  }
  },
  "S013": {
   "type": "tsf",
@@ -16970,7 +19527,7 @@ const stationsData = {
   ],
   "offset": {
    "x": 0,
-   "y": 2
+   "y": 13
   },
   "transferNodes": [
    {
@@ -16989,7 +19546,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 1,
+   "S_T": 1
+  }
  },
  "S050": {
      "type": "dot",
@@ -17004,7 +19565,10 @@ const stationsData = {
      "metroTransferConfidence": "高",
      "offset": { "x": 0, "y": 2 },
      "transferNodes": [{ "lineId": "S_E", "dx": -27.16, "dy": 0.12 }],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_E": 2
+  }
  },
  "S181": {
   "type": "dot",
@@ -17012,21 +19576,24 @@ const stationsData = {
   "y": 3329,
   "cn": "霸州",
   "en": "Bazhou",
-  "align": "left",
+  "align": "bottom",
   "suburbanCodes": [
    "LF"
   ],
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -15.05,
+   "y": 2
   },
   "transferNodes": [
    {
     "lineId": "S_LF",
-    "dx": 0,
-    "dy": 0
+    "dx": -15.04,
+    "dy": 0.67
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_LF": 7
+  }
  },
  "S174": {
   "type": "dot",
@@ -17048,7 +19615,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_LF": 7
+  }
  },
  "S051": {
   "type": "dot",
@@ -17063,8 +19633,8 @@ const stationsData = {
   "metroTransferCandidate": "三号航站楼",
   "metroTransferConfidence": "高",
   "offset": {
-   "x": -2,
-   "y": 2
+   "x": 0.5,
+   "y": 6.33
   },
   "transferNodes": [
    {
@@ -17072,7 +19642,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S046": {
   "type": "dot",
@@ -17094,7 +19667,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_A": 5
+  }
  },
  "S041": {
   "type": "dot",
@@ -17109,16 +19685,19 @@ const stationsData = {
   "metroTransferCandidate": "二号航站楼",
   "metroTransferConfidence": "中",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": 68.74,
+   "y": 16.85
   },
   "transferNodes": [
    {
     "lineId": "S_N",
-    "dx": 0,
+    "dx": 50,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_N": 5
+  }
  },
  "S118": {
   "type": "tsf",
@@ -17132,7 +19711,7 @@ const stationsData = {
    "S"
   ],
   "offset": {
-   "x": -2,
+   "x": -13,
    "y": 0
   },
   "transferNodes": [
@@ -17152,7 +19731,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_LF": 7,
+   "S_S": 4
+  }
  },
  "S028": {
   "type": "dot",
@@ -17174,7 +19757,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_T": 4
+  }
  },
  "S134": {
   "type": "dot",
@@ -17196,7 +19782,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S128": {
   "type": "dot",
@@ -17222,32 +19811,28 @@ const stationsData = {
     "dy": 0
    }
   ],
-  "hideLabel": true
+  "hideLabel": true,
+  "lineTiers": {
+   "S_R": 6
+  }
  },
  "S146": {
-  "type": "dot",
-  "x": 2247,
-  "y": 3063,
-  "cn": "魏善庄",
-  "en": "Weishanzhuang",
-  "align": "top",
-  "suburbanCodes": [
-   "G"
-  ],
-  "sameNameGroup": "D57",
-  "metroTransferCandidate": "魏善庄",
-  "metroTransferConfidence": "高",
-  "offset": {
-   "x": 0,
-   "y": -2
-  },
-  "transferNodes": [
-   {
-    "lineId": "S_G",
-    "dx": 0,
-    "dy": 0
-   }
-  ]
+     "type": "dot",
+     "x": 2247,
+     "y": 3063,
+     "cn": "魏善庄",
+     "en": "Weishanzhuang",
+     "align": "top",
+     "suburbanCodes": ["G"],
+     "sameNameGroup": "D57",
+     "metroTransferCandidate": "魏善庄",
+     "metroTransferConfidence": "高",
+     "offset": { "x": 0, "y": -2 },
+     "transferNodes": [{ "lineId": "S_G", "dx": 28, "dy": 0 }],
+     "hideLabel": true,
+  "lineTiers": {
+   "S_G": 6
+  }
  },
  "S143": {
   "type": "tsf",
@@ -17283,7 +19868,11 @@ const stationsData = {
     0,
     1
    ]
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 5,
+   "S_G": 6
+  }
  },
  "S006": {
   "type": "dot",
@@ -17305,7 +19894,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_H": 1
+  }
  },
  "S057": {
   "type": "dot",
@@ -17330,7 +19922,10 @@ const stationsData = {
     "dx": 0,
     "dy": 0
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_P": 5
+  }
  },
  "S085": {
   "type": "dot",
@@ -17346,16 +19941,19 @@ const stationsData = {
   "metroTransferCandidate": "龙旺庄",
   "metroTransferConfidence": "高",
   "offset": {
-   "x": -2,
-   "y": 0
+   "x": -1,
+   "y": -7.5
   },
   "transferNodes": [
    {
     "lineId": "S_C",
     "dx": 0,
-    "dy": 0
+    "dy": -6
    }
-  ]
+  ],
+  "lineTiers": {
+   "S_C": 4
+  }
  },
  "S047": {
      "type": "dot",
@@ -17370,6 +19968,57 @@ const stationsData = {
      "metroTransferConfidence": "高",
      "offset": { "x": 0, "y": 2 },
      "transferNodes": [{ "lineId": "S_E", "dx": -4.77, "dy": 0 }],
-     "hideLabel": true
+     "hideLabel": true,
+  "lineTiers": {
+   "S_E": 2
+  }
+ },
+ "station_114": {
+     "x": 4066,
+     "y": 130,
+     "cn": "国科大",
+     "en": "Guokeda",
+     "align": "right",
+     "offset": { "x": 2, "y": 0 },
+     "type": "rdot",
+  "lineTiers": {
+   "S_H": 6
+  }
+ },
+ "station_115": {
+     "x": 1891,
+     "y": 3330,
+     "cn": "新镇",
+     "en": "Xinzhen",
+     "align": "bottom",
+     "offset": { "x": 0, "y": 1 },
+     "type": "rdot",
+  "lineTiers": {
+   "S_LF": 7
+  }
+ },
+ "station_116": {
+     "x": 1836,
+     "y": 3330,
+     "cn": "文安北",
+     "en": "Wen'anbei",
+     "align": "bottom",
+     "offset": { "x": 0, "y": 1 },
+     "type": "rdot",
+  "lineTiers": {
+   "S_LF": 7
+  }
+ },
+ "station_117": {
+     "x": 1778,
+     "y": 3330,
+     "cn": "大城",
+     "en": "Dacheng",
+     "align": "bottom",
+     "offset": { "x": 0, "y": 1 },
+     "type": "rdot",
+  "lineTiers": {
+   "S_LF": 7
+  }
  }
 };

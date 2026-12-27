@@ -63,3 +63,21 @@ body:has(#map-content.bp-transfer-editable) #info-panel .panel-header {
     flex-wrap: wrap;
     row-gap: 6px;
 }
+
+/* 19号线整组走向置于 33 号线空心白芯层之上（同 z-index 12 且 DOM 位于其后） */
+#bp-top-lines-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 12;
+}
+
+/* 望和桥 13/33 号线节点均暂缓：站名置灰（与 type-no 的 --not-open-text 同色） */
+.label-group:is([data-sid="M125"], [data-node-id="M125"]) .stacn,
+.label-group:is([data-sid="M125"], [data-node-id="M125"]) .staen {
+    color: var(--not-open-text, #5d7b89) !important;
+}
