@@ -1025,7 +1025,7 @@
                 return pendingHtml || '<div style="padding:10px; color:#999;">该车站目前尚未运营</div>';
             }
 
-            if (isRwyStation) {
+            if (isRwyStation && !isSuburbanStation && !isRwy2Station) {
                 const btnsHtml = `
                     <a href="${url12306}" target="_blank" style="${btnDark}">12306查询</a>
                     <a href="${mapUrl}" target="_blank" onclick="resetMapState()" style="${btnWhite}">高德导航</a>

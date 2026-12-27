@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261226.000039";
+const APP_VERSION = "261227.193154";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -2386,7 +2386,7 @@ function renderUserModePanel(station, initialTabIndex = 0) {
     const companyList = [];
     const MERGE_STATIONS = city.MERGE_STATIONS || [];
     const isMergeStation = MERGE_STATIONS.includes(station.id);
-    const isSuburbanStation = station.relatedLines && station.relatedLines.some(id => isSuburbanLine(id));
+    const isSuburbanStation = station.relatedLines?.some(isSuburbanService);
     const isRwyStation = station.relatedLines && (station.relatedLines.includes('Rwy') || station.relatedLines.includes('Rwy2'));
     const isNoStation = station.type === 'no';
     const isTsfMode = station.type === 'tsf' && !isSuburbanStation;
@@ -3011,6 +3011,11 @@ function isSuburbanLine(lid) {
     return suburbanLines.includes(lid);
 }
 
+// 国铁落点只追加 12306 入口，不代表该站有市郊客运服务。
+function isSuburbanService(id) {
+    return isSuburbanLine(id) && !linesData.some(line => line.id === id && line.isPointOnly);
+}
+
 // LBS 地理坐标字典与加载状态
 let STATION_GEO_MAP = {};
 let isGeoLoaded = false;
@@ -3525,11 +3530,11 @@ function initContextMenu() {
             const checkList = groupArray.length > 0 ? groupArray : [station];
             checkList.forEach(s => {
                 if (s.relatedLines) {
-                    if (s.relatedLines.some(id => isSuburbanLine(id))) hasSuburban = true;
+                    if (s.relatedLines.some(isSuburbanService)) hasSuburban = true;
                 }
             });
         }
-        if (type === 'rail') {
+        if (type === 'rail' && (hasSuburban || !station.relatedLines?.includes('Rwy2'))) {
             if (hasSuburban) {
                 const suburbanLinks = (typeof city.getSuburbanLinks === 'function') ? city.getSuburbanLinks() : null;
                 if (suburbanLinks) {
