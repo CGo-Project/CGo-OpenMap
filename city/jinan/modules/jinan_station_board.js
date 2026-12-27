@@ -542,7 +542,10 @@
 
     function normalizeLineName(value) {
         const name = String(value || "").trim();
-        return /^云巴/i.test(name) ? "云巴线" : name;
+        if (/^云巴/i.test(name)) return "云巴线";
+        // 6号线分段运营：接口返回「6号线(东段)」「6号线(西段)」，城市侧统一记为 6号线
+        if (/^6号线\s*[（(]\s*[东西]段\s*[）)]$/.test(name)) return "6号线";
+        return name;
     }
 
     function fullRecordsOf(station, activeLine) {
@@ -557,6 +560,12 @@
         const normalizedActive = normalizeLineName(activeLine);
         let allowedLines = (station.type !== "tsf" && normalizedActive) ? [normalizedActive] : null;
         if (!allowedLines && station.type === "tsf") {
+            const members = linesOfStation(station)
+                .map((line) => normalizeLineName(line.name))
+                .filter(Boolean);
+            if (members.length) allowedLines = members;
+        }
+        if (!allowedLines) {
             const members = linesOfStation(station)
                 .map((line) => normalizeLineName(line.name))
                 .filter(Boolean);
@@ -1412,24 +1421,60 @@
         return section(cardHead("info", "车站简介", `<span class="jn-card__hint">市开放数据</span>`) + introHtml + locationHtml);
     }
 
-    function renderExits(station) {
-        const details = detailsOf(station);
-        const full = fullOf(station);
-        let exits = Array.isArray(details.exits) ? details.exits.filter((item) => item && (item.code || item.desc)) : [];
-        if (full && Array.isArray(full.exits) && full.exits.length) {
-            exits = full.exits.map((item) => {
+    /**
+     * 换乘站各线路的 FULL 记录各自只带本线的出入口（如王府庄：1号线 D/E/F口、2号线 A口）。
+     * 只取 fullOf() 的“主线路”一条会漏掉其他线路的出口，这里按出入口编号合并全部线路的记录；
+     * 完全没有 APP 出入口数据时，才退回市开放数据的 details.exits。
+     */
+    function exitsOfStation(station) {
+        const merged = [];
+        const index = new Map();
+        const normalizeCode = (code) => {
+            const s = String(code || "").trim();
+            if (/^[—\-－_]+$/.test(s)) return "出入口";
+            return s.endsWith("出入口") ? s : s.replace(/口$/, "");
+        };
+        const keyOf = (code) => normalizeCode(code).replace(/\s+/g, "").toUpperCase() || "?";
+        const sortExits = (list) => list.slice().sort((x, y) => String(x.code || "").localeCompare(String(y.code || ""), "zh-Hans-CN", { numeric: true }));
+        const add = (raw) => {
+            const key = keyOf(raw.code);
+            const prev = index.get(key);
+            if (prev) {
+                if (raw.desc && (!prev.desc || raw.extra.length > prev.extra.length)) prev.desc = raw.desc;
+                if (raw.extra.length > prev.extra.length) prev.extra = raw.extra;
+                return;
+            }
+            const code = normalizeCode(raw.code || "?") || "?";
+            const item = { code, desc: raw.desc || "", extra: raw.extra || [] };
+            index.set(key, item);
+            merged.push(item);
+        };
+        const records = typeof fullRecordsOf === "function" ? (fullRecordsOf(station, "") || []) : [];
+        records.forEach((record) => {
+            (record && Array.isArray(record.exits) ? record.exits : []).forEach((item) => {
                 const fields = (item.fields || []).filter((field) => field.value);
                 const main = fields.find((field) => field.name === "出入口信息") || fields[0] || {};
-                return {
+                add({
                     code: item.code,
                     desc: main.value || "",
                     extra: fields.filter((field) => field !== main).map((field) => ({
                         name: field.name || "信息",
                         value: field.value,
                     })),
-                };
+                });
             });
-        }
+        });
+        if (merged.length) return sortExits(merged);
+        const details = detailsOf(station);
+        if (details && Array.isArray(details.exits)) details.exits.forEach((item) => {
+            if (item && (item.code || item.desc)) add({ code: item.code, desc: item.desc || "", extra: [] });
+        });
+        return sortExits(merged);
+    }
+
+    function renderExits(station) {
+        const details = detailsOf(station);
+        const exits = exitsOfStation(station);
         if (!exits.length) return "";
         const seen = new Set();
         const list = exits.map((item) => {
@@ -1917,7 +1962,9 @@
             const payload = await response.json();
             if (!root.isConnected || !payload || payload.code !== 200 || !payload.data) return;
             const allowed = (root.getAttribute("data-jn-firstlast-lines") || "").split("|").filter(Boolean);
-            const lines = (payload.data.stationTimeLines || []).filter((line) => allowed.includes(normalizeLineName(line.lineName)));
+            const lines = (payload.data.stationTimeLines || [])
+                .map((line) => Object.assign({}, line, { lineName: normalizeLineName(line.lineName) }))
+                .filter((line) => allowed.includes(line.lineName));
             if (!lines.length) return;
             const rows = apiFirstLastRows(lines);
             if (rows) root.innerHTML = rows;
@@ -2065,7 +2112,10 @@
 
     function normalizeLineName(value) {
         const name = String(value || "").trim();
-        return /^云巴/i.test(name) ? "云巴线" : name;
+        if (/^云巴/i.test(name)) return "云巴线";
+        // 6号线分段运营：接口返回「6号线(东段)」「6号线(西段)」，城市侧统一记为 6号线
+        if (/^6号线\s*[（(]\s*[东西]段\s*[）)]$/.test(name)) return "6号线";
+        return name;
     }
 
     function apiStationName(value) {
@@ -2212,7 +2262,9 @@
             const payload = await response.json();
             if (!root.isConnected || !payload || payload.code !== 200 || !payload.data) return;
             const allowed = (root.getAttribute("data-jn-next-lines") || "").split("|").filter(Boolean);
-            const lines = (payload.data.stationTimeLines || []).filter((line) => allowed.includes(normalizeLineName(line.lineName)));
+            const lines = (payload.data.stationTimeLines || [])
+                .map((line) => Object.assign({}, line, { lineName: normalizeLineName(line.lineName) }))
+                .filter((line) => allowed.includes(line.lineName));
             if (!lines.length) return;
             const html = apiCardHtml(lines, active);
             if (html) {

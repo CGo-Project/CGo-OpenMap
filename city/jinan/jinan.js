@@ -100,7 +100,7 @@
         if (typeof document === "undefined" || typeof document.write !== "function") return;
         document.documentElement?.classList?.add("map-jinan");
 
-        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261210.173500";
+        const version = (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261228.023500";
 
         // 城市专属数据（须早于模块脚本）
         document.write(`<script src="./city/jinan/data_station_board.js?v=${version}"><\/script>`);
@@ -135,7 +135,7 @@
         searchCity: City.searchCity,
         title: "CGo OpenMap - 济南轨道交通线路图",
         keywords: "CGo OpenMap, 济南, 轨道交通, 地铁, 线路图",
-        description: "济南轨道交通 1、2、3、4、6、8 号线、济阳线与云巴1号线交互线路图，共 145 座车站。",
+        description: "济南轨道交通 1、2、3、4、6、8 号线、济阳线与云巴1号线交互线路图，共 159 座车站。",
         isDefault: false,
         ...City
     });
