@@ -22,8 +22,7 @@ assert.deepEqual(directions.map(m => [m.number, m.code]), [[1,'EW1'],[2,'EW33'],
 for (const marker of directions) {
     const station = stations[marker.stationId];
     assert(station.stationCodes.split(' / ').includes(marker.code), `Direction ${marker.number} belongs to the station code`);
-    if (marker.number === 12 || marker.number === 14) assert.equal(station.type, 'no', 'Future terminus stays unopened');
-    else assert(lines.some(line => routing.ways(line).some(way => [way.ids[0], way.ids.at(-1)].includes(marker.stationId))), `Direction ${marker.number} is an operational terminus`);
+    assert(lines.some(line => routing.ways(line).some(way => [way.ids[0], way.ids.at(-1)].includes(marker.stationId))), `Direction ${marker.number} is an operational terminus`);
 }
 for (const station of Object.values(stations)) {
     const html = window.SINGAPORE_CITY.renderStationIcon(station)?.html || '';

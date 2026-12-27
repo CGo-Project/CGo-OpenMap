@@ -114,8 +114,8 @@
     "searchCity": "Singapore",
     "title": "CGo OpenMap - 新加坡地铁与轻轨线路图",
     "keywords": "Singapore, SMRT, SBS Transit, MRT, LRT, 新加坡, 地铁",
-    "description": "新加坡地铁与轻轨184站，另含圣淘沙捷运4站及港湾步行衔接。",
-    "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_CH_(Ver210726)_CCL6.pdf",
+    "description": "新加坡地铁与轻轨187站，另含圣淘沙捷运4站及港湾步行衔接。",
+    "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_CH_(Ver251126)_TEL-DTL3e.pdf",
     "maintainers": [
         {
             "name": "Deming ZHOU",
@@ -123,11 +123,11 @@
             "github": "https://github.com/betaxiaozhou/"
         }
     ],
-    "stationCount": 188,
-    "routeNodeCount": 191,
-    "mrtLrtStationCount": 184,
+    "stationCount": 191,
+    "routeNodeCount": 194,
+    "mrtLrtStationCount": 187,
     "sentosaExpressStationCount": 4,
-    "plannedStationCount": 3,
+    "plannedStationCount": 0,
     "totalNodeCount": 194,
     "outOfPaidAreaTransferCount": 3,
     "status": "active",
