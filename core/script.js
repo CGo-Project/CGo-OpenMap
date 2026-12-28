@@ -2528,6 +2528,24 @@ function renderUserModePanel(station, initialTabIndex = 0) {
                 ways: routeWays.length > 1
                     ? Array.from(new Set(stationWays.map(w => lineWayLabel(line, w)).filter(Boolean)))
                     : [],
+                // 带线路内交路编号（1～N）的交路列表，供信息板分行展示（如 1、3 对应 way1、way3）
+                wayItems: routeWays.length > 1
+                    ? (() => {
+                        const items = [];
+                        const seenKeys = new Set();
+                        (stationWays || []).forEach(w => {
+                            const wKey = (w && (w.key || w.wayKey)) || (typeof w === 'string' ? w : '');
+                            if (!wKey || seenKeys.has(wKey)) return;
+                            seenKeys.add(wKey);
+                            const pos = routeWays.findIndex(rw => rw && rw.key === wKey);
+                            const num = pos >= 0 ? pos + 1 : (parseInt(String(wKey).replace(/^way/, ''), 10) || (items.length + 1));
+                            const label = lineWayLabel(line, wKey);
+                            if (label) items.push({ num: num, key: wKey, label: label });
+                        });
+                        items.sort((a, b) => a.num - b.num);
+                        return items;
+                    })()
+                    : [],
                 // 交路行的标题文案（缺省「交路」；城市可在 data_lines.js 里用 waySectionLabel 覆盖）
                 waySectionLabel: line.waySectionLabel || null
             });
