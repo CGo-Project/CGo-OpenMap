@@ -85,10 +85,10 @@
             searchCity: "济南",
             title: "CGo OpenMap - 济南轨道交通线路图",
             keywords: "CGo OpenMap, 济南, 轨道交通, 地铁, 线路图",
-            description: "济南轨道交通 8 条运营线路（1、2、3、4、6、8 号线及济阳线、云巴1号线），共 145 座车站。",
+            description: "济南轨道交通 8 条运营线路（1、2、3、4、6、8 号线及济阳线、云巴1号线），共 159 座车站。",
             officialMapUrl: "https://www.jngdjt.cn/",
             maintainers: [{ name: "小董_ag", role: "城市主理人", github: "https://github.com/xdgzsag" }],
-            stationCount: 145,
+            stationCount: 159,
             status: "active",
             registerDate: "2026-12-06",
             isDefault: false

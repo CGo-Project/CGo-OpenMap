@@ -170,7 +170,7 @@
         searchCity: City.searchCity,
         title: "CGo OpenMap - 济南轨道交通线路图",
         keywords: "CGo OpenMap, 济南, 轨道交通, 地铁, 线路图",
-        description: "济南轨道交通 1、2、3、4、6、8 号线、济阳线与云巴1号线交互线路图，共 145 座车站。",
+        description: "济南轨道交通 1、2、3、4、6、8 号线、济阳线与云巴1号线交互线路图，共 159 座车站。",
         isDefault: false,
         ...City
     });

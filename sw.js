@@ -940,6 +940,7 @@ const ASSETS_TO_CACHE = [
     "./city/jinan/assets/jinan_text_labels.svg",
     "./city/jinan/assets/icon@jy.svg",
     "./city/jinan/assets/icon@yb.svg",
+    "./city/jinan/assets/compass.svg",
     "./city/jinan/data_legend.js",
     "./city/jinan/data_lines.js",
     "./city/jinan/data_notopen.js",
