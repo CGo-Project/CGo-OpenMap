@@ -188,6 +188,7 @@
         const layer = document.getElementById('lines-layer');
         if (!layer) return;
         const native = typeof SG_VISIBLE_ROUTE_GEOMETRY === 'undefined' ? {} : SG_VISIBLE_ROUTE_GEOMETRY;
+        const revisions = typeof SG_REFERENCE_INFO === 'undefined' ? {} : SG_REFERENCE_INFO.routeRevisions || {};
         const ns = 'http://www.w3.org/2000/svg';
         const element = (tag, attributes = {}) => {
             const node = document.createElementNS(ns, tag);
@@ -206,7 +207,9 @@
             const edge = City.routeCasingWidths[sentosa ? 'monorail' : City.TRAM_LINES.includes(line.id) ? 'lrt' : 'mrt'];
             const colour = sentosa ? 'var(--sg-sentosa-track)' : line.color;
             // Every rendered route gets a casing, including future routes without baked geometry.
-            const shapes = native[line.id] ? [{ d: native[line.id], fill: colour }] :
+            // A cached pre-opening outline must not replace a newer complete route.
+            const nativeMatches = native[line.id] && (!line.geometryRevision || revisions[line.id] === line.geometryRevision);
+            const shapes = nativeMatches ? [{ d: native[line.id], fill: colour }] :
                 [...group.querySelectorAll('.line-visual-inner')].map(path => ({
                     d: path.getAttribute('d'), fill: 'none', stroke: colour,
                     'stroke-width': Number.parseFloat(getComputedStyle(path).strokeWidth),
@@ -216,7 +219,7 @@
             group.querySelectorAll('.sg-reference-geometry, .sg-route-casing').forEach(node => node.remove());
             group.classList.add('sg-official-geometry');
             const casing = element('g', { class: 'sg-route-casing', 'data-route-id': line.id });
-            const ink = element('g', { class: 'sg-reference-geometry', 'data-source': sentosa ? 'community-sentosa' : 'lta-chinese' });
+            const ink = element('g', { class: 'sg-reference-geometry', 'data-source': sentosa ? 'community-sentosa' : nativeMatches ? 'lta-chinese' : 'route-data' });
             for (const shape of shapes) {
                 casing.appendChild(element('path', { ...shape,
                     fill: shape.fill === 'none' ? 'none' : 'var(--map-bg)', stroke: 'var(--map-bg)',

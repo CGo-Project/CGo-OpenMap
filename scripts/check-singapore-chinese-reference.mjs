@@ -10,6 +10,7 @@ const lines = read('data_lines.js', 'linesData');
 assert(info.source.includes('SM_CH_(Ver210726)_CCL6.pdf'), 'The Chinese map is the primary geometry source');
 assert(info.openingUpdate.source.includes('SM_CH_(Ver251126)_TEL-DTL3e.pdf'));
 assert.equal(info.openingUpdate.openingDate, '2026-12-26');
+for (const line of lines.filter(line => line.geometryRevision)) assert.equal(info.routeRevisions[line.id], line.geometryRevision, `${line.id}: generated ink revision matches operating data`);
 assert(/^[a-f0-9]{64}$/.test(info.openingUpdate.sha256));
 assert(/^[a-f0-9]{64}$/.test(info.sha256), 'Source PDF fingerprint retained');
 const counts = { NS:2, EW:2, NE:3, CC:1, CCE:2, DT:7, TE:5, CG:2, BP:1, BPL:1, SE:1, SW:1, PE:1, PW:1 };

@@ -8941,7 +8941,8 @@ const linesData = [
     "noOuter": true,
     "svg": "./city/singapore/assets/line/TEL.svg",
     "svgclr": "#9d5918",
-    "svgtext": "#ffffff"
+    "svgtext": "#ffffff",
+    "geometryRevision": "tel5-dtl3e-20261226"
   },
   {
     "id": "BP",
@@ -12766,7 +12767,8 @@ const linesData = [
     "noOuter": true,
     "svg": "./city/singapore/assets/line/DTL.svg",
     "svgclr": "#0055b8",
-    "svgtext": "#ffffff"
+    "svgtext": "#ffffff",
+    "geometryRevision": "tel5-dtl3e-20261226"
   },
   {
     "id": "SE",

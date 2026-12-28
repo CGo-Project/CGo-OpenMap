@@ -33,6 +33,10 @@ const SG_REFERENCE_INFO = {
       "DT"
     ],
     "note": "Original Chinese extension centrelines promoted from construction into operating ink; unioned with their route before casing. Cross-checked against the updated Chinese system map."
+  },
+  "routeRevisions": {
+    "TE": "tel5-dtl3e-20261226",
+    "DT": "tel5-dtl3e-20261226"
   }
 };
 const SG_REFERENCE_GEOMETRY = {
