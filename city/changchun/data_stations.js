@@ -1183,7 +1183,7 @@ const stationsData = {
         }
     },
     "0356": {
-        "type": "no",
+        "type": "dot",
         "x": 1836,
         "y": 1790,
         "cn": "天泽大路",
@@ -1195,7 +1195,7 @@ const stationsData = {
         }
     },
     "0357": {
-        "type": "no",
+        "type": "dot",
         "x": 1836,
         "y": 1840,
         "cn": "文远大路",
