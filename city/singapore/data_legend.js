@@ -1,4 +1,4 @@
-// Chinese route and transfer legend; Sentosa is a separate ticketed monorail.
+// Operating routes and transfer legend, including TEL5 / DTL3e from 2026-12-26.
 const LEGEND_CONFIG = [
   {
     "type": "title",
@@ -131,30 +131,6 @@ const LEGEND_CONFIG = [
           "SENTOSA"
         ],
         "name": "怡丰城—名胜世界—英比奥—海滩"
-      }
-    ]
-  },
-  {
-    "type": "title",
-    "title": "施工中",
-    "desc": "<div class=\"sg-construction-key\"><span>施工中</span><p>保留线路色和站码，以点状边界及左括线标出施工范围。尚未开放乘车；计划于 2026-12-26 开通，以 LTA 公告为准。</p></div>",
-    "marginTop": 16
-  },
-  {
-    "type": "grid",
-    "cols": 1,
-    "items": [
-      {
-        "targets": [
-          "TE-UC"
-        ],
-        "name": "汤东线第五阶段（施工中）"
-      },
-      {
-        "targets": [
-          "DT-UC"
-        ],
-        "name": "滨海市区线延长段（施工中）"
       }
     ]
   }

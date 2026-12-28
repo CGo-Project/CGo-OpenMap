@@ -8,8 +8,11 @@ const visible = read('data_reference_geometry.js', 'SG_VISIBLE_ROUTE_GEOMETRY');
 const stations = read('data_stations.js', 'stationsData');
 const lines = read('data_lines.js', 'linesData');
 assert(info.source.includes('SM_CH_(Ver210726)_CCL6.pdf'), 'The Chinese map is the primary geometry source');
+assert(info.openingUpdate.source.includes('SM_CH_(Ver251126)_TEL-DTL3e.pdf'));
+assert.equal(info.openingUpdate.openingDate, '2026-12-26');
+assert(/^[a-f0-9]{64}$/.test(info.openingUpdate.sha256));
 assert(/^[a-f0-9]{64}$/.test(info.sha256), 'Source PDF fingerprint retained');
-const counts = { NS:2, EW:2, NE:3, CC:1, CCE:2, DT:6, TE:4, CG:2, BP:1, BPL:1, SE:1, SW:1, PE:1, PW:1 };
+const counts = { NS:2, EW:2, NE:3, CC:1, CCE:2, DT:7, TE:5, CG:2, BP:1, BPL:1, SE:1, SW:1, PE:1, PW:1 };
 assert.deepEqual(Object.fromEntries(Object.keys(counts).map(id => [id, shapes[id]?.length])), counts, 'All original Chinese route pieces, including Punggol Coast, must be present');
 for (const line of lines.filter(line => !line.isPointOnly && line.id !== 'SENTOSA')) assert((line.geometrySources || [line.id]).every(id => shapes[id]?.length) && visible[line.id], `${line.id}: all source groups combined into visible native geometry`);
 // These peripheral checkpoints differed materially from the old English layout.

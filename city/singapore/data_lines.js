@@ -1,4 +1,4 @@
-// Geometry registered to official Chinese map. pathPoints provide hit areas/bounds; data_reference_geometry.js preserves original visible vectors.
+// Operating network includes TEL5 / DTL3e, opened 2026-12-26 (LTA).
 const linesData = [
   {
     "id": "NS",
@@ -7607,9 +7607,13 @@ const linesData = [
       "TE26",
       "TE27",
       "TE28",
-      "TE29"
+      "TE29",
+      "TE30",
+      "TE31"
     ],
     "distances": [
+      "??",
+      "??",
       "??",
       "??",
       "??",
@@ -8926,6 +8930,11 @@ const linesData = [
       {
         "x": 2859.75,
         "y": 1405.67,
+        "r": 0
+      },
+      {
+        "x": 2999.194,
+        "y": 1266.226,
         "r": 0
       }
     ],
@@ -10485,9 +10494,13 @@ const linesData = [
       "DT32",
       "DT33",
       "DT34",
-      "CG1"
+      "CG1",
+      "DT36",
+      "TE31"
     ],
     "distances": [
+      "??",
+      "??",
       "??",
       "??",
       "??",
@@ -12693,6 +12706,61 @@ const linesData = [
         "x": 3071.074,
         "y": 1119.722,
         "r": 0
+      },
+      {
+        "x": 3071.074,
+        "y": 1165.162,
+        "r": 0
+      },
+      {
+        "x": 3070.801,
+        "y": 1171.347,
+        "r": 0
+      },
+      {
+        "x": 3069.993,
+        "y": 1177.443,
+        "r": 0
+      },
+      {
+        "x": 3068.663,
+        "y": 1183.417,
+        "r": 0
+      },
+      {
+        "x": 3066.824,
+        "y": 1189.238,
+        "r": 0
+      },
+      {
+        "x": 3064.49,
+        "y": 1194.873,
+        "r": 0
+      },
+      {
+        "x": 3061.674,
+        "y": 1200.289,
+        "r": 0
+      },
+      {
+        "x": 3058.389,
+        "y": 1205.455,
+        "r": 0
+      },
+      {
+        "x": 3054.649,
+        "y": 1210.337,
+        "r": 0
+      },
+      {
+        "x": 3050.467,
+        "y": 1214.904,
+        "r": 0
+      },
+      {
+        "x": 2991.411,
+        "y": 1273.96,
+        "r": 0
       }
     ],
     "noOuter": true,
@@ -14213,38 +14281,6 @@ const linesData = [
     "noOuter": true,
     "svg": "./city/singapore/assets/line/PTC.svg",
     "svgclr": "#718472",
-    "svgtext": "#ffffff"
-  },
-  {
-    "id": "TE-UC",
-    "name": "汤东线第五阶段（施工中）",
-    "color": "#9d5918",
-    "company": "SMRT地铁",
-    "isPointOnly": true,
-    "stationIds": [
-      "TE30",
-      "TE31"
-    ],
-    "distances": [],
-    "pathPoints": [],
-    "svg": "./city/singapore/assets/line/TEL.svg",
-    "svgclr": "#9d5918",
-    "svgtext": "#ffffff"
-  },
-  {
-    "id": "DT-UC",
-    "name": "滨海市区线延长段（施工中）",
-    "color": "#0055b8",
-    "company": "新捷运",
-    "isPointOnly": true,
-    "stationIds": [
-      "DT36",
-      "TE31"
-    ],
-    "distances": [],
-    "pathPoints": [],
-    "svg": "./city/singapore/assets/line/DTL.svg",
-    "svgclr": "#0055b8",
     "svgtext": "#ffffff"
   },
   {

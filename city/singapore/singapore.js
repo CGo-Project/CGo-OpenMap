@@ -8,7 +8,7 @@
     const City = {
     "id": "singapore",
     "name": "新加坡",
-    "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_CH_(Ver210726)_CCL6.pdf",
+    "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_CH_(Ver251126)_TEL-DTL3e.pdf",
     "center": {
         "x": 1680,
         "y": 1250
@@ -26,7 +26,7 @@
         }
     ],
     "LINE_META": {},
-    "LINE_SORT_ORDER": ["NS", "EW", "CG", "NE", "CC", "CCE", "DT", "TE", "BP", "SE", "SW", "PE", "PW", "SENTOSA", "TE-UC", "DT-UC"],
+    "LINE_SORT_ORDER": ["NS", "EW", "CG", "NE", "CC", "CCE", "DT", "TE", "BP", "SE", "SW", "PE", "PW", "SENTOSA"],
     "LINE_SYNC_GROUPS": [
         [
             "CC",
@@ -177,7 +177,6 @@
         const v = window.CGO_ASSET_VERSION;
         document.write('<script src="./city/singapore/data_reference_geometry.js' + (v ? '?v=' + v : '') + '"><\/script>');
         document.write('<script src="./city/singapore/data_construction.js' + (v ? '?v=' + v : '') + '"><\/script>');
-        document.write('<script src="./city/singapore/modules/construction.js' + (v ? '?v=' + v : '') + '"><\/script>');
         document.write('<script src="./city/singapore/modules/airport-shuttle.js' + (v ? '?v=' + v : '') + '"><\/script>');
         document.write('<script src="./city/singapore/modules/unpaid-transfer.js' + (v ? '?v=' + v : '') + '"><\/script>');
         document.write('<script src="./city/singapore/modules/sentosa-express.js' + (v ? '?v=' + v : '') + '"><\/script>');
@@ -271,6 +270,7 @@
             layer.insertBefore(casing, path);
         });
         layer.querySelector('.sg-construction-annotation')?.remove();
+        if (!SG_CONSTRUCTION_ANNOTATION.length) return;
         const ns = 'http://www.w3.org/2000/svg';
         const group = document.createElementNS(ns, 'g');
         group.setAttribute('class', 'sg-construction-annotation');
