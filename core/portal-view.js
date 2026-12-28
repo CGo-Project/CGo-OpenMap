@@ -348,7 +348,7 @@
             const officialLinkHtml = city.officialMapUrl ? `
                 <a href="${city.officialMapUrl}" target="_blank" rel="noopener noreferrer" class="city-meta-link" title="官方地铁运营单位线网参考" onclick="event.stopPropagation()">
                     <cgo-icon name="external" size="12"></cgo-icon>
-                    <span>官方参考</span>
+                    <span>${city.officialMapLabel || "官方参考"}</span>
                 </a>
             ` : '';
 

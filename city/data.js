@@ -747,13 +747,12 @@
             title: "CGo OpenMap - 北京规划轨道交通线路图",
             keywords: "CGo OpenMap, 北京规划, SM74, 北京地铁, 远景线网, 市郊铁路, 线路图",
             description: "基于 SM74.ai 的北京轨道交通规划线网试验版（667 地铁站 + 181 市郊站；线路名与部分交路暂为占位）。",
-            officialMapUrl: "https://maptable.com/s/p/eb54wo4tt5vk/map",
+            officialMapUrl: "https://map.zihuanana.top",
+            officialMapLabel: "参考",
             registerDate: "2026-10-25",
             stationCount: 848,
             status: "active",
             maintainers: [
-                { name: "北京交通大作战", role: "数据源原作者", github: "https://maptable.com/s/p/eb54wo4tt5vk/map" },
-                { name: "NaL", role: "城市主理人", github: "https://github.com/NokiaimuL" },
                 { name: "Zihuanana", role: "城市主理人", github: "https://github.com/Zihuanana" }
             ]
         },

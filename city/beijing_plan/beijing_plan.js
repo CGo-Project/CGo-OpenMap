@@ -30,7 +30,7 @@
 
     const SUBS = ["S_A","S_C","S_D","S_E","S_F","S_G","S_H","S_JL","S_JW","S_L","S_LF","S_M","S_N","S_NW","S_P","S_R","S_S","S_T","S_Y"];
     const METRO_ORDER = ["M1","M2","M3","M4","M5","M6","M7","M8","M9","M10","M11","M12","M13","M14","M15","M16","M17","M18","M19","M20","M21","M22","M23","M24","M25","M26","M27","M28","M29","M30","M31","M32","M33","M34","M35","M36","M37","M38","M39","R1","YZ_T1","X"];
-    const RAIL_LINES = new Set([...SUBS, "X"]);
+    const RAIL_LINES = new Set(SUBS);
     const RAIL_GREY = "#78848B";
 
     // 标准 dot 节点：与 core/station-icons.js 的 dot 图元一致（白底外圈 + 线路色圆环 + 白心）。
@@ -39,6 +39,7 @@
     const CONNECTOR_WIDTH = 2.2;
     const CONNECTOR_CASING = 4.2;
     const DARK = "var(--station-stroke, #021E32)";
+    const NO_PENDING_PATH_D = "M7.5,5c0-.1-.02-.19-.03-.29l1.7-.13c-.05-.46-.15-.9-.33-1.3l-1.54.73c-.08-.18-.18-.34-.3-.5l1.41-.96c-.26-.37-.59-.69-.95-.95l-.97,1.41c-.15-.12-.32-.22-.5-.3l.74-1.54c-.4-.18-.84-.29-1.3-.34l-.14,1.7c-.1-.01-.19-.03-.29-.03s-.19.02-.29.03l-.13-1.7c-.46.05-.9.15-1.3.33l.73,1.54c-.18.08-.34.18-.5.3l-.96-1.41c-.37.26-.69.59-.95.95l1.41.97c-.12.15-.22.32-.3.5l-1.54-.74c-.18.4-.29.84-.34,1.3l1.7.14c-.01.1-.03.19-.03.29s.02.19.03.29l-1.7.13c.05.46.15.9.33,1.3l1.54-.73c.08.18.18.34.3.5l-1.41.96c.26.37.59.69.95.95l.97-1.41c.15.12.32.22.5.3l-.74,1.54c.4.18.84.29,1.3.34l.14-1.7c.1.01.19.03.29.03s.19-.02.29-.03l.13,1.7c.46-.05.9-.15,1.3-.33l-.73-1.54c.18-.08.34-.18.5-.3l.96,1.41c.37-.26.69-.58.95-.95l-1.41-.97c.12-.15.22-.32.3-.5l1.54.74c.18-.4.29-.84.34-1.3l-1.7-.14c.01-.1.03-.19.03-.29Z";
 
     function esc(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -85,12 +86,17 @@
         const nodeParts = nodes.map((p, i) => {
             const dx = Number(p.dx) || 0, dy = Number(p.dy) || 0;
             const title = esc(lineTitle(p.lineId));
-            // 两圈标准 dot；外圈透明热区供编辑器拖拽与命中。
-            return `<g class="bp-transfer-node" data-transfer-node-index="${i}" data-line-id="${esc(p.lineId)}" transform="translate(${n(dx)} ${n(dy)})">`
+            const isPending = p.pending === true || station.type === "no";
+            const nodeShape = isPending
+                ? `<circle cx="0" cy="0" r="${NODE_RADIUS}" fill="var(--map-bg)"/>`
+                    + `<path class="bp-node-pending-ring" transform="translate(-5 -5)" d="${NO_PENDING_PATH_D}" style="fill: var(--not-open-color, #bdcbd2);"/>`
+                    + `<circle cx="0" cy="0" r="3.5" fill="var(--map-bg)"/>`
+                : `<circle cx="0" cy="0" r="${NODE_RADIUS}" fill="var(--map-bg)"/>`
+                    + `<circle cx="0" cy="0" r="4.21" fill="${esc(lineColor(p.lineId))}"/>`
+                    + `<circle cx="0" cy="0" r="3.5" fill="var(--map-bg)"/>`;
+            return `<g class="bp-transfer-node${isPending ? " bp-node-pending" : ""}" data-transfer-node-index="${i}" data-line-id="${esc(p.lineId)}" transform="translate(${n(dx)} ${n(dy)})">`
                 + `<title>${title}</title>`
-                + `<circle cx="0" cy="0" r="${NODE_RADIUS}" fill="var(--map-bg)"/>`
-                + `<circle cx="0" cy="0" r="4.21" fill="${esc(lineColor(p.lineId))}"/>`
-                + `<circle cx="0" cy="0" r="3.5" fill="var(--map-bg)"/>`
+                + nodeShape
                 + `<circle class="bp-transfer-node-hit" cx="0" cy="0" r="7.2" fill="transparent"/>`
                 + `</g>`;
         }).join("");
@@ -98,6 +104,41 @@
         const html = `<svg class="bp-transfer-svg" viewBox="${n(-ex)} ${n(-ey)} ${n(w)} ${n(h)}" aria-hidden="true">${edgeParts.join("")}${nodeParts}</svg>`;
         return { className: "bp-transfer-nodes", html, width: w, height: h, zIndex: 22 };
     }
+
+    // 公开地图专属：将 M19 的 line-visual-group 整体提升到 #not-open-layer（33号线空心白芯）之上。
+    // 保留完整 group 内部结构，线路高亮 / 克隆到 #highlight-layer 的逻辑不受影响；编辑器沙箱无 #map-content 时自动跳过。
+    (function placeM19AboveNotOpenLayer() {
+        if (typeof document === "undefined") return;
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        function syncLayer() {
+            const mapRoot = document.getElementById("map-content");
+            const linesLayer = document.getElementById("lines-layer");
+            const notOpenLayer = document.getElementById("not-open-layer");
+            if (!mapRoot || !linesLayer || !notOpenLayer || linesLayer.parentElement !== mapRoot) return;
+            let topLayer = document.getElementById("bp-top-lines-layer");
+            if (!topLayer) {
+                topLayer = document.createElementNS(SVG_NS, "svg");
+                topLayer.setAttribute("id", "bp-top-lines-layer");
+                topLayer.setAttribute("aria-hidden", "true");
+                notOpenLayer.insertAdjacentElement("afterend", topLayer);
+            }
+            const fresh = linesLayer.querySelector('.line-visual-group[data-visual-id="M19"]');
+            if (fresh) {
+                topLayer.querySelectorAll('.line-visual-group[data-visual-id="M19"]').forEach((g) => g.remove());
+                topLayer.appendChild(fresh);
+            }
+        }
+        function start() {
+            syncLayer();
+            if (typeof MutationObserver !== "function") return;
+            const mapRoot = document.getElementById("map-content");
+            if (!mapRoot) return;
+            const mo = new MutationObserver(() => syncLayer());
+            mo.observe(mapRoot, { childList: true, subtree: true });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+        else start();
+    })();
 
     const BeijingPlanCity = {
         id: "beijing_plan",

@@ -3227,3 +3227,13 @@ button.legend-item {
         scroll-behavior: auto !important;
     }
 }
+/* 车站状态分级圆角牌子（数据驱动 lineTiers，配色由模块内联指定） */
+.tier-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}

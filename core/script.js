@@ -3702,7 +3702,10 @@ async function injectInlineSvgs(container) {
     if (missingUrls.size > 0) {
         await Promise.all(Array.from(missingUrls).map(async (src) => {
             try {
-                const resp = await fetch(src);
+                const fetchSrc = /^(data:|blob:)/.test(src)
+                    ? src
+                    : src + (src.indexOf('?') === -1 ? '?' : '&') + 'rev=' + encodeURIComponent(APP_VERSION);
+                const resp = await fetch(fetchSrc);
                 if (resp.ok) {
                     INLINE_SVG_CACHE.set(src, await resp.text());
                 }
