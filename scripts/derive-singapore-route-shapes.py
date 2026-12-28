@@ -45,6 +45,13 @@ for line, pieces in raw.items():
 # One logical line may consist of multiple original PDF drawing groups.
 line_source = (FILE.parent / 'data_lines.js').read_text()
 lines = json.loads(line_source[line_source.index('=') + 1:].strip().rstrip(';'))
+# Publish the revision alongside its generated paths so stale outlines cannot truncate
+# a newer operating station list during a partial cache update.
+info_start = source.index('const SG_REFERENCE_INFO = ') + len('const SG_REFERENCE_INFO = ')
+info, info_size = json.JSONDecoder().raw_decode(source[info_start:])
+info['routeRevisions'] = {line['id']: line['geometryRevision'] for line in lines if line.get('geometryRevision')}
+source = source[:info_start] + json.dumps(info, ensure_ascii=False, indent=2) + source[info_start + info_size:]
+
 visible = {}
 for line in lines:
     if line.get('isPointOnly') or line['id'] == 'SENTOSA':
