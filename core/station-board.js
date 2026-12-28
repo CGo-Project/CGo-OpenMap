@@ -744,12 +744,20 @@
             // 主干车站会并列列出多条（如「花桥—迪士尼 / 嘉定北—迪士尼」），
             // 支线独有车站则只列它所在的那一条。
             const ways = Array.isArray(lineInfo.ways) ? lineInfo.ways : [];
-            if (ways.length > 0) {
+            const wayItems = (Array.isArray(lineInfo.wayItems) && lineInfo.wayItems.length)
+                ? lineInfo.wayItems
+                : ways.map((w, i) => ({ num: i + 1, label: typeof w === 'string' ? w : '' })).filter(it => it.label);
+            if (wayItems.length > 0) {
                 const escLabel = (window.CGoA11y && typeof window.CGoA11y.escapeHtml === 'function')
                     ? window.CGoA11y.escapeHtml
                     : (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                const listHtml = '<div class="cgo-way-list" style="display:inline-flex;flex-direction:column;gap:5px;text-align:left;vertical-align:top;">'
+                    + wayItems.map(it => '<div class="cgo-way-item" data-way-num="' + escLabel(String(it.num)) + '" style="display:flex;align-items:flex-start;gap:7px;line-height:1.45;text-align:left;">'
+                        + '<span class="cgo-way-num" style="display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 4px;border-radius:5px;background:var(--primary-color);color:#ffffff;font-size:11px;font-weight:700;line-height:1;flex-shrink:0;margin-top:1px;">' + escLabel(String(it.num)) + '</span>'
+                        + '<span class="cgo-way-label">' + escLabel(it.label) + '</span></div>').join('')
+                    + '</div>';
                 // 行标题默认「交路」；城市可在 line 数据里用 waySectionLabel 改（如厦门 BRT 用「本站线路」）
-                stopsHtml += createRow(`<cgo-icon name="route" size="14"></cgo-icon> ${escLabel(lineInfo.waySectionLabel || "交路")}`, ways.join(' / '));
+                stopsHtml += createRow(`<cgo-icon name="route" size="14"></cgo-icon> ${escLabel(lineInfo.waySectionLabel || "交路")}`, listHtml);
             }
             if (lineInfo.prev) {
                 if (!(shouldHideNone && lineInfo.prev === "无")) {
