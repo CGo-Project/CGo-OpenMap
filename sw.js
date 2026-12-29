@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261228.211722';
+const CACHE_NAME = 'cgo-openmap-v261229.115847';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -1044,8 +1044,7 @@ const ASSETS_TO_CACHE = [
     "./city/nanchang/data_virtual_transfers.js",
     "./city/nanchang/modules/nanchang_cultural.js",
     "./city/nanchang/stacard/script.js",
-    "./city/nanchang/staname.csv",
-    "./city/nanchang/README.md"
+    "./city/nanchang/staname.csv"
 ];
 
 /**
@@ -1070,11 +1069,31 @@ const CORE_PRECACHE_BATCH_SIZE = 4;
 const CORE_PRECACHE_BATCH_GAP_MS = 40;
 const PRECACHE_BATCH_SIZE = 2;
 const PRECACHE_BATCH_GAP_MS = 180;
+const PRECACHE_MAX_FILES_PER_RUN = 40;
+const PRECACHE_TIME_BUDGET_MS = 8000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function cacheAssetSafe(cache, url) {
-    const matched = await cache.match(url);
-    if (matched) return { status: 'hit' };
+let isPrecaching = false;
+let precacheCompleted = false;
+let navigationInFlight = 0;
+
+async function getCachedUrlSet(cache) {
+    const keys = await cache.keys();
+    return new Set(keys.map((req) => req.url));
+}
+
+function resolveAssetUrl(url) {
+    return new URL(url, self.location.href).href;
+}
+
+async function cacheAssetSafe(cache, url, cachedUrlSet = null) {
+    const resolvedUrl = cachedUrlSet ? resolveAssetUrl(url) : null;
+    if (cachedUrlSet) {
+        if (cachedUrlSet.has(resolvedUrl)) return { status: 'hit' };
+    } else {
+        const matched = await cache.match(url);
+        if (matched) return { status: 'hit' };
+    }
 
     const res = await fetch(url);
     if (res.status === 429 || res.status === 503) {
@@ -1084,40 +1103,51 @@ async function cacheAssetSafe(cache, url) {
         return { status: 'skip', httpStatus: res ? res.status : 0 };
     }
     await cache.put(url, res);
+    if (cachedUrlSet) cachedUrlSet.add(resolvedUrl);
     return { status: 'added' };
 }
 
-async function precacheBatch(cache, assets, batchSize = PRECACHE_BATCH_SIZE, gapMs = PRECACHE_BATCH_GAP_MS) {
+async function precacheBatch(cache, assets, batchSize = PRECACHE_BATCH_SIZE, gapMs = PRECACHE_BATCH_GAP_MS, options = {}) {
+    const {
+        cachedUrlSet = null,
+        yieldOnNavigation = false,
+        deadlineMs = 0
+    } = options;
     let added = 0;
     for (let i = 0; i < assets.length; i += batchSize) {
+        if (yieldOnNavigation && navigationInFlight > 0) break;
+        if (deadlineMs > 0 && Date.now() >= deadlineMs) break;
+
         const batch = assets.slice(i, i + batchSize);
-        const results = await Promise.allSettled(batch.map((url) => cacheAssetSafe(cache, url)));
+        const results = await Promise.allSettled(batch.map((url) => cacheAssetSafe(cache, url, cachedUrlSet)));
         let rateLimited = false;
+        let batchFetched = 0;
         for (const r of results) {
             if (r.status === 'fulfilled') {
+                if (r.value.status !== 'hit') batchFetched++;
                 if (r.value.status === 'added') added++;
                 if (r.value.status === 'rate_limited') rateLimited = true;
+            } else {
+                batchFetched++;
             }
         }
         if (rateLimited) break;
-        if (i + batchSize < assets.length && gapMs > 0) {
+        if (batchFetched > 0 && i + batchSize < assets.length && gapMs > 0) {
             await sleep(gapMs);
         }
     }
     return added;
 }
 
-let isPrecaching = false;
-
 /**
  * 带有可恢复机制与生命周期保护的后台非核心城市资源预热
  * 核心特性：
- * 1. 自动过滤已缓存资源，网络中断或进程关闭后可断点续传；
- * 2. 结合 message 事件的 event.waitUntil() 延长 SW 运行生命周期，杜绝浏览器将空闲 SW 强制回收；
+ * 1. 通过 cache.keys() 一次性建集去重，避免串行 cache.match 阻塞；
+ * 2. 单次预热受文件数与时间预算限制，并在有页面导航进行时立即让路，防止 event.waitUntil 长锁 SW 生命周期；
  * 3. 避免单次长时间阻塞 install 事件，保持秒级 App Shell 就绪速度。
  */
 async function runPrecacheRemaining(notifyClients = false) {
-    if (isPrecaching) return;
+    if (isPrecaching || precacheCompleted || navigationInFlight > 0) return;
     isPrecaching = true;
     try {
         const cache = await caches.open(CACHE_NAME);
@@ -1126,20 +1156,23 @@ async function runPrecacheRemaining(notifyClients = false) {
         );
         const remainingAssets = ASSETS_TO_CACHE.filter(url => !coreAssets.includes(url));
 
-        // 检查未缓存项，实现断点续传
-        const unhitAssets = [];
-        for (const url of remainingAssets) {
-            try {
-                const matched = await cache.match(url);
-                if (!matched) unhitAssets.push(url);
-            } catch (_) {
-                unhitAssets.push(url);
-            }
-        }
+        // 一次性获取已缓存 URL 集合，实现快速断点续传
+        const cachedUrlSet = await getCachedUrlSet(cache);
+        const unhitAssets = remainingAssets.filter(url => !cachedUrlSet.has(resolveAssetUrl(url)));
 
         let newlyAdded = 0;
-        if (unhitAssets.length > 0) {
-            newlyAdded = await precacheBatch(cache, unhitAssets);
+        if (unhitAssets.length === 0) {
+            precacheCompleted = true;
+        } else {
+            const chunk = unhitAssets.slice(0, PRECACHE_MAX_FILES_PER_RUN);
+            newlyAdded = await precacheBatch(cache, chunk, PRECACHE_BATCH_SIZE, PRECACHE_BATCH_GAP_MS, {
+                cachedUrlSet,
+                yieldOnNavigation: true,
+                deadlineMs: Date.now() + PRECACHE_TIME_BUDGET_MS
+            });
+            if (newlyAdded >= unhitAssets.length) {
+                precacheCompleted = true;
+            }
         }
 
         if (notifyClients) {
@@ -1164,12 +1197,13 @@ self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
         try {
             const cache = await caches.open(CACHE_NAME);
+            const cachedUrlSet = await getCachedUrlSet(cache);
             const coreAssets = ASSETS_TO_CACHE.filter(url =>
                 CORE_SHELL_PATTERNS.some(re => re.test(url))
             );
 
             // ① 核心 App Shell 小批量节流预缓存（跳过已缓存项，避免 Update on reload 时产生高并发风暴）
-            await precacheBatch(cache, coreAssets, CORE_PRECACHE_BATCH_SIZE, CORE_PRECACHE_BATCH_GAP_MS);
+            await precacheBatch(cache, coreAssets, CORE_PRECACHE_BATCH_SIZE, CORE_PRECACHE_BATCH_GAP_MS, { cachedUrlSet });
 
             // ② 核心就绪后立即跳过等待，秒级激活 Service Worker，彻底解决云端审计超时崩溃问题
             await self.skipWaiting();
@@ -1179,13 +1213,18 @@ self.addEventListener('install', (event) => {
     })());
 });
 
-// 2. Service Worker 激活：清理陈旧缓存并立即接管页面
+// 2. Service Worker 激活：启用 Navigation Preload、清理陈旧缓存并立即接管页面
 self.addEventListener('activate', (event) => {
-    event.waitUntil(
-        caches.keys()
-            .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME && k !== TILE_CACHE_NAME).map(k => caches.delete(k))))
-            .then(() => self.clients.claim())
-    );
+    event.waitUntil((async () => {
+        if (self.registration && self.registration.navigationPreload) {
+            try {
+                await self.registration.navigationPreload.enable();
+            } catch (_) { }
+        }
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(k => k !== CACHE_NAME && k !== TILE_CACHE_NAME).map(k => caches.delete(k)));
+        await self.clients.claim();
+    })());
 });
 
 // 3. 网络请求拦截与缓存调度
@@ -1222,8 +1261,10 @@ self.addEventListener('fetch', (event) => {
     // 确保代码更新后刷新浏览器永远呈现最新页面与样式；离线时优雅降级回退至缓存
     if (event.request.mode === 'navigate' || event.request.destination === 'document') {
         event.respondWith((async () => {
+            navigationInFlight++;
             try {
-                const networkRes = await fetch(event.request);
+                const preloadRes = await event.preloadResponse;
+                const networkRes = preloadRes || await fetch(event.request);
                 if (networkRes && networkRes.status === 200) {
                     const cache = await caches.open(CACHE_NAME);
                     cache.put(event.request, networkRes.clone()).catch(() => { });
@@ -1241,6 +1282,8 @@ self.addEventListener('fetch', (event) => {
                     '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>离线模式 - CGo OpenMap</title></head><body><h2>网络连接已断开</h2><p>当前处于离线状态，请检查网络连接后重试。</p><a href="./index.html">返回首页</a></body></html>',
                     { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
                 );
+            } finally {
+                navigationInFlight = Math.max(0, navigationInFlight - 1);
             }
         })());
         return;
@@ -1290,9 +1333,10 @@ self.addEventListener('message', (event) => {
             const cache = await caches.open(CACHE_NAME);
             const coreAssets = ASSETS_TO_CACHE.filter(url => CORE_SHELL_PATTERNS.some(re => re.test(url)));
             const remainingAssets = ASSETS_TO_CACHE.filter(url => !coreAssets.includes(url));
+            const cachedUrlSet = await getCachedUrlSet(cache);
             let cachedCount = 0;
             for (const u of remainingAssets) {
-                if (await cache.match(u)) cachedCount++;
+                if (cachedUrlSet.has(resolveAssetUrl(u))) cachedCount++;
             }
             if (event.source) {
                 event.source.postMessage({
