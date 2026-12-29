@@ -11,80 +11,80 @@ const SCATTERED_DATA = [
     {
         id: "airport-482_3-1444_4",
         file: "./city/shanghai/assets/icon-airport.svg",
-        x: 482.3,
-        y: 1444.4,
-        width: 28.2,
-        height: 28.03,
+        x: 270.09,
+        y: 808.86,
+        width: 21.75,
+        height: 21.62,
         opacity: 1,
         zIndex: 5
     }, // 虹桥2号航站楼
     {
         id: "airport-610_2-1527_5",
         file: "./city/shanghai/assets/icon-airport.svg",
-        x: 610.2,
-        y: 1527.5,
-        width: 28.2,
-        height: 28.03,
+        x: 341.71,
+        y: 855.4,
+        width: 21.75,
+        height: 21.62,
         opacity: 1,
         zIndex: 5
     }, // 虹桥1号航站楼
     {
         id: "airport-2534_2-2807_0",
         file: "./city/shanghai/assets/icon-airport.svg",
-        x: 2534.2,
-        y: 2807.0,
-        width: 28.2,
-        height: 28.03,
+        x: 1419.15,
+        y: 1571.92,
+        width: 21.75,
+        height: 21.62,
         opacity: 1,
         zIndex: 5
     }, // 浦东1号2号航站楼
     {
         id: "maglev-2037_3-1889_5",
         file: "./city/shanghai/assets/icon-maglev.svg",
-        x: 2037.3,
-        y: 1889.5,
-        width: 25.51,
-        height: 25.52,
+        x: 1140.89,
+        y: 1058.12,
+        width: 19.68,
+        height: 19.69,
         opacity: 1,
         zIndex: 5
     }, // 龙阳路磁浮
     {
         id: "railway-835_4-972_3",
         file: "./city/shanghai/assets/icon-railway.svg",
-        x: 835.4,
-        y: 972.3,
-        width: 28.32,
-        height: 28.33,
+        x: 467.82,
+        y: 544.49,
+        width: 21.85,
+        height: 21.85,
         opacity: 1,
         zIndex: 5
     }, // 上海西站
     {
         id: "railway-1299_4-1156_3",
         file: "./city/shanghai/assets/icon-railway.svg",
-        x: 1299.4,
-        y: 1156.3,
-        width: 28.32,
-        height: 28.33,
+        x: 727.66,
+        y: 647.53,
+        width: 21.85,
+        height: 21.85,
         opacity: 1,
         zIndex: 5
     }, // 上海火车站
     {
         id: "railway-388_7-1445_2",
         file: "./city/shanghai/assets/icon-railway.svg",
-        x: 388.7,
-        y: 1445.2,
-        width: 28.32,
-        height: 28.33,
+        x: 217.67,
+        y: 809.31,
+        width: 21.85,
+        height: 21.85,
         opacity: 1,
         zIndex: 5
     }, // 虹桥火车站
     {
         id: "railway-853_4-2146_5",
         file: "./city/shanghai/assets/icon-railway.svg",
-        x: 853.4,
-        y: 2146.5,
-        width: 28.32,
-        height: 28.33,
+        x: 477.9,
+        y: 1202.04,
+        width: 21.85,
+        height: 21.85,
         opacity: 1,
         zIndex: 5
     }, // 上海南站

@@ -19,13 +19,13 @@
     loadCityStylesheet();
     document.documentElement.classList.add("map-shanghai");
 
-    // ── 上海官方线网图站点画法常量（实测自官方 D202512 版矢量图）──
-    // 普通站：15 × 7 的线路色短横，长轴垂直于线路，中心落在线路中心线外侧约 4.2px
-    // 换乘站：白底 #3e3a39 描边、直径 12.76 的胶囊；同站每条线的站台各画一枚，
+    // ── 上海官方线网图站点画法常量（官方 D202512 版矢量图实测值，按线宽 7 → 5.4 同比缩小）──
+    // 普通站：11.57 × 5.4 的线路色短横，长轴垂直于线路，中心落在线路中心线外侧约 3.2px
+    // 换乘站：白底 #3e3a39 描边、直径 9.84 的胶囊；同站每条线的站台各画一枚，
     //          站台平行相邻时合并为一枚拉长的胶囊，交叉时各自独立成圆
-    const TICK_LONG = 15;
-    const TICK_SHORT = 7;
-    const CAPSULE_SHORT = 12.76;
+    const TICK_LONG = 11.57;
+    const TICK_SHORT = 5.4;
+    const CAPSULE_SHORT = 9.84;
     const CAPSULE_STROKE = 1.5;
     const CAPSULE_COLOR = "var(--sh-capsule-stroke, #3e3a39)";
     const RAD = Math.PI / 180;
@@ -204,8 +204,9 @@
          * @returns {{html: string, width: number, height: number, className: string}|null}
          */
         renderStationIcon(station, stationId) {
-            if (station.type === "no") return null;
-
+            // 未开通站沿用同一套图元，描边用所属在建线的颜色（marker.ring），没有则用「未开通」灰
+            const ringColor = station.type === "no"
+                ? (station.marker?.ring || "var(--not-open-text)") : CAPSULE_COLOR;
             const parts = markerParts(station, stationId);
             let half = 0;
             parts.forEach((p) => { const e = partExtent(p); half = Math.max(half, e.x, e.y); });
@@ -230,7 +231,7 @@
                 capsules++;
                 return `<rect x="${cx - long / 2}" y="${cy - short / 2}" width="${long}" height="${short}"`
                     + ` rx="${short / 2}" ry="${short / 2}" transform="${g}"`
-                    + ` fill="var(--map-bg)" stroke="${CAPSULE_COLOR}" stroke-width="${CAPSULE_STROKE}"/>`;
+                    + ` fill="var(--map-bg)" stroke="${ringColor}" stroke-width="${CAPSULE_STROKE}"/>`;
             }).join("");
 
             return {

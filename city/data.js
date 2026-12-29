@@ -765,27 +765,27 @@
             svglogo: null, // 已接入 CGoUI 内置 shanghai 官方矢量图标
             folder: "./city/shanghai",
             mainLogic: "./city/shanghai/shanghai.js",
-            center: { x: 1415, y: 1459 },
-            defaultScale: 0.6,
-            mapSize: { width: 2639, height: 3693 },
+            center: { x: 792, y: 817 },
+            defaultScale: 1.05,
+            mapSize: { width: 1500, height: 2070 },
             searchCity: "上海",
             title: "CGo OpenMap - 上海轨道交通线路图",
             keywords: "CGo OpenMap, 上海地铁, 申通地铁, 线路图, 轨道交通",
             description: "包含 1~18 号线、浦江线、磁浮线与市域机场线，全网拓扑与几何站点对齐官方 D202512 矢量线网图。",
             officialMapUrl: "http://service.shmetro.com/yxxp/index.htm",
             registerDate: "2026-09-04",
-            stationCount: 414,
+            stationCount: 417,
             status: "active",
             maintainers: [
                 { name: "Ryan Si", role: "城市主理人", github: "https://github.com/ryan-si" }
             ],
-            // 示意图线宽（线路描边 7px，见 city/shanghai/style.css），供苏州绘制上海影子时换算比例
-            lineWidth: 7,
+            // 示意图线宽（线路描边 5.4px，默认值），供苏州绘制上海影子时换算比例
+            lineWidth: 5.4,
             // 与苏州衔接：向左滑可见苏州线网影子，继续左滑进入苏州
             neighbors: [{
                 id: "suzhou", edge: "left",
-                // 与苏州侧互为逆变换：7 / 5.4 ≈ 1.2963；花桥（85,693）对准苏州花桥（1925,2000）
-                scale: 7 / 5.4, offset: { x: -2410.37, y: -1899.59 },
+                // 与苏州侧互为逆变换：两图线宽同为 5.4px，比例 1；花桥（47.6,386.4）对准苏州花桥（1925,2000）
+                scale: 1, offset: { x: -1877.4, y: -1613.6 },
                 title: ["苏州", "Suzhou"]
             }],
             isDefault: false
@@ -1244,8 +1244,8 @@
             minScale: 0.18,
             neighbors: [{
                 id: "shanghai", edge: "right",
-                // 两图线宽之比 5.4 / 7 ≈ 0.7714；花桥（1925,2000）对准上海花桥（85,693）
-                scale: 5.4 / 7, offset: { x: 1859.43, y: 1465.4 },
+                // 两图线宽同为 5.4px，比例 1；花桥（1925,2000）对准上海花桥（47.6,386.4）
+                scale: 1, offset: { x: 1877.4, y: 1613.6 },
                 title: ["上海", "Shanghai"]
             }],
             isDefault: false
