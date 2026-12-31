@@ -90,6 +90,8 @@ CGo OpenMap 核心引擎正在飞速演进（包括未来规划的换乘寻路�
     mainLogic: "./city/guangzhou/guangzhou.js",
     center: { x: 900, y: 650 },
     defaultScale: 1.0,
+    minZoomPercent: 50,   // 最小缩放百分比（缺省 50，支持数字、"80%" 字符串与小数；调高可防止缩小全图截图）
+    maxZoomPercent: 300,  // 最大缩放百分比（缺省 300）
     mapSize: { width: 2000, height: 1600 },
     searchCity: "广州",
     title: "CGo OpenMap - 广州轨道交通线路图",

@@ -41,7 +41,8 @@
    - 自动避让轨道线并根据缩放尺度进行平滑渲染。
 5. **手势与漫游系统 (`initInputControls`)**：
    - 支持桌面鼠标拖拽、滚轮平移/缩放；
-   - 支持移动触控端双指捏合缩放（Pinch-to-zoom）与惯性平移。
+   - 支持移动触控端双指捏合缩放（Pinch-to-zoom）与惯性平移；
+   - **缩放范围限制**：城市可在 `city/data.js` 配置 `minZoomPercent` / `maxZoomPercent`（百分比，缺省 `50` ~ `300`，支持纯数字、`"80%"` 字符串与小数；向下兼容旧 `minScale` / `maxScale`），提高 `minZoomPercent` 可限制用户缩小至全图后直接截图。引擎通过 `getScaleLimits()` / `clampScale()` / `applyCenteredScale()` 统一钳制所有入口并同步控件极限状态（`aria-disabled` + `.is-disabled`）；工具类临时放宽视口应使用 `setScaleLimitsOverride()` / `clearScaleLimitsOverride()`（不得直接修改城市配置对象）。
 6. **多维车站检索 (`bindSearchAndLegendEvents`)**：
    - 结合各城市拼音缩写库（`staname.csv`）支持汉字、拼音首字母、全拼、英文及历史更名模糊搜索；
    - 选中后视口以平滑缓动动画（Smooth Fly-to）飞跃居中高亮。

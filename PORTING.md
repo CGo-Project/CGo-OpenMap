@@ -140,6 +140,9 @@ const CITY_REGISTRY = {
         // 地图初始视图中心点与缩放比例
         center: { x: 1000, y: 800 },
         defaultScale: 1.0,
+        // 最小/最大缩放百分比（缺省 50 ~ 300，支持数字、"80%" 字符串与小数；调高最小百分比可防止缩小全图截图）
+        minZoomPercent: 50,
+        maxZoomPercent: 300,
         // 画布总尺寸 (根据线网图宽高设定)
         mapSize: { width: 2200, height: 1800 },
         // 高德地图检索所属行政区名称

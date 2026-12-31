@@ -237,7 +237,7 @@ After a city is online, the same OpenMap Editor can be used for day-to-day maint
 ### Traditional manual workflow
 
 1. Create a city folder such as `city/guangzhou/` based on an existing implementation.
-2. Add the city to `CITY_REGISTRY` in `city/data.js`.
+2. Add the city to `CITY_REGISTRY` in `city/data.js` (including optional `minZoomPercent` / `maxZoomPercent` to limit zoom bounds and prevent full-map zooming out for screenshots).
 3. Define stations in `data_stations.js`, including unique IDs, coordinates, Chinese/English names, and label alignment.
 4. Define line sequences, `stationIds`, route geometry, and line colors in `data_lines.js`.
 5. Reuse or add vector route badges in `assets/svg/`.

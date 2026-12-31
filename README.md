@@ -281,7 +281,7 @@ openmap/
 
 ### 传统方式：手动编排配置
 1. **新建城市目录**：在 `city/` 目录下建立对应城市文件夹（例如 `city/shanghai/`），参考 `city/beijing/`、`city/shenyang/`、`city/qingdao/` 或 `city/hefei/` 的数据文件结构。
-2. **注册城市信息**：在 `city/data.js` 的 `CITY_REGISTRY` 中添加城市元数据（ID、画布尺寸、默认中心点与初始缩放比例）。
+2. **注册城市信息**：在 `city/data.js` 的 `CITY_REGISTRY` 中添加城市元数据（ID、画布尺寸、默认中心点、初始缩放比例，以及可选的最小/最大缩放百分比 `minZoomPercent` / `maxZoomPercent`，可限制缩小范围防止全图截图）。
 3. **录入站点与线路**：
    - 在 `data_stations.js` 中录入车站唯一 ID、画布坐标 `(x, y)`、中英文名称及文本对齐方式；
    - 在 `data_lines.js` 中配置线路序列、站点串联顺序 `stationIds` 与线路标志色；
