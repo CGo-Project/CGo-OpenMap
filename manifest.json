@@ -102,7 +102,7 @@
     },
     {
       "src": "./assets/icons/mapicon2.png",
-      "sizes": "384x384",
+      "sizes": "360x360",
       "type": "image/png",
       "purpose": "any"
     }
