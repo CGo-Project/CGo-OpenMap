@@ -29,16 +29,15 @@
         })();
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="color-scheme" content="light dark">
     <meta name="description" content="CGo OpenMap - 现代轻量开源城市轨道交通交互线路图开放平台。选择城市进入全景智能线网图。">
     <meta name="keywords" content="CGo OpenMap, 城市轨道交通, 地铁线路图, 开源地铁图, 地图开放平台">
     <link rel="shortcut icon" href="./assets/icons/favicon.ico">
     <link rel="apple-touch-icon" href="./assets/icons/mapicon2.png">
     <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fa">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1a">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f8fc">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#172530">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -47,14 +46,14 @@
     <title>CGo OpenMap - 城市轨道交通线路图开放平台</title>
 
     <!-- CGoUI 核心 Web Components 脚本预加载 -->
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.115941">
-    <script type="module" src="core/cgo-ui.js?v=261231.115941"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.122201">
+    <script type="module" src="core/cgo-ui.js?v=261231.122201"></script>
 
     <!-- 仅引用本地 css/ 样式表以保证项目完全独立性 -->
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.115941">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261231.115941">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.115941">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261231.115941">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.122201">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261231.122201">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.122201">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261231.122201">
 
     <style>
         html {
@@ -75,6 +74,7 @@
         /* 核心内容区约束（浮动标题栏避让留白与骨架已由 CGoUI .tool-container 全权接管） */
         .portal-content {
             max-width: min(1800px, 94vw);
+            max-width: min(1800px, 94dvw);
             width: 100%;
             padding-bottom: 56px;
         }
@@ -129,6 +129,7 @@
             font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
+            touch-action: manipulation;
             transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -1096,6 +1097,20 @@
             }
         }
 
+        .portal-map-safe-probe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            padding-left: env(safe-area-inset-left, 0px);
+            pointer-events: none;
+            visibility: hidden;
+        }
+
         .city-map-container {
             margin-bottom: 40px;
         }
@@ -1103,6 +1118,7 @@
         .portal-map-search {
             min-width: 200px;
             width: min(300px, 46vw);
+            width: min(300px, 46dvw);
             flex: 0 1 300px;
         }
 
@@ -1154,6 +1170,7 @@
             position: relative;
             width: 100%;
             height: clamp(340px, 60vh, 640px);
+            height: clamp(340px, 60dvh, 640px);
             overflow: hidden;
             background: radial-gradient(120% 120% at 50% 0%, var(--map-ocean-1), var(--map-ocean-2));
             cursor: grab;
@@ -1256,27 +1273,35 @@
             white-space: nowrap;
             cursor: pointer;
             pointer-events: auto;
+            touch-action: manipulation;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             -webkit-tap-highlight-color: transparent;
             transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
         }
 
-        .map-edge-chip:hover,
         .map-edge-chip:focus-visible {
             border-color: var(--primary-color);
             color: var(--primary-color);
+            outline: 2px solid var(--focus-ring, #1a73e8);
+            outline-offset: 2px;
         }
 
-        [data-theme="dark"] .map-edge-chip:hover,
         [data-theme="dark"] .map-edge-chip:focus-visible {
             border-color: #38bdf8;
             color: #38bdf8;
         }
 
-        .map-edge-chip:focus-visible {
-            outline: 2px solid var(--focus-ring, #1a73e8);
-            outline-offset: 2px;
+        @media (hover: hover) and (pointer: fine) {
+            .map-edge-chip:hover {
+                border-color: var(--primary-color);
+                color: var(--primary-color);
+            }
+
+            [data-theme="dark"] .map-edge-chip:hover {
+                border-color: #38bdf8;
+                color: #38bdf8;
+            }
         }
 
         .map-edge-dot {
@@ -1617,7 +1642,6 @@
             transform: translateX(-50%);
         }
 
-        .map-city-marker:hover .map-marker-dot,
         .map-city-marker:focus-visible .map-marker-dot {
             transform: translate(-50%, -50%) scale(1.55);
             box-shadow: 0 0 0 4px rgba(0, 96, 152, 0.18), 0 2px 6px var(--map-marker-shadow);
@@ -1637,10 +1661,21 @@
             transition: box-shadow 0.16s ease, filter 0.16s ease;
         }
 
-        .map-cluster-marker:hover,
         .map-cluster-marker:focus-visible {
             filter: brightness(1.08);
             box-shadow: 0 0 0 5px rgba(0, 96, 152, 0.18), 0 3px 10px var(--map-marker-shadow);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .map-city-marker:hover .map-marker-dot {
+                transform: translate(-50%, -50%) scale(1.55);
+                box-shadow: 0 0 0 4px rgba(0, 96, 152, 0.18), 0 2px 6px var(--map-marker-shadow);
+            }
+
+            .map-cluster-marker:hover {
+                filter: brightness(1.08);
+                box-shadow: 0 0 0 5px rgba(0, 96, 152, 0.18), 0 3px 10px var(--map-marker-shadow);
+            }
         }
 
         .map-cluster-count {
@@ -1793,18 +1828,25 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            touch-action: manipulation;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .portal-map-ctrl:hover {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-            background: var(--btn-info-bg);
+        .portal-map-ctrl:active {
+            transform: scale(0.95);
         }
 
-        [data-theme="dark"] .portal-map-ctrl:hover {
-            color: #38bdf8;
+        @media (hover: hover) and (pointer: fine) {
+            .portal-map-ctrl:hover {
+                border-color: var(--primary-color);
+                color: var(--primary-color);
+                background: var(--btn-info-bg);
+            }
+
+            [data-theme="dark"] .portal-map-ctrl:hover {
+                color: #38bdf8;
+            }
         }
 
         .portal-map-hint {
@@ -1859,6 +1901,7 @@
                 aspect-ratio: 1000 / 586;
                 min-height: 240px;
                 max-height: 52vh;
+                max-height: 52dvh;
             }
 
             .portal-map-toolbar {
@@ -2083,36 +2126,55 @@
             transform: translateY(0);
         }
 
-        /* ===== 移动端地图全屏悬浮模式 ===== */
-        @media (max-width: 640px) {
-            html.portal-map-view,
-            html.portal-map-view body {
-                width: 100%;
-                height: 100%;
+        /* ===== 移动端 / 触控 / 可变形态设备地图全屏悬浮模式 ===== */
+        @media (max-width: 640px), (hover: none) and (pointer: coarse), (max-height: 560px) {
+            html.portal-map-view {
+                --map-header-bottom: 72px;
+                width: 100vw;
+                width: 100dvw;
+                height: 100vh;
+                height: 100dvh;
                 overflow: hidden;
                 overscroll-behavior: none;
+                background: var(--map-ocean-1) !important;
             }
 
+            html.portal-map-view body {
+                width: 100vw;
+                width: 100dvw;
+                height: 100vh;
+                height: 100dvh;
+                min-height: 100vh;
+                min-height: 100dvh;
+                overflow: hidden;
+                overscroll-behavior: none;
+                background: linear-gradient(to bottom, var(--map-ocean-1) 0%, var(--map-ocean-2) 100%) !important;
+            }
+
+            :root.portal-map-view:not([header-mode="classic"]):not([data-header-mode="classic"]) body:has(.tool-header:not([header-mode="classic"]):not(.classic-header))::before,
+            html.portal-map-view body::before,
             html.portal-map-view .mobile-status-bar-fill,
             html.portal-map-view .portal-footer,
             html.portal-map-view .port-banner {
                 display: none !important;
+                content: none !important;
             }
 
+            :root.portal-map-view body .tool-container.portal-content,
             html.portal-map-view .portal-content {
                 width: 100%;
                 max-width: none;
                 margin: 0;
-                padding: 0;
+                padding: 0 !important;
                 overflow: hidden;
             }
 
             html.portal-map-view .section-headline {
                 position: fixed;
-                top: calc(env(safe-area-inset-top, 0px) + 72px);
-                left: 8px;
-                right: 8px;
-                z-index: 1200;
+                top: var(--map-headline-top, calc(env(safe-area-inset-top, 0px) + var(--map-header-bottom, 72px) + 8px));
+                left: calc(env(safe-area-inset-left, 0px) + 10px);
+                right: calc(env(safe-area-inset-right, 0px) + 10px);
+                z-index: 980;
                 display: block;
                 margin: 0;
                 padding: 0;
@@ -2129,7 +2191,7 @@
                 width: 100%;
                 display: flex;
                 justify-content: center;
-                pointer-events: auto;
+                pointer-events: none;
             }
 
             html.portal-map-view .view-switch-box .tab-pill-group {
@@ -2139,6 +2201,8 @@
                 width: 100%;
                 max-width: 100%;
                 overflow-x: auto;
+                overscroll-behavior-x: contain;
+                scrollbar-width: none;
                 padding: 3px;
                 border: 1px solid var(--border-color);
                 border-radius: 999px;
@@ -2146,6 +2210,11 @@
                 box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
                 backdrop-filter: blur(14px);
                 -webkit-backdrop-filter: blur(14px);
+                pointer-events: auto;
+            }
+
+            html.portal-map-view .view-switch-box .tab-pill-group::-webkit-scrollbar {
+                display: none;
             }
 
             html.portal-map-view .view-switch-box .tab-btn {
@@ -2159,10 +2228,11 @@
             html.portal-map-view .city-map-container {
                 position: fixed;
                 inset: 0;
-                z-index: 1000;
+                z-index: 950;
                 width: 100%;
+                width: 100dvw;
+                height: 100%;
                 height: 100dvh;
-                height: 100vh;
                 margin: 0;
                 padding: 0;
             }
@@ -2189,9 +2259,9 @@
 
             html.portal-map-view .portal-map-toolbar {
                 position: absolute;
-                top: calc(env(safe-area-inset-top, 0px) + 118px);
-                left: 10px;
-                right: 10px;
+                top: var(--map-toolbar-top, calc(env(safe-area-inset-top, 0px) + var(--map-header-bottom, 72px) + 52px));
+                left: calc(env(safe-area-inset-left, 0px) + 10px);
+                right: calc(env(safe-area-inset-right, 0px) + 10px);
                 z-index: 30;
                 display: flex;
                 flex-direction: column;
@@ -2214,7 +2284,7 @@
                 box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
                 backdrop-filter: blur(10px);
                 -webkit-backdrop-filter: blur(10px);
-                font-size: 11px;
+                font-size: 12px;
                 pointer-events: auto;
             }
 
@@ -2227,12 +2297,12 @@
 
             html.portal-map-view .portal-map-search .form-control {
                 height: 40px;
-                padding: 0 34px 0 34px;
+                padding: 0 34px 0 36px;
                 border: 1px solid var(--border-color);
                 border-radius: 14px;
                 background: var(--map-tip-bg);
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
-                font-size: 13px;
+                font-size: 16px;
                 backdrop-filter: blur(12px);
                 -webkit-backdrop-filter: blur(12px);
             }
@@ -2242,10 +2312,14 @@
                 z-index: 2;
             }
 
+            html.portal-map-view .portal-map-hint {
+                display: none;
+            }
+
             html.portal-map-view .portal-map-controls {
                 top: auto;
-                right: 10px;
-                bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+                right: calc(env(safe-area-inset-right, 0px) + 10px);
+                bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
                 gap: 8px;
                 z-index: 40;
             }
@@ -2262,9 +2336,9 @@
             }
 
             html.portal-map-view .portal-map-geo-card {
-                top: calc(env(safe-area-inset-top, 0px) + 196px);
-                left: 10px;
-                max-width: min(280px, calc(100% - 20px));
+                top: var(--map-geo-top, calc(env(safe-area-inset-top, 0px) + var(--map-header-bottom, 72px) + 132px));
+                left: calc(env(safe-area-inset-left, 0px) + 10px);
+                max-width: min(280px, calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 20px));
             }
 
             html.portal-map-view .map-marker-label {
@@ -2274,6 +2348,94 @@
             html.portal-map-view .map-edge-chip {
                 padding: 4px 9px;
                 font-size: 12px;
+            }
+
+            @media (max-width: 640px) {
+                html.portal-map-view {
+                    --map-header-bottom: 64px;
+                }
+            }
+
+            @media (min-width: 641px) {
+                html.portal-map-view .view-switch-box .tab-pill-group {
+                    width: auto;
+                    max-width: min(560px, 100%);
+                    justify-content: center;
+                }
+
+                html.portal-map-view .portal-map-toolbar {
+                    max-width: min(560px, calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 20px));
+                    margin-inline: auto;
+                }
+            }
+
+            @media (max-height: 480px) {
+                html.portal-map-view .portal-map-toolbar {
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 8px;
+                }
+
+                html.portal-map-view .portal-map-info {
+                    align-self: center;
+                    flex: 0 1 auto;
+                    min-width: 0;
+                    overflow: hidden;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                }
+
+                html.portal-map-view .portal-map-info span {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                html.portal-map-view .portal-map-search {
+                    flex: 1 1 200px;
+                    max-width: 320px;
+                }
+
+                html.portal-map-view .portal-map-controls {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 6px;
+                }
+
+                html.portal-map-view .portal-map-ctrl {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 12px;
+                }
+            }
+
+            @media (max-height: 480px) and (max-width: 720px) {
+                html.portal-map-view .portal-map-info {
+                    display: none;
+                }
+
+                html.portal-map-view .portal-map-search {
+                    max-width: none;
+                }
+            }
+
+            @media (horizontal-viewport-segments: 2) {
+                html.portal-map-view .section-headline {
+                    right: auto;
+                    width: calc(env(viewport-segment-width 0 0) - env(safe-area-inset-left, 0px) - 20px);
+                }
+
+                html.portal-map-view .view-switch-box {
+                    justify-content: flex-start;
+                }
+
+                html.portal-map-view .portal-map-toolbar,
+                html.portal-map-view .portal-map-geo-card {
+                    max-width: calc(env(viewport-segment-width 0 0) - env(safe-area-inset-left, 0px) - 20px);
+                }
+
+                html.portal-map-view .portal-map-toolbar {
+                    margin-inline: 0;
+                }
             }
         }
     </style>
@@ -2436,13 +2598,13 @@
     </footer>
 
     <!-- 脚本加载 -->
-    <script>window.CGO_ASSET_VERSION = "261231.115941";</script>
-    <script src="city/data.js?v=261231.115941"></script>
-    <script src="core/tool-theme.js?v=261231.115941"></script>
-    <script src="core/portal-data.js?v=261231.115941"></script>
-    <script src="core/portal-map-data.js?v=261231.115941"></script>
-    <script src="core/portal-map.js?v=261231.115941"></script>
-    <script src="core/portal-view.js?v=261231.115941"></script>
+    <script>window.CGO_ASSET_VERSION = "261231.122201";</script>
+    <script src="city/data.js?v=261231.122201"></script>
+    <script src="core/tool-theme.js?v=261231.122201"></script>
+    <script src="core/portal-data.js?v=261231.122201"></script>
+    <script src="core/portal-map-data.js?v=261231.122201"></script>
+    <script src="core/portal-map.js?v=261231.122201"></script>
+    <script src="core/portal-view.js?v=261231.122201"></script>
 
     <!-- 离线 Service Worker 注册 -->
     <script>

@@ -105,9 +105,27 @@
     // 快捷获取 PortalData 工具方法
     const D = () => window.PortalData || {};
 
+    const FULLSCREEN_MAP_QUERY = '(max-width: 640px), (hover: none) and (pointer: coarse), (max-height: 560px)';
+
+    function syncThemeColorMeta() {
+        const attrTheme = document.documentElement.getAttribute('data-theme');
+        const prefersDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = attrTheme === 'dark' || (attrTheme !== 'light' && prefersDark);
+        const isFullScreenMap = currentViewMode === 'map' &&
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia(FULLSCREEN_MAP_QUERY).matches;
+        const color = isFullScreenMap
+            ? (isDark ? '#172530' : '#f2f8fc')
+            : (isDark ? '#1a1a1a' : '#f8f9fa');
+        document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+            meta.setAttribute('content', color);
+        });
+    }
+
     function updateViewModeUI(mode) {
         currentViewMode = mode;
         document.documentElement.classList.toggle('portal-map-view', mode === 'map');
+        syncThemeColorMeta();
         try { localStorage.setItem(VIEW_MODE_KEY, mode); } catch (e) { }
 
         const timeBtn = document.getElementById('view-mode-time');
@@ -1302,6 +1320,24 @@
         // 初始化当前选中的视图（支持从 URL 参数或 shortcuts 中直达指定 tab）
         currentViewMode = resolveInitialViewMode();
         updateViewModeUI(currentViewMode);
+
+        // 监听明暗主题切换与系统配色变化，保持浏览器顶栏/底栏 theme-color 与当前视图背景无缝衔接
+        if (typeof MutationObserver === 'function') {
+            new MutationObserver(syncThemeColorMeta).observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
+            });
+        }
+        if (typeof window.matchMedia === 'function') {
+            const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+            if (typeof darkQuery.addEventListener === 'function') {
+                darkQuery.addEventListener('change', syncThemeColorMeta);
+            }
+            const fsQuery = window.matchMedia(FULLSCREEN_MAP_QUERY);
+            if (typeof fsQuery.addEventListener === 'function') {
+                fsQuery.addEventListener('change', syncThemeColorMeta);
+            }
+        }
 
         // 监听浏览器前进/后退或 Hash 锚点变化切换对应视图
         window.addEventListener('popstate', () => {

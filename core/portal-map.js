@@ -17,6 +17,7 @@
     const INITIAL_ZOOM = 2.6;        // 相对整张世界地图宽度的初始放大倍率
     const MOBILE_INITIAL_ZOOM = 10.0; // 移动端竖屏默认聚焦中国东部的放大倍率（与定位后视图同一尺度）
     const ADMIN1_MIN_ZOOM = 1.8;     // 省/州界线显示与懒加载阈值
+    const FULLSCREEN_MAP_QUERY = '(max-width: 640px), (hover: none) and (pointer: coarse), (max-height: 560px)';
 
     const state = {
         initialized: false,
@@ -28,6 +29,9 @@
         pointById: new Map(),
         query: '',
         view: { x: 0, y: 0, w: 1000, h: 586 },
+        lastSw: 0,
+        lastSh: 0,
+        overlayVars: { headline: '', toolbar: '', geo: '' },
         clusters: [],
         markerItems: [],
         visiblePoints: [],
@@ -39,6 +43,7 @@
         container: null,
         stage: null,
         svg: null,
+        safeProbe: null,
         markersLayer: null,
         edgeLayer: null,
         userMarker: null,
@@ -182,13 +187,94 @@
         };
     }
 
+    function isFullScreenMapMode() {
+        return document.documentElement.classList.contains('portal-map-view') &&
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia(FULLSCREEN_MAP_QUERY).matches;
+    }
+
+    function getSafeAreaInsets() {
+        if (!isFullScreenMapMode() || !state.safeProbe) {
+            return { top: 0, right: 0, bottom: 0, left: 0 };
+        }
+        const cs = window.getComputedStyle(state.safeProbe);
+        return {
+            top: parseFloat(cs.paddingTop) || 0,
+            right: parseFloat(cs.paddingRight) || 0,
+            bottom: parseFloat(cs.paddingBottom) || 0,
+            left: parseFloat(cs.paddingLeft) || 0
+        };
+    }
+
+    function clearOverlayVars() {
+        const rootStyle = document.documentElement.style;
+        rootStyle.removeProperty('--map-headline-top');
+        rootStyle.removeProperty('--map-toolbar-top');
+        rootStyle.removeProperty('--map-geo-top');
+        state.overlayVars = { headline: '', toolbar: '', geo: '' };
+    }
+
+    function setOverlayVar(key, cssVar, value) {
+        const val = `${Math.round(value)}px`;
+        if (state.overlayVars[key] === val) return;
+        state.overlayVars[key] = val;
+        document.documentElement.style.setProperty(cssVar, val);
+    }
+
+    function syncOverlayPositions() {
+        if (!isFullScreenMapMode() || !state.stage) {
+            clearOverlayVars();
+            return;
+        }
+        const safe = getSafeAreaInsets();
+        const stageRect = state.stage.getBoundingClientRect();
+        const header = document.getElementById('portal-tool-header');
+        let headerBottom = safe.top;
+        if (header) {
+            const hRect = header.getBoundingClientRect();
+            if (hRect.height > 0) {
+                headerBottom = Math.max(headerBottom, hRect.bottom);
+            } else {
+                header.querySelectorAll('.header-island').forEach(island => {
+                    const iRect = island.getBoundingClientRect();
+                    if (iRect.width > 0 && iRect.height > 0) {
+                        headerBottom = Math.max(headerBottom, iRect.bottom);
+                    }
+                });
+            }
+        }
+        const headlineTop = headerBottom + 8;
+        setOverlayVar('headline', '--map-headline-top', headlineTop);
+
+        const headlineEl = document.querySelector('.section-headline');
+        let toolbarViewportTop = headlineTop + 44;
+        if (headlineEl) {
+            const hlRect = headlineEl.getBoundingClientRect();
+            if (hlRect.height > 0) toolbarViewportTop = Math.max(headlineTop, hlRect.bottom) + 8;
+        }
+        const toolbarStageTop = Math.max(0, toolbarViewportTop - stageRect.top);
+        setOverlayVar('toolbar', '--map-toolbar-top', toolbarStageTop);
+
+        const toolbarEl = state.container
+            ? state.container.querySelector('.portal-map-toolbar')
+            : document.querySelector('.portal-map-toolbar');
+        let geoViewportTop = toolbarViewportTop + 48;
+        if (toolbarEl) {
+            const tbRect = toolbarEl.getBoundingClientRect();
+            if (tbRect.height > 0) geoViewportTop = Math.max(toolbarViewportTop, tbRect.bottom) + 8;
+        }
+        setOverlayVar('geo', '--map-geo-top', Math.max(0, geoViewportTop - stageRect.top));
+    }
+
     function getViewLimits(sw, sh) {
         const map = state.map;
         const aspect = sw / sh || map.width / map.height;
+        const minWidth = map.width / MAX_ZOOM;
+        const maxWidth = Math.max(minWidth, Math.min(map.width, map.height * aspect));
         return {
             aspect,
-            minWidth: map.width / MAX_ZOOM,
-            maxWidth: Math.max(map.width, map.height * aspect)
+            minWidth,
+            maxWidth
         };
     }
 
@@ -216,16 +302,14 @@
         const { sw, sh } = getStageSize();
         const aspect = sw && sh ? sw / sh : map.width / map.height;
         const limits = getViewLimits(sw || 1, sh || 1);
-        const isMobile = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches;
-        // 移动端默认聚焦中国东部；竖屏时放大到 10 倍左右（至少铺满屏幕高度），
-        // 确保东部城市群清晰可读。桌面端仍保持中国全境 2.6 倍初始视图。
-        const coverZoom = map.width / Math.max(1, map.height * aspect);
-        const initialZoom = isMobile && aspect < 1
+        const isFullScreen = isFullScreenMapMode();
+        const coverZoom = map.width / limits.maxWidth;
+        const initialZoom = isFullScreen && aspect < 1
             ? Math.max(MOBILE_INITIAL_ZOOM, coverZoom)
-            : Math.max(INITIAL_ZOOM, Math.min(coverZoom, 4.5));
+            : Math.max(INITIAL_ZOOM, coverZoom);
         const w = clamp(map.width / initialZoom, limits.minWidth, limits.maxWidth);
         const h = w / aspect;
-        const centerSpec = isMobile ? MOBILE_INITIAL_CENTER : INITIAL_CENTER;
+        const centerSpec = isFullScreen && aspect < 1 ? MOBILE_INITIAL_CENTER : INITIAL_CENTER;
         const center = projectPoint(centerSpec.lng, centerSpec.lat, map);
         return clampView({ x: center.x - w / 2, y: center.y - h / 2, w, h }, sw, sh);
     }
@@ -233,6 +317,26 @@
     function ensureViewAspect() {
         const { sw, sh } = getStageSize();
         if (!sw || !sh || !state.map) return;
+        const resized = state.lastSw > 0 && state.lastSh > 0 && (state.lastSw !== sw || state.lastSh !== sh);
+        if (resized) {
+            const cx = state.view.x + state.view.w / 2;
+            const cy = state.view.y + state.view.h / 2;
+            const oldScale = state.view.w > 0 ? state.lastSw / state.view.w : 1;
+            const targetW = oldScale > 0 ? sw / oldScale : state.view.w;
+            const targetH = targetW * sh / sw;
+            state.view = clampView({
+                x: cx - targetW / 2,
+                y: cy - targetH / 2,
+                w: targetW,
+                h: targetH
+            }, sw, sh);
+            state.lastSw = sw;
+            state.lastSh = sh;
+            applyViewToSvg();
+            return;
+        }
+        state.lastSw = sw;
+        state.lastSh = sh;
         const targetH = state.view.w * sh / sw;
         if (Math.abs(targetH - state.view.h) < 0.01) return;
         const centerY = state.view.y + state.view.h / 2;
@@ -252,7 +356,12 @@
     }
 
     function setView(view, opts) {
-        state.view = clampView(view);
+        const { sw, sh } = getStageSize();
+        state.view = clampView(view, sw, sh);
+        if (sw && sh) {
+            state.lastSw = sw;
+            state.lastSh = sh;
+        }
         applyViewToSvg();
         if (!state.active) return;
         if (opts && opts.recluster === false) {
@@ -372,12 +481,23 @@
         positionUserMarker();
     }
 
-    function onscreenSignature(layout, topInset) {
+    function getVisibleBounds(layout, reserved) {
+        const safe = getSafeAreaInsets();
+        const topInset = getTopUiInset(layout.sw, layout.sh, reserved);
+        return {
+            left: safe.left,
+            right: Math.max(safe.left + 40, layout.sw - safe.right),
+            top: Math.max(safe.top, topInset),
+            bottom: Math.max(Math.max(safe.top, topInset) + 40, layout.sh - safe.bottom)
+        };
+    }
+
+    function onscreenSignature(layout, bounds) {
         const ids = [];
-        const top = topInset || 0;
+        const b = bounds || { left: 0, right: layout.sw, top: 0, bottom: layout.sh };
         (state.visiblePoints || []).forEach(point => {
             const sp = mapToStage(point.x, point.y, layout);
-            if (sp.x >= 0 && sp.x <= layout.sw && sp.y >= top && sp.y <= layout.sh) {
+            if (sp.x >= b.left && sp.x <= b.right && sp.y >= b.top && sp.y <= b.bottom) {
                 ids.push(point.city.id);
             }
         });
@@ -390,17 +510,18 @@
         const layout = computeLayout();
         if (!layout.sw || !layout.sh) return;
         const reserved = getEdgeReservedRects();
-        const topInset = getTopUiInset(layout.sw, layout.sh, reserved);
-        if (onscreenSignature(layout, topInset) !== state.markerSignature) {
+        const bounds = getVisibleBounds(layout, reserved);
+        if (onscreenSignature(layout, bounds) !== state.markerSignature) {
             rebuildMarkers();
             return;
         }
-        updateEdgeIndicators(reserved, topInset);
+        updateEdgeIndicators(reserved, bounds);
     }
 
-    function applyLabelLayout(layout) {
+    function applyLabelLayout(layout, reserved, bounds) {
         if (!layout.sw || !layout.sh) return;
-        const occupied = [];
+        const b = bounds || getVisibleBounds(layout, reserved);
+        const occupied = (reserved || []).slice();
         const cityMarkers = [];
         state.markerItems.forEach(item => {
             const sp = mapToStage(item.cx, item.cy, layout);
@@ -422,7 +543,7 @@
             ];
             let chosen = null;
             for (const c of candidates) {
-                if (c.x < pad || c.y < pad || c.x + c.w > layout.sw - pad || c.y + c.h > layout.sh - pad) continue;
+                if (c.x < b.left + pad || c.y < b.top + pad || c.x + c.w > b.right - pad || c.y + c.h > b.bottom - pad) continue;
                 if (occupied.some(r => rectsOverlap(r, c))) continue;
                 chosen = c;
                 break;
@@ -437,66 +558,90 @@
     // ---------------------------------------------------------------
     // 视野外城市：贴边方向指示器
     // ---------------------------------------------------------------
+    function pushRectIfIntersecting(rects, el, stageRect) {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        if (rect.right <= stageRect.left || rect.left >= stageRect.right ||
+            rect.bottom <= stageRect.top || rect.top >= stageRect.bottom) return;
+        rects.push({
+            x: rect.left - stageRect.left - 3,
+            y: rect.top - stageRect.top - 3,
+            w: rect.width + 6,
+            h: rect.height + 6
+        });
+    }
+
     function getEdgeReservedRects() {
         const rects = [];
         const stage = state.stage;
         if (!stage) return rects;
         const stageRect = stage.getBoundingClientRect();
         ['.portal-map-controls', '.portal-map-hint', '.portal-map-geo-card'].forEach(selector => {
-            const el = stage.querySelector(selector);
-            if (!el) return;
-            const rect = el.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            rects.push({
-                x: rect.left - stageRect.left - 3,
-                y: rect.top - stageRect.top - 3,
-                w: rect.width + 6,
-                h: rect.height + 6
-            });
+            pushRectIfIntersecting(rects, stage.querySelector(selector), stageRect);
         });
-        ['.portal-map-toolbar', '.section-headline'].forEach(selector => {
-            const el = document.querySelector(selector);
-            if (!el) return;
-            const rect = el.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            if (rect.right <= stageRect.left || rect.left >= stageRect.right ||
-                rect.bottom <= stageRect.top || rect.top >= stageRect.bottom) return;
-            rects.push({
-                x: rect.left - stageRect.left - 3,
-                y: rect.top - stageRect.top - 3,
-                w: rect.width + 6,
-                h: rect.height + 6
-            });
+        ['.portal-map-toolbar', '.section-headline .tab-pill-group'].forEach(selector => {
+            pushRectIfIntersecting(rects, document.querySelector(selector), stageRect);
         });
+        const header = document.getElementById('portal-tool-header');
+        if (header) {
+            const hRect = header.getBoundingClientRect();
+            if (hRect.height > 0) {
+                pushRectIfIntersecting(rects, header, stageRect);
+            } else {
+                header.querySelectorAll('.header-island').forEach(island => {
+                    pushRectIfIntersecting(rects, island, stageRect);
+                });
+            }
+        }
         return rects;
     }
 
-    function getTopUiInset(sw, sh, reserved) {
-        if (!sw || !sh) return 0;
-        const rects = reserved || getEdgeReservedRects();
+    function getTopUiInset(sw, sh) {
+        if (!sw || !sh || !isFullScreenMapMode() || !state.stage) return 0;
+        const stageRect = state.stage.getBoundingClientRect();
         let topBarBottom = 0;
-        rects.forEach(rect => {
-            if (rect.w > sw * 0.5 &&
-                rect.x < sw * 0.65 && rect.x + rect.w > sw * 0.35 &&
-                rect.y < sh * 0.5) {
-                topBarBottom = Math.max(topBarBottom, rect.y + rect.h);
+        const includeBottom = (el) => {
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const relTop = rect.top - stageRect.top;
+            const relBottom = rect.bottom - stageRect.top;
+            if (relTop < sh * 0.5 && relBottom > 0) {
+                topBarBottom = Math.max(topBarBottom, relBottom);
             }
-        });
+        };
+        const header = document.getElementById('portal-tool-header');
+        if (header) {
+            const hRect = header.getBoundingClientRect();
+            if (hRect.height > 0) {
+                includeBottom(header);
+            } else {
+                header.querySelectorAll('.header-island').forEach(includeBottom);
+            }
+        }
+        if (sw <= 720) {
+            includeBottom(document.querySelector('.section-headline .tab-pill-group'));
+            const toolbarEl = state.container
+                ? state.container.querySelector('.portal-map-toolbar')
+                : document.querySelector('.portal-map-toolbar');
+            includeBottom(toolbarEl);
+        }
         return topBarBottom > 5 ? topBarBottom + 4 : 0;
     }
 
-    function edgePointFor(screenX, screenY, layout, topSafe) {
-        const cx = layout.sw / 2;
-        const cy = layout.sh / 2;
+    function edgePointFor(screenX, screenY, bounds) {
+        const cx = (bounds.left + bounds.right) / 2;
+        const cy = (bounds.top + bounds.bottom) / 2;
         const dx = screenX - cx;
         const dy = screenY - cy;
         const len = Math.hypot(dx, dy) || 1;
         const ux = dx / len;
         const uy = dy / len;
-        const halfW = Math.max(20, cx - 46);
+        const halfW = Math.max(20, (bounds.right - bounds.left) / 2 - 46);
         const tx = Math.abs(ux) > 1e-6 ? halfW / Math.abs(ux) : Infinity;
-        const top = Math.max(20, Math.min(cy - 20, (topSafe || 0) + 16));
-        const bottom = Math.max(cy + 16, layout.sh - 20);
+        const top = Math.min(cy - 16, bounds.top + 16);
+        const bottom = Math.max(cy + 16, bounds.bottom - 20);
         const ty = Math.abs(uy) > 1e-6
             ? (uy < 0 ? (cy - top) / Math.abs(uy) : (bottom - cy) / Math.abs(uy))
             : Infinity;
@@ -509,22 +654,21 @@
         };
     }
 
-    function updateEdgeIndicators(reservedArg, topSafeArg) {
+    function updateEdgeIndicators(reservedArg, boundsArg) {
         const layer = state.edgeLayer;
         if (!layer || !state.active) return;
         const layout = computeLayout();
         if (!layout.sw || !layout.sh) return;
         const { sw, sh } = layout;
         const reserved = reservedArg || getEdgeReservedRects();
-        // 顶部悬浮 UI（标签栏、搜索栏等）下方才是可见地图区域：城市进入该区域以上即视为视野外
-        const topSafe = topSafeArg !== undefined ? topSafeArg : getTopUiInset(sw, sh, reserved);
+        const bounds = boundsArg || getVisibleBounds(layout, reserved);
         const points = state.visiblePoints || [];
         const candidates = [];
         points.forEach(point => {
             const sp = mapToStage(point.x, point.y, layout);
-            // 城市标记中心在有效可视区域外（含顶部悬浮 UI 区域）即视为视野外，贴边显示方向
-            if (sp.x >= 0 && sp.x <= sw && sp.y >= topSafe && sp.y <= sh) return;
-            const edge = edgePointFor(sp.x, sp.y, layout, topSafe);
+            // 城市标记中心在有效可视区域外（含顶部悬浮 UI 与四向安全区）即视为视野外，贴边显示方向
+            if (sp.x >= bounds.left && sp.x <= bounds.right && sp.y >= bounds.top && sp.y <= bounds.bottom) return;
+            const edge = edgePointFor(sp.x, sp.y, bounds);
             candidates.push({
                 point,
                 sx: sp.x,
@@ -569,7 +713,9 @@
         });
         groups.sort((a, b) => b.priority - a.priority);
         state.edgeGroups = groups;
-        const angleFor = (group) => Math.atan2(group.sy - sh / 2, group.sx - sw / 2) * 180 / Math.PI + 90;
+        const centerX = (bounds.left + bounds.right) / 2;
+        const centerY = (bounds.top + bounds.bottom) / 2;
+        const angleFor = (group) => Math.atan2(group.sy - centerY, group.sx - centerX) * 180 / Math.PI + 90;
         const signature = groups.map(group => `${group.side}:${group.members.map(m => m.point.city.id).join(',')}`).join(';');
         // 平移过程中只要贴边分组成员不变，就复用现有 DOM 并只更新位置与箭头角度，
         // 避免每拖一点就重建箭头导致的“重新指向正上方”与闪烁。
@@ -590,7 +736,7 @@
         }
 
         const chips = layer.querySelectorAll('.map-edge-chip');
-        const occupied = reserved;
+        const occupied = reserved.slice();
         groups.forEach((group, i) => {
             const el = chips[i];
             const arrow = el.querySelector('.map-edge-arrow');
@@ -599,8 +745,8 @@
             }
             const chipW = el.offsetWidth || 80;
             const chipH = el.offsetHeight || 22;
-            const clampX = (x) => clamp(x, chipW / 2 + 6, sw - chipW / 2 - 6);
-            const clampY = (y) => clamp(y, chipH / 2 + 6, sh - chipH / 2 - 6);
+            const clampX = (x) => clamp(x, bounds.left + chipW / 2 + 6, bounds.right - chipW / 2 - 6);
+            const clampY = (y) => clamp(y, bounds.top + chipH / 2 + 6, bounds.bottom - chipH / 2 - 6);
             const base = { x: clampX(group.ex), y: clampY(group.ey) };
             const rectFor = (pos) => ({
                 x: pos.x - chipW / 2 - 3,
@@ -645,25 +791,26 @@
 
     function rebuildMarkers() {
         if (!state.active || !state.markersLayer) return;
-        ensureViewAspect();
-        updateAdminVisibility();
-        const layout = computeLayout();
-        if (!layout.sw || !layout.sh) return;
-        hideTooltip();
-
         const all = state.points || [];
         const query = state.query;
         const visible = query ? all.filter(p => p.searchKeys.includes(query)) : all.slice();
         state.visiblePoints = visible;
         updateStatus(visible.length);
 
-        // 有效可视区域 = 舞台减去顶部悬浮 UI（搜索栏等）后的区域；
-        // 城市标记中心进入顶部 UI 区域即按视野外处理，显示贴边标签
+        syncOverlayPositions();
+        ensureViewAspect();
+        updateAdminVisibility();
+        const layout = computeLayout();
+        if (!layout.sw || !layout.sh) return;
+        hideTooltip();
+
+        // 有效可视区域 = 舞台减去顶部悬浮 UI 与四向安全区后的区域；
+        // 城市标记中心进入遮挡区即按视野外处理，显示贴边标签
         const reserved = getEdgeReservedRects();
-        const topInset = getTopUiInset(layout.sw, layout.sh, reserved);
+        const bounds = getVisibleBounds(layout, reserved);
         const onScreen = visible.filter(point => {
             const sp = mapToStage(point.x, point.y, layout);
-            return sp.x >= 0 && sp.x <= layout.sw && sp.y >= topInset && sp.y <= layout.sh;
+            return sp.x >= bounds.left && sp.x <= bounds.right && sp.y >= bounds.top && sp.y <= bounds.bottom;
         });
         state.markerSignature = onScreen.map(point => point.city.id).join('|');
 
@@ -737,8 +884,8 @@
         }));
 
         positionMarkers();
-        applyLabelLayout(layout);
-        updateEdgeIndicators(reserved, topInset);
+        applyLabelLayout(layout, reserved, bounds);
+        updateEdgeIndicators(reserved, bounds);
     }
 
     // ---------------------------------------------------------------
@@ -831,14 +978,15 @@
         const tip = state.tooltip;
         if (!tip || tip.hidden) return;
         const layout = computeLayout();
+        const bounds = getVisibleBounds(layout);
         const tw = tip.offsetWidth;
         const th = tip.offsetHeight;
         const pad = 8;
         let left = x - tw / 2;
         let top = y - th - 16;
-        if (top < pad) top = y + 18;
-        if (top + th > layout.sh - pad) top = Math.max(pad, layout.sh - pad - th);
-        left = clamp(left, pad, Math.max(pad, layout.sw - pad - tw));
+        if (top < bounds.top + pad) top = y + 18;
+        if (top + th > bounds.bottom - pad) top = Math.max(bounds.top + pad, bounds.bottom - pad - th);
+        left = clamp(left, bounds.left + pad, Math.max(bounds.left + pad, bounds.right - pad - tw));
         tip.style.left = `${left}px`;
         tip.style.top = `${top}px`;
     }
@@ -1330,6 +1478,7 @@
         state.rafId = requestAnimationFrame(() => {
             state.rafId = 0;
             if (state.active && state.stage && state.stage.clientWidth > 0) {
+                syncOverlayPositions();
                 ensureViewAspect();
                 rebuildMarkers();
             }
@@ -1568,6 +1717,10 @@
         stage.addEventListener('keydown', onStageKeyDown);
 
         window.addEventListener('resize', scheduleRebuild);
+        window.addEventListener('orientationchange', scheduleRebuild);
+        if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
+            window.visualViewport.addEventListener('resize', scheduleRebuild);
+        }
         if (typeof ResizeObserver === 'function') {
             state.resizeObserver = new ResizeObserver(scheduleRebuild);
             state.resizeObserver.observe(stage);
@@ -1585,14 +1738,15 @@
                     </div>
                     <div class="search-input-wrapper alpha-search-box portal-map-search">
                         <span class="search-icon"><cgo-icon name="search" size="14"></cgo-icon></span>
-                        <input type="text" id="portal-map-search-input" class="form-control" placeholder="查找城市 / 拼音，回车定位" autocomplete="off" spellcheck="false" aria-label="在世界地图中查找城市">
+                        <input type="text" id="portal-map-search-input" class="form-control" placeholder="查找城市 / 拼音，回车定位" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="在世界地图中查找城市">
                         <button type="button" class="search-clear-btn" id="portal-map-search-clear" title="清空搜索" style="display: none;" aria-label="清空搜索">
                             <cgo-icon name="close" size="14"></cgo-icon>
                         </button>
                     </div>
                 </div>
                 <div class="portal-map-stage" id="portal-map-stage" tabindex="0" role="application" aria-label="墨卡托投影世界地图，展示已收录城市；方向键平移，加减号缩放">
-                    <svg class="portal-map-svg" id="portal-map-svg" viewBox="0 0 ${map.width} ${map.height}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <div class="portal-map-safe-probe" id="portal-map-safe-probe" aria-hidden="true"></div>
+                    <svg class="portal-map-svg" id="portal-map-svg" viewBox="0 0 ${map.width} ${map.height}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                         <defs>
                             <clipPath id="portal-map-clip"><rect x="0" y="0" width="${map.width}" height="${map.height}"></rect></clipPath>
                             <clipPath id="portal-map-land-clip"><path d="${map.land}" clip-rule="evenodd"></path></clipPath>
@@ -1635,6 +1789,7 @@
 
         state.stage = container.querySelector('#portal-map-stage');
         state.svg = container.querySelector('#portal-map-svg');
+        state.safeProbe = container.querySelector('#portal-map-safe-probe');
         state.markersLayer = container.querySelector('#portal-map-markers');
         state.edgeLayer = container.querySelector('#portal-map-edges');
         state.adminLayer = container.querySelector('#portal-map-admin1');
@@ -1677,8 +1832,14 @@
         state.points = buildPoints(state.cities);
         state.pointById = new Map(state.points.map(p => [p.city.id, p]));
         state.active = true;
+        syncOverlayPositions();
         if (!state.hasInitialView) {
             state.view = createInitialView();
+            const { sw, sh } = getStageSize();
+            if (sw && sh) {
+                state.lastSw = sw;
+                state.lastSh = sh;
+            }
             state.hasInitialView = true;
         } else {
             ensureViewAspect();
@@ -1694,6 +1855,7 @@
 
     function hide() {
         state.active = false;
+        clearOverlayVars();
         hideTooltip();
         cancelLongPress();
         if (state.rafId) {
