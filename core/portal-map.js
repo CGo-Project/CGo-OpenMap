@@ -46,6 +46,11 @@
         geoBody: null,
         locateBtn: null,
         tooltip: null,
+        tooltipAnchor: null,
+        tooltipHideTimer: 0,
+        longPress: null,
+        longPressSuppressUntil: 0,
+        longPressSuppressCityId: '',
         statusEl: null,
         searchInput: null,
         searchClear: null,
@@ -739,8 +744,87 @@
     // ---------------------------------------------------------------
     // 提示卡片
     // ---------------------------------------------------------------
+    function clearTooltipTimer() {
+        if (state.tooltipHideTimer) {
+            clearTimeout(state.tooltipHideTimer);
+            state.tooltipHideTimer = 0;
+        }
+    }
+
+    function cancelLongPress() {
+        if (state.longPress && state.longPress.timer) clearTimeout(state.longPress.timer);
+        state.longPress = null;
+    }
+
     function hideTooltip() {
-        if (state.tooltip) state.tooltip.hidden = true;
+        clearTooltipTimer();
+        state.tooltipAnchor = null;
+        if (state.tooltip) {
+            state.tooltip.hidden = true;
+            state.tooltip.classList.remove('has-linked-tip');
+        }
+    }
+
+    function scheduleHideTooltip() {
+        clearTooltipTimer();
+        state.tooltipHideTimer = setTimeout(() => {
+            state.tooltipHideTimer = 0;
+            hideTooltip();
+        }, 220);
+    }
+
+    function enterCityById(cityId) {
+        if (!cityId) return;
+        if (typeof window.enterCity === 'function') {
+            window.enterCity(cityId);
+        } else {
+            window.location.href = './main.html?city=' + encodeURIComponent(cityId);
+        }
+    }
+
+    function getLinkedCities(point) {
+        if (!point || !point.city) return [];
+        const ids = [];
+        const pushId = (id) => { if (id && id !== point.city.id && !ids.includes(id)) ids.push(id); };
+        if (Array.isArray(point.city.mapLinked)) point.city.mapLinked.forEach(pushId);
+        (state.cities || []).forEach(c => {
+            if (c && Array.isArray(c.mapLinked) && c.mapLinked.includes(point.city.id)) pushId(c.id);
+        });
+        const dataTool = window.PortalData || {};
+        const getStationCount = typeof dataTool.getCityStationCount === 'function'
+            ? (city) => dataTool.getCityStationCount(city)
+            : (city) => (typeof city.stationCount === 'number' ? city.stationCount : 0);
+        return ids.map(id => {
+            if (state.pointById && state.pointById.get(id)) return state.pointById.get(id);
+            const city = (state.cities || []).find(c => c && c.id === id);
+            if (!city) return null;
+            return {
+                city,
+                color: safeCssColor(city.themeColor),
+                stationCount: getStationCount(city),
+                statusMeta: getStatusMeta(city)
+            };
+        }).filter(Boolean);
+    }
+
+    function startLongPress(pointerId, clientX, clientY, targetCityId, suppressClickCityId) {
+        cancelLongPress();
+        const lp = {
+            pointerId,
+            startX: clientX,
+            startY: clientY,
+            targetCityId,
+            timer: 0
+        };
+        lp.timer = setTimeout(() => {
+            if (state.longPress !== lp) return;
+            state.longPress = null;
+            state.longPressSuppressUntil = Date.now() + 600;
+            state.longPressSuppressCityId = suppressClickCityId || '';
+            hideTooltip();
+            enterCityById(lp.targetCityId);
+        }, 550);
+        state.longPress = lp;
     }
 
     function positionTooltip(x, y) {
@@ -777,17 +861,28 @@
         `;
     }
 
+    function linkedCityTooltipHtml(p) {
+        const inner = cityTooltipHtml(p).replace('点击进入线路图', '长按进入线路图');
+        return `<div class="portal-map-tip-linked" data-tip-longpress="${escHtml(p.city.id)}">${inner}</div>`;
+    }
+
     function showTooltipForMarker(el) {
         if (!el || !state.tooltip) return;
+        clearTooltipTimer();
         const cityId = el.dataset ? el.dataset.cityId : '';
         if (cityId) {
             const p = state.pointById.get(cityId);
             if (!p) return;
-            state.tooltip.innerHTML = cityTooltipHtml(p);
+            const linked = getLinkedCities(p);
+            state.tooltip.classList.toggle('has-linked-tip', linked.length > 0);
+            state.tooltip.innerHTML = cityTooltipHtml(p) + linked.map(linkedCityTooltipHtml).join('');
             state.tooltip.hidden = false;
+            state.tooltipAnchor = el;
             positionTooltip(el._sx || 0, el._sy || 0);
             return;
         }
+        state.tooltip.classList.remove('has-linked-tip');
+        state.tooltipAnchor = el;
         const clusterIdx = Number(el.dataset ? el.dataset.clusterIdx : NaN);
         const cluster = Number.isInteger(clusterIdx) ? state.clusters[clusterIdx] : null;
         if (!cluster) return;
@@ -807,6 +902,8 @@
 
     function showTooltipForEdge(el) {
         if (!el || !state.tooltip) return;
+        state.tooltip.classList.remove('has-linked-tip');
+        state.tooltipAnchor = el;
         const cityId = el.dataset ? el.dataset.cityId : '';
         if (cityId) {
             const p = state.pointById.get(cityId);
@@ -1321,17 +1418,42 @@
         }
 
         const layer = state.markersLayer;
+        layer.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const el = e.target.closest ? e.target.closest('.map-marker') : null;
+            if (!el || !el.dataset.cityId) return;
+            const p = state.pointById ? state.pointById.get(el.dataset.cityId) : null;
+            const linked = getLinkedCities(p);
+            if (!linked.length) return;
+            startLongPress(e.pointerId, e.clientX, e.clientY, linked[0].city.id, el.dataset.cityId);
+        });
+        window.addEventListener('pointermove', (e) => {
+            const lp = state.longPress;
+            if (!lp || lp.pointerId !== e.pointerId) return;
+            if (Math.hypot(e.clientX - lp.startX, e.clientY - lp.startY) > 10) cancelLongPress();
+        });
+        window.addEventListener('pointerup', cancelLongPress);
+        window.addEventListener('pointercancel', cancelLongPress);
+
+        layer.addEventListener('contextmenu', (e) => {
+            const el = e.target.closest ? e.target.closest('.map-marker') : null;
+            if (!el || !el.dataset.cityId) return;
+            const p = state.pointById ? state.pointById.get(el.dataset.cityId) : null;
+            if (getLinkedCities(p).length) e.preventDefault();
+        });
+
         layer.addEventListener('click', (e) => {
             const el = e.target.closest ? e.target.closest('.map-marker') : null;
             if (!el) return;
             e.preventDefault();
             const cityId = el.dataset.cityId;
             if (cityId) {
-                if (typeof window.enterCity === 'function') {
-                    window.enterCity(cityId);
-                } else {
-                    window.location.href = './main.html?city=' + encodeURIComponent(cityId);
+                if (Date.now() < state.longPressSuppressUntil && state.longPressSuppressCityId === cityId) {
+                    state.longPressSuppressUntil = 0;
+                    state.longPressSuppressCityId = '';
+                    return;
                 }
+                enterCityById(cityId);
                 return;
             }
             const clusterIdx = Number(el.dataset.clusterIdx);
@@ -1351,9 +1473,28 @@
         layer.addEventListener('pointerout', (e) => {
             const el = e.target.closest ? e.target.closest('.map-marker') : null;
             if (!el) return;
-            if (e.relatedTarget && el.contains(e.relatedTarget)) return;
-            hideTooltip();
+            if (e.relatedTarget && (el.contains(e.relatedTarget) || (state.tooltip && state.tooltip.contains(e.relatedTarget)))) return;
+            if (state.tooltip && state.tooltip.classList.contains('has-linked-tip')) scheduleHideTooltip();
+            else hideTooltip();
         });
+
+        if (state.tooltip) {
+            state.tooltip.addEventListener('pointerenter', clearTooltipTimer);
+            state.tooltip.addEventListener('pointerleave', (e) => {
+                if (state.tooltipAnchor && e.relatedTarget && state.tooltipAnchor.contains(e.relatedTarget)) return;
+                scheduleHideTooltip();
+            });
+            state.tooltip.addEventListener('contextmenu', (e) => {
+                if (e.target.closest && e.target.closest('[data-tip-longpress]')) e.preventDefault();
+            });
+            state.tooltip.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                const block = e.target.closest ? e.target.closest('[data-tip-longpress]') : null;
+                if (!block) return;
+                e.preventDefault();
+                startLongPress(e.pointerId, e.clientX, e.clientY, block.dataset.tipLongpress, '');
+            });
+        }
         layer.addEventListener('focusin', onHover);
         layer.addEventListener('focusout', (e) => {
             const el = e.target.closest ? e.target.closest('.map-marker') : null;
@@ -1554,6 +1695,7 @@
     function hide() {
         state.active = false;
         hideTooltip();
+        cancelLongPress();
         if (state.rafId) {
             cancelAnimationFrame(state.rafId);
             state.rafId = 0;

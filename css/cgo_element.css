@@ -90,10 +90,37 @@ a:hover {
 /* =====================================================
    §2  字体系统 (Typography)
    ===================================================== */
+@font-face {
+    font-family: 'Source Han Sans SC Rare';
+    src: url('../assets/fonts/SourceHanSansSC-rare-ext-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+4D16, U+274BD;
+}
+
+@font-face {
+    font-family: 'Source Han Sans SC Rare';
+    src: url('../assets/fonts/SourceHanSansSC-rare-ext-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+4D16, U+274BD;
+}
+
+@font-face {
+    font-family: 'Source Han Sans SC Rare';
+    src: url('../assets/fonts/SourceHanSansSC-rare-ext-700.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+4D16, U+274BD;
+}
+
 :root {
     /* 字体栈 */
     --font-sans:
-        'Arimo', 'Noto Sans SC', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+        'Source Han Sans SC Rare', 'Arimo', 'Noto Sans SC', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
         sans-serif;
     --font-en: 'Arimo', 'Arial', sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
