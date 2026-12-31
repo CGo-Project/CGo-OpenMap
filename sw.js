@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261229.163920';
+const CACHE_NAME = 'cgo-openmap-v261231.105013';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -469,6 +469,9 @@ const ASSETS_TO_CACHE = [
     './city/sydney/staname.csv',
     './city/sydney/assets/sydney_deco.svg',
     './city/sydney/assets/PublicSans-var-latin.woff2',
+    './assets/fonts/SourceHanSansSC-rare-ext-400.woff2',
+    './assets/fonts/SourceHanSansSC-rare-ext-500.woff2',
+    './assets/fonts/SourceHanSansSC-rare-ext-700.woff2',
     './city/sydney/assets/line/T1.svg',
     './city/sydney/assets/line/T2.svg',
     './city/sydney/assets/line/T3.svg',
@@ -1271,12 +1274,13 @@ self.addEventListener('fetch', (event) => {
                 }
                 return networkRes;
             } catch (err) {
-                // 离线模式：精准匹配 -> 首页回退 -> 专用离线页回退
-                const cached = await caches.match(event.request, { ignoreSearch: true });
+                // 离线模式：只在当前 CACHE_NAME 缓存内查找（跨版本全局 caches.match 会翻出别的版本 HTML 造成 JS/CSS 错配）
+                const cache = await caches.open(CACHE_NAME);
+                const cached = await cache.match(event.request, { ignoreSearch: true });
                 if (cached) return cached;
-                const indexMatch = await caches.match('./index.html');
+                const indexMatch = await cache.match('./index.html');
                 if (indexMatch) return indexMatch;
-                const offlineMatch = await caches.match('./offline.html');
+                const offlineMatch = await cache.match('./offline.html');
                 if (offlineMatch) return offlineMatch;
                 return new Response(
                     '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>离线模式 - CGo OpenMap</title></head><body><h2>网络连接已断开</h2><p>当前处于离线状态，请检查网络连接后重试。</p><a href="./index.html">返回首页</a></body></html>',

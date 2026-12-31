@@ -722,6 +722,7 @@
             registerDate: "2026-09-03",
             stationCount: 510,
             status: "demo",
+            mapLinked: ["beijing_plan"], // 门户世界地图悬停本城时附在提示卡下方、长按进入的关联线网
             maintainers: [
                 { name: "NaL", role: "城市主理人", github: "https://github.com/NokiaimuL" },
                 { name: "SierraQin", role: "运营数据支持" },

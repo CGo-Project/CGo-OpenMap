@@ -47,14 +47,14 @@
     <title>CGo OpenMap - 城市轨道交通线路图开放平台</title>
 
     <!-- CGoUI 核心 Web Components 脚本预加载 -->
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261229.163920">
-    <script type="module" src="core/cgo-ui.js?v=261229.163920"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.105013">
+    <script type="module" src="core/cgo-ui.js?v=261231.105013"></script>
 
     <!-- 仅引用本地 css/ 样式表以保证项目完全独立性 -->
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261229.163920">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261229.163920">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261229.163920">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261229.163920">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.105013">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261231.105013">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.105013">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261231.105013">
 
     <style>
         html {
@@ -1548,6 +1548,7 @@
             cursor: pointer;
             pointer-events: auto;
             -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
         }
 
         .map-city-marker {
@@ -1754,6 +1755,20 @@
 
         [data-theme="dark"] .portal-map-tip-hint {
             color: #38bdf8;
+        }
+
+        .portal-map-tooltip.has-linked-tip {
+            pointer-events: auto;
+        }
+
+        .portal-map-tip-linked {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--map-label-border);
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
 
         .portal-map-controls {
@@ -2421,19 +2436,19 @@
     </footer>
 
     <!-- 脚本加载 -->
-    <script>window.CGO_ASSET_VERSION = "261229.163920";</script>
-    <script src="city/data.js?v=261229.163920"></script>
-    <script src="core/tool-theme.js?v=261229.163920"></script>
-    <script src="core/portal-data.js?v=261229.163920"></script>
-    <script src="core/portal-map-data.js?v=261229.163920"></script>
-    <script src="core/portal-map.js?v=261229.163920"></script>
-    <script src="core/portal-view.js?v=261229.163920"></script>
+    <script>window.CGO_ASSET_VERSION = "261231.105013";</script>
+    <script src="city/data.js?v=261231.105013"></script>
+    <script src="core/tool-theme.js?v=261231.105013"></script>
+    <script src="core/portal-data.js?v=261231.105013"></script>
+    <script src="core/portal-map-data.js?v=261231.105013"></script>
+    <script src="core/portal-map.js?v=261231.105013"></script>
+    <script src="core/portal-view.js?v=261231.105013"></script>
 
     <!-- 离线 Service Worker 注册 -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function () {
-                navigator.serviceWorker.register('./sw.js')
+                navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
                     .then(function () {
                         var triggerPrecache = function () {
                             if (navigator.serviceWorker.controller) {
@@ -2451,9 +2466,9 @@
             var hadController = Boolean(navigator.serviceWorker.controller);
             navigator.serviceWorker.addEventListener('controllerchange', function () {
                 if (!hadController) { hadController = true; return; }
-                if (window.CGO && typeof window.CGO.showToast === 'function') {
-                    window.CGO.showToast('已更新，刷新后生效', 'info');
-                }
+                if (window.__cgoSwReloading) return;
+                window.__cgoSwReloading = true;
+                window.location.reload();
             });
         }
     </script>
