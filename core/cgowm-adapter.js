@@ -145,6 +145,7 @@
 
     function measureTopWorkInset() {
         if (isMobile()) return 0;
+        var cap = Math.max(116, Math.round((global.innerHeight || 0) * 0.25));
         var islands = document.querySelectorAll('.tool-header .header-island');
         var maxBottom = 0;
         for (var i = 0; i < islands.length; i++) {
@@ -154,13 +155,13 @@
             }
         }
         if (maxBottom > 0) {
-            return Math.max(68, Math.min(116, Math.round(maxBottom + 12)));
+            return Math.max(68, Math.min(cap, Math.round(maxBottom + 12)));
         }
         var header = document.getElementById('header-container') || document.querySelector('.tool-header');
         if (header) {
             var hr = header.getBoundingClientRect();
             if (hr.height > 1) {
-                return Math.max(68, Math.min(116, Math.round(hr.bottom + 12)));
+                return Math.max(68, Math.min(cap, Math.round(hr.bottom + 12)));
             }
         }
         return 84;
@@ -1504,6 +1505,12 @@
         });
 
         global.addEventListener('resize', function () {
+            scheduleSync(true);
+        });
+        global.addEventListener('orientationchange', function () {
+            scheduleSync(true);
+        });
+        global.addEventListener('cgo:viewport-settled', function () {
             scheduleSync(true);
         });
 

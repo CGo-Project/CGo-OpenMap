@@ -5,8 +5,10 @@
  * 解决的问题：
  * 1. iOS / iPhone Duo PWA standalone 模式下，旋转方向后 `100dvh`/`100dvw` 可能停留在旋转前的尺寸，
  *    导致底部留出大面积空白或顶部状态栏偏移。
- * 2. 旋转动画完成后 WebKit 可能未重新计算 `viewport-fit=cover` 安全区与视口边界，
- *    在方向/宽高比翻转时同步切换 `viewport-fit`（contain -> cover）并触发回流，强制重新计算且无闪烁。
+ * 2. 旋转动画完成后 WebKit 可能滞留 `WKWebView.scrollView` 的 `adjustedContentInset.top`
+ *    （表现为顶部信号栏区域整条空白且固定元素整体下移）。本模块在旋转结束后（380ms）执行一次
+ *    可中断、带安全恢复的 `viewport-fit=contain -> cover` 切换周期，强制 UIProcess/WebProcess
+ *    重新计算安全区与滚动视图内边距；760ms 时若检测到视口仍偏矮/偏移/方向滞留，再补执行一次。
  * 3. 统一管理未自定义 `data-theme-color-managed` 页面的 `theme-color` meta 同步。
  */
 (function () {
@@ -17,14 +19,15 @@
     var lastHeight = 0;
     var lastIsLandscape = null;
     var expectedLandscape = null;
-    var lastMetaReparseAt = 0;
+    var baselineLong = 0;
+    var baselineShort = 0;
+    var lastCycleAt = 0;
     var originalViewportContent = null;
-    var metaRestoreRaf = 0;
-    var scrollRestoreRaf = 0;
     var recoveringUntil = 0;
     var recoveryTimers = [];
-    var recoveryRaf = 0;
+    var recoveryRafs = [];
     var resizeSyncRaf = 0;
+    var viewportFitDirty = false;
 
     function isStandalone() {
         try {
@@ -61,6 +64,33 @@
 
     function shouldManageViewportVars(standalone) {
         return standalone || isCoarsePointer();
+    }
+
+    function updateBaseline(width, height, standalone, keyboardOpen) {
+        if (viewportFitDirty) return;
+        if (!standalone || keyboardOpen || width <= 0 || height <= 0) return;
+        var longSide = Math.max(width, height);
+        var shortSide = Math.min(width, height);
+        try {
+            if (window.screen && window.screen.width > 0 && window.screen.height > 0) {
+                var screenLong = Math.max(window.screen.width, window.screen.height);
+                if (longSide > screenLong * 1.5) return;
+            }
+        } catch (e) { /* ignore */ }
+        if (longSide > baselineLong) baselineLong = longSide;
+        if (shortSide > baselineShort) baselineShort = shortSide;
+    }
+
+    function isViewportInsetShort(m) {
+        if (!m || !m.standalone || m.keyboardOpen || m.width <= 0 || m.height <= 0) return false;
+        if (baselineLong <= 0 || baselineShort <= 0) return false;
+        var isLandscape = m.width > m.height;
+        var expectedH = isLandscape ? baselineShort : baselineLong;
+        var expectedW = isLandscape ? baselineLong : baselineShort;
+        var shortfall = expectedH - m.height;
+        // 只认"宽度仍是全屏宽、仅高度被顶部内边距吃掉"的情形，排除分屏/侧拉/浮窗
+        if (Math.abs(m.width - expectedW) > 24) return false;
+        return shortfall > 20 && shortfall <= 140;
     }
 
     function measureViewport() {
@@ -121,9 +151,17 @@
             height = vvH;
         }
 
+        updateBaseline(width, height, standalone, keyboardOpen);
+
         return {
             width: width,
             height: height,
+            innerW: innerW,
+            innerH: innerH,
+            clientW: clientW,
+            clientH: clientH,
+            vvW: vvW,
+            vvH: vvH,
             standalone: standalone,
             manageVars: manageVars,
             keyboardOpen: keyboardOpen,
@@ -138,6 +176,7 @@
     }
 
     function sync() {
+        if (viewportFitDirty) return measureViewport();
         var m = measureViewport();
         syncStandaloneClass(m.standalone);
 
@@ -167,57 +206,49 @@
         return m;
     }
 
+    function dispatchSettled(m) {
+        try {
+            window.dispatchEvent(new CustomEvent('cgo:viewport-settled', {
+                detail: {
+                    width: m.width,
+                    height: m.height,
+                    standalone: m.standalone
+                }
+            }));
+        } catch (e) { /* ignore */ }
+    }
+
     function getViewportMeta() {
         return document.querySelector('meta[name="viewport"]');
     }
 
-    function forceViewportMetaReparse() {
-        if (!isStandalone() && !isCoarsePointer()) return;
-        var now = Date.now();
-        if (now - lastMetaReparseAt < 180) return;
-
+    function restoreOriginalViewportMeta() {
+        if (!viewportFitDirty) return;
+        viewportFitDirty = false;
         var meta = getViewportMeta();
-        if (!meta) return;
-        if (originalViewportContent === null) {
-            originalViewportContent = meta.getAttribute('content') || '';
-        }
-        if (!/viewport-fit\s*=\s*cover/i.test(originalViewportContent)) return;
-
-        lastMetaReparseAt = now;
-
-        // 保留 viewport-fit=cover 避免切换 contain 造成闪烁，通过跨帧微调 initial-scale
-        // 触发 WebProcess -> UIProcess 的 ViewportPropertiesDidChange IPC 重算安全区与视口边界。
-        // 严格禁止写入 user-scalable=no 或 maximum-scale=1。
-        var nudged = /initial-scale\s*=\s*[\d.]+/i.test(originalViewportContent)
-            ? originalViewportContent.replace(/initial-scale\s*=\s*[\d.]+/i, 'initial-scale=1.0001')
-            : originalViewportContent + ', initial-scale=1.0001';
-
-        if (metaRestoreRaf) {
-            cancelAnimationFrame(metaRestoreRaf);
-            metaRestoreRaf = 0;
-        }
-        meta.setAttribute('content', nudged);
-        metaRestoreRaf = requestAnimationFrame(function () {
-            metaRestoreRaf = 0;
+        if (meta && originalViewportContent !== null) {
             meta.setAttribute('content', originalViewportContent);
-        });
-
-        // 对锁滚动页面追加跨帧 scrollTo(0,1) -> scrollTo(0,0)，冲刷 WKWebView.scrollView adjustedContentInset
-        if (isPageScrollLocked()) {
-            if (scrollRestoreRaf) {
-                cancelAnimationFrame(scrollRestoreRaf);
-                scrollRestoreRaf = 0;
-            }
-            try {
-                window.scrollTo(0, 1);
-            } catch (e) { /* ignore */ }
-            scrollRestoreRaf = requestAnimationFrame(function () {
-                scrollRestoreRaf = 0;
-                try {
-                    window.scrollTo(0, 0);
-                } catch (e) { /* ignore */ }
-            });
         }
+    }
+
+    function trackRaf(cb) {
+        var id = requestAnimationFrame(function () {
+            var idx = recoveryRafs.indexOf(id);
+            if (idx !== -1) recoveryRafs.splice(idx, 1);
+            cb();
+        });
+        recoveryRafs.push(id);
+        return id;
+    }
+
+    function trackTimeout(cb, delay) {
+        var id = setTimeout(function () {
+            var idx = recoveryTimers.indexOf(id);
+            if (idx !== -1) recoveryTimers.splice(idx, 1);
+            cb();
+        }, delay);
+        recoveryTimers.push(id);
+        return id;
     }
 
     function isPageScrollLocked() {
@@ -244,25 +275,71 @@
     }
 
     function clearRecoveryTimers() {
-        if (recoveryRaf) {
-            cancelAnimationFrame(recoveryRaf);
-            recoveryRaf = 0;
-        }
-        if (metaRestoreRaf) {
-            cancelAnimationFrame(metaRestoreRaf);
-            metaRestoreRaf = 0;
-            var meta = getViewportMeta();
-            if (meta && originalViewportContent !== null) {
-                meta.setAttribute('content', originalViewportContent);
-            }
-        }
-        if (scrollRestoreRaf) {
-            cancelAnimationFrame(scrollRestoreRaf);
-            scrollRestoreRaf = 0;
+        while (recoveryRafs.length) {
+            cancelAnimationFrame(recoveryRafs.pop());
         }
         while (recoveryTimers.length) {
             clearTimeout(recoveryTimers.pop());
         }
+        restoreOriginalViewportMeta();
+    }
+
+    function cycleViewportFitCover(onDone) {
+        if (!isStandalone()) {
+            resetLockedScroll();
+            var fallbackM = sync();
+            if (fallbackM.width > 0 && fallbackM.height > 0) {
+                lastIsLandscape = fallbackM.width > fallbackM.height;
+            }
+            dispatchSettled(fallbackM);
+            if (typeof onDone === 'function') onDone(fallbackM);
+            return false;
+        }
+
+        var now = Date.now();
+        if (now - lastCycleAt < 220) return false;
+
+        var meta = getViewportMeta();
+        if (!meta) return false;
+        if (originalViewportContent === null) {
+            originalViewportContent = meta.getAttribute('content') || '';
+        }
+        if (!/viewport-fit\s*=\s*cover/i.test(originalViewportContent)) return false;
+
+        lastCycleAt = now;
+        var containContent = originalViewportContent.replace(/viewport-fit\s*=\s*cover/i, 'viewport-fit=contain');
+
+        // 先清掉内联像素尺寸，避免 WebKit 重算期间 CSS 被钳在旧的缩短高度
+        root.style.removeProperty('--cgo-vh');
+        root.style.removeProperty('--cgo-vw');
+        lastWidth = 0;
+        lastHeight = 0;
+
+        // 真正切换 viewport-fit=contain -> cover（跨 2 帧 + 45ms），促使 WKWebView
+        // 的 _setViewportFit 与 _updateScrollViewInsetAdjustmentBehavior 重新提交安全区与内边距
+        viewportFitDirty = true;
+        meta.setAttribute('content', containContent);
+
+        trackRaf(function () {
+            trackRaf(function () {
+                trackTimeout(function () {
+                    restoreOriginalViewportMeta();
+                    void root.offsetHeight;
+                    trackRaf(function () {
+                        trackRaf(function () {
+                            resetLockedScroll();
+                            var m = sync();
+                            if (m.width > 0 && m.height > 0) {
+                                lastIsLandscape = m.width > m.height;
+                            }
+                            dispatchSettled(m);
+                            if (typeof onDone === 'function') onDone(m);
+                        });
+                    });
+                }, 45);
+            });
+        });
+        return true;
     }
 
     function getOrientationHintLandscape() {
@@ -278,35 +355,9 @@
         return null;
     }
 
-    function runRecoveryTick(tickName) {
-        var m = measureViewport();
-        if (tickName === '120ms') {
-            forceViewportMetaReparse();
-        } else if (tickName === '300ms' && m.standalone) {
-            var stuckAspect = expectedLandscape !== null && m.width > 0 && m.height > 0 && (m.width > m.height) !== expectedLandscape;
-            if (stuckAspect || m.vvOffsetTop > 0) {
-                forceViewportMetaReparse();
-            }
-        }
-        resetLockedScroll();
-        m = sync();
-        if (m.width > 0 && m.height > 0) {
-            lastIsLandscape = m.width > m.height;
-        }
-        try {
-            window.dispatchEvent(new CustomEvent('cgo:viewport-settled', {
-                detail: {
-                    width: m.width,
-                    height: m.height,
-                    standalone: m.standalone
-                }
-            }));
-        } catch (e) { /* ignore */ }
-    }
-
     function recoverOrientation() {
         clearRecoveryTimers();
-        recoveringUntil = Date.now() + 620;
+        recoveringUntil = Date.now() + 1100;
         var hint = getOrientationHintLandscape();
         if (hint !== null) {
             expectedLandscape = hint;
@@ -314,23 +365,56 @@
             expectedLandscape = !lastIsLandscape;
         }
 
-        recoveryRaf = requestAnimationFrame(function () {
-            recoveryRaf = 0;
-            runRecoveryTick('raf');
+        // 首帧立即复位与同步
+        trackRaf(function () {
+            resetLockedScroll();
+            var m = sync();
+            if (m.width > 0 && m.height > 0) {
+                lastIsLandscape = m.width > m.height;
+            }
+            dispatchSettled(m);
         });
 
-        [120, 300, 520].forEach(function (delay) {
-            var timer = setTimeout(function () {
-                runRecoveryTick(delay + 'ms');
-            }, delay);
-            recoveryTimers.push(timer);
-        });
+        // 380ms（iOS ~350ms 旋转动画结束后）：standalone 下执行一次真正的 contain -> cover 重算
+        trackTimeout(function () {
+            if (isStandalone()) {
+                var started = cycleViewportFitCover();
+                if (!started) {
+                    resetLockedScroll();
+                    var m = sync();
+                    if (m.width > 0 && m.height > 0) lastIsLandscape = m.width > m.height;
+                    dispatchSettled(m);
+                }
+            } else {
+                resetLockedScroll();
+                var m2 = sync();
+                if (m2.width > 0 && m2.height > 0) lastIsLandscape = m2.width > m2.height;
+                dispatchSettled(m2);
+            }
+        }, 380);
+
+        // 760ms（守卫兜底）：若仍检测到方向滞留、视口偏移或顶部安全区异常偏矮，再补执行一次
+        trackTimeout(function () {
+            var m = measureViewport();
+            var stuckAspect = expectedLandscape !== null && m.width > 0 && m.height > 0 && (m.width > m.height) !== expectedLandscape;
+            if (m.standalone && (stuckAspect || m.vvOffsetTop > 0 || isViewportInsetShort(m))) {
+                var started = cycleViewportFitCover();
+                if (started) return;
+            }
+            resetLockedScroll();
+            m = sync();
+            if (m.width > 0 && m.height > 0) {
+                lastIsLandscape = m.width > m.height;
+            }
+            dispatchSettled(m);
+        }, 760);
     }
 
     function handleResize() {
         if (resizeSyncRaf) return;
         resizeSyncRaf = requestAnimationFrame(function () {
             resizeSyncRaf = 0;
+            if (viewportFitDirty) return;
             var m = sync();
             if (m.width > 0 && m.height > 0) {
                 var isLandscape = m.width > m.height;
@@ -368,6 +452,24 @@
         });
     }
 
+    function getDebugInfo() {
+        var meta = getViewportMeta();
+        var m = measureViewport();
+        return {
+            standalone: m.standalone,
+            innerW: m.innerW,
+            innerH: m.innerH,
+            clientW: m.clientW,
+            clientH: m.clientH,
+            vvW: m.vvW,
+            vvH: m.vvH,
+            vvOffsetTop: m.vvOffsetTop,
+            baselineLong: baselineLong,
+            baselineShort: baselineShort,
+            viewportContent: meta ? (meta.getAttribute('content') || '') : ''
+        };
+    }
+
     // 初始化：在解析阶段立即写入当前视口变量，减少首帧布局跳动
     sync();
     syncThemeColorMeta();
@@ -396,7 +498,7 @@
         var currentLandscape = (m.width > 0 && m.height > 0) ? (m.width > m.height) : null;
         var orientationChanged = (prevLandscape !== null && currentLandscape !== null && currentLandscape !== prevLandscape) ||
             (hint !== null && currentLandscape !== null && hint !== currentLandscape);
-        if (orientationChanged || m.vvOffsetTop > 0) {
+        if (orientationChanged || m.vvOffsetTop > 0 || isViewportInsetShort(m)) {
             recoverOrientation();
         }
     });
@@ -404,7 +506,7 @@
     window.addEventListener('resize', handleResize);
     if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
         window.visualViewport.addEventListener('resize', function () {
-            sync();
+            if (!viewportFitDirty) sync();
         });
     }
 
@@ -437,6 +539,7 @@
     window.CgoPwaViewport = {
         sync: sync,
         recoverOrientation: recoverOrientation,
-        isStandalone: isStandalone
+        isStandalone: isStandalone,
+        getDebugInfo: getDebugInfo
     };
 })();

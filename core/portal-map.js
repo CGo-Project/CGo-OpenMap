@@ -31,7 +31,7 @@
         view: { x: 0, y: 0, w: 1000, h: 586 },
         lastSw: 0,
         lastSh: 0,
-        overlayVars: { headline: '', toolbar: '', geo: '' },
+        overlayVars: { headline: '', toolbar: '', searchLeft: '', searchRight: '', searchSize: '' },
         clusters: [],
         markerItems: [],
         visiblePoints: [],
@@ -56,9 +56,13 @@
         longPress: null,
         longPressSuppressUntil: 0,
         longPressSuppressCityId: '',
+        toolbar: null,
         statusEl: null,
+        searchToggle: null,
+        searchClose: null,
         searchInput: null,
         searchClear: null,
+        searchOpen: false,
         rafId: 0,
         panRafId: 0,
         markerSignature: '',
@@ -211,7 +215,10 @@
         rootStyle.removeProperty('--map-headline-top');
         rootStyle.removeProperty('--map-toolbar-top');
         rootStyle.removeProperty('--map-geo-top');
-        state.overlayVars = { headline: '', toolbar: '', geo: '' };
+        rootStyle.removeProperty('--map-search-left');
+        rootStyle.removeProperty('--map-search-right');
+        rootStyle.removeProperty('--map-search-size');
+        state.overlayVars = { headline: '', toolbar: '', searchLeft: '', searchRight: '', searchSize: '' };
     }
 
     function setOverlayVar(key, cssVar, value) {
@@ -221,8 +228,19 @@
         document.documentElement.style.setProperty(cssVar, val);
     }
 
+    function removeOverlayVar(key, cssVar) {
+        if (!state.overlayVars[key]) return;
+        state.overlayVars[key] = '';
+        document.documentElement.style.removeProperty(cssVar);
+    }
+
     function syncOverlayPositions() {
         if (!isFullScreenMapMode() || !state.stage) {
+            if (state.searchOpen) {
+                state.searchOpen = false;
+                document.documentElement.classList.remove('portal-map-search-open');
+                if (state.searchToggle) state.searchToggle.setAttribute('aria-expanded', 'false');
+            }
             clearOverlayVars();
             return;
         }
@@ -249,24 +267,27 @@
         const headlineTop = headerBottom + 8;
         setOverlayVar('headline', '--map-headline-top', headlineTop);
 
-        const headlineEl = document.querySelector('.section-headline');
-        let toolbarViewportTop = headlineTop + 44;
-        if (headlineEl) {
-            const hlRect = headlineEl.getBoundingClientRect();
-            if (hlRect.height > 0) toolbarViewportTop = Math.max(headlineTop, hlRect.bottom) + 8;
-        }
-        const toolbarStageTop = Math.max(0, toolbarViewportTop - stageRect.top);
+        const toolbarStageTop = Math.max(0, headlineTop - stageRect.top);
         setOverlayVar('toolbar', '--map-toolbar-top', toolbarStageTop);
 
-        const toolbarEl = state.container
-            ? state.container.querySelector('.portal-map-toolbar')
-            : document.querySelector('.portal-map-toolbar');
-        let geoViewportTop = toolbarViewportTop + 48;
-        if (toolbarEl) {
-            const tbRect = toolbarEl.getBoundingClientRect();
-            if (tbRect.height > 0) geoViewportTop = Math.max(toolbarViewportTop, tbRect.bottom) + 8;
+        const headlineEl = document.querySelector('.section-headline');
+        const pillEl = headlineEl ? headlineEl.querySelector('.tab-pill-group') : null;
+        const pillRect = pillEl ? pillEl.getBoundingClientRect() : null;
+        const btnSize = Math.max(36, Math.round((pillRect && pillRect.height) || 38));
+        setOverlayVar('searchSize', '--map-search-size', btnSize);
+
+        if (!isCompactHeader && !state.searchOpen && pillRect && pillRect.width > 0) {
+            const maxLeft = Math.max(safe.left + 10, stageRect.width - safe.right - 10 - btnSize);
+            const searchLeft = Math.min(maxLeft, Math.max(safe.left + 10, pillRect.right - stageRect.left + 8));
+            setOverlayVar('searchLeft', '--map-search-left', searchLeft);
+            if (state.overlayVars.searchRight !== 'auto') {
+                state.overlayVars.searchRight = 'auto';
+                document.documentElement.style.setProperty('--map-search-right', 'auto');
+            }
+        } else {
+            removeOverlayVar('searchLeft', '--map-search-left');
+            removeOverlayVar('searchRight', '--map-search-right');
         }
-        setOverlayVar('geo', '--map-geo-top', Math.max(0, geoViewportTop - stageRect.top));
     }
 
     function getViewLimits(sw, sh) {
@@ -461,12 +482,21 @@
     }
 
     function updateStatus(visibleCount) {
+        if (state.toolbar) {
+            state.toolbar.classList.toggle('has-query', Boolean(state.query));
+        }
         if (!state.statusEl) return;
         const total = state.points.length;
         if (state.query) {
-            state.statusEl.textContent = visibleCount > 0
-                ? `找到 ${visibleCount} 座城市 · 按回车定位或点击标记进入`
-                : '未找到匹配的城市';
+            if (isFullScreenMapMode()) {
+                state.statusEl.textContent = visibleCount > 0
+                    ? `找到 ${visibleCount} 座城市`
+                    : '未找到匹配的城市';
+            } else {
+                state.statusEl.textContent = visibleCount > 0
+                    ? `找到 ${visibleCount} 座城市 · 按回车定位或点击标记进入`
+                    : '未找到匹配的城市';
+            }
         } else {
             state.statusEl.textContent = `地图展示 ${total} 座已收录城市 · 滚轮缩放 / 拖拽平移`;
         }
@@ -583,9 +613,24 @@
         ['.portal-map-controls', '.portal-map-hint', '.portal-map-geo-card'].forEach(selector => {
             pushRectIfIntersecting(rects, stage.querySelector(selector), stageRect);
         });
-        ['.portal-map-toolbar', '.section-headline .tab-pill-group'].forEach(selector => {
-            pushRectIfIntersecting(rects, document.querySelector(selector), stageRect);
-        });
+        if (!state.searchOpen) {
+            pushRectIfIntersecting(rects, document.querySelector('.section-headline .tab-pill-group'), stageRect);
+        }
+        const toolbarEl = state.toolbar || (state.container
+            ? state.container.querySelector('.portal-map-toolbar')
+            : document.querySelector('.portal-map-toolbar'));
+        if (toolbarEl) {
+            if (isFullScreenMapMode()) {
+                if (state.searchOpen) {
+                    pushRectIfIntersecting(rects, toolbarEl.querySelector('.portal-map-search-row'), stageRect);
+                    pushRectIfIntersecting(rects, toolbarEl.querySelector('.portal-map-info'), stageRect);
+                } else {
+                    pushRectIfIntersecting(rects, toolbarEl.querySelector('.portal-map-search-toggle'), stageRect);
+                }
+            } else {
+                pushRectIfIntersecting(rects, toolbarEl, stageRect);
+            }
+        }
         const header = document.getElementById('portal-tool-header');
         if (header) {
             const hRect = header.getBoundingClientRect();
@@ -623,12 +668,13 @@
                 header.querySelectorAll('.header-island').forEach(includeBottom);
             }
         }
-        if (sw <= 720) {
-            includeBottom(document.querySelector('.section-headline .tab-pill-group'));
-            const toolbarEl = state.container
+        if (state.searchOpen) {
+            const toolbarEl = state.toolbar || (state.container
                 ? state.container.querySelector('.portal-map-toolbar')
-                : document.querySelector('.portal-map-toolbar');
+                : document.querySelector('.portal-map-toolbar'));
             includeBottom(toolbarEl);
+        } else {
+            includeBottom(document.querySelector('.section-headline .tab-pill-group'));
         }
         return topBarBottom > 5 ? topBarBottom + 4 : 0;
     }
@@ -1258,6 +1304,7 @@
                     state.query = '';
                     if (state.searchInput) state.searchInput.value = '';
                     if (state.searchClear) state.searchClear.style.display = 'none';
+                    if (state.toolbar) state.toolbar.classList.remove('has-query');
                 }
                 renderGeoCardSuccess();
                 positionUserMarker();
@@ -1321,10 +1368,34 @@
         rebuildMarkers();
     }
 
-    function clearSearch() {
+    function setSearchOpen(open, options) {
+        const next = Boolean(open);
+        const changed = state.searchOpen !== next;
+        state.searchOpen = next;
+        document.documentElement.classList.toggle('portal-map-search-open', next);
+        if (state.searchToggle) {
+            state.searchToggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+        }
+        if (state.active) {
+            syncOverlayPositions();
+            if (changed) scheduleRebuild();
+        }
+        if (next && options && options.focus && state.searchInput) {
+            requestAnimationFrame(() => {
+                if (state.searchOpen && state.searchInput) state.searchInput.focus();
+            });
+        } else if (!next && options && options.returnFocus && state.searchToggle) {
+            requestAnimationFrame(() => {
+                if (!state.searchOpen && state.searchToggle) state.searchToggle.focus();
+            });
+        }
+    }
+
+    function clearSearch(options) {
         if (state.searchInput) state.searchInput.value = '';
         setQuery('');
-        if (state.searchInput) state.searchInput.focus();
+        const keepFocus = !options || options.focus !== false;
+        if (keepFocus && state.searchInput) state.searchInput.focus();
     }
 
     // ---------------------------------------------------------------
@@ -1530,15 +1601,33 @@
             });
         });
 
+        if (state.searchToggle) {
+            state.searchToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                setSearchOpen(true, { focus: true });
+            });
+        }
+        if (state.searchClose) {
+            state.searchClose.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (state.query) clearSearch({ focus: false });
+                setSearchOpen(false, { returnFocus: true });
+            });
+        }
         if (state.searchInput) {
             state.searchInput.addEventListener('input', () => setQuery(state.searchInput.value));
             state.searchInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     locateMatches();
+                    if (isFullScreenMapMode()) state.searchInput.blur();
                 } else if (e.key === 'Escape') {
                     e.preventDefault();
-                    clearSearch();
+                    if (state.query) {
+                        clearSearch();
+                    } else if (isFullScreenMapMode() && state.searchOpen) {
+                        setSearchOpen(false, { returnFocus: true });
+                    }
                 }
             });
         }
@@ -1728,6 +1817,11 @@
         if (typeof ResizeObserver === 'function') {
             state.resizeObserver = new ResizeObserver(scheduleRebuild);
             state.resizeObserver.observe(stage);
+            const pillEl = document.querySelector('.section-headline .tab-pill-group');
+            if (pillEl) state.resizeObserver.observe(pillEl);
+        }
+        if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+            document.fonts.ready.then(() => { if (state.active) syncOverlayPositions(); }).catch(() => {});
         }
     }
 
@@ -1735,16 +1829,24 @@
         const map = state.map;
         container.innerHTML = `
             <div class="portal-map-shell">
-                <div class="portal-map-toolbar">
+                <div class="portal-map-toolbar" id="portal-map-toolbar">
                     <div class="portal-map-info">
                         <cgo-icon name="world" size="15"></cgo-icon>
                         <span id="portal-map-status">地图展示已收录城市</span>
                     </div>
-                    <div class="search-input-wrapper alpha-search-box portal-map-search">
-                        <span class="search-icon"><cgo-icon name="search" size="14"></cgo-icon></span>
-                        <input type="text" id="portal-map-search-input" class="form-control" placeholder="查找城市 / 拼音，回车定位" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="在世界地图中查找城市">
-                        <button type="button" class="search-clear-btn" id="portal-map-search-clear" title="清空搜索" style="display: none;" aria-label="清空搜索">
-                            <cgo-icon name="close" size="14"></cgo-icon>
+                    <div class="portal-map-search-row">
+                        <button type="button" class="portal-map-search-toggle" id="portal-map-search-toggle" title="查找城市" aria-label="查找城市" aria-expanded="false" aria-controls="portal-map-search-input">
+                            <cgo-icon name="search" size="16"></cgo-icon>
+                        </button>
+                        <div class="search-input-wrapper alpha-search-box portal-map-search">
+                            <span class="search-icon"><cgo-icon name="search" size="14"></cgo-icon></span>
+                            <input type="text" id="portal-map-search-input" class="form-control" placeholder="查找城市 / 拼音" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="在世界地图中查找城市">
+                            <button type="button" class="search-clear-btn" id="portal-map-search-clear" title="清空搜索" style="display: none;" aria-label="清空搜索">
+                                <cgo-icon name="close" size="14"></cgo-icon>
+                            </button>
+                        </div>
+                        <button type="button" class="portal-map-search-close" id="portal-map-search-close" title="关闭搜索" aria-label="关闭搜索">
+                            <cgo-icon name="close" size="15"></cgo-icon>
                         </button>
                     </div>
                 </div>
@@ -1802,7 +1904,10 @@
         state.geoBody = container.querySelector('#portal-map-geo-body');
         state.locateBtn = container.querySelector('[data-map-action="locate"]');
         state.tooltip = container.querySelector('#portal-map-tooltip');
+        state.toolbar = container.querySelector('#portal-map-toolbar');
         state.statusEl = container.querySelector('#portal-map-status');
+        state.searchToggle = container.querySelector('#portal-map-search-toggle');
+        state.searchClose = container.querySelector('#portal-map-search-close');
         state.searchInput = container.querySelector('#portal-map-search-input');
         state.searchClear = container.querySelector('#portal-map-search-clear');
     }
@@ -1859,6 +1964,7 @@
 
     function hide() {
         state.active = false;
+        setSearchOpen(false);
         clearOverlayVars();
         hideTooltip();
         cancelLongPress();

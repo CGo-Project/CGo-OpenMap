@@ -3800,6 +3800,27 @@ section('线上编辑器：不提供在线城市库，已有城市只能从本�
         !portalEmojiRe.test(portalViewSrc),
         'PortalScore: index.html / portal-data.js / portal-view.js 严格零 Emoji');
 
+    section('移动端 / Duo PWA 视口与顶栏回归（Ponytail）');
+    const pwaVpSrc = fs.readFileSync(path.join(ROOT, 'core/pwa-viewport.js'), 'utf8');
+    const portalMapSrc = fs.readFileSync(path.join(ROOT, 'core/portal-map.js'), 'utf8');
+    const wmCssSrc = fs.readFileSync(path.join(ROOT, 'css/cgowm-openmap.css'), 'utf8');
+    check(/viewport-fit=contain/.test(pwaVpSrc) && !/initial-scale=1\.0001/.test(pwaVpSrc) && !/scrollTo\(0,\s*1\)/.test(pwaVpSrc),
+        'PwaViewport: 旋转恢复使用 contain→cover 切换，不再使用 initial-scale 微调与 scrollTo(0,1)');
+    check(/if \(viewportFitDirty\) return/.test(pwaVpSrc),
+        'PwaViewport: contain 过渡态禁止回写视口变量');
+    check(/Math\.abs\(m\.width - expectedW\) > 24/.test(pwaVpSrc) && /shortfall <= 140/.test(pwaVpSrc),
+        'PwaViewport: 顶部内边距滞留判定排除分屏/侧拉窗口');
+    check(/getDebugInfo/.test(pwaVpSrc),
+        'PwaViewport: 暴露 getDebugInfo 真机排查接口');
+    check(/sidebar-right-width, 360px\) - 16px - env\(safe-area-inset-right/.test(wmCssSrc) &&
+        /sidebar-left-width, 320px\) - 16px - env\(safe-area-inset-left/.test(wmCssSrc),
+        'CGoWM: 展开侧栏时顶栏浮岛宽度扣除左右安全区');
+    check(/portal-map-search-toggle/.test(portalMapSrc) && /function setSearchOpen/.test(portalMapSrc) &&
+        /classList\.remove\('portal-map-search-open'\)/.test(portalMapSrc),
+        'PortalMap: 全屏地图搜索可收起，离开全屏断点时复位搜索态');
+    check(/html\.portal-map-view \.portal-map-geo-card\s*\{[^}]*top:\s*auto/.test(portalIndexSrc),
+        'PortalMap: 全屏地图定位卡片锚定左下角');
+
     // ========================================================================
     // HostBridge 与软件数据互通回归自检
     // ========================================================================

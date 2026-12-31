@@ -220,8 +220,8 @@ cgo-toast-container {
         top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
         left: calc(8px + env(safe-area-inset-left, 0px)) !important;
         right: auto !important;
-        width: calc(var(--cwm-sidebar-left-width, 320px) - 16px) !important;
-        max-width: calc(var(--cwm-sidebar-left-width, 320px) - 16px) !important;
+        width: calc(var(--cwm-sidebar-left-width, 320px) - 16px - env(safe-area-inset-left, 0px)) !important;
+        max-width: calc(var(--cwm-sidebar-left-width, 320px) - 16px - env(safe-area-inset-left, 0px)) !important;
         box-shadow: 0 1px 4px rgba(0, 38, 59, 0.08);
     }
 
@@ -243,8 +243,8 @@ cgo-toast-container {
         top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
         right: calc(8px + env(safe-area-inset-right, 0px)) !important;
         left: auto !important;
-        width: calc(var(--cwm-sidebar-right-width, 360px) - 16px) !important;
-        max-width: calc(var(--cwm-sidebar-right-width, 360px) - 16px) !important;
+        width: calc(var(--cwm-sidebar-right-width, 360px) - 16px - env(safe-area-inset-right, 0px)) !important;
+        max-width: calc(var(--cwm-sidebar-right-width, 360px) - 16px - env(safe-area-inset-right, 0px)) !important;
         box-shadow: 0 1px 4px rgba(0, 38, 59, 0.08);
     }
 

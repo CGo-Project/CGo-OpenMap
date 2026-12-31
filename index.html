@@ -47,17 +47,17 @@
     <title>CGo OpenMap - 城市轨道交通线路图开放平台</title>
 
     <!-- iOS / 折叠屏 PWA 独立模式视口与旋转恢复 -->
-    <script src="core/pwa-viewport.js?v=261231.172518"></script>
+    <script src="core/pwa-viewport.js?v=261231.220229"></script>
 
     <!-- CGoUI 核心 Web Components 脚本预加载 -->
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.172518">
-    <script type="module" src="core/cgo-ui.js?v=261231.172518"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.220229">
+    <script type="module" src="core/cgo-ui.js?v=261231.220229"></script>
 
     <!-- 仅引用本地 css/ 样式表以保证项目完全独立性 -->
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.172518">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261231.172518">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.172518">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.220229">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261231.220229">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.220229">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261231.220229">
 
     <style>
         html {
@@ -1119,6 +1119,18 @@
             margin-bottom: 40px;
         }
 
+        .portal-map-search-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .portal-map-search-toggle,
+        .portal-map-search-close {
+            display: none;
+        }
+
         .portal-map-search {
             min-width: 200px;
             width: min(300px, 46vw);
@@ -1465,6 +1477,7 @@
         }
 
         .portal-map-geo-close {
+            position: relative;
             width: 20px;
             height: 20px;
             padding: 0;
@@ -1476,11 +1489,20 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
-        .portal-map-geo-close:hover {
-            color: var(--text-main);
-            background: var(--btn-info-bg);
+        .portal-map-geo-close::after {
+            content: "";
+            position: absolute;
+            inset: -8px;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .portal-map-geo-close:hover {
+                color: var(--text-main);
+                background: var(--btn-info-bg);
+            }
         }
 
         .portal-map-geo-coords {
@@ -1511,12 +1533,15 @@
             font-weight: 700;
             line-height: 1.35;
             cursor: pointer;
+            touch-action: manipulation;
             transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
-        .portal-map-geo-city:hover {
-            border-color: var(--primary-color);
-            background: var(--btn-info-bg);
+        @media (hover: hover) and (pointer: fine) {
+            .portal-map-geo-city:hover {
+                border-color: var(--primary-color);
+                background: var(--btn-info-bg);
+            }
         }
 
         [data-theme="dark"] .portal-map-geo-city {
@@ -2202,13 +2227,24 @@
                 position: fixed;
                 top: var(--map-headline-top, calc(env(safe-area-inset-top, 0px) + var(--map-header-bottom, 72px) + 8px));
                 left: calc(env(safe-area-inset-left, 0px) + 10px);
-                right: calc(env(safe-area-inset-right, 0px) + 10px);
+                right: calc(env(safe-area-inset-right, 0px) + var(--map-search-size, 38px) + 16px);
                 z-index: 980;
                 display: block;
                 margin: 0;
                 padding: 0;
                 border: 0;
                 background: transparent;
+                pointer-events: none;
+                transition: opacity 0.16s ease;
+            }
+
+            html.portal-map-view.portal-map-search-open .section-headline {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+
+            html.portal-map-view.portal-map-search-open .view-switch-box .tab-pill-group {
                 pointer-events: none;
             }
 
@@ -2219,7 +2255,7 @@
             html.portal-map-view .view-switch-box {
                 width: 100%;
                 display: flex;
-                justify-content: center;
+                justify-content: flex-start;
                 pointer-events: none;
             }
 
@@ -2227,7 +2263,7 @@
                 display: flex;
                 flex-wrap: nowrap;
                 justify-content: flex-start;
-                width: 100%;
+                width: auto;
                 max-width: 100%;
                 overflow-x: auto;
                 overscroll-behavior-x: contain;
@@ -2248,9 +2284,9 @@
 
             html.portal-map-view .view-switch-box .tab-btn {
                 flex: 0 0 auto;
-                padding: 6px 11px;
+                padding: 6px 8px;
                 font-size: 12px;
-                gap: 4px;
+                gap: 3px;
                 border-radius: 999px;
             }
 
@@ -2274,7 +2310,7 @@
                 height: 100%;
                 border: 0;
                 border-radius: 0;
-                background: var(--map-ocean-2);
+                background: var(--map-ocean-1);
                 box-shadow: none;
             }
 
@@ -2290,13 +2326,14 @@
 
             html.portal-map-view .portal-map-toolbar {
                 position: absolute;
-                top: var(--map-toolbar-top, calc(env(safe-area-inset-top, 0px) + var(--map-header-bottom, 72px) + 52px));
-                left: calc(env(safe-area-inset-left, 0px) + 10px);
-                right: calc(env(safe-area-inset-right, 0px) + 10px);
+                top: var(--map-toolbar-top, calc(env(safe-area-inset-top, 0px) + var(--map-header-bottom, 72px) + 8px));
+                left: var(--map-search-left, auto);
+                right: var(--map-search-right, calc(env(safe-area-inset-right, 0px) + 10px));
+                width: auto;
                 z-index: 30;
                 display: flex;
                 flex-direction: column;
-                align-items: stretch;
+                align-items: flex-start;
                 flex-wrap: nowrap;
                 gap: 6px;
                 padding: 0;
@@ -2305,7 +2342,14 @@
                 pointer-events: none;
             }
 
+            html.portal-map-view.portal-map-search-open .portal-map-toolbar {
+                left: calc(env(safe-area-inset-left, 0px) + 10px);
+                right: calc(env(safe-area-inset-right, 0px) + 10px);
+                align-items: stretch;
+            }
+
             html.portal-map-view .portal-map-info {
+                display: none;
                 align-self: flex-start;
                 max-width: 100%;
                 padding: 4px 10px;
@@ -2319,18 +2363,94 @@
                 pointer-events: auto;
             }
 
-            html.portal-map-view .portal-map-search {
-                width: 100%;
+            html.portal-map-view.portal-map-search-open .portal-map-toolbar.has-query .portal-map-info {
+                display: inline-flex;
+                order: 2;
+            }
+
+            html.portal-map-view .portal-map-search-row {
+                display: flex;
+                align-items: center;
+                gap: 6px;
                 min-width: 0;
+                pointer-events: none;
+            }
+
+            html.portal-map-view.portal-map-search-open .portal-map-search-row {
+                width: 100%;
+                order: 1;
+                pointer-events: auto;
+            }
+
+            html.portal-map-view .portal-map-search-toggle,
+            html.portal-map-view .portal-map-search-close {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
                 flex: 0 0 auto;
+                width: var(--map-search-size, 38px);
+                height: var(--map-search-size, 38px);
+                padding: 0;
+                border: 1px solid var(--border-color);
+                border-radius: 999px;
+                background: var(--map-tip-bg);
+                color: var(--text-main);
+                box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                cursor: pointer;
+                touch-action: manipulation;
+                user-select: none;
+                -webkit-user-select: none;
+                pointer-events: auto;
+                transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+            }
+
+            html.portal-map-view .portal-map-search-toggle::after,
+            html.portal-map-view .portal-map-search-close::after {
+                content: "";
+                position: absolute;
+                inset: -4px;
+            }
+
+            html.portal-map-view .portal-map-search-toggle:active,
+            html.portal-map-view .portal-map-search-close:active {
+                transform: scale(0.95);
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                html.portal-map-view .portal-map-search-toggle:hover,
+                html.portal-map-view .portal-map-search-close:hover {
+                    border-color: var(--primary-color);
+                    color: var(--primary-color);
+                    background: var(--btn-info-bg);
+                }
+
+                html[data-theme="dark"].portal-map-view .portal-map-search-toggle:hover,
+                html[data-theme="dark"].portal-map-view .portal-map-search-close:hover {
+                    color: #38bdf8;
+                }
+            }
+
+            html.portal-map-view:not(.portal-map-search-open) .portal-map-search,
+            html.portal-map-view:not(.portal-map-search-open) .portal-map-search-close,
+            html.portal-map-view.portal-map-search-open .portal-map-search-toggle {
+                display: none;
+            }
+
+            html.portal-map-view .portal-map-search {
+                flex: 1 1 auto;
+                width: auto;
+                min-width: 0;
                 pointer-events: auto;
             }
 
             html.portal-map-view .portal-map-search .form-control {
-                height: 40px;
+                height: var(--map-search-size, 38px);
                 padding: 0 34px 0 36px;
                 border: 1px solid var(--border-color);
-                border-radius: 14px;
+                border-radius: 999px;
                 background: var(--map-tip-bg);
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
                 font-size: 16px;
@@ -2367,9 +2487,11 @@
             }
 
             html.portal-map-view .portal-map-geo-card {
-                top: var(--map-geo-top, calc(env(safe-area-inset-top, 0px) + var(--map-header-bottom, 72px) + 132px));
+                top: auto;
+                bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
                 left: calc(env(safe-area-inset-left, 0px) + 10px);
-                max-width: min(280px, calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 20px));
+                padding: 8px 10px;
+                max-width: min(260px, calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 70px));
             }
 
             html.portal-map-view .map-marker-label {
@@ -2388,44 +2510,33 @@
             }
 
             @media (min-width: 641px) {
+                html.portal-map-view .section-headline {
+                    right: calc(env(safe-area-inset-right, 0px) + 10px);
+                }
+
+                html.portal-map-view .view-switch-box {
+                    justify-content: center;
+                    padding-right: calc(var(--map-search-size, 38px) + 8px);
+                }
+
                 html.portal-map-view .view-switch-box .tab-pill-group {
                     width: auto;
                     max-width: min(560px, 100%);
                     justify-content: center;
                 }
 
-                html.portal-map-view .portal-map-toolbar {
-                    max-width: min(560px, calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 20px));
+                html.portal-map-view .view-switch-box .tab-btn {
+                    padding: 6px 11px;
+                    gap: 4px;
+                }
+
+                html.portal-map-view.portal-map-search-open .portal-map-toolbar {
+                    max-width: min(460px, calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 20px));
                     margin-inline: auto;
                 }
             }
 
             @media (max-height: 480px) {
-                html.portal-map-view .portal-map-toolbar {
-                    flex-direction: row;
-                    align-items: center;
-                    gap: 8px;
-                }
-
-                html.portal-map-view .portal-map-info {
-                    align-self: center;
-                    flex: 0 1 auto;
-                    min-width: 0;
-                    overflow: hidden;
-                    white-space: nowrap;
-                    text-overflow: ellipsis;
-                }
-
-                html.portal-map-view .portal-map-info span {
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                }
-
-                html.portal-map-view .portal-map-search {
-                    flex: 1 1 200px;
-                    max-width: 320px;
-                }
-
                 html.portal-map-view .portal-map-controls {
                     display: grid;
                     grid-template-columns: repeat(2, 1fr);
@@ -2439,16 +2550,6 @@
                 }
             }
 
-            @media (max-height: 480px) and (max-width: 720px) {
-                html.portal-map-view .portal-map-info {
-                    display: none;
-                }
-
-                html.portal-map-view .portal-map-search {
-                    max-width: none;
-                }
-            }
-
             @media (horizontal-viewport-segments: 2) {
                 html.portal-map-view .section-headline {
                     right: auto;
@@ -2457,14 +2558,15 @@
 
                 html.portal-map-view .view-switch-box {
                     justify-content: flex-start;
+                    padding-right: calc(var(--map-search-size, 38px) + 8px);
                 }
 
-                html.portal-map-view .portal-map-toolbar,
+                html.portal-map-view.portal-map-search-open .portal-map-toolbar,
                 html.portal-map-view .portal-map-geo-card {
                     max-width: calc(env(viewport-segment-width 0 0) - env(safe-area-inset-left, 0px) - 20px);
                 }
 
-                html.portal-map-view .portal-map-toolbar {
+                html.portal-map-view.portal-map-search-open .portal-map-toolbar {
                     margin-inline: 0;
                 }
             }
@@ -2628,13 +2730,13 @@
     </footer>
 
     <!-- 脚本加载 -->
-    <script>window.CGO_ASSET_VERSION = "261231.172518";</script>
-    <script src="city/data.js?v=261231.172518"></script>
-    <script src="core/tool-theme.js?v=261231.172518"></script>
-    <script src="core/portal-data.js?v=261231.172518"></script>
-    <script src="core/portal-map-data.js?v=261231.172518"></script>
-    <script src="core/portal-map.js?v=261231.172518"></script>
-    <script src="core/portal-view.js?v=261231.172518"></script>
+    <script>window.CGO_ASSET_VERSION = "261231.220229";</script>
+    <script src="city/data.js?v=261231.220229"></script>
+    <script src="core/tool-theme.js?v=261231.220229"></script>
+    <script src="core/portal-data.js?v=261231.220229"></script>
+    <script src="core/portal-map-data.js?v=261231.220229"></script>
+    <script src="core/portal-map.js?v=261231.220229"></script>
+    <script src="core/portal-view.js?v=261231.220229"></script>
 
     <!-- 离线 Service Worker 注册 -->
     <script>
