@@ -29,7 +29,8 @@
         })();
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="color-scheme" content="light dark">
     <meta name="description" content="CGo OpenMap - 现代轻量开源城市轨道交通交互线路图开放平台。选择城市进入全景智能线网图。">
     <meta name="keywords" content="CGo OpenMap, 城市轨道交通, 地铁线路图, 开源地铁图, 地图开放平台">
@@ -46,14 +47,14 @@
     <title>CGo OpenMap - 城市轨道交通线路图开放平台</title>
 
     <!-- CGoUI 核心 Web Components 脚本预加载 -->
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.123621">
-    <script type="module" src="core/cgo-ui.js?v=261231.123621"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.123836">
+    <script type="module" src="core/cgo-ui.js?v=261231.123836"></script>
 
     <!-- 仅引用本地 css/ 样式表以保证项目完全独立性 -->
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.123621">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261231.123621">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.123621">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261231.123621">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.123836">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261231.123836">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.123836">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261231.123836">
 
     <style>
         html {
@@ -1444,12 +1445,12 @@
             margin-bottom: 5px;
         }
 
-        .portal-map-geo-head > cgo-icon {
+        .portal-map-geo-head>cgo-icon {
             color: var(--primary-color);
             flex-shrink: 0;
         }
 
-        [data-theme="dark"] .portal-map-geo-head > cgo-icon {
+        [data-theme="dark"] .portal-map-geo-head>cgo-icon {
             color: #38bdf8;
         }
 
@@ -2127,7 +2128,9 @@
         }
 
         /* ===== 移动端 / 触控 / 可变形态设备地图全屏悬浮模式 ===== */
-        @media (max-width: 640px), (hover: none) and (pointer: coarse), (max-height: 560px) {
+        @media (max-width: 640px),
+        (hover: none) and (pointer: coarse),
+        (max-height: 560px) {
             html.portal-map-view {
                 --map-header-bottom: 72px;
                 width: 100vw;
@@ -2496,30 +2499,29 @@
                         <cgo-icon name="world" size="14"></cgo-icon>
                         <span>地图</span>
                     </button>
-                    <button class="tab-btn" id="view-mode-time" role="tab" aria-selected="false"
-                        title="按录入时间排序（卡片视图）">
+                    <button class="tab-btn" id="view-mode-time" role="tab" aria-selected="false" title="按录入时间排序（卡片视图）">
                         <cgo-icon name="view-grid" size="14"></cgo-icon>
                         <span>总览</span>
                     </button>
                     <button class="tab-btn" id="view-mode-alpha" role="tab" aria-selected="false"
                         title="按字母 A-Z 排序（紧凑列表）">
                         <cgo-icon name="sort" size="14"></cgo-icon>
-                        <span>字母排序</span>
+                        <span>字母</span>
                     </button>
                     <button class="tab-btn" id="view-mode-distance" role="tab" aria-selected="false"
                         title="按距您由近到远排序（紧凑列表）">
                         <cgo-icon name="location" size="14"></cgo-icon>
-                        <span>距离排序</span>
+                        <span>距离</span>
                     </button>
                     <button class="tab-btn" id="view-mode-score" role="tab" aria-selected="false"
                         title="按质量评分由高到低排序（梯队分组）">
                         <cgo-icon name="star" size="14"></cgo-icon>
-                        <span>评分排序</span>
+                        <span>评分</span>
                     </button>
                     <button class="tab-btn" id="view-mode-recent" role="tab" aria-selected="false"
                         title="最近浏览过的城市（按时间区间分类）" aria-label="最近浏览">
                         <cgo-icon name="time" size="14"></cgo-icon>
-                        <span class="recent-tab-label">最近浏览</span>
+                        <span class="recent-tab-label">最近</span>
                     </button>
                 </div>
             </div>
@@ -2598,13 +2600,13 @@
     </footer>
 
     <!-- 脚本加载 -->
-    <script>window.CGO_ASSET_VERSION = "261231.123621";</script>
-    <script src="city/data.js?v=261231.123621"></script>
-    <script src="core/tool-theme.js?v=261231.123621"></script>
-    <script src="core/portal-data.js?v=261231.123621"></script>
-    <script src="core/portal-map-data.js?v=261231.123621"></script>
-    <script src="core/portal-map.js?v=261231.123621"></script>
-    <script src="core/portal-view.js?v=261231.123621"></script>
+    <script>window.CGO_ASSET_VERSION = "261231.123836";</script>
+    <script src="city/data.js?v=261231.123836"></script>
+    <script src="core/tool-theme.js?v=261231.123836"></script>
+    <script src="core/portal-data.js?v=261231.123836"></script>
+    <script src="core/portal-map-data.js?v=261231.123836"></script>
+    <script src="core/portal-map.js?v=261231.123836"></script>
+    <script src="core/portal-view.js?v=261231.123836"></script>
 
     <!-- 离线 Service Worker 注册 -->
     <script>
