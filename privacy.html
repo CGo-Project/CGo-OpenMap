@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" glass-mode="liquid" header-mode="floating">
+<html lang="zh-CN" glass-mode="liquid" header-mode="floating" data-theme-color-light="#f8f9fa" data-theme-color-dark="#1a1a1a">
 
 <head>
     <script>
@@ -31,17 +31,35 @@
     <title>隐私政策 - CGo OpenMap 线路图开放平台</title>
     <link rel="shortcut icon" href="./assets/icons/favicon.ico">
     <link rel="apple-touch-icon" href="./assets/icons/omicon2.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fa">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="CGo开放地图">
+    <meta name="application-name" content="CGo开放地图">
 
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261231.165846">
-    <script type="module" src="core/cgo-ui.js?v=261231.165846"></script>
+    <script src="core/pwa-viewport.js?v=261231.172518"></script>
+
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261231.172518">
+    <script type="module" src="core/cgo-ui.js?v=261231.172518"></script>
 
     <style>
-        body {
-            min-height: 100dvh;
+        html {
+            height: auto;
+            overflow-y: auto;
+            background-color: var(--bg-color);
+        }
+
+        body.scrollable {
+            height: auto;
+            min-height: 100vh;
+            min-height: var(--cgo-vh, 100dvh);
             display: flex;
             flex-direction: column;
             overflow-y: auto;
@@ -118,7 +136,7 @@
     </style>
 </head>
 
-<body>
+<body class="scrollable">
     <!-- 移动端顶部状态栏/信号栏实色安全区保护层：遮挡页面滚动穿透内容 -->
     <div class="mobile-status-bar-fill" aria-hidden="true"></div>
 
@@ -156,7 +174,7 @@
 
     <!-- Main Content Container -->
     <main class="tool-container"
-        style="max-width: 860px; margin: 0 auto; padding-top: 80px; padding-bottom: 40px; box-sizing: border-box;">
+        style="max-width: 860px; margin: 0 auto; padding-top: 80px; padding-right: calc(16px + env(safe-area-inset-right, 0px)); padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); padding-left: calc(16px + env(safe-area-inset-left, 0px)); box-sizing: border-box;">
         <article class="tool-card article-content glass-panel" style="padding: 32px 28px; border-radius: 16px;">
             <div class="liquid-glass-effect"></div>
             <h1>隐私政策</h1>

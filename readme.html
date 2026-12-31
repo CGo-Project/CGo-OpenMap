@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" glass-mode="liquid" header-mode="floating">
+<html lang="zh-CN" glass-mode="liquid" header-mode="floating" data-theme-color-light="#f8f9fa" data-theme-color-dark="#1a1a1a">
 
 <head>
     <meta charset="UTF-8">
@@ -11,6 +11,11 @@
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fa">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="CGo开放地图">
+    <meta name="application-name" content="CGo开放地图">
     <title>功能与开源说明 - CGo OpenMap 线路图开放平台</title>
 
     <!-- Anti-Flicker 防闪烁主题脚本 -->
@@ -38,12 +43,15 @@
         })();
     </script>
 
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.165846">
-    <script type="module" src="core/cgo-ui.js?v=261231.165846"></script>
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261231.165846">
+    <!-- iOS / 折叠屏 PWA 独立模式视口与旋转恢复（须在主题初始化之后执行，避免首帧 theme-color 误读） -->
+    <script src="core/pwa-viewport.js?v=261231.172518"></script>
+
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.172518">
+    <script type="module" src="core/cgo-ui.js?v=261231.172518"></script>
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261231.172518">
 
     <style>
         /* Web Components 未注册前优雅占位，防闪烁 */
@@ -65,6 +73,7 @@
             height: auto !important;
             overflow-x: hidden !important;
             overflow-y: auto !important;
+            background-color: var(--bg-color);
         }
 
         body.scrollable {
@@ -73,6 +82,7 @@
             color: var(--text-main);
             line-height: 1.6;
             min-height: 100vh;
+            min-height: var(--cgo-vh, 100dvh);
             display: flex;
             flex-direction: column;
             overflow-x: hidden !important;
@@ -122,7 +132,7 @@
             max-width: 1200px;
             width: 100%;
             margin: 0 auto;
-            padding: 24px 24px 56px;
+            padding: 24px calc(24px + env(safe-area-inset-right, 0px)) 56px calc(24px + env(safe-area-inset-left, 0px));
             box-sizing: border-box;
             flex: 1;
         }
@@ -453,7 +463,7 @@
 
         /* 页脚规范统一 */
         .portal-footer {
-            padding: 24px 20px;
+            padding: 24px calc(20px + env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
             text-align: center;
             background: var(--footer-bg);
             border-top: 1px solid var(--border-color);
@@ -547,7 +557,7 @@
         /* 响应式适配 (CGoUI 640px 唯一断点规范) */
         @media (max-width: 640px) {
             .portal-content {
-                padding: 20px 16px 40px;
+                padding: 20px calc(16px + env(safe-area-inset-right, 0px)) 40px calc(16px + env(safe-area-inset-left, 0px));
             }
 
             .features-grid {
@@ -936,7 +946,7 @@
         </div>
     </footer>
 
-    <script src="core/tool-theme.js?v=261231.165846"></script>
+    <script src="core/tool-theme.js?v=261231.172518"></script>
     <script>
         document.getElementById('backBtn')?.addEventListener('click', function () {
             if (document.referrer && document.referrer.indexOf(window.location.host) !== -1) {

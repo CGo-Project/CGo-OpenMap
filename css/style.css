@@ -95,12 +95,33 @@ body {
     -webkit-user-select: none !important;
     user-select: none !important;
     -webkit-tap-highlight-color: transparent !important;
+    width: 100%;
+    height: 100%;
     height: 100vh;
     /* Fallback for older browsers */
     height: 100dvh;
     /* Proper height for mobile browsers */
+    height: var(--cgo-vh, 100dvh);
+    background-color: var(--map-bg);
     margin: 0;
     padding: 0;
+}
+
+/* iOS / 折叠屏 PWA 独立模式视口回退：绕开旋转后 100dvh 停留在旧高度的 WebKit 缺陷 */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+    html,
+    body {
+        height: 100%;
+        height: 100vh;
+        height: var(--cgo-vh, 100vh);
+    }
+}
+
+html.cgo-pwa-standalone,
+html.cgo-pwa-standalone body {
+    height: 100%;
+    height: 100vh;
+    height: var(--cgo-vh, 100vh);
 }
 
 /* 
@@ -1064,7 +1085,7 @@ html.nb-fadein #map-content {
     color: var(--text-main) !important;
     width: 400px;
     max-width: 85%;
-    max-height: min(80vh, calc(100dvh - 30px));
+    max-height: min(80vh, calc(var(--cgo-vh, 100dvh) - 30px));
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     padding: 0;
@@ -1729,7 +1750,7 @@ html.nb-fadein #map-content {
     body.panel-sheet-collapsed #info-panel {
         display: flex !important;
         /* 90px = 20px把手感应区 + 70px panel-header min-height，完整显示标题区 */
-        top: calc(100dvh - 90px - env(safe-area-inset-bottom, 0px)) !important;
+        top: calc(var(--cgo-vh, 100dvh) - 90px - env(safe-area-inset-bottom, 0px)) !important;
         overflow: hidden !important;
     }
 
@@ -2394,7 +2415,7 @@ textarea {
         top: 60px !important;
         left: 0 !important;
         width: 360px !important;
-        height: calc(100dvh - 60px) !important;
+        height: calc(var(--cgo-vh, 100dvh) - 60px) !important;
         max-height: none !important;
         border-radius: 0 !important;
         border-right: 1px solid var(--border-color);

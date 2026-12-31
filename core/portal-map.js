@@ -229,15 +229,18 @@
         const safe = getSafeAreaInsets();
         const stageRect = state.stage.getBoundingClientRect();
         const header = document.getElementById('portal-tool-header');
-        let headerBottom = safe.top;
+        const isClassicHeader = document.documentElement.getAttribute('header-mode') === 'classic';
+        const isCompactHeader = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches;
+        const minHeaderBottom = safe.top + (isClassicHeader ? 60 : (isCompactHeader ? 64 : 72));
+        let headerBottom = minHeaderBottom;
         if (header) {
             const hRect = header.getBoundingClientRect();
-            if (hRect.height > 0) {
+            if (hRect.height > 0 && hRect.bottom > 0) {
                 headerBottom = Math.max(headerBottom, hRect.bottom);
             } else {
                 header.querySelectorAll('.header-island').forEach(island => {
                     const iRect = island.getBoundingClientRect();
-                    if (iRect.width > 0 && iRect.height > 0) {
+                    if (iRect.width > 0 && iRect.height > 0 && iRect.bottom > 0) {
                         headerBottom = Math.max(headerBottom, iRect.bottom);
                     }
                 });
@@ -1718,6 +1721,7 @@
 
         window.addEventListener('resize', scheduleRebuild);
         window.addEventListener('orientationchange', scheduleRebuild);
+        window.addEventListener('cgo:viewport-settled', scheduleRebuild);
         if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
             window.visualViewport.addEventListener('resize', scheduleRebuild);
         }

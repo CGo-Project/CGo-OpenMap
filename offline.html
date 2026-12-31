@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" glass-mode="liquid" header-mode="floating">
+<html lang="zh-CN" glass-mode="liquid" header-mode="floating" data-theme-color-light="#f8f9fa" data-theme-color-dark="#121212">
 
 <head>
     <script>
@@ -23,28 +23,46 @@
     <link rel="shortcut icon" href="./assets/icons/favicon.ico">
     <link rel="apple-touch-icon" href="./assets/icons/omicon2.png">
     <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fa">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="CGo开放地图">
+    <meta name="application-name" content="CGo开放地图">
 
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.165846">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261231.165846">
-    <script type="module" src="core/cgo-ui.js?v=261231.165846"></script>
-    <script src="city/data.js?v=261231.165846"></script>
+    <script src="core/pwa-viewport.js?v=261231.172518"></script>
+
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.172518">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261231.172518">
+    <script type="module" src="core/cgo-ui.js?v=261231.172518"></script>
+    <script src="city/data.js?v=261231.172518"></script>
 
     <style>
-        body {
-            min-height: 100dvh;
+        html {
+            height: auto;
+            min-height: 100%;
+            background-color: var(--bg-color, #f8f9fa);
+        }
+
+        html[data-theme="dark"] {
+            background-color: #121212;
+        }
+
+        body,
+        body.scrollable {
+            height: auto;
+            min-height: 100vh;
+            min-height: var(--cgo-vh, 100dvh);
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px 16px;
+            padding: calc(env(safe-area-inset-top, 0px) + 24px) calc(env(safe-area-inset-right, 0px) + 16px) calc(env(safe-area-inset-bottom, 0px) + 24px) calc(env(safe-area-inset-left, 0px) + 16px);
             box-sizing: border-box;
             background-color: var(--bg-color, #f8f9fa);
             color: var(--text-main, #1f2328);
@@ -225,6 +243,46 @@
             border-color: rgba(255, 255, 255, 0.1);
         }
 
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                background-color: #121212;
+            }
+
+            :root:not([data-theme="light"]) body {
+                background-color: #121212;
+                color: #e6edf3;
+            }
+
+            :root:not([data-theme="light"]) .offline-card {
+                background: rgba(30, 30, 30, 0.85);
+                border-color: rgba(255, 255, 255, 0.1);
+                box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+            }
+
+            :root:not([data-theme="light"]) .offline-desc {
+                color: #8b949e;
+            }
+
+            :root:not([data-theme="light"]) .btn-secondary {
+                background: rgba(255, 255, 255, 0.08);
+                border-color: rgba(255, 255, 255, 0.15);
+            }
+
+            :root:not([data-theme="light"]) .cached-cities-card {
+                background: rgba(255, 255, 255, 0.04);
+                border-color: rgba(255, 255, 255, 0.08);
+            }
+
+            :root:not([data-theme="light"]) .cached-cities-header {
+                color: #e6edf3;
+            }
+
+            :root:not([data-theme="light"]) .cached-city-btn {
+                background: rgba(45, 45, 45, 0.8);
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+
         .cached-city-btn:hover {
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -245,7 +303,7 @@
 
         .reconnect-toast {
             position: fixed;
-            top: 24px;
+            top: calc(env(safe-area-inset-top, 0px) + 24px);
             left: 50%;
             transform: translateX(-50%);
             background: #1f883d;
@@ -276,7 +334,7 @@
     </style>
 </head>
 
-<body>
+<body class="scrollable">
     <div id="reconnectToast" class="reconnect-toast" style="display: none;">
         <cgo-icon name="check-circle" size="18"></cgo-icon>
         <span>网络已恢复，正在返回主界面...</span>

@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261231.165846";
+const APP_VERSION = "261231.172518";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -4632,10 +4632,13 @@ init();
         if (typeof enforceBoundaries === 'function') enforceBoundaries();
         lastWidth = currentWidth;
     }
-    window.addEventListener('resize', () => {
+    function scheduleResponsiveSwitch() {
         if (resizeTimer) clearTimeout(resizeTimer);
         resizeTimer = setTimeout(handleResponsiveSwitch, 150);
-    });
+    }
+    window.addEventListener('resize', scheduleResponsiveSwitch);
+    window.addEventListener('orientationchange', scheduleResponsiveSwitch);
+    window.addEventListener('cgo:viewport-settled', scheduleResponsiveSwitch);
 
     // CGoUI 升级：将模块化后的核心函数与变量挂载到全局 window 作用域，确保行内 HTML onclick 事件和跨文件交互正常
     window.selectStation = selectStation;
