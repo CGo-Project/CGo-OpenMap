@@ -15,7 +15,6 @@
         searchCity: "红河",
         center: { x: 956, y: 566 },
         defaultScale: 0.95,
-        minScale: 0.3,
         mapSize: { width: 1850, height: 1300 },
         maintainers: [{ name: "Zihuanana", role: "城市主理人", github: "https://github.com/Zihuanana" }],
         LINE_META: {},
@@ -57,7 +56,7 @@
     };
 
     function getAssetVersion() {
-        return (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261231.122201";
+        return (typeof window !== "undefined" && window.CGO_ASSET_VERSION) || "261231.123412";
     }
 
     function loadStationBoardModules() {
@@ -120,7 +119,6 @@
         themeColor: "#1CAE7D",
         themeColorDark: "#7BE6C1",
         defaultScale: City.defaultScale,
-        minScale: City.minScale,
         mapSize: City.mapSize,
         center: City.center,
         searchCity: City.searchCity,

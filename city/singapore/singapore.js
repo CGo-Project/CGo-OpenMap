@@ -346,7 +346,6 @@
             layer.appendChild(pair);
         }
     };
-    City.minScale = 0.1;
     City.isTramLine = function (id) { return this.TRAM_LINES.includes(id); };
     City.isTramStation = function (s) { return Boolean(s?.relatedLines?.some(id => this.isTramLine(id))); };
     City.formatOwnerName = raw => raw || 'SMRT / 新捷运';

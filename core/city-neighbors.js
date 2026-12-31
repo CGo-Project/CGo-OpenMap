@@ -492,10 +492,14 @@
         window.currentY = ch / 2 - at[1] * s;
         lastScale = s;
         window.updateMapTransform();
-        const slider = document.getElementById("mz-slider");
-        if (slider) slider.value = s;
-        const zv = document.getElementById("zoom-val");
-        if (zv) zv.innerText = Math.round(s * 100) + "%";
+        if (typeof window.syncZoomControls === "function") {
+            window.syncZoomControls();
+        } else {
+            const slider = document.getElementById("mz-slider");
+            if (slider) slider.value = s;
+            const zv = document.getElementById("zoom-val");
+            if (zv) zv.innerText = Math.round(s * 100) + "%";
+        }
         setTimeout(() => {
             releaseArrivalMask();
             setTimeout(() => {

@@ -3997,6 +3997,183 @@ section('线上编辑器：不提供在线城市库，已有城市只能从本�
         !portalEmojiRe.test(hbSrc) &&
         !portalEmojiRe.test(hbEditorHtmlSrc),
         'HostBridge: PipelineSurgical 导出 buildProjectFromCityData 且 editor/index.html 图标已注册零 Emoji');
+
+    // ========================================================================
+    // 城市缩放范围（minZoomPercent / maxZoomPercent）回归自检
+    // ========================================================================
+    section('城市缩放范围 (minZoomPercent / maxZoomPercent)');
+    const zoomBadCities = [];
+    const zoomLegacyCities = [];
+    for (const cid of portalRegIds) {
+        const meta = portalReg[cid] || {};
+        const minP = meta.minZoomPercent;
+        const maxP = meta.maxZoomPercent;
+        const valid = typeof minP === 'number' && Number.isFinite(minP) && minP > 0 &&
+            typeof maxP === 'number' && Number.isFinite(maxP) && maxP > 0 &&
+            minP <= maxP;
+        if (!valid) zoomBadCities.push(cid);
+        if (Object.prototype.hasOwnProperty.call(meta, 'minScale') ||
+            Object.prototype.hasOwnProperty.call(meta, 'maxScale')) {
+            zoomLegacyCities.push(cid);
+        }
+    }
+    check(zoomBadCities.length === 0 && portalRegIds.length > 0,
+        `ZoomLimits: 全部 ${portalRegIds.length} 座注册城市均显式配置合法 minZoomPercent / maxZoomPercent${zoomBadCities.length ? '（异常：' + zoomBadCities.join(',') + '）' : ''}`);
+    check(zoomLegacyCities.length === 0,
+        `ZoomLimits: CITY_REGISTRY 不再残留旧字段 minScale / maxScale${zoomLegacyCities.length ? '（残留：' + zoomLegacyCities.join(',') + '）' : ''}`);
+
+    const coreScriptSrc = fs.readFileSync(path.join(ROOT, 'core/script.js'), 'utf8');
+    const zoomBlockMatch = coreScriptSrc.match(/const DEFAULT_MIN_SCALE = [\s\S]*?function clearScaleLimitsOverride\([^)]*\) \{[\s\S]*?\n\}/);
+    check(Boolean(zoomBlockMatch), 'ZoomLimits: core/script.js 包含缩放百分比解析与覆盖控制块');
+    if (zoomBlockMatch) {
+        let activeMockCity = {};
+        let transformCalls = 0;
+        const zoomDom = {};
+        const makeZoomEl = () => ({
+            min: '', max: '', step: '', value: '', disabled: false, innerText: '', title: '',
+            attrs: {},
+            classes: new Set(),
+            classList: {
+                toggle(name, flag) {
+                    const el = this._el;
+                    if (flag) el.classes.add(name);
+                    else el.classes.delete(name);
+                }
+            },
+            setAttribute(k, v) { this.attrs[k] = v; },
+            getAttribute(k) { return this.attrs[k]; },
+            removeAttribute(k) { delete this.attrs[k]; if (k === 'disabled') this.disabled = false; }
+        });
+        ['mz-slider', 'mz-in', 'mz-out', 'zoom-val'].forEach((id) => {
+            const el = makeZoomEl();
+            el.classList._el = el;
+            zoomDom[id] = el;
+        });
+        const zoomCtx = vmMod.createContext({
+            currentScale: 1.0,
+            currentX: 0,
+            currentY: 0,
+            mapContainer: { clientWidth: 1000, clientHeight: 800 },
+            mapContent: { classList: { add() {} } },
+            getActiveCity: () => activeMockCity,
+            enforceBoundaries: () => {},
+            updateMapTransform: () => { transformCalls++; },
+            document: { getElementById: (id) => zoomDom[id] || null }
+        });
+        vmMod.runInContext(zoomBlockMatch[0], zoomCtx);
+
+        activeMockCity = { minZoomPercent: 80, maxZoomPercent: 250 };
+        const limNum = zoomCtx.getScaleLimits();
+        check(limNum.min === 0.8 && limNum.max === 2.5 && limNum.minPercent === 80 && limNum.maxPercent === 250,
+            'ZoomLimits: 支持纯数字百分比 minZoomPercent / maxZoomPercent 解析');
+
+        activeMockCity = { minZoomPercent: '33.5%', maxZoomPercent: '180%' };
+        const limStr = zoomCtx.getScaleLimits();
+        check(limStr.min === 0.335 && limStr.max === 1.8,
+            'ZoomLimits: 支持带 % 字符串与小数百分比解析');
+
+        activeMockCity = { minZoomPercent: '0x50', maxZoomPercent: '1e2' };
+        const limNonDecimal = zoomCtx.getScaleLimits();
+        check(limNonDecimal.min === 0.5 && limNonDecimal.max === 3.0,
+            'ZoomLimits: 拒绝 0x50 / 1e2 等非十进制配置字符串');
+
+        activeMockCity = { minScale: 0.2, maxScale: 4.0 };
+        const limLegacy = zoomCtx.getScaleLimits();
+        check(limLegacy.min === 0.2 && limLegacy.max === 4.0,
+            'ZoomLimits: 向下兼容旧字段 minScale / maxScale');
+
+        activeMockCity = { minZoomPercent: 90, maxZoomPercent: 220, minScale: 0.1, maxScale: 5.0 };
+        const limPriority = zoomCtx.getScaleLimits();
+        check(limPriority.min === 0.9 && limPriority.max === 2.2,
+            'ZoomLimits: minZoomPercent / maxZoomPercent 优先于旧 minScale / maxScale');
+
+        activeMockCity = { minZoomPercent: 200, maxZoomPercent: 80 };
+        const limSwap = zoomCtx.getScaleLimits();
+        check(limSwap.min === 2.0 && limSwap.max === 2.0,
+            'ZoomLimits: min > max 倒挂时自动保护为 max >= min');
+
+        activeMockCity = { minZoomPercent: -20, maxZoomPercent: 0 };
+        const limInvalid = zoomCtx.getScaleLimits();
+        check(limInvalid.min === 0.5 && limInvalid.max === 3.0,
+            'ZoomLimits: 非正或非法百分比安全回退默认 50% ~ 300%');
+
+        activeMockCity = { minZoomPercent: 100, maxZoomPercent: 200 };
+        zoomCtx.currentScale = 0.4;
+        zoomCtx.syncZoomControls();
+        check(zoomDom['mz-out'].disabled === false &&
+            zoomDom['mz-out'].attrs['aria-disabled'] === 'true' &&
+            zoomDom['mz-out'].classes.has('is-disabled') &&
+            zoomDom['mz-in'].attrs['aria-disabled'] === 'false' &&
+            zoomDom['mz-slider'].step === 'any' &&
+            zoomDom['mz-slider'].min === '1' && zoomDom['mz-slider'].max === '2' &&
+            zoomDom['mz-slider'].attrs['aria-valuenow'] === '100',
+            'ZoomLimits: syncZoomControls 使用 step=any 与 aria-disabled/.is-disabled（不设原生 disabled 丢焦点）');
+
+        zoomCtx.setScaleLimitsOverride({ min: 0.2, max: 6.0 });
+        const limOver = zoomCtx.getScaleLimits();
+        const limOther = zoomCtx.getScaleLimits({ minZoomPercent: 120, maxZoomPercent: 180 });
+        check(limOver.min === 0.2 && limOver.max === 6.0 &&
+            limOther.min === 1.2 && limOther.max === 1.8,
+            'ZoomLimits: getScaleLimits(cityOverride) 在临时覆盖期仍返回指定城市范围');
+
+        // 视口中心缩放锚点验证：退出覆盖重新钳制时保持视口中心 (500, 400) 不跳回原点
+        zoomCtx.currentScale = 4.0;
+        zoomCtx.currentX = 500 - 100 * 4.0; // mapX=100 位于视口中心
+        zoomCtx.currentY = 400 - 200 * 4.0; // mapY=200 位于视口中心
+        transformCalls = 0;
+        zoomCtx.clearScaleLimitsOverride();
+        const limRestored = zoomCtx.getScaleLimits();
+        const centerMapX = (500 - zoomCtx.currentX) / zoomCtx.currentScale;
+        const centerMapY = (400 - zoomCtx.currentY) / zoomCtx.currentScale;
+        check(limRestored.min === 1.0 && limRestored.max === 2.0 &&
+            zoomCtx.currentScale === 2.0 &&
+            Math.abs(centerMapX - 100) < 1e-6 && Math.abs(centerMapY - 200) < 1e-6 &&
+            transformCalls === 1,
+            'ZoomLimits: clearScaleLimitsOverride 按视口中心重新钳制不跳回原点');
+
+        zoomCtx.setScaleLimitsOverride({ min: 0.2, max: 6.0 });
+        zoomCtx.currentScale = 3.5;
+        transformCalls = 0;
+        zoomCtx.clearScaleLimitsOverride({ skipTransform: true });
+        check(zoomCtx.currentScale === 2.0 && transformCalls === 0,
+            'ZoomLimits: clearScaleLimitsOverride({ skipTransform: true }) 跳过多余中间帧重绘');
+    }
+
+    check(/currentScale\s*=\s*clampScale\(currentScale\)/.test(coreScriptSrc) &&
+        /currentScale\s*=\s*clampScale\(1\.4\)/.test(coreScriptSrc) &&
+        /Object\.defineProperty\(window,\s*'currentScale'[\s\S]*?syncZoomControls\(\)/.test(coreScriptSrc) &&
+        /function triggerUpdateZoom\(newScale\)\s*\{[\s\S]*?applyCenteredScale\(newScale/.test(coreScriptSrc) &&
+        /const defScale = clampScale\(getActiveCity\(\)\.defaultScale \|\| 1\.1\)/.test(coreScriptSrc) &&
+        /window\.setScaleLimitsOverride = setScaleLimitsOverride/.test(coreScriptSrc) &&
+        /window\.clearScaleLimitsOverride = clearScaleLimitsOverride/.test(coreScriptSrc) &&
+        /window\.syncZoomControls = syncZoomControls/.test(coreScriptSrc),
+        'ZoomLimits: init / selectStation / triggerUpdateZoom / window.currentScale / 右键重置均已封堵旁路');
+
+    const ohSrc = fs.readFileSync(path.join(ROOT, 'core/shared/tools/opening-history.js'), 'utf8');
+    check(/const nextMin = cur\.min > 0\.5 \? cur\.min : Math\.min\(cur\.min, SCALE_FLOOR\)/.test(ohSrc) &&
+        /popScaleLimit\(\{\s*skipTransform:\s*Boolean\(prev && window\.setMapView\)\s*\}\)/.test(ohSrc),
+        'ZoomLimits: opening-history 尊重高于 50% 的防截图最小缩放下限并透传 skipTransform');
+
+    const legacyCityFiles = [
+        'city/singapore/singapore.js',
+        'city/dubai/dubai.js',
+        'city/nanchang/nanchang.js',
+        'city/taiyuan/taiyuan.js',
+        'city/honghe/honghe.js',
+        'city/urumqi/urumqi.js',
+        'city/guiyang/guiyang.js'
+    ];
+    const residualLegacy = legacyCityFiles.filter((rel) =>
+        /\b(?:minScale|maxScale)\b/.test(fs.readFileSync(path.join(ROOT, rel), 'utf8')));
+    check(residualLegacy.length === 0,
+        `ZoomLimits: 7 座城市业务脚本已清理冗余旧字段 minScale / maxScale${residualLegacy.length ? '（残留：' + residualLegacy.join(',') + '）' : ''}`);
+
+    const zoomMainHtmlSrc = fs.readFileSync(path.join(ROOT, 'main.html'), 'utf8');
+    const zoomStyleCssSrc = fs.readFileSync(path.join(ROOT, 'css/style.css'), 'utf8');
+    check(/id="mz-slider"[^>]*step="any"/.test(zoomMainHtmlSrc) &&
+        /#modern-zoom-control button\.is-disabled\s*\{/.test(zoomStyleCssSrc) &&
+        /#mz-slider:disabled\s*\{/.test(zoomStyleCssSrc),
+        'ZoomLimits: main.html 滑块步长已设为 any 且 css/style.css 已含 .is-disabled 与 #mz-slider:disabled 样式');
 })().then(finish, err => { failed++; console.log('  ✗ 本地目录载入自检异常：' + (err && err.stack || err)); finish(); });
 
 function finish() {

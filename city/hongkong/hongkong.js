@@ -813,15 +813,22 @@
         const chipH = document.getElementById("hk-focus-chip") ? 70 : 0;   // 綫路單獨顯示時底部的提示膠囊
         const vw = cont.clientWidth - reserveW - left, vh = cont.clientHeight - reserveH - top - chipH;
         const bw = Math.max(...xs) - Math.min(...xs) + pad * 2, bh = Math.max(...ys) - Math.min(...ys) + pad * 2;
-        const scale = Math.max(0.5, Math.min(1.6, vw / bw, vh / bh));
+        const rawScale = Math.min(1.6, vw / bw, vh / bh);
+        const scale = typeof window.clampScale === "function"
+            ? window.clampScale(rawScale)
+            : Math.max(0.5, rawScale);
         const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
         window.currentScale = scale;
         window.currentX = left + vw / 2 - cx * scale;
         window.currentY = top + vh / 2 - cy * scale;
         content.classList.add("animate-zoom");
         window.updateMapTransform();
-        const slider = document.getElementById("mz-slider");
-        if (slider) slider.value = scale;
+        if (typeof window.syncZoomControls === "function") {
+            window.syncZoomControls();
+        } else {
+            const slider = document.getElementById("mz-slider");
+            if (slider) slider.value = scale;
+        }
         setTimeout(() => content.classList.remove("animate-zoom"), 400);
     }
 

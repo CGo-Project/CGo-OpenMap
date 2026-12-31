@@ -247,6 +247,8 @@ const CITY_REGISTRY = {
         mainLogic: "./city/shanghai/shanghai.js",
         center: { x: 1000, y: 800 },   // 初始视口居中坐标
         defaultScale: 1.0,              // 初始缩放比例
+        minZoomPercent: 50,             // 最小缩放百分比（缺省 50，支持数字或 "50%" 字符串）
+        maxZoomPercent: 300,            // 最大缩放百分比（缺省 300，支持数字或 "300%" 字符串）
         mapSize: { width: 2200, height: 1800 }, // 画布总尺寸 (px)
         searchCity: "上海",             // 高德行政区检索名称
         title: "CGo OpenMap - 上海轨道交通线路图",
@@ -390,7 +392,8 @@ const linesData = [
 "hongkong": {
     lineWidth: 8.15,                       // 本城示意图线宽，邻城据此换算影子比例
     shadowDeco: "./city/hongkong/assets/hongkong_deco.svg", // 作为影子时的底图（可选）
-    minScale: 0.18,                        // 允许缩得更小，才能同屏看到两座城市
+    minZoomPercent: 18,                    // 最小缩放百分比（允许缩得更小，才能同屏看到两座城市）
+    maxZoomPercent: 300,                   // 最大缩放百分比
     neighbors: [{
         id: "shenzhen", edge: "top",       // 邻城在本城哪一侧：top / bottom / left / right
         scale: 1.5, offset: { x: -1050.64, y: -2046.9 }, // 本城坐标 = offset + scale × 邻城坐标
@@ -404,7 +407,7 @@ const linesData = [
   URL 带 `nbfrom` / `at`（邻城坐标与等效缩放）/ `sel`（可选，落地后选中的车站），到达后还原同一画面再滑回邻城画布；
 - **双城并看**：缩放低于「本城 ∪ 邻城」刚好装进视口的比例时，边界放宽到两城并集，点击影子直接进入；
 - 两侧的 `scale` / `offset` 必须互为逆变换；`scale` 建议取两图线宽之比，保证影子与本城线路粗细一致；
-- 城市可声明 `minScale` / `maxScale` 覆盖默认缩放范围（0.5 ~ 3.0）。
+- 城市可声明 `minZoomPercent` / `maxZoomPercent`（百分比，缺省 `50` ~ `300`，支持纯数字或 `"80%"` 字符串）覆盖默认缩放范围，提高 `minZoomPercent` 可防止用户缩小至全图后直接截图；引擎仍向下兼容旧字段 `minScale` / `maxScale`（同时存在时百分比字段优先）。
 
 ### 4.5 可定制模块化车站信息板（`core/station-board.js`）
 

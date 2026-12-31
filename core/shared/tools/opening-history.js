@@ -552,20 +552,37 @@
      * 画布接管
      * ==================================================================== */
 
-    /** 临时放宽当前城市的缩放范围：特写要 6 倍、全图取景比默认下限还小 */
+    /** 临时放宽当前城市的缩放范围：特写要 6 倍；若城市显式提高最小缩放下限（>50%）用于防截图，则保持该下限不压低 */
     function pushScaleLimit() {
+        if (state.scaleOverrideActive || state.scaleCity) return;
+        const cur = typeof window.getScaleLimits === "function"
+            ? window.getScaleLimits()
+            : { min: 0.5, max: 3 };
+        const nextMin = cur.min > 0.5 ? cur.min : Math.min(cur.min, SCALE_FLOOR);
+        const nextMax = Math.max(cur.max, ZOOM.max);
+        if (nextMin >= cur.min && nextMax <= cur.max) return;
+        if (typeof window.setScaleLimitsOverride === "function") {
+            if (window.setScaleLimitsOverride({ min: nextMin, max: nextMax })) {
+                state.scaleOverrideActive = true;
+            }
+            return;
+        }
         const city = window.CURRENT_CITY;
         if (!city || city._cgoOhScale !== undefined) return;
-        const max = typeof city.maxScale === "number" ? city.maxScale : 3;
-        const min = typeof city.minScale === "number" ? city.minScale : 0.5;
-        if (max >= ZOOM.max && min <= SCALE_FLOOR) return;
-        city._cgoOhScale = { max: max, min: min };
-        city.maxScale = Math.max(max, ZOOM.max);
-        city.minScale = Math.min(min, SCALE_FLOOR);
+        city._cgoOhScale = { max: cur.max, min: cur.min };
+        city.maxScale = nextMax;
+        city.minScale = nextMin;
         state.scaleCity = city;
     }
 
-    function popScaleLimit() {
+    function popScaleLimit(options) {
+        if (state.scaleOverrideActive) {
+            state.scaleOverrideActive = false;
+            if (typeof window.clearScaleLimitsOverride === "function") {
+                window.clearScaleLimitsOverride({ skipTransform: Boolean(options && options.skipTransform) });
+            }
+            return;
+        }
         const city = state.scaleCity;
         state.scaleCity = null;
         if (!city || !city._cgoOhScale) return;
@@ -650,9 +667,9 @@
         unwatchCallouts();
         stageHost()?.classList.remove(STAGE_CLASS);
         clearMarks();
-        popScaleLimit();
         const prev = state.prevView;
         state.prevView = null;
+        popScaleLimit({ skipTransform: Boolean(prev && window.setMapView) });
         // 原样还原接管前的 x / y / scale 三项。早先只还原缩放再 centerMap()，等于回城市默认中心——
         // 用户先拖到某片区域再打开演示，关掉后镜头就丢了（上游审查意见 #3）。
         if (prev && window.setMapView) {

@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261231.122201";
+const APP_VERSION = "261231.123412";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -333,19 +333,176 @@ let lastSelectedStationId = null; // 当前选中的车站 ID
 let HeadlessSvgRenderer = null;
 let isMapDragging = false;        // 地图是否处于拖拽状态
 
+const DEFAULT_MIN_SCALE = 0.5;
+const DEFAULT_MAX_SCALE = 3.0;
+const ABSOLUTE_MIN_SCALE = 0.05;
+let scaleLimitsOverride = null;
+
 /**
- * 当前城市允许的缩放范围（城市可在配置中声明 minScale / maxScale，缺省 0.5 ~ 3.0）。
- * 例如与邻城衔接的城市需要缩得更小，才能在同一视口里同时看到两座城市。
+ * 解析百分比形式的缩放值（如 80 -> 0.8、"80%" -> 0.8）；非正或非法返回 null。
  */
-function getScaleLimits() {
-    const city = getActiveCity();
-    const min = typeof city.minScale === 'number' ? city.minScale : 0.5;
-    const max = typeof city.maxScale === 'number' ? city.maxScale : 3.0;
-    return { min, max };
+function parseZoomPercentValue(raw) {
+    if (typeof raw === 'number') {
+        return Number.isFinite(raw) && raw > 0 ? raw / 100 : null;
+    }
+    if (typeof raw === 'string') {
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        const normalized = trimmed.endsWith('%') ? trimmed.slice(0, -1).trim() : trimmed;
+        if (!/^\+?\d+(?:\.\d+)?$/.test(normalized)) return null;
+        const num = Number(normalized);
+        return Number.isFinite(num) && num > 0 ? num / 100 : null;
+    }
+    return null;
 }
+
+/**
+ * 解析倍率或百分比形式的缩放值（兼容旧字段 minScale / maxScale）。
+ */
+function parseScaleNumberValue(raw) {
+    if (typeof raw === 'string' && raw.trim().endsWith('%')) {
+        return parseZoomPercentValue(raw);
+    }
+    if (typeof raw === 'number') {
+        return Number.isFinite(raw) && raw > 0 ? raw : null;
+    }
+    return null;
+}
+
+/**
+ * 当前城市允许的缩放范围。
+ * 优先级：临时覆盖 > minZoomPercent / maxZoomPercent（百分比）> minScale / maxScale（兼容旧倍率）> 缺省 50% ~ 300%。
+ */
+function getScaleLimits(cityOverride) {
+    let min;
+    let max;
+    if (!cityOverride && scaleLimitsOverride && Number.isFinite(scaleLimitsOverride.min) && Number.isFinite(scaleLimitsOverride.max)) {
+        min = scaleLimitsOverride.min;
+        max = scaleLimitsOverride.max;
+    } else {
+        const city = cityOverride || getActiveCity() || {};
+        min = parseZoomPercentValue(city.minZoomPercent)
+            ?? parseScaleNumberValue(city.minScale)
+            ?? DEFAULT_MIN_SCALE;
+        max = parseZoomPercentValue(city.maxZoomPercent)
+            ?? parseScaleNumberValue(city.maxScale)
+            ?? DEFAULT_MAX_SCALE;
+    }
+    min = Math.max(ABSOLUTE_MIN_SCALE, min);
+    max = Math.max(min, max);
+    return {
+        min,
+        max,
+        minPercent: Math.round(min * 10000) / 100,
+        maxPercent: Math.round(max * 10000) / 100
+    };
+}
+
 function clampScale(v) {
     const { min, max } = getScaleLimits();
+    if (!Number.isFinite(v)) {
+        return Number.isFinite(currentScale) ? Math.min(max, Math.max(min, currentScale)) : min;
+    }
     return Math.min(max, Math.max(min, v));
+}
+
+/**
+ * 以视口中心为锚点应用缩放并同步控件状态。
+ */
+function applyCenteredScale(targetScale, options = {}) {
+    const { animate = false } = options;
+    const prevScale = Number.isFinite(currentScale) && currentScale > 0 ? currentScale : 1;
+    const newScale = clampScale(Number(targetScale));
+    if (Math.abs(newScale - prevScale) < 1e-6) {
+        syncZoomControls();
+        return false;
+    }
+    if (animate && mapContent) mapContent.classList.add('animate-zoom');
+    if (mapContainer && mapContainer.clientWidth > 0 && mapContainer.clientHeight > 0) {
+        const containerW = mapContainer.clientWidth;
+        const containerH = mapContainer.clientHeight;
+        const oldOffsetX = (containerW / 2) - currentX;
+        const oldOffsetY = (containerH / 2) - currentY;
+        const scaleRatio = newScale / prevScale;
+        currentX = (containerW / 2) - (oldOffsetX * scaleRatio);
+        currentY = (containerH / 2) - (oldOffsetY * scaleRatio);
+    }
+    currentScale = newScale;
+    if (typeof enforceBoundaries === 'function' && mapContainer) enforceBoundaries();
+    if (typeof updateMapTransform === 'function' && mapContent) updateMapTransform();
+    syncZoomControls();
+    return true;
+}
+
+/**
+ * 同步缩放滑块、数值文本与放大/缩小按钮极限禁用态。
+ */
+function syncZoomControls() {
+    const { min, max } = getScaleLimits();
+    const clamped = Math.min(max, Math.max(min, Number.isFinite(currentScale) ? currentScale : min));
+    const pct = Math.round(clamped * 100);
+    const minPct = Math.round(min * 100);
+    const maxPct = Math.round(max * 100);
+    const locked = (max - min) < 1e-4;
+
+    const mzSlider = document.getElementById('mz-slider');
+    if (mzSlider) {
+        mzSlider.min = String(min);
+        mzSlider.max = String(max);
+        mzSlider.step = 'any';
+        mzSlider.value = String(clamped);
+        mzSlider.disabled = locked;
+        mzSlider.setAttribute('aria-valuemin', String(minPct));
+        mzSlider.setAttribute('aria-valuemax', String(maxPct));
+        mzSlider.setAttribute('aria-valuenow', String(pct));
+        mzSlider.setAttribute('aria-valuetext', `${pct}%`);
+    }
+
+    const zoomVal = document.getElementById('zoom-val');
+    if (zoomVal) zoomVal.innerText = pct + '%';
+
+    const atMax = clamped >= max - 1e-4;
+    const atMin = clamped <= min + 1e-4;
+    const btnIn = document.getElementById('mz-in');
+    if (btnIn) {
+        btnIn.removeAttribute('disabled');
+        btnIn.setAttribute('aria-disabled', String(atMax));
+        btnIn.classList?.toggle('is-disabled', atMax);
+        btnIn.title = atMax ? `已达最大缩放 (${maxPct}%)` : '放大';
+    }
+    const btnOut = document.getElementById('mz-out');
+    if (btnOut) {
+        btnOut.removeAttribute('disabled');
+        btnOut.setAttribute('aria-disabled', String(atMin));
+        btnOut.classList?.toggle('is-disabled', atMin);
+        btnOut.title = atMin ? `已达最小缩放 (${minPct}%)` : '缩小';
+    }
+}
+
+/**
+ * 供「开通历史」等临时放宽视口的工具使用，替代直接篡改城市配置对象。
+ */
+function setScaleLimitsOverride(limits) {
+    if (!limits || typeof limits !== 'object') return false;
+    const min = Number(limits.min);
+    const max = Number(limits.max);
+    if (!Number.isFinite(min) || !Number.isFinite(max)) return false;
+    const safeMin = Math.max(ABSOLUTE_MIN_SCALE, min);
+    scaleLimitsOverride = { min: safeMin, max: Math.max(safeMin, max) };
+    syncZoomControls();
+    return true;
+}
+
+function clearScaleLimitsOverride(options = {}) {
+    scaleLimitsOverride = null;
+    if (options && options.skipTransform) {
+        currentScale = clampScale(currentScale);
+        syncZoomControls();
+        return;
+    }
+    if (!applyCenteredScale(currentScale, { animate: false })) {
+        syncZoomControls();
+    }
 }
 
 /**
@@ -406,10 +563,12 @@ async function init() {
     renderStations();
 
     renderLegend();
+    currentScale = clampScale(currentScale);
     bindEvents();
     initInputControls()
     initTheme();
     centerMap();
+    syncZoomControls();
     handleUrlParams();
 }
 
@@ -1538,10 +1697,7 @@ function selectStation(sid, pageX, pageY, initialTabIndex = 0) {
         const focus = getViewportCenter();
         currentX = focus.x - (s.x * currentScale);
         currentY = focus.y - (s.y * currentScale);
-        const zoomVal = document.getElementById('zoom-val');
-        const mzSlider = document.getElementById('mz-slider');
-        if (mzSlider) mzSlider.value = currentScale;
-        if (zoomVal) zoomVal.innerText = Math.round(currentScale * 100) + '%';
+        syncZoomControls();
         enforceBoundaries();
         updateMapTransform();
         if (shouldMoveFocus) focusPanelTitle();
@@ -1575,7 +1731,7 @@ function selectStation(sid, pageX, pageY, initialTabIndex = 0) {
             mapContent.classList.add('animate-zoom');
             document.body.classList.add('mobile-split-active');
             infoPanel.style.display = 'flex';
-            currentScale = 1.4;
+            currentScale = clampScale(1.4);
             // 底部抽屉与浮层遮挡由 getViewportCenter 统一扣除，落点即上半可用区的中心
             const focus = getViewportCenter();
             const targetVisualX = focus.x;
@@ -1594,10 +1750,7 @@ function selectStation(sid, pageX, pageY, initialTabIndex = 0) {
                 showPanelAt(pageX, pageY);
             }
         }
-        const zoomVal = document.getElementById('zoom-val');
-        const mzSlider = document.getElementById('mz-slider');
-        if (mzSlider) mzSlider.value = currentScale;
-        if (zoomVal) zoomVal.innerText = Math.round(currentScale * 100) + '%';
+        syncZoomControls();
         enforceBoundaries();
         updateMapTransform();
         if (shouldMoveFocus) focusPanelTitle();
@@ -1710,35 +1863,37 @@ function bindEvents() {
         bindSearchAndLegendEvents();
     }
 
-    const zoomVal = document.getElementById('zoom-val');
     const mzSlider = document.getElementById('mz-slider');
     const btnIn = document.getElementById('mz-in');
     const btnOut = document.getElementById('mz-out');
     const updateZoom = (val) => {
         hideLineTooltipNow();
-        const newScale = clampScale(parseFloat(val));
-        mapContent.classList.add('animate-zoom');
-        const containerW = mapContainer.clientWidth;
-        const containerH = mapContainer.clientHeight;
-        const oldOffsetX = (containerW / 2) - currentX;
-        const oldOffsetY = (containerH / 2) - currentY;
-        const scaleRatio = newScale / currentScale;
-        currentX = (containerW / 2) - (oldOffsetX * scaleRatio);
-        currentY = (containerH / 2) - (oldOffsetY * scaleRatio);
-        currentScale = newScale;
-        enforceBoundaries();
-        if (mzSlider) mzSlider.value = newScale;
-        if (zoomVal) zoomVal.innerText = Math.round(newScale * 100) + '%';
-        updateMapTransform();
+        return applyCenteredScale(parseFloat(val), { animate: true });
     };
     if (mzSlider) {
-        const { min, max } = getScaleLimits();
-        mzSlider.min = String(min);
-        mzSlider.max = String(max);
         mzSlider.addEventListener('input', (e) => updateZoom(e.target.value));
     }
-    if (btnIn) btnIn.addEventListener('click', () => updateZoom(currentScale + 0.1));
-    if (btnOut) btnOut.addEventListener('click', () => updateZoom(currentScale - 0.1));
+    syncZoomControls();
+    if (btnIn) btnIn.addEventListener('click', () => {
+        const { max } = getScaleLimits();
+        const maxPct = Math.round(max * 100);
+        if (btnIn.getAttribute('aria-disabled') === 'true') {
+            announce(`已达最大缩放 ${maxPct}%`);
+            return;
+        }
+        updateZoom(currentScale + 0.1);
+        if (currentScale >= max - 1e-4) announce(`已达最大缩放 ${maxPct}%`);
+    });
+    if (btnOut) btnOut.addEventListener('click', () => {
+        const { min } = getScaleLimits();
+        const minPct = Math.round(min * 100);
+        if (btnOut.getAttribute('aria-disabled') === 'true') {
+            announce(`已达最小缩放 ${minPct}%`);
+            return;
+        }
+        updateZoom(currentScale - 0.1);
+        if (currentScale <= min + 1e-4) announce(`已达最小缩放 ${minPct}%`);
+    });
     const stationClickHandler = (e) => {
         const nodeTarget = e.target.closest('.station');
         const labelTarget = e.target.closest('.label-group');
@@ -2083,10 +2238,7 @@ function setMapView(view) {
     if (Number.isFinite(view.y)) currentY = view.y;
     enforceBoundaries();
     updateMapTransform();
-    const slider = document.getElementById('mz-slider');
-    if (slider) slider.value = currentScale;
-    const zoomVal = document.getElementById('zoom-val');
-    if (zoomVal) zoomVal.innerText = Math.round(currentScale * 100) + '%';
+    syncZoomControls();
     return true;
 }
 
@@ -2989,12 +3141,8 @@ function updateTooltipPos(x, y) {
 }
 
 function triggerUpdateZoom(newScale) {
-    const slider = document.getElementById('mz-slider');
-    if (slider) {
-        newScale = clampScale(newScale);
-        slider.value = newScale;
-        slider.dispatchEvent(new Event('input'));
-    }
+    hideLineTooltipNow();
+    applyCenteredScale(newScale, { animate: true });
 }
 
 function adjustPanelPosition() {
@@ -3421,7 +3569,7 @@ function initContextMenu() {
             if (!station) return;
             htmlContent = generateMergedMenuHtml(station);
         } else {
-            const defScale = getActiveCity().defaultScale || 1.1;
+            const defScale = clampScale(getActiveCity().defaultScale || 1.1);
             htmlContent = `
                 <div class="ctx-header">地图操作</div>
                 <button type="button" class="ctx-menu-btn" onclick="triggerUpdateZoom(${defScale})">
@@ -4099,6 +4247,10 @@ function initInputControls() {
     if (!slider) return;
     const zoomToPoint = (targetScale, clientX, clientY) => {
         targetScale = clampScale(targetScale);
+        if (Math.abs(targetScale - currentScale) < 1e-6) {
+            syncZoomControls();
+            return;
+        }
         const rect = slider.getBoundingClientRect();
         const centerX = (clientX !== undefined) ? (clientX - rect.left) : (rect.width / 2);
         const centerY = (clientY !== undefined) ? (clientY - rect.top) : (rect.height / 2);
@@ -4109,10 +4261,7 @@ function initInputControls() {
         currentY = centerY - (mapY * currentScale);
         if (typeof enforceBoundaries === 'function') enforceBoundaries();
         if (typeof updateMapTransform === 'function') updateMapTransform();
-        const mzSlider = document.getElementById('mz-slider');
-        if (mzSlider) mzSlider.value = currentScale;
-        const zoomVal = document.getElementById('zoom-val');
-        if (zoomVal) zoomVal.innerText = Math.round(currentScale * 100) + '%';
+        syncZoomControls();
     };
     const panMap = (deltaX, deltaY) => {
         currentX += deltaX;
@@ -4502,6 +4651,10 @@ init();
     window.enforceBoundaries = enforceBoundaries;
     window.updateMapTransform = updateMapTransform;
     window.getScaleLimits = getScaleLimits;
+    window.clampScale = clampScale;
+    window.syncZoomControls = syncZoomControls;
+    window.setScaleLimitsOverride = setScaleLimitsOverride;
+    window.clearScaleLimitsOverride = clearScaleLimitsOverride;
     window.setMapView = setMapView;
     window.getMapView = getMapView;
     // 供城市或扩展模块在自定义边界规则中复用引擎自带的边界限制
@@ -4521,7 +4674,14 @@ init();
     // 共享动态缩放位移变量的双向绑定
     Object.defineProperty(window, 'currentScale', {
         get() { return currentScale; },
-        set(val) { currentScale = val; },
+        set(val) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return;
+            const clamped = clampScale(n);
+            const changed = Math.abs(clamped - currentScale) >= 1e-6;
+            currentScale = clamped;
+            if (changed) syncZoomControls();
+        },
         configurable: true
     });
     Object.defineProperty(window, 'currentX', {

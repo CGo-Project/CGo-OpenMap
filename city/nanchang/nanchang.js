@@ -8,8 +8,6 @@
         searchCity: "南昌",
         center: { x: 1210, y: 900 },
         defaultScale: 0.56,
-        minScale: 0.35,
-        maxScale: 3.0,
         mapSize: { width: 2420, height: 1800 },
         maintainers: [{
             name: "待认领", role: "城市主理人招募中", isRecruiting: true,

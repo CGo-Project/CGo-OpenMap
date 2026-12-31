@@ -519,13 +519,19 @@ html.nb-fadein #map-content {
     line-height: 1;
 }
 
-#modern-zoom-control button:hover {
+#modern-zoom-control button:hover:not(:disabled):not(.is-disabled) {
     background-color: var(--ctrl-hover) !important;
     color: var(--capsule-text) !important;
 }
 
-#modern-zoom-control button:active {
+#modern-zoom-control button:active:not(:disabled):not(.is-disabled) {
     transform: scale(0.95);
+}
+
+#modern-zoom-control button:disabled,
+#modern-zoom-control button.is-disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
 }
 
 .mz-slider-track {
@@ -578,6 +584,15 @@ html.nb-fadein #map-content {
 
 #mz-slider::-webkit-slider-thumb:hover {
     transform: scale(1.2);
+}
+
+#mz-slider:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+#mz-slider:disabled::-webkit-slider-thumb:hover {
+    transform: none;
 }
 
 #modern-zoom-control div[style*="height: 1px"] {
