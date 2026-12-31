@@ -16,7 +16,7 @@
  *    `cloneNode` 拿不到影子里那棵 svg，进 foreignObject 会渲染成**空白**（沿革导出当年
  *    就是这么踩的，它改为把图标预加载成图片再 drawImage）。海报要用的图形一律**内联
  *    `<svg>`**（线路徽标本就是 core 的 `.svg-icon-placeholder` + 内联 SVG 这一套）；
- *    位图（如 `assets/icons/mapicon.png`）由本模块抓成 data URL 内联。
+ *    位图（如 `assets/icons/omicon.png`）由本模块抓成 data URL 内联。
  *
  * 对外接口：window.CGoPoster = { render, loadCss, toDataUrl }。
  * 无样式表；脚本存在即生效。

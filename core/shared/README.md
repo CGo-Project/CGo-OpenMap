@@ -232,7 +232,7 @@
 **接管方式**：车站面板那个 `.panel-share-btn` 由 `core/script.js` 直接绑 click、行程结果面板那个 `.panel-share-btn[data-share="route"]` 由 `route-panel.js` 绑 click，两者类名相同。本模块在 **document 捕获阶段**一并扣下（`stopPropagation` 让事件到不了目标节点，原监听器自然不触发），按 `data-share` 与所在容器分流，余下的（如路线栏的「查看全程」）放行 —— 与 `nearest-station.js` 接管 `#locate-btn` 是同一手法，**core 与 `route-panel.js` 都不知道本模块存在**。
 
 **卡片内容**
-- **车站卡**：站名 → 英文名 → 线路徽标（克隆车站面板 `.panel-badges`，那份已是内联 svg）→ 二维码 → 「扫码查看车站详细信息」；**仅出图**再补一行「CGo OpenMap · `.title-full` 文本」+ `assets/icons/mapicon.png`。
+- **车站卡**：站名 → 英文名 → 线路徽标（克隆车站面板 `.panel-badges`，那份已是内联 svg）→ 二维码 → 「扫码查看车站详细信息」；**仅出图**再补一行「CGo OpenMap · `.title-full` 文本」+ `assets/icons/omicon.png`。
 - **行程卡**：标题（需求徽记 + 需求名 + `起点 → 终点`，不带线路徽标）→ **处理过的**结果正文 → footer（二维码 + 「扫码查看行程 / 使用`.title-full` 文本继续」双行引导 + 品牌图标）；**仅出图**才显示那枚品牌图标。
 - 品牌行的有无靠 `.is-poster` 类控制：出图时把卡片克隆一份、挂到屏幕外并加上该类，`poster.js` 渲染完即摘 —— 预览与图片因此共用同一份 DOM，不必写两套。
 - **行程卡 footer 横向**：二维码在左（88px）、引导文字在右分两行 —— 主句「扫码查看行程」16px 加粗、副句「使用〈城市〉开放地图继续」12px 辅助色，行末是品牌图标；二维码印在卡片图上是要被扫的，引导字太小读不清。

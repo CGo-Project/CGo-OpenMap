@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "261231.131217";
+const APP_VERSION = "261231.165846";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -3037,7 +3037,7 @@ function showToast(message, type = 'success') {
 function updateShareMeta(station) {
     const title = station ? `${formatStationWindowTitle(station)}详细信息` : originalTitle;
     const desc = station ? "CGo OpenMap" : originalDesc;
-    const logo = new URL('./assets/icons/mapicon.png', window.location.href).href;
+    const logo = new URL('./assets/icons/omicon.png', window.location.href).href;
 
     document.title = title;
 

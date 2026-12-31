@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/icons/mapicon.png" alt="CGo OpenMap Logo" width="96" height="96">
+  <img src="./assets/icons/omicon.png" alt="CGo OpenMap Logo" width="96" height="96">
 </p>
 
 <h1 align="center">CGo OpenMap</h1>

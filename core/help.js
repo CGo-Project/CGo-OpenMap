@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
             container.className = 'help-container';
             container.innerHTML = `
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-                    <img src="./assets/icons/mapicon.png" alt="CGo OpenMap" style="width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;">
+                    <img src="./assets/icons/omicon.png" alt="CGo OpenMap" style="width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;">
                     <div style="min-width:0;">
                         <div style="font-size:16px;font-weight:700;color:var(--text-main);">CGo OpenMap</div>
                         <div style="font-size:12px;color:var(--text-light);">开放地图平台</div>
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
             CGO.showHelpModal({
                 title: 'CGo OpenMap',
                 subtitle: '🍈开放地图平台 - 2026年10月版本🍊',
-                iconPath: './assets/icons/mapicon.png',
+                iconPath: './assets/icons/omicon.png',
                 branding: {
                     copyright: `Copyright © 2023-${currentYear} Central Go`,
                     links: [],

@@ -95,13 +95,13 @@
       "purpose": "maskable"
     },
     {
-      "src": "./assets/icons/mapicon.png",
+      "src": "./assets/icons/omicon.png",
       "sizes": "300x300",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icons/mapicon2.png",
+      "src": "./assets/icons/omicon2.png",
       "sizes": "360x360",
       "type": "image/png",
       "purpose": "any"

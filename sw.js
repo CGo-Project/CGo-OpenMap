@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v261231.131217';
+const CACHE_NAME = 'cgo-openmap-v261231.165846';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -823,8 +823,8 @@ const ASSETS_TO_CACHE = [
     './assets/icons/shortcut-sort.png',
     './assets/icons/shortcut-location.png',
     './assets/icons/shortcut-time.png',
-    './assets/icons/mapicon.png',
-    './assets/icons/mapicon2.png',
+    './assets/icons/omicon.png',
+    './assets/icons/omicon2.png',
     './assets/icons/beian.png',
     './assets/icons/cgowx.png',
     './assets/icons/favicon.ico',
@@ -1064,7 +1064,7 @@ const CORE_SHELL_PATTERNS = [
     /^\.\/css\//,
     /^\.\/core\/(?:cgo-ui|tool-theme|portal-data|portal-view|portal-map-data|portal-map|a11y|script|station-board|station-icons|line-routing|path-geometry|mobile-sheet|panel-tab-swipe)\.js$/,
     /^\.\/city\/data\.js$/,
-    /^\.\/assets\/icons\/(?:favicon\.ico|icon-192\.png|mapicon\.png|mapicon2\.png)$/
+    /^\.\/assets\/icons\/(?:favicon\.ico|icon-192\.png|omicon\.png|omicon2\.png)$/
 ];
 
 const CACHE_VERSION = CACHE_NAME.replace(/^cgo-openmap-v/, '');

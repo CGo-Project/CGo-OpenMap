@@ -13,7 +13,7 @@
                 localStorage.removeItem('cgo_header_mode');
                 localStorage.removeItem('root_cgo_header_mode');
                 localStorage.removeItem('main_cgo_header_mode');
-            } catch (e) {}
+            } catch (e) { }
 
             // 3. 页面特性严格由页面自身决定：privacy.html 专属双岛浮动标题栏
             var pageKey = 'openmap_privacy_header_mode';
@@ -26,19 +26,18 @@
         })();
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
     <title>隐私政策 - CGo OpenMap 线路图开放平台</title>
     <link rel="shortcut icon" href="./assets/icons/favicon.ico">
-    <link rel="apple-touch-icon" href="./assets/icons/mapicon2.png">
+    <link rel="apple-touch-icon" href="./assets/icons/omicon2.png">
 
-    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.131217">
-    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.131217">
-    <link rel="stylesheet" href="css/cgo_element.css?v=261231.131217">
-    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.131217">
-    <link rel="stylesheet" href="css/cgo_components.css?v=261231.131217">
-    <script type="module" src="core/cgo-ui.js?v=261231.131217"></script>
+    <link rel="modulepreload" href="core/cgo-ui.js?v=261231.165846">
+    <link rel="stylesheet" href="css/cgo_clr.css?v=261231.165846">
+    <link rel="stylesheet" href="css/cgo_element.css?v=261231.165846">
+    <link rel="stylesheet" href="css/cgo_ui.css?v=261231.165846">
+    <link rel="stylesheet" href="css/cgo_components.css?v=261231.165846">
+    <script type="module" src="core/cgo-ui.js?v=261231.165846"></script>
 
     <style>
         body {
@@ -89,11 +88,13 @@
 
         /* ---- 无障碍：本页不加载 css/style.css，以下与其「20. 无障碍」一节保持一致 ---- */
         :root {
-            --focus-ring: #1a73e8; /* 对 #fff 4.51 / #f8f9fa 4.27 */
+            --focus-ring: #1a73e8;
+            /* 对 #fff 4.51 / #f8f9fa 4.27 */
         }
 
         [data-theme="dark"] {
-            --focus-ring: #8ab4f8; /* 对 #1a1a1a 8.26 / #1f2020 7.75 */
+            --focus-ring: #8ab4f8;
+            /* 对 #1a1a1a 8.26 / #1f2020 7.75 */
         }
 
         :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="tab"], [role="option"]):focus-visible {
@@ -137,7 +138,7 @@
             <div class="header-island-divider" aria-hidden="true"></div>
             <div class="header-center">
                 <div class="img-icon-wrapper header-logo-wrapper">
-                    <img src="./assets/icons/mapicon.png" alt="Logo" class="header-logo" loading="lazy" decoding="async"
+                    <img src="./assets/icons/omicon.png" alt="Logo" class="header-logo" loading="lazy" decoding="async"
                         fetchpriority="low"
                         onload="this.classList.add('loaded');this.parentElement&&this.parentElement.classList.add('loaded');">
                     <cgo-icon name="sparkle" class="icon-placeholder"></cgo-icon>

@@ -308,7 +308,7 @@
      * 卡片
      * ==================================================================== */
 
-    const BRAND_IMG = "./assets/icons/mapicon.png";
+    const BRAND_IMG = "./assets/icons/omicon.png";
 
     /** 车站卡：站名 → 英文名 → 线路徽标 → 二维码 → 提示语（品牌行仅出图时显示） */
     function buildStationCard(panel) {
