@@ -1751,22 +1751,23 @@ html.nb-fadein #map-content {
     body.panel-sheet-collapsed #info-panel {
         display: flex !important;
         /* 90px = 20px把手感应区 + 70px panel-header min-height，完整显示标题区 */
-        top: calc(var(--cgo-vh, 100dvh) - 90px - env(safe-area-inset-bottom, 0px)) !important;
+        top: calc(var(--cgo-vh, 100dvh) - 90px - var(--cgo-host-safe-bottom, env(safe-area-inset-bottom, 0px))) !important;
         overflow: hidden !important;
     }
 
     /* 收起档且未在拖拽中：隐藏 body/tabs/footer，只露出 panel-header
-       拖拽开始时 panel-sheet-dragging 类出现，:not() 失效，自动恢复原生 display */
-    body.panel-sheet-collapsed:not(.panel-sheet-dragging) #info-panel .panel-body,
-    body.panel-sheet-collapsed:not(.panel-sheet-dragging) #info-panel .panel-tabs-container,
-    body.panel-sheet-collapsed:not(.panel-sheet-dragging) #info-panel .panel-footer {
+       拖拽开始时 panel-sheet-dragging 类出现，:not() 失效，自动恢复原生 display
+       注意：cgo-mobile-sheet 使用合成层平移与独立 footer dock，不能隐藏 tabs/body（避免拖拽时闪烁或破坏 flex 布局） */
+    body.panel-sheet-collapsed:not(.panel-sheet-dragging) #info-panel:not(.cgo-mobile-sheet) .panel-body,
+    body.panel-sheet-collapsed:not(.panel-sheet-dragging) #info-panel:not(.cgo-mobile-sheet) .panel-tabs-container,
+    body.panel-sheet-collapsed:not(.panel-sheet-dragging) #info-panel:not(.cgo-mobile-sheet) .panel-footer {
         display: none !important;
     }
 
     /* ── 档位 2：全屏 ── */
     body.mobile-panel-expanded #info-panel {
         display: flex !important;
-        top: calc(env(safe-area-inset-top, 0px) + 60px) !important;
+        top: var(--cgo-mobile-top-bar-height, var(--cgo-host-header-bottom, calc(env(safe-area-inset-top, 0px) + 64px))) !important;
         border-radius: 0 !important;
         transition: top 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
@@ -1826,7 +1827,7 @@ html.nb-fadein #map-content {
         overflow-x: hidden !important;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
-        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(20px + var(--cgo-host-safe-bottom, env(safe-area-inset-bottom, 0px))) !important;
     }
 
     /* ── 面板底部工具栏 ── */
@@ -1838,7 +1839,7 @@ html.nb-fadein #map-content {
         width: 100%;
         margin-top: 0;
         z-index: 2002;
-        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(12px + var(--cgo-host-safe-bottom, env(safe-area-inset-bottom, 0px))) !important;
     }
 
     /* ── 顶部颜色填充层（全屏落定后填充信号栏背景） ── */
@@ -1849,7 +1850,7 @@ html.nb-fadein #map-content {
         top: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        height: calc(env(safe-area-inset-top, 0px) + 60px) !important;
+        height: calc(var(--cgo-mobile-top-bar-height, var(--cgo-host-header-bottom, calc(env(safe-area-inset-top, 0px) + 64px))) + 2px) !important;
         background-color: var(--panel-header-bg, #00263b) !important;
         pointer-events: none !important;
         z-index: 11600 !important;
@@ -3085,9 +3086,12 @@ cgo-icon:not(:defined) {
     }
 
     body.panel-sheet-collapsed #info-panel.cgo-sheet-moving .panel-body,
-    body.panel-sheet-collapsed #info-panel.cgo-sheet-moving .panel-tabs-container,
     .cgo-mobile-sheet.cgo-sheet-moving .panel-body {
         display: block !important;
+    }
+
+    body.panel-sheet-collapsed #info-panel.cgo-sheet-moving .panel-tabs-container {
+        display: flex !important;
     }
 
     .cgo-mobile-sheet-dock {
@@ -3105,7 +3109,7 @@ cgo-icon:not(:defined) {
 
     .cgo-mobile-sheet-dock .panel-footer {
         margin: 0 !important;
-        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(12px + var(--cgo-host-safe-bottom, env(safe-area-inset-bottom, 0px))) !important;
     }
 }
 

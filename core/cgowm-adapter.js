@@ -1332,6 +1332,13 @@
             document.body.style.removeProperty('--cwm-sidebar-left-width');
             document.body.style.removeProperty('--cwm-sidebar-right-width');
             updateCssTopVar(0);
+            if (initialized && api) {
+                var mobileTopInset = global.CGoMobileSheet?.getTopOffset?.() ?? 64;
+                if (mobileTopInset !== lastTopInset) {
+                    lastTopInset = mobileTopInset;
+                    api.configureHost({ workAreaInsets: { top: mobileTopInset, bottom: 0 } });
+                }
+            }
             if (global.CGoViewportInset && typeof global.CGoViewportInset.refresh === 'function') {
                 global.CGoViewportInset.refresh();
             }
@@ -1977,6 +1984,7 @@
         toggleDock: toggleDock,
         update: update,
         syncInsets: syncInsets,
+        refreshLayout: function () { scheduleSync(true); },
         syncViewport: function () { syncResponsivePanels(false); scheduleSync(false); },
         resetWorkspace: resetWorkspace,
         onReady: onReady

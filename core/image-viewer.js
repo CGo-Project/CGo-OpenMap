@@ -61,7 +61,7 @@
                 align-items: center;
                 justify-content: space-between;
                 gap: 12px;
-                padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+                padding: calc(10px + var(--cgo-host-header-bottom, env(safe-area-inset-top, 0px))) 14px 10px;
                 background: linear-gradient(to bottom, rgba(0, 0, 0, 0.56), transparent);
                 z-index: 2;
                 flex-shrink: 0;
@@ -117,7 +117,7 @@
                 background: rgba(0, 0, 0, 0.45);
             }
             #${TOUCH_ID} .cgo-iv-hint {
-                padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+                padding: 8px 14px calc(10px + var(--cgo-host-safe-bottom, env(safe-area-inset-bottom, 0px)));
                 font-size: 12px;
                 color: rgba(255, 255, 255, 0.72);
                 text-align: center;

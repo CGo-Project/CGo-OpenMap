@@ -1485,7 +1485,7 @@ body.mobile-panel-expanded #info-panel.cgo-rt-stacked-hidden,
         top: 0;
         left: 0;
         right: 0;
-        height: calc(env(safe-area-inset-top, 0px) + 60px);
+        height: calc(var(--cgo-mobile-top-bar-height, var(--cgo-host-header-bottom, calc(env(safe-area-inset-top, 0px) + 64px))) + 2px);
         background-color: var(--panel-header-bg, #00263b);
         pointer-events: none;             /* 纯底色，不能挡住地图交互 */
         z-index: 2099;                    /* 面板 2100 之下、地图层之上 */
@@ -1513,7 +1513,7 @@ body.mobile-panel-expanded #info-panel.cgo-rt-stacked-hidden,
     .cgo-rt-picker-tip {
         display: flex;
         position: fixed;
-        top: calc(env(safe-area-inset-top, 0px) + 72px);
+        top: calc(var(--cgo-host-header-bottom, calc(env(safe-area-inset-top, 0px) + 64px)) + 8px);
         left: 50%;
         max-width: calc(100vw - 32px);
         align-items: center;

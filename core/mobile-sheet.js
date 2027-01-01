@@ -2,6 +2,79 @@
 (function () {
     const stages = ['collapsed', 'half', 'full'];
     const rubberBand = value => 120 * (1 - 1 / (1 + Math.max(0, value) * 0.55 / 120));
+    const activeSheets = new Set();
+    let safeProbe = null;
+
+    function measureEnvInset(side) {
+        if (typeof document === 'undefined' || !document.body) return 0;
+        if (!safeProbe || !safeProbe.isConnected) {
+            safeProbe = document.createElement('div');
+            safeProbe.setAttribute('aria-hidden', 'true');
+            safeProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);';
+            document.body.appendChild(safeProbe);
+        }
+        const cs = getComputedStyle(safeProbe);
+        const raw = side === 'top' ? cs.paddingTop : cs.paddingBottom;
+        const val = parseFloat(raw);
+        return Number.isFinite(val) && val > 0 ? Math.round(val) : 0;
+    }
+
+    function getSafeBottom() {
+        const root = document.documentElement;
+        if (root && root.classList.contains('cgo-host-map3')) {
+            const raw = getComputedStyle(root).getPropertyValue('--cgo-host-safe-bottom');
+            const val = parseFloat(raw);
+            if (Number.isFinite(val) && val >= 0) return Math.round(val);
+        }
+        return measureEnvInset('bottom');
+    }
+
+    function getTopOffset() {
+        const root = document.documentElement;
+        if (root && root.classList.contains('cgo-host-map3')) {
+            const cs = getComputedStyle(root);
+            const rawHeaderBottom = parseFloat(cs.getPropertyValue('--cgo-host-header-bottom'));
+            if (Number.isFinite(rawHeaderBottom) && rawHeaderBottom > 0) return Math.round(rawHeaderBottom);
+            const rawSafeTop = parseFloat(cs.getPropertyValue('--cgo-host-safe-top'));
+            if (Number.isFinite(rawSafeTop) && rawSafeTop >= 0) return Math.max(60, Math.round(rawSafeTop + 64));
+            return 64;
+        }
+        let maxBottom = 0;
+        const candidates = document.querySelectorAll('.tool-header, .tool-header .header-island');
+        candidates.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.height > 1 && rect.bottom > maxBottom) {
+                maxBottom = rect.bottom;
+            }
+        });
+        if (maxBottom > 0) return Math.round(maxBottom);
+        return Math.max(60, measureEnvInset('top') + 64);
+    }
+
+    function computeDetents({
+        vh,
+        fullTop,
+        footerHeight = 0,
+        safeBottom = 0,
+        headerHeight = 80,
+        halfTarget,
+        minHalfGap = 120,
+    } = {}) {
+        const viewportH = Number.isFinite(vh) && vh > 0 ? vh : (window.visualViewport?.height || window.innerHeight);
+        const full = Number.isFinite(fullTop) ? fullTop : getTopOffset();
+        const bottomReserve = footerHeight > 0 ? footerHeight : safeBottom;
+        const rawCollapsed = Math.max(full + 40, viewportH - bottomReserve - headerHeight);
+        const desiredHalf = Number.isFinite(halfTarget) ? halfTarget : Math.round(viewportH * 0.40);
+        const half = Math.min(rawCollapsed - 40, Math.max(full + minHalfGap, desiredHalf));
+        const collapsed = Math.max(half + 40, rawCollapsed);
+        return { full, half, collapsed };
+    }
+
+    function refreshAll() {
+        activeSheets.forEach(fn => {
+            try { fn(); } catch (_) { }
+        });
+    }
 
     function attach(panel, options) {
         let drag = null, candidate = null, frame = null, settling = null, currentTop = null;
@@ -22,19 +95,39 @@
             if (settling !== null) cancelAnimationFrame(settling);
             frame = settling = null;
         };
+        function isPanelHidden(style = getComputedStyle(panel)) {
+            return style.display === 'none' || style.visibility === 'hidden' || panel.classList.contains('cgo-rt-stacked-hidden');
+        }
+        function syncDockVisibility(style = getComputedStyle(panel)) {
+            if (!dock) return 0;
+            if (!dock.isConnected && panel.isConnected) {
+                panel.after(dock);
+                dock.style.zIndex = String((Number.parseInt(style.zIndex, 10) || 2000) + 1);
+            }
+            dock.hidden = isPanelHidden(style);
+            return dock.hidden ? 0 : Math.ceil(dock.getBoundingClientRect().height || 0);
+        }
+        function readDetents(footerHeight) {
+            return options.getDetents({
+                footerHeight,
+                fullTop: getTopOffset(),
+                safeBottom: getSafeBottom(),
+                panel,
+            });
+        }
         function refresh() {
             if (!media.matches || drag || settling !== null) return;
-            detents = options.getDetents();
-            if (dock && !dock.isConnected && panel.isConnected) {
-                panel.after(dock);
-                dock.style.zIndex = String((Number.parseInt(getComputedStyle(panel).zIndex, 10) || 2000) + 1);
+            const style = getComputedStyle(panel);
+            if (isPanelHidden(style)) {
+                if (dock) dock.hidden = true;
+                return;
+            }
+            const footerHeight = syncDockVisibility(style);
+            detents = readDetents(footerHeight);
+            if (Number.isFinite(detents?.full) && detents.full > 0) {
+                document.documentElement.style.setProperty('--cgo-mobile-top-bar-height', `${detents.full}px`);
             }
             const vh = window.visualViewport?.height || window.innerHeight;
-            if (dock) {
-                const style = getComputedStyle(panel);
-                dock.hidden = stage() === 'collapsed' || style.display === 'none' || style.visibility === 'hidden' || panel.classList.contains('cgo-rt-stacked-hidden');
-            }
-            const footerHeight = dock?.getBoundingClientRect().height || 0;
             set('top', `${detents.full}px`);
             set('bottom', 'auto');
             set('height', `${Math.max(0, vh - detents.full - footerHeight)}px`);
@@ -43,7 +136,6 @@
             currentTop = detents[stage()];
             panel.style.setProperty('--cgo-sheet-resting-offset', `${currentTop - detents.full}px`);
             set('transform', `translate3d(0, ${currentTop - detents.full}px, 0)`);
-
         }
         function settle(next, velocity = 0) {
             stopFrames();
@@ -70,7 +162,8 @@
         }
         function begin(y, pointerId, toggle) {
             stopFrames();
-            detents = options.getDetents();
+            const footerHeight = syncDockVisibility();
+            detents = readDetents(footerHeight);
             currentTop = panel.getBoundingClientRect().top;
             drag = { startY: y, startTop: currentTop, top: currentTop, lastY: y,
                 at: performance.now(), velocity: 0, pointerId, toggle, stage: stage() };
@@ -221,7 +314,9 @@
         observer.observe(panel, { attributes: true, attributeFilter: ['class'] });
         observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
         configure();
+        activeSheets.add(refresh);
         const cleanup = () => {
+            activeSheets.delete(refresh);
             observer.disconnect();
             panel.removeEventListener('pointerdown', down);
             panel.removeEventListener('pointermove', pointerMove);
@@ -239,5 +334,5 @@
         cleanup.refresh = refresh;
         return cleanup;
     }
-    window.CGoMobileSheet = { attach, rubberBand };
+    window.CGoMobileSheet = { attach, rubberBand, getTopOffset, getSafeBottom, computeDetents, refreshAll };
 }());

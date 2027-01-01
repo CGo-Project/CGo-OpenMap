@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "270101.125501";
+const APP_VERSION = "270101.191742";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -2916,10 +2916,12 @@ function initMobileSheetDrag() {
     panel._mobileSheetDragCleanup = window.CGoMobileSheet.attach(panel, {
         getStage: () => document.body.classList.contains('panel-sheet-collapsed') ? 'collapsed'
             : document.body.classList.contains('mobile-panel-expanded') ? 'full' : 'half',
-        getDetents: () => {
-            const vh = window.visualViewport?.height || window.innerHeight;
-            return { full: 60, half: vh * 0.40, collapsed: Math.max(vh * 0.40 + 90, vh - 90) };
-        },
+        getDetents: ({ footerHeight = 0, fullTop, safeBottom = 0 } = {}) => window.CGoMobileSheet.computeDetents({
+            fullTop,
+            footerHeight,
+            safeBottom,
+            headerHeight: Math.ceil(panel.querySelector('.panel-header')?.getBoundingClientRect().height || 80),
+        }),
         onStage: stage => {
             document.body.classList.toggle('panel-sheet-collapsed', stage === 'collapsed');
             document.body.classList.toggle('mobile-panel-expanded', stage === 'full');

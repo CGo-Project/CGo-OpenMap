@@ -30,6 +30,20 @@
  */
 
 (function () {
+    function isMap3HostMode() {
+        try {
+            if (document.documentElement && document.documentElement.classList.contains('cgo-host-map3')) {
+                return true;
+            }
+            if (window.parent && window.parent !== window) {
+                const params = new URLSearchParams(window.location.search || '');
+                if (params.get('host') === 'map3') return true;
+            }
+        } catch (_) { }
+        return false;
+    }
+    if (isMap3HostMode()) return;
+
     const CAT_CONFIG = {
         'ops': { title: '运营信息', color: '#eb9605', icon: 'train' },
         'app': { title: '地图信息', color: '#00a0e9', icon: 'map' },

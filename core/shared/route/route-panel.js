@@ -3159,11 +3159,12 @@
             lockHalfScroll: !opts || opts.lockHalfScroll !== false,
             getStage: () => panel.classList.contains("drawer-min") ? "collapsed"
                 : panel.classList.contains("drawer-full") ? "full" : "half",
-            getDetents: () => {
-                const vh = window.visualViewport?.height || window.innerHeight;
-                const headerHeight = panel.querySelector(".panel-header")?.offsetHeight || 70;
-                return { full: 60, half: vh * 0.4, collapsed: vh - headerHeight - grabber.offsetHeight };
-            },
+            getDetents: ({ footerHeight = 0, fullTop, safeBottom = 0 } = {}) => window.CGoMobileSheet.computeDetents({
+                fullTop,
+                footerHeight,
+                safeBottom,
+                headerHeight: Math.ceil(panel.querySelector(".panel-header")?.getBoundingClientRect().height || 70) + (grabber.offsetHeight || 20),
+            }),
             onStart: () => routeBackdrop().classList.remove("show"),
             onStage: stage => {
                 // 落定后再执行完整路线取景，避免手指移动时重算全程。

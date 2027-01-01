@@ -192,6 +192,15 @@
         if (rightRect && rightRect.height > 0) headerBottom = Math.max(headerBottom, rightRect.top + rightRect.height);
         if (headerRect && headerRect.height > 0) headerBottom = Math.max(headerBottom, headerRect.top + headerRect.height);
 
+        var effectiveHeaderBottom = headerBottom > 0
+            ? headerBottom
+            : (safeTop > 0 ? safeTop + (isMobile ? 64 : 72) : 0);
+        if (effectiveHeaderBottom > 0) {
+            root.style.setProperty('--cgo-host-header-bottom', effectiveHeaderBottom + 'px');
+        } else {
+            root.style.removeProperty('--cgo-host-header-bottom');
+        }
+
         if (headerBottom > 0) {
             var zoomTop = Math.max(headerBottom + 12, safeTop + 76);
             root.style.setProperty('--cgo-host-zoom-top', zoomTop + 'px');
@@ -212,6 +221,8 @@
             layoutRefreshRaf = 0;
             try { window.CGoViewportInset?.refresh?.(); } catch (_) { }
             try { window.CGoSidebarRefit?.refresh?.(); } catch (_) { }
+            try { window.CGoMobileSheet?.refreshAll?.(); } catch (_) { }
+            try { window.CGoWMAdapter?.refreshLayout?.(); } catch (_) { }
             if (hadPrev) {
                 try { window.dispatchEvent(new Event('resize')); } catch (_) { }
             }

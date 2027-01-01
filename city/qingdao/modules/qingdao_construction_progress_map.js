@@ -312,14 +312,14 @@
         if (!popup || popup._qdSegmentMobileSheetCleanup || !window.CGoMobileSheet) return;
         popup._qdSegmentMobileSheetCleanup = window.CGoMobileSheet.attach(popup, {
             getStage: () => segmentPopupStage,
-            getDetents: () => {
-                const vh = window.visualViewport?.height || window.innerHeight;
-                return {
-                    full: 60,
-                    half: Math.max(60, Math.min(vh - 92, parseFloat(popup.style.getPropertyValue("--qd-segment-initial-top")) || vh * 0.40)),
-                    collapsed: Math.max(vh * 0.40 + 90, vh - 90)
-                };
-            },
+            getDetents: ({ footerHeight = 0, fullTop, safeBottom = 0 } = {}) => window.CGoMobileSheet.computeDetents({
+                fullTop,
+                footerHeight,
+                safeBottom,
+                headerHeight: Math.ceil(popup.querySelector(".panel-header")?.getBoundingClientRect().height || 80),
+                halfTarget: parseFloat(popup.style.getPropertyValue("--qd-segment-initial-top")),
+                minHalfGap: 80,
+            }),
             onStage: (stage) => {
                 segmentPopupStage = stage;
                 popup.dataset.sheetStage = stage;

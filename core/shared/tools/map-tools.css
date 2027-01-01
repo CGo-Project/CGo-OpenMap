@@ -1147,11 +1147,12 @@ body.legend-pinned .cgo-mt-section > .section-body {
     .cgo-mt-panel {
         right: 12px;
         left: 12px;
-        bottom: 12px;
+        bottom: calc(12px + var(--cgo-host-safe-bottom, env(safe-area-inset-bottom, 0px)));
         width: auto;
+        max-height: calc(100dvh - var(--cgo-host-header-bottom, calc(env(safe-area-inset-top, 0px) + 64px)) - var(--cgo-host-safe-bottom, env(safe-area-inset-bottom, 0px)) - 24px);
     }
 
     .cgo-mt-pick-tip {
-        top: calc(env(safe-area-inset-top, 0px) + 72px);
+        top: calc(var(--cgo-host-header-bottom, calc(env(safe-area-inset-top, 0px) + 64px)) + 8px);
     }
 }
