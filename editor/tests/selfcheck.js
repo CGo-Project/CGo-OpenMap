@@ -665,6 +665,33 @@ section('车站图元 (core/station-icons.js)');
     const replicaCss = fs.readFileSync(path.join(ROOT, 'editor/css/editor-map-replica.css'), 'utf8');
     check(!/\.cgo-map-replica\s+\.station\s*\{[^}]*transform:\s*translate\(-50%/.test(replicaCss),
         '编辑器车站底板不使用 translate(-50%,-50%) 居中（避免与负 margin 叠加偏移）');
+    const cgoCompCss = fs.readFileSync(path.join(ROOT, 'css/cgo_components.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    check(!/(?:^|\n)\.station\s*\{[^}]*transform:\s*translate\(-50%/m.test(cgoCompCss),
+        'cgo_components.css 的 .station 不使用 translate(-50%,-50%) 居中（防止同步 CGoUI 覆盖负 margin）');
+    check(!/(?:^|\n)\.station\.active\s*\{[^}]*transform:\s*translate\(-50%/m.test(cgoCompCss) &&
+        /\.dot,\s*\.rdot,\s*\.tsfo\s*\{[^}]*margin:\s*-5px 0 0 -5px\s*;/.test(cgoCompCss) &&
+        /(?:^|\n)\.tsf\s*\{[^}]*margin:\s*-8\.75px 0 0 -8\.75px\s*;/m.test(cgoCompCss) &&
+        /(?:^|\n)\.no\s*\{[^}]*margin:\s*-5px 0 0 -5px\s*;/m.test(cgoCompCss),
+        'cgo_components.css 的 .station.active 与基础站型负 margin 补丁完整保留');
+    check(/(?:^|\n)\.station\s*\{[^}]*transform:\s*none\s*;/m.test(css),
+        'css/style.css 的 .station 显式声明 transform: none（防止上游样式叠加偏移）');
+    const replicaCssNoComments = replicaCss.replace(/\/\*[\s\S]*?\*\//g, '');
+    check(/\.cgo-map-replica\s+\.station\s*\{[^}]*transform:\s*none\s*;/.test(replicaCssNoComments) &&
+        /\.cgo-map-replica\s+\.dot,\s*\.cgo-map-replica\s+\.rdot,\s*\.cgo-map-replica\s+\.tsfo\s*\{[^}]*margin:\s*-5px 0 0 -5px\s*;/.test(replicaCssNoComments) &&
+        /\.cgo-map-replica\s+\.tsf\s*\{[^}]*margin:\s*-8\.75px 0 0 -8\.75px\s*;/.test(replicaCssNoComments) &&
+        /\.cgo-map-replica\s+\.no\s*\{[^}]*margin:\s*-5px 0 0 -5px\s*;/.test(replicaCssNoComments),
+        '编辑器车站底板自带 transform: none 与基础站型负 margin（不依赖 cgo_components.css）');
+    check(/position:relative;left:auto;top:auto;margin:0;transform:none;/.test(editorStationSrc),
+        '编辑器图元预览小样 .station 重置 margin:0（防止继承负 margin 偏出参考线）');
+    const cgoElementCss = fs.readFileSync(path.join(ROOT, 'css/cgo_element.css'), 'utf8');
+    check(/@font-face\s*\{[^}]*font-family:\s*['"]Source Han Sans SC Rare['"]/.test(cgoElementCss) &&
+        /--font-sans:\s*['"]Source Han Sans SC Rare['"]/.test(cgoElementCss),
+        'cgo_element.css 保留 Source Han Sans SC Rare 生僻字字体与 --font-sans 首项');
+    const cgoUiCss = fs.readFileSync(path.join(ROOT, 'css/cgo_ui.css'), 'utf8');
+    check(cgoUiCss.includes('var(--cgo-vh, 100dvh)') &&
+        cgoUiCss.includes('html.cgo-pwa-standalone') &&
+        cgoUiCss.includes('var(--cgo-vw, 100vw)'),
+        'cgo_ui.css 保留 PWA 独立模式视口回退（--cgo-vh / cgo-pwa-standalone / --cgo-vw）');
     check(/m\.width && m\.height/.test(editorStationSrc) && /margin:/.test(editorStationSrc),
         '编辑器自定义图元按宽高写负 margin 居中（与 core/script.js 同源）');
     check(/\.cgo-map-replica \.tsf_pill_h[\s\S]*?margin:\s*-7px 0 0 -13px/.test(replicaCss),

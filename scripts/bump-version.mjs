@@ -92,24 +92,35 @@ if (newVersion < oldVersion) {
     console.warn(`⚠️  新版本 ${newVersion} 早于当前版本 ${oldVersion}，确认这是有意回退再继续`);
 }
 
-// 只替换“独立”的旧版本串：前不接数字、后不接数字（兼容 cgo-openmap-v<版本> 与 ?v=<版本>）
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const oldTokenRe = new RegExp(`(?<!\\d)${escapeRe(oldVersion)}(?!\\d)`, 'g');
+// 排除版本工具脚本自身，与 check-cache-assets.mjs 口径保持一致
+const selfPath = resolve(fileURLToPath(import.meta.url));
+const checkPath = join(root, 'scripts', 'check-cache-assets.mjs');
+const versionTokenRe = /(?<!\d)(\d{6}\.\d{6})(?!\d)/g;
 
-const files = collectFiles(root);
+const files = collectFiles(root).filter((file) => file !== selfPath && file !== checkPath);
 const changed = [];
+const healedVersions = new Set();
 for (const file of files) {
     const text = readFileSync(file, 'utf8');
-    if (!text.includes(oldVersion)) continue;
-    const count = (text.match(oldTokenRe) || []).length;
+    let count = 0;
+    const next = text.replace(versionTokenRe, (m) => {
+        if (m === newVersion) return m;
+        if (m !== oldVersion && !isRealVersion(m)) return m;
+        count++;
+        if (m !== oldVersion) healedVersions.add(m);
+        return newVersion;
+    });
     if (count === 0) continue;
     const rel = relative(root, file).replace(/\\/g, '/');
     changed.push({ rel, count });
-    if (!dryRun) writeFileSync(file, text.replace(oldTokenRe, newVersion));
+    if (!dryRun) writeFileSync(file, next);
 }
 
 if (changed.length === 0) fail(`没有找到任何旧版本串 ${oldVersion}，请先确认 sw.js 的 CACHE_NAME`);
 console.log(`${dryRun ? '[dry-run] 将' : '已'}更新 ${changed.length} 个文件（${oldVersion} → ${newVersion}）：`);
+if (healedVersions.size > 0) {
+    console.log(`  同时收口残留旧版本：${[...healedVersions].sort().join('、')}`);
+}
 for (const c of changed) console.log(`  ${c.rel}（${c.count} 处）`);
 if (dryRun) {
     console.log('[dry-run] 未写入任何文件');

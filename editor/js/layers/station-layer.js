@@ -174,7 +174,7 @@ window.OpenMapEditor.StationLayer = (function () {
             (type === 'no' ? ' stroke-dasharray="' + (6 * scale).toFixed(1) + ' ' + (6 * scale).toFixed(1) + '"' : '') + '/></svg>' +
             '<span class="type-tile-marker" style="transform:scale(' + scale.toFixed(3) + ') translate(-50%,-50%);">' +
             '<span class="station ' + escAttr(type) + (mk.className ? ' ' + escAttr(mk.className) : '') + '"' +
-            ' style="position:relative;left:auto;top:auto;transform:none;width:' + w + 'px;height:' + h + 'px;">' +
+            ' style="position:relative;left:auto;top:auto;margin:0;transform:none;width:' + w + 'px;height:' + h + 'px;">' +
             mk.html + '</span></span></span>';
     }
 

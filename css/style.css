@@ -309,6 +309,7 @@ html.nb-fadein #map-content {
     /* 居中使用各类型的负 margin（见下方尺寸规则），不用 transform: translate(-50%,-50%)：
        分数 DPR（如 Windows 125% 缩放）下 transform 盒会与 SVG 线路层各自做设备像素取整，
        站圈会偏出线心约 1 设备像素；负 margin 走盒模型定位，与线路层同相栅格化 */
+    transform: none;
     pointer-events: auto;
     cursor: pointer;
     display: flex;

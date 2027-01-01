@@ -1470,10 +1470,12 @@ body.tool-eyedropper #workbenchViewport svg {
     transform-origin: 0 0;
 }
 
-.type-tile-marker .station {
+.type-tile-marker .station,
+.cgo-map-replica .type-tile-marker .station {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0;
     overflow: visible;
 }
 
