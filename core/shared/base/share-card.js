@@ -237,7 +237,10 @@
         }
         const cid = currentCityId();
         const citySuffix = cid ? `&city=${encodeURIComponent(cid)}` : "";
-        return `${location.origin}${location.pathname}?=nmlsta&${encodeURIComponent(lineId)}&${encodeURIComponent(sid)}${tabSuffix}${citySuffix}`;
+        const publicBaseUrl = () => (typeof window.CGO_PUBLIC_BASE_URL === 'string' && window.CGO_PUBLIC_BASE_URL)
+            ? window.CGO_PUBLIC_BASE_URL
+            : `${location.origin}${location.pathname}`;
+        return `${publicBaseUrl()}?=nmlsta&${encodeURIComponent(lineId)}&${encodeURIComponent(sid)}${tabSuffix}${citySuffix}`;
     }
 
     /** 行程卡深链：只带 OpenMap 自己的参数（city / from / to / need），不接 /map 的语义。 */
@@ -249,7 +252,10 @@
         if (lastRoute?.to) params.set("to", lastRoute.to);
         const need = activeNeed();
         if (need) params.set("need", need);
-        return `${location.origin}${location.pathname}?${params.toString()}`;
+        const publicBase = (typeof window.CGO_PUBLIC_BASE_URL === 'string' && window.CGO_PUBLIC_BASE_URL)
+            ? window.CGO_PUBLIC_BASE_URL
+            : `${location.origin}${location.pathname}`;
+        return `${publicBase}?${params.toString()}`;
     }
 
     /* ======================================================================

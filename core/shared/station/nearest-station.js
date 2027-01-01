@@ -439,6 +439,10 @@
         const q = new URLSearchParams(location.search);
         q.set("city", cityId);
         q.set("locate", "1");
+        if (typeof window.CGO_HOST_NAVIGATE_CITY === "function") {
+            window.CGO_HOST_NAVIGATE_CITY(cityId, q.toString());
+            return;
+        }
         location.href = `${location.pathname}?${q.toString()}`;
     }
 

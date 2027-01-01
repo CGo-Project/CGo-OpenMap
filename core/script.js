@@ -3,7 +3,7 @@
  */
 
 
-const APP_VERSION = "270101.110816";
+const APP_VERSION = "270101.125501";
 const originalTitle = document.title;
 const originalDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || "CGo OpenMap";
 
@@ -2963,7 +2963,9 @@ function handleShare(station, lineId = "") {
         }
     }
 
-    const baseUrl = window.location.origin + window.location.pathname;
+    const baseUrl = (typeof window.CGO_PUBLIC_BASE_URL === 'string' && window.CGO_PUBLIC_BASE_URL)
+        ? window.CGO_PUBLIC_BASE_URL
+        : (window.location.origin + window.location.pathname);
     const activeCid = window.CityDataManager?.getCurrentCityId?.() || getActiveCity()?.id || '';
     const citySuffix = activeCid ? `&city=${encodeURIComponent(activeCid)}` : '';
     const shareUrl = `${baseUrl}?=${attr}&${encodeURIComponent(lineId)}&${encodeURIComponent(station.id)}${tabSuffix}${citySuffix}`;
@@ -3412,6 +3414,8 @@ function getDistance(lat1, lng1, lat2, lng2) {
     return Math.round(s);
 }
 function initTheme() {
+    // Map 3 同源宿主模式下主题完全由父窗口桥接控制，禁止旧 localStorage 键覆盖
+    if (document.documentElement.classList.contains('cgo-host-map3')) return;
     let tooltip = document.getElementById('theme-tooltip');
     if (!tooltip) {
         tooltip = document.createElement('div');

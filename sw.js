@@ -2,7 +2,7 @@
  * CGo OpenMap - PWA 渐进式离线缓存 Service Worker (sw.js)
  */
 
-const CACHE_NAME = 'cgo-openmap-v270101.110816';
+const CACHE_NAME = 'cgo-openmap-v270101.125501';
 // 地图瓦片专用缓存：与静态资源版本无关，激活新版本时需保留
 const TILE_CACHE_NAME = 'map-tiles-cache';
 const ASSETS_TO_CACHE = [
@@ -108,6 +108,7 @@ const ASSETS_TO_CACHE = [
     './core/station-addons.js',
     './core/script.js',
     './core/city-neighbors.js',
+    './core/map3-host-bridge.js',
     './core/help.js',
     './core/path-geometry.js',
     './core/line-routing.js',

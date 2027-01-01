@@ -430,7 +430,13 @@
         q.set("at", `${target.x.toFixed(1)},${target.y.toFixed(1)},${target.s.toFixed(4)}`);
         if (opts.sel) q.set("sel", opts.sel);
         const url = `${location.pathname}?${q.toString()}`;
-        setTimeout(() => { location.href = url; }, reduceMotion ? 0 : 430);
+        setTimeout(() => {
+            if (typeof window.CGO_HOST_NAVIGATE_CITY === "function") {
+                window.CGO_HOST_NAVIGATE_CITY(nb.cfg.id, q.toString());
+                return;
+            }
+            location.href = url;
+        }, reduceMotion ? 0 : 430);
     }
 
     // ── 输入跟踪：区分拖拽（按绝对位移计进度）与滚轮/键盘（逐次累计）──────────
